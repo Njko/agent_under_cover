@@ -126,10 +126,12 @@ Toutes les requêtes sont des `GET` vers le site de l'application :
 | `img/dos/regle-N-mini.webp`, `img/dos/regle-N.webp` | Selon les écrans affichés (aucune en mode low-tech) |
 | `vendor/qrcode.min.js` | Uniquement sur les écrans qui affichent un QR code (animateur) |
 | `sw.js`, `manifest.webmanifest`, `icons/icon.svg` | Service worker et installation sur l'écran d'accueil |
+| `icons/*.png`, `img/pwa/*.jpg` | Lus par le navigateur lui-même pour installer l'application (icônes, captures d'écran de la fenêtre d'installation), jamais par la page |
+| `vendor/qrcode.min.js`, `img/dos/*.webp` | Application installée uniquement : préchargés quelques secondes après l'ouverture, pour que tout fonctionne ensuite sans réseau (images non chargées en mode low-tech) |
 
 La bibliothèque de QR codes ([qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator), licence MIT) est **hébergée avec l'application** : aucun CDN n'est utilisé.
 
-Le service worker (`sw.js`) ne traite que les requêtes `GET` vers le site lui-même. Il ignore tout le reste et ne contacte aucun autre domaine.
+Le service worker (`sw.js`) ne traite que les requêtes `GET` vers le site lui-même. Il ignore tout le reste et ne contacte aucun autre domaine. Pour détecter une nouvelle version, le navigateur relit `sw.js` à l'ouverture, quand l'application revient au premier plan et toutes les heures ; si le fichier a changé, un bandeau propose de recharger la page.
 
 **Exceptions, volontaires :** deux sortes de liens mènent à un autre site. Ils ne s'ouvrent que si l'utilisateur les touche, dans un nouvel onglet, sans transmettre l'adresse de la page d'origine (`Referrer-Policy: no-referrer`). La CSP ne bloque pas l'ouverture d'un lien, ce qui est voulu : ce n'est pas l'application qui contacte l'autre site, c'est la personne qui choisit de l'ouvrir.
 
@@ -183,3 +185,4 @@ Comme pour tout site web, le serveur de fichiers reçoit l'adresse IP du visiteu
 - **Fair-play :** le code de partie permet en théorie de calculer les cartes de tous les joueurs, comme on pourrait regarder la carte d'un voisin dans un jeu physique.
 - **Scores côté animateur uniquement :** les scores sont tenus sur son téléphone, faute de serveur. Les joueurs les reçoivent en scannant le QR code des résultats.
 - **Mode hors ligne :** il nécessite HTTPS, ce qui est le cas sur GitHub Pages et derrière un ingress TLS.
+- **Application installée sur iOS :** elle a son propre stockage, distinct de Safari (une partie commencée dans l'un n'apparaît pas dans l'autre), et un QR code scanné s'ouvre dans Safari, pas dans l'application.

@@ -880,6 +880,10 @@ function viewHome() {
           store.get("seenChangelog", "") < LATEST_CHANGE ? ` <span class="badge-new">${t("news.badge")}</span>` : ""
         }</strong><small>${t("home.newsTile", { date: formatDate(LATEST_CHANGE) })}</small></span>
       </a>
+      <button type="button" class="tile tile--button" id="install-tile" ${canInstall() ? "" : "hidden"}>
+        <span class="tile-icon" aria-hidden="true">📲</span>
+        <span><strong>${t("install.title")}</strong><small>${t("install.tile")}</small></span>
+      </button>
       ${
         isLowTech()
           ? `<a class="tile" href="#/lowtech">
@@ -896,6 +900,7 @@ function viewHome() {
   app.querySelectorAll("[data-forget]").forEach((btn) =>
     btn.addEventListener("click", () => confirmForget(btn.dataset.forget, btn.dataset.label))
   );
+  document.getElementById("install-tile").addEventListener("click", installApp);
   document.getElementById("forget-all")?.addEventListener("click", () =>
     confirmModal(
       t("home.forgetAllConfirm"),
@@ -2259,10 +2264,123 @@ document.addEventListener("pointerdown", (e) => {
   document.addEventListener("pointerup", release);
   document.addEventListener("pointercancel", release);
 });
+// Invitation d'installation gardée (voir « Application installable » plus bas) : déclarée avant le
+// premier affichage, que la tuile de l'accueil consulte.
+let installPrompt = null;
 window.addEventListener("hashchange", render);
 syncModeToggle();
 render();
 
-if ("serviceWorker" in navigator && location.protocol === "https:") {
-  navigator.serviceWorker.register("sw.js").catch(() => {});
+// --- Application installable (PWA) -----------------------------------------------------------
+// Chrome, Edge et Android proposent l'installation par l'événement beforeinstallprompt : on le garde
+// pour le bouton de la tuile « Installer l'application ». iPhone et iPad n'ont pas cet événement : la
+// tuile y explique le geste « Partager → Sur l'écran d'accueil ». Une fois installée (ou ouverte en
+// mode installé), la tuile disparaît.
+function isStandalone() {
+  return matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+}
+
+function isAppleMobile() {
+  return /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+}
+
+function canInstall() {
+  return !isStandalone() && (installPrompt !== null || isAppleMobile());
+}
+
+function syncInstallTile() {
+  const tile = document.getElementById("install-tile");
+  if (tile) tile.hidden = !canInstall();
+}
+
+async function installApp() {
+  if (installPrompt) {
+    const prompt = installPrompt;
+    installPrompt = null; // l'événement ne sert qu'une fois
+    prompt.prompt();
+    await prompt.userChoice.catch(() => null);
+    syncInstallTile();
+    return;
+  }
+  openModal(`
+    <h2>${t("install.iosTitle")}</h2>
+    <ol class="install-steps">
+      <li>${t("install.iosStep1")} <svg class="install-share" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5M5 11v9h14v-9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></li>
+      <li>${t("install.iosStep2")}</li>
+    </ol>
+    <p class="hint">${t("install.iosNote")}</p>
+    <button class="btn btn--primary" data-close>${t("common.close")}</button>`);
+}
+
+window.addEventListener("beforeinstallprompt", (e) => {
+  e.preventDefault(); // pas de bandeau du navigateur : la tuile de l'accueil propose l'installation
+  installPrompt = e;
+  syncInstallTile();
+});
+window.addEventListener("appinstalled", () => {
+  installPrompt = null;
+  syncInstallTile();
+  announce(t("install.done"));
+});
+
+// Nouvelle version : le service worker la récupère et prend la main ; un bandeau propose de recharger
+// la page, sans l'imposer (la partie en cours, enregistrée sur l'appareil, est conservée).
+function showUpdateBanner() {
+  if (document.getElementById("update-banner")) return;
+  const banner = document.createElement("div");
+  banner.id = "update-banner";
+  banner.className = "update-banner";
+  banner.setAttribute("role", "status");
+  banner.innerHTML = `
+    <p>${t("update.available")}</p>
+    <div class="update-actions">
+      <button type="button" class="btn btn--small btn--primary" id="update-reload">${t("update.reload")}</button>
+      <button type="button" class="btn btn--small" id="update-later">${t("update.later")}</button>
+    </div>`;
+  document.body.append(banner);
+  document.body.classList.add("has-update-banner");
+  // La page garde en bas une marge de la hauteur du bandeau, pour que rien ne reste caché dessous.
+  const resize = new ResizeObserver(() => {
+    document.body.style.setProperty("--update-banner-height", `${banner.offsetHeight}px`);
+  });
+  resize.observe(banner);
+  document.getElementById("update-reload").onclick = () => location.reload();
+  document.getElementById("update-later").onclick = () => {
+    resize.disconnect();
+    banner.remove();
+    document.body.classList.remove("has-update-banner");
+    document.body.style.removeProperty("--update-banner-height");
+  };
+}
+
+// Application installée : on garde aussi en cache, une fois, ce qui n'est chargé qu'à la demande
+// (bibliothèque QR de l'animateur, dos de cartes hors mode low-tech), pour jouer sans réseau.
+function warmOfflineCache() {
+  const files = ["vendor/qrcode.min.js"];
+  if (!isLowTech()) {
+    for (const rule of RULES) files.push(rule.back, rule.back.replace(".webp", "-mini.webp"));
+  }
+  for (const file of files) fetch(file).catch(() => {});
+}
+
+// Service worker : sur un site sécurisé (HTTPS, ou localhost pour les essais).
+if ("serviceWorker" in navigator && window.isSecureContext) {
+  // Le premier contrôleur d'une première visite n'est pas une mise à jour : pas de bandeau ; les
+  // suivants (nouvelle version publiée pendant que la page est ouverte) le sont.
+  let hasController = Boolean(navigator.serviceWorker.controller);
+  navigator.serviceWorker.addEventListener("controllerchange", () => {
+    if (hasController) showUpdateBanner();
+    hasController = true;
+  });
+  navigator.serviceWorker
+    .register("sw.js")
+    .then((registration) => {
+      // Une application installée reste ouverte longtemps : on cherche une mise à jour à chaque retour
+      // au premier plan, et toutes les heures.
+      const check = () => registration.update().catch(() => {});
+      document.addEventListener("visibilitychange", () => document.visibilityState === "visible" && check());
+      setInterval(check, 60 * 60 * 1000);
+      if (isStandalone()) navigator.serviceWorker.ready.then(() => setTimeout(warmOfflineCache, 3000));
+    })
+    .catch(() => {});
 }

@@ -8,6 +8,42 @@
 
 export const CHANGELOG = [
   {
+    date: "2026-11-29",
+    title: "Installer l'application",
+    items: [
+      "Sur l'accueil, la tuile « Installer l'application » ajoute Undercover à l'écran d'accueil du téléphone, de la tablette ou de l'ordinateur. Installée, elle s'ouvre en plein écran et fonctionne sans réseau, cartes et QR codes compris. Sur iPhone et iPad, la tuile explique le geste à faire dans Safari.",
+      "Quand une nouvelle version est publiée, un bandeau le signale : « Mettre à jour » la charge tout de suite, « Plus tard » laisse finir la manche. La partie en cours est conservée.",
+    ],
+    en: {
+      title: "Install the app",
+      items: [
+        "On the home screen, the “Install the app” tile adds Undercover to the home screen of your phone, tablet or computer. Once installed, it opens full screen and works offline, cards and QR codes included. On iPhone and iPad, the tile explains what to do in Safari.",
+        "When a new version is published, a banner says so: “Update” loads it straight away, “Later” lets you finish the round. The game in progress is kept.",
+      ],
+    },
+    de: {
+      title: "App installieren",
+      items: [
+        "Auf der Startseite fügt die Kachel „App installieren“ Undercover zum Startbildschirm Ihres Telefons, Tablets oder Computers hinzu. Installiert öffnet sie sich im Vollbild und funktioniert ohne Netz, einschließlich Karten und QR-Codes. Auf iPhone und iPad erklärt die Kachel, was in Safari zu tun ist.",
+        "Wird eine neue Version veröffentlicht, weist ein Banner darauf hin: „Aktualisieren“ lädt sie sofort, „Später“ lässt Sie die Runde beenden. Das laufende Spiel bleibt erhalten.",
+      ],
+    },
+    it: {
+      title: "Installare l'app",
+      items: [
+        "Nella pagina iniziale, il riquadro «Installa l'app» aggiunge Undercover alla schermata Home del telefono, del tablet o del computer. Una volta installata, si apre a schermo intero e funziona senza rete, carte e codici QR compresi. Su iPhone e iPad, il riquadro spiega cosa fare in Safari.",
+        "Quando viene pubblicata una nuova versione, un banner lo segnala: «Aggiorna» la carica subito, «Più tardi» ti lascia finire la manche. La partita in corso viene conservata.",
+      ],
+    },
+    es: {
+      title: "Instalar la aplicación",
+      items: [
+        "En la pantalla de inicio, la casilla «Instalar la aplicación» añade Undercover a la pantalla de inicio del móvil, la tableta o el ordenador. Una vez instalada, se abre a pantalla completa y funciona sin conexión, cartas y códigos QR incluidos. En iPhone y iPad, la casilla explica qué hacer en Safari.",
+        "Cuando se publica una nueva versión, un aviso lo indica: «Actualizar» la carga enseguida, «Más tarde» te deja terminar la ronda. La partida en curso se conserva.",
+      ],
+    },
+  },
+  {
     date: "2026-11-24",
     title: "Déclarer l'atelier",
     items: [

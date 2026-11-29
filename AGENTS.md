@@ -9,6 +9,8 @@ npm test               # tests du moteur de jeu et de l'export Excel (node --tes
 npm run cartes:export  # classeur Excel des cartes (même fichier que le bouton du catalogue)
 npm run liens:generer  # pages d'entrée des liens, par langue (links/), après un changement de textes link.* ou de langue
 npm run apercu         # images d'aperçu des liens par langue (img/apercu-<langue>.png ; Python + Pillow)
+npm run icones         # icônes PNG de l'application installée (icons/ ; Python + Pillow), si le logo change
+npm run captures       # captures d'écran du manifeste (img/pwa/ ; Playwright), si ces écrans changent
 npm start              # serveur local : http://localhost:8000
 npm run docker:build   # image Docker
 npm run docker:run     # conteneur durci : http://localhost:8080
@@ -30,11 +32,12 @@ npm run k8s:render     # rendu Kustomize des manifestes Kubernetes
 | `js/icons.js` | Dessins SVG du mode low-tech |
 | `js/entree.js`, `links/` | Pages d'entrée des liens à partager, par langue (aperçu Teams : titre, description, image `img/apercu-<langue>.png`), **générées** par `npm run liens:generer` : ne les modifiez pas à la main. Elles retiennent la langue du lien et redirigent vers l'application en gardant le fragment |
 | `liens/` | Anciennes pages d'entrée (en français), gardées pour les liens déjà partagés |
-| `scripts/` | Export Excel des cartes, génération des pages d'entrée et des images d'aperçu (non servi) |
+| `scripts/` | Export Excel des cartes, génération des pages d'entrée, des images d'aperçu, des icônes et des captures d'écran (non servi) |
 | `css/style.css` | Styles des deux thèmes (normal et low-tech, clair et sombre) |
 | `sw.js` | Service worker (hors ligne) |
+| `manifest.webmanifest`, `icons/`, `img/pwa/` | Application installable (PWA) : manifeste, icônes PNG (générées par `scripts/icones.py`), captures d'écran en français (`scripts/captures.mjs`). La tuile « Installer l'application » et le bandeau de mise à jour sont dans `js/app.js` |
 | `vendor/qrcode.min.js` | Bibliothèque QR, hébergée localement |
-| `tests/` | Tests : moteur, traductions complètes, export Excel, pages d'entrée des liens |
+| `tests/` | Tests : moteur, traductions complètes, export Excel, pages d'entrée des liens, manifeste de l'application installable |
 | `doc/` | Documentation technique et d'exploitation |
 | `Dockerfile`, `deploy/` | Image nginx et manifestes Kubernetes |
 

@@ -30,11 +30,25 @@ L'app utilise donc une **distribution déterministe** :
 
 Le téléphone de l'animateur sert de tableau de bord : premier joueur à parler, éliminations (avec révélation du rôle), détection de la victoire, scores et débrief.
 
-Une fois chargée, l'app fonctionne **hors ligne** (service worker) et peut être ajoutée à l'écran d'accueil.
+Une fois chargée, l'app fonctionne **hors ligne** (service worker) et peut être **installée** comme une application (voir ci-dessous).
 
 > Le code permet en théorie de retrouver toutes les cartes : comme pour un jeu de cartes physique, on compte sur le fair-play des joueurs.
 
 L'application n'envoie aucune donnée : pas de backend, pas de cookie, pas de traceur, et une politique de sécurité (CSP) interdit au navigateur de contacter un autre site. Le détail et les vérifications sont dans [doc/fonctionnement-technique.md](doc/fonctionnement-technique.md).
+
+## Installer l'application
+
+Undercover est une *Progressive Web App* : elle s'installe sur l'écran d'accueil d'un téléphone, d'une tablette ou d'un ordinateur, sans passer par un magasin d'applications.
+
+- **Android, Chrome et Edge (ordinateur) :** tuile « Installer l'application » sur l'accueil, ou menu du navigateur « Installer l'application ».
+- **iPhone et iPad :** dans Safari, bouton *Partager* puis *Sur l'écran d'accueil* ; la tuile de l'accueil rappelle ces étapes.
+
+Installée, l'application s'ouvre en plein écran, avec deux raccourcis (appui long sur l'icône) : « Créer une partie » et « Rejoindre une partie ». Elle précharge les images des cartes et la bibliothèque QR pour fonctionner entièrement sans réseau. Quand une nouvelle version est publiée, un bandeau propose « Mettre à jour » ou « Plus tard » : la mise à jour n'interrompt jamais une manche d'elle-même.
+
+Limites, propres à iOS :
+
+- l'application installée a son **propre espace de stockage** : une partie commencée dans Safari n'y apparaît pas (et inversement) ;
+- scanner un QR code avec l'appareil photo ouvre la partie **dans Safari**, pas dans l'application installée. Pour jouer dans l'application, saisissez le code de partie dans « Rejoindre une partie ».
 
 ## Mode low-tech
 
@@ -135,6 +149,8 @@ Après une modification, incrémentez `VERSION` dans `sw.js` pour que les télé
 npm start              # serveur local sur http://localhost:8000
 npm test               # tests du moteur et de l'export Excel (Node 18+)
 npm run cartes:export  # classeur Excel des cartes
+npm run icones         # icônes PNG de l'application installée (Python + Pillow)
+npm run captures       # captures d'écran du manifeste, en français (Playwright)
 npm run docker:build   # image Docker undercover:local
 npm run docker:run     # conteneur durci sur http://localhost:8080
 npm run k8s:render     # manifestes Kubernetes rendus par Kustomize
@@ -157,7 +173,8 @@ Structure :
 | `js/game.js` | Moteur déterministe : code de partie, distribution, conditions de victoire |
 | `js/app.js` | Écrans (accueil, animateur, joueur, distribution, débrief, règles, catalogue) |
 | `vendor/qrcode.min.js` | [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) 1.4.4 (MIT), minifié, chargé à la demande |
-| `sw.js`, `manifest.webmanifest` | Fonctionnement hors ligne / installation |
+| `sw.js`, `manifest.webmanifest` | Fonctionnement hors ligne / installation (Progressive Web App) |
+| `icons/`, `img/pwa/` | Icônes de l'application installée et captures d'écran du manifeste (générées par `npm run icones` et `npm run captures`) |
 | `doc/` | Documentation technique et d'exploitation |
 | `Dockerfile`, `.dockerignore`, `deploy/nginx/default.conf` | Image Docker et configuration nginx |
 | `deploy/kubernetes/` | Manifestes Kubernetes (Kustomize) |
