@@ -1033,7 +1033,13 @@ section > .chips { flex-wrap: wrap; margin: 8px 0 16px; }
 #app[data-view="cards"] .grid .card { min-height: 0; height: var(--card-h, auto); }
 #app[data-view="cards"] .card-text { margin: 0 0 auto; }
 #app[data-view="cards"] .back--grid { height: var(--card-h, auto); aspect-ratio: auto; object-fit: contain; }
-#app[data-view="cards"] .back-art.back--grid { aspect-ratio: 640 / 893; width: auto; justify-self: center; }
+/* Dos illustré : toujours aux proportions de l'image (sinon rogné ou déformé, surtout sous Safari, quand
+   les cartes sont hautes comme dans l'édition Product Owner) ; au plus la largeur de la colonne et la
+   hauteur des cartes, centré dans la rangée. */
+#app[data-view="cards"] .back-art.back--grid {
+  aspect-ratio: 640 / 893; height: auto; width: min(100%, calc(var(--card-h, 100vh) * 640 / 893));
+  justify-self: center; align-self: center;
+}
 #app[data-view="cards"] .lt-back.back--grid .lt-icon { flex: 1 1 0; min-height: 0; width: auto; max-width: 65%; }
 /* Sur une colonne, le dos de carte prendrait un écran entier : la vignette de l'en-tête suffit. */
 @media (max-width: 599px) {

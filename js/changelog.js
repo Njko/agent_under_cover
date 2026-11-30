@@ -11,6 +11,15 @@
 export const CHANGELOG = [
   {
     date: "2026-11-30",
+    title: "Dos de carte du catalogue",
+    items: ["Dans le catalogue, le dos de carte n'est plus rogné ni déformé quand les cartes sont hautes (édition Product Owner, notamment sous Safari) : il garde ses proportions, centré à côté des cartes."],
+    en: { title: "Card back in the catalogue", items: ["In the catalogue, the card back is no longer cropped or stretched when cards are tall (Product Owner edition, especially in Safari): it keeps its proportions, centred next to the cards."] },
+    de: { title: "Kartenrückseite im Katalog", items: ["Im Katalog wird die Kartenrückseite nicht mehr beschnitten oder verzerrt, wenn die Karten hoch sind (Edition Product Owner, besonders in Safari): Sie behält ihre Proportionen und steht zentriert neben den Karten."] },
+    it: { title: "Retro delle carte nel catalogo", items: ["Nel catalogo, il retro delle carte non è più tagliato né deformato quando le carte sono alte (edizione Product Owner, soprattutto in Safari): mantiene le proporzioni, centrato accanto alle carte."] },
+    es: { title: "Reverso de carta en el catálogo", items: ["En el catálogo, el reverso de la carta ya no se recorta ni se deforma cuando las cartas son altas (edición Product Owner, sobre todo en Safari): mantiene sus proporciones, centrado junto a las cartas."] },
+  },
+  {
+    date: "2026-11-30",
     title: "Un seul jeu de cartes",
     items: ["Toutes les cartes se présentent désormais de la même façon : le catalogue n'a plus de filtre par jeu de cartes, et ni les cartes ni le résumé de la partie n'indiquent plus de quel jeu elles viennent.", "L'export Excel du catalogue n'a plus de colonne « Jeu »."],
     en: { title: "A single deck", items: ["All cards now look the same: the catalogue no longer filters by deck, and neither the cards nor the game summary say which deck they come from.", "The catalogue's Excel export no longer has a “Deck” column."] },
