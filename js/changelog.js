@@ -11,6 +11,15 @@
 export const CHANGELOG = [
   {
     date: "2026-11-30",
+    title: "Cartes de même taille dans les deux éditions",
+    items: ["Dans le catalogue, les cartes de l'édition Product Owner ont la même hauteur que celles de l'édition classique. Les quelques cartes au texte plus long l'affichent un peu plus petit pour tenir."],
+    en: { title: "Same card size in both editions", items: ["In the catalogue, Product Owner edition cards are now as tall as classic edition cards. The few cards with a longer text show it slightly smaller to fit."] },
+    de: { title: "Gleiche Kartengröße in beiden Editionen", items: ["Im Katalog sind die Karten der Edition Product Owner jetzt so hoch wie die der klassischen Edition. Die wenigen Karten mit längerem Text zeigen ihn etwas kleiner an, damit er passt."] },
+    it: { title: "Carte della stessa altezza nelle due edizioni", items: ["Nel catalogo, le carte dell'edizione Product Owner hanno ora la stessa altezza di quelle dell'edizione classica. Le poche carte con un testo più lungo lo mostrano un po' più piccolo per farlo stare."] },
+    es: { title: "Cartas del mismo tamaño en las dos ediciones", items: ["En el catálogo, las cartas de la edición Product Owner tienen ahora la misma altura que las de la edición clásica. Las pocas cartas con un texto más largo lo muestran un poco más pequeño para que quepa."] },
+  },
+  {
+    date: "2026-11-30",
     title: "Dos de carte du catalogue",
     items: ["Dans le catalogue, le dos de carte n'est plus rogné ni déformé quand les cartes sont hautes (édition Product Owner, notamment sous Safari) : il garde ses proportions, centré à côté des cartes."],
     en: { title: "Card back in the catalogue", items: ["In the catalogue, the card back is no longer cropped or stretched when cards are tall (Product Owner edition, especially in Safari): it keeps its proportions, centred next to the cards."] },

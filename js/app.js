@@ -1248,14 +1248,53 @@ let equalizeFrame = 0;
 function equalizeCards() {
   if (app.dataset.view !== "cards") return window.removeEventListener("resize", onCatalogResize);
   app.style.removeProperty("--card-h");
+  app.querySelectorAll(".card--fit").forEach((card) => {
+    card.classList.remove("card--fit");
+    card.style.removeProperty("--fit");
+  });
   // Les sections repliées ne sont pas mises en page : on les ouvre le temps de la mesure, sans rendu
   // intermédiaire (tout se passe dans la même tâche).
   const closed = [...app.querySelectorAll(".rule-panel[hidden]")];
   closed.forEach((panel) => (panel.hidden = false));
-  const heights = [...app.querySelectorAll(".grid .card")].map((card) => card.getBoundingClientRect().height);
+  const cards = [...app.querySelectorAll(".grid .card")];
+  const heights = cards.map((card) => card.getBoundingClientRect().height);
+  if (heights.length) {
+    // Toutes les éditions ont la hauteur de carte de l'édition classique (même langue, même largeur) :
+    // une édition aux textes plus longs ne fait pas grandir toutes ses cartes pour quelques-unes.
+    const reference = document.documentElement.dataset.edition ? classicCardHeight(cards[0].getBoundingClientRect().width) : 0;
+    const height = Math.ceil(reference || Math.max(...heights));
+    app.style.setProperty("--card-h", `${height}px`);
+    // Les rares cartes plus longues gardent cette hauteur : leur texte est réduit juste assez pour tenir.
+    cards.forEach((card, i) => {
+      if (heights[i] <= height + 0.5) return;
+      card.classList.add("card--fit");
+      for (let fit = 0.95; fit >= 0.7; fit -= 0.05) {
+        card.style.setProperty("--fit", fit.toFixed(2));
+        if (card.scrollHeight <= card.clientHeight + 1) break;
+      }
+    });
+  }
   closed.forEach((panel) => (panel.hidden = true));
-  if (heights.length) app.style.setProperty("--card-h", `${Math.ceil(Math.max(...heights))}px`);
   window.addEventListener("resize", onCatalogResize);
+}
+
+// Hauteur de la plus haute carte de l'édition classique, à la largeur donnée et dans la langue
+// affichée : ses cartes (texte et en-tête de règle comptent tous deux) sont mises en page hors écran,
+// puis retirées.
+function classicCardHeight(width) {
+  const candidates = rulesOf("classique").flatMap((rule) => [
+    ...rule.civilians.map((card) => ({ rule, card, kind: "civilian" })),
+    ...rule.undercovers.map((card) => ({ rule, card, kind: "undercover" })),
+  ]);
+  const probe = document.createElement("div");
+  probe.className = "grid card-probe";
+  probe.setAttribute("aria-hidden", "true");
+  probe.style.gridTemplateColumns = `${width}px`;
+  probe.innerHTML = candidates.map(({ rule, card, kind }) => cardHtml({ ruleId: rule.id, card, kind })).join("");
+  app.append(probe);
+  const height = Math.max(...[...probe.children].map((card) => card.getBoundingClientRect().height));
+  probe.remove();
+  return height;
 }
 
 function onCatalogResize() {

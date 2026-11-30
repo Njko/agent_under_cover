@@ -1032,6 +1032,10 @@ section > .chips { flex-wrap: wrap; margin: 8px 0 16px; }
 #app[data-view="cards"] .grid { align-items: start; }
 #app[data-view="cards"] .grid .card { min-height: 0; height: var(--card-h, auto); }
 #app[data-view="cards"] .card-text { margin: 0 0 auto; }
+/* Carte plus longue que la hauteur commune (voir equalizeCards) : texte légèrement réduit. */
+#app[data-view="cards"] .card--fit .card-text { font-size: calc(1.02rem * var(--fit, 1)); }
+/* Mesure hors écran des cartes de référence (classicCardHeight). */
+.card-probe { position: absolute; left: -9999px; top: 0; visibility: hidden; }
 #app[data-view="cards"] .back--grid { height: var(--card-h, auto); aspect-ratio: auto; object-fit: contain; }
 /* Dos illustré : toujours aux proportions de l'image (sinon rogné ou déformé, surtout sous Safari, quand
    les cartes sont hautes comme dans l'édition Product Owner) ; au plus la largeur de la colonne et la
