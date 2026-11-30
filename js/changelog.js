@@ -21,11 +21,11 @@ export const CHANGELOG = [
   {
     date: "2026-11-30",
     title: "Dos de carte du catalogue",
-    items: ["Dans le catalogue, le dos de carte a la même taille que les cartes, dans toutes les éditions : l'illustration, entière et centrée sur un fond de sa couleur, n'est plus rognée ni déformée (notamment sous Safari)."],
-    en: { title: "Card back in the catalogue", items: ["In the catalogue, the card back is the same size as the cards in every edition: the artwork, whole and centred on a background of its colour, is no longer cropped or stretched (especially in Safari)."] },
-    de: { title: "Kartenrückseite im Katalog", items: ["Im Katalog ist die Kartenrückseite in allen Editionen so groß wie die Karten: Die Illustration, vollständig und zentriert auf einem Hintergrund ihrer Farbe, wird nicht mehr beschnitten oder verzerrt (besonders in Safari)."] },
-    it: { title: "Retro delle carte nel catalogo", items: ["Nel catalogo, il retro delle carte ha la stessa dimensione delle carte in tutte le edizioni: l'illustrazione, intera e centrata su uno sfondo del suo colore, non è più tagliata né deformata (soprattutto in Safari)."] },
-    es: { title: "Reverso de carta en el catálogo", items: ["En el catálogo, el reverso de la carta tiene el mismo tamaño que las cartas en todas las ediciones: la ilustración, entera y centrada sobre un fondo de su color, ya no se recorta ni se deforma (sobre todo en Safari)."] },
+    items: ["Dans le catalogue, le dos de carte a la même taille que les cartes, dans toutes les éditions : l'illustration, entière et centrée sur un fond de sa couleur, n'est plus rognée ni déformée (notamment sous Safari), et son double filet suit le bord de la carte."],
+    en: { title: "Card back in the catalogue", items: ["In the catalogue, the card back is the same size as the cards in every edition: the artwork, whole and centred on a background of its colour, is no longer cropped or stretched (especially in Safari), and its double border follows the edge of the card."] },
+    de: { title: "Kartenrückseite im Katalog", items: ["Im Katalog ist die Kartenrückseite in allen Editionen so groß wie die Karten: Die Illustration, vollständig und zentriert auf einem Hintergrund ihrer Farbe, wird nicht mehr beschnitten oder verzerrt (besonders in Safari), und ihr doppelter Rahmen folgt dem Kartenrand."] },
+    it: { title: "Retro delle carte nel catalogo", items: ["Nel catalogo, il retro delle carte ha la stessa dimensione delle carte in tutte le edizioni: l'illustrazione, intera e centrata su uno sfondo del suo colore, non è più tagliata né deformata (soprattutto in Safari) e la sua doppia cornice segue il bordo della carta."] },
+    es: { title: "Reverso de carta en el catálogo", items: ["En el catálogo, el reverso de la carta tiene el mismo tamaño que las cartas en todas las ediciones: la ilustración, entera y centrada sobre un fondo de su color, ya no se recorta ni se deforma (sobre todo en Safari), y su doble marco sigue el borde de la carta."] },
   },
   {
     date: "2026-11-30",

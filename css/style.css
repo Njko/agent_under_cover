@@ -234,13 +234,13 @@ input[type="number"], input.code-input, input.name {
 .back-text strong { font-size: 7.4cqw; font-weight: 800; }
 .back-foot { font-size: 3.5cqw; letter-spacing: 0.04em; text-transform: uppercase; color: #e8f6fa; }
 /* Couleur du libellé « Règle d'or », éclaircie jusqu'à 4,5:1 sur le fond de chaque dos. */
-.back--r1 { --back-label: #c6e9f3; --back-bg: rgb(24 90 220); }
-.back--r2 { --back-label: #08b0d0; --back-bg: rgb(22 49 79); }
-.back--r3 { --back-label: #b894f2; --back-bg: rgb(50 45 129); }
-.back--r4 { --back-label: #b9e3cb; --back-bg: rgb(17 107 70); }
-.back--r5 { --back-label: #f2c653; --back-bg: rgb(8 89 132); }
-.back--r6 { --back-label: #f2a7a3; --back-bg: rgb(91 33 180); }
-.back--r7 { --back-label: #f6a7ac; --back-bg: rgb(11 79 106); }
+.back--r1 { --back-label: #c6e9f3; --back-bg: rgb(24 90 220); --back-line: rgb(116 207 223); }
+.back--r2 { --back-label: #08b0d0; --back-bg: rgb(22 49 79); --back-line: rgb(5 181 216); }
+.back--r3 { --back-label: #b894f2; --back-bg: rgb(50 45 129); --back-line: rgb(123 59 233); }
+.back--r4 { --back-label: #b9e3cb; --back-bg: rgb(17 107 70); --back-line: rgb(102 196 139); }
+.back--r5 { --back-label: #f2c653; --back-bg: rgb(8 89 132); --back-line: rgb(240 199 72); }
+.back--r6 { --back-label: #f2a7a3; --back-bg: rgb(91 33 180); --back-line: rgb(240 108 101); }
+.back--r7 { --back-label: #f6a7ac; --back-bg: rgb(11 79 106); --back-line: rgb(250 110 109); }
 .round-bar, .debrief-head { display: flex; gap: 16px; align-items: center; }
 .round-bar > div, .debrief-head > div { min-width: 0; }
 /* Éventail de l'accueil. --w : largeur d'une carte, --h : sa hauteur, --m : chevauchement (marge
@@ -1039,8 +1039,25 @@ section > .chips { flex-wrap: wrap; margin: 8px 0 16px; }
    --card-h), du fond de la couleur du dos (--back-bg), sur lequel l'image garde ses proportions,
    entière et centrée : ni rognée ni déformée, quelle que soit la hauteur des cartes. */
 #app[data-view="cards"] .back-plate {
+  position: relative; isolation: isolate; container-type: inline-size;
   height: var(--card-h, auto); display: flex; align-items: center; justify-content: center; overflow: hidden;
   background: var(--back-bg); border-radius: var(--radius); box-shadow: 0 1px 3px rgba(19, 33, 60, 0.08);
+}
+/* Le double filet du dos (blanc, puis couleur de la règle), redessiné sur les bords du plateau pour en
+   suivre la taille ; mesures relevées sur les images (sur 640 px de large). Le cadre propre à l'image
+   est recouvert de la couleur du fond (.back-art::before). */
+#app[data-view="cards"] .back-plate::before,
+#app[data-view="cards"] .back-plate::after { content: ""; position: absolute; z-index: 1; pointer-events: none; }
+#app[data-view="cards"] .back-plate::before { inset: 3.6cqw; border: 0.6cqw solid rgb(242 252 255); border-radius: 3.6cqw; }
+#app[data-view="cards"] .back-plate::after { inset: 6.1cqw; border: 1.25cqw solid var(--back-line); border-radius: 2.4cqw; }
+/* Cadre propre à l'image : ses bords s'effacent en fondu dans la couleur du plateau (un masque opaque
+   laisserait voir un léger rectangle, le fond de l'image n'étant pas parfaitement uni). */
+#app[data-view="cards"] .back-plate .back-art > img {
+  --fade: linear-gradient(transparent 9%, #000 13%, #000 87%, transparent 91%);
+  -webkit-mask-image: var(--fade), linear-gradient(90deg, transparent 9%, #000 13%, #000 87%, transparent 91%);
+  mask-image: var(--fade), linear-gradient(90deg, transparent 9%, #000 13%, #000 87%, transparent 91%);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
 }
 #app[data-view="cards"] .back-plate > .back-art.back--grid {
   width: min(100%, calc(var(--card-h, 100vh) * 640 / 893)); height: auto; aspect-ratio: 640 / 893; filter: none; align-self: center;
