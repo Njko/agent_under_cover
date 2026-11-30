@@ -12,11 +12,11 @@ export const CHANGELOG = [
   {
     date: "2026-11-30",
     title: "Un seul jeu de cartes",
-    items: ["Toutes les cartes se présentent désormais de la même façon : le catalogue n'a plus de filtre par jeu de cartes, et ni les cartes ni le résumé de la partie n'indiquent plus de quel jeu elles viennent."],
-    en: { title: "A single deck", items: ["All cards now look the same: the catalogue no longer filters by deck, and neither the cards nor the game summary say which deck they come from."] },
-    de: { title: "Ein einziges Kartenspiel", items: ["Alle Karten sehen jetzt gleich aus: Der Katalog filtert nicht mehr nach Kartenspiel, und weder die Karten noch die Spielübersicht zeigen an, aus welchem Spiel sie stammen."] },
-    it: { title: "Un solo mazzo", items: ["Tutte le carte si presentano ora allo stesso modo: il catalogo non filtra più per mazzo, e né le carte né il riepilogo della partita indicano più da quale mazzo provengono."] },
-    es: { title: "Un solo juego de cartas", items: ["Todas las cartas se presentan ahora igual: el catálogo ya no filtra por juego de cartas, y ni las cartas ni el resumen de la partida indican de qué juego proceden."] },
+    items: ["Toutes les cartes se présentent désormais de la même façon : le catalogue n'a plus de filtre par jeu de cartes, et ni les cartes ni le résumé de la partie n'indiquent plus de quel jeu elles viennent.", "L'export Excel du catalogue n'a plus de colonne « Jeu »."],
+    en: { title: "A single deck", items: ["All cards now look the same: the catalogue no longer filters by deck, and neither the cards nor the game summary say which deck they come from.", "The catalogue's Excel export no longer has a “Deck” column."] },
+    de: { title: "Ein einziges Kartenspiel", items: ["Alle Karten sehen jetzt gleich aus: Der Katalog filtert nicht mehr nach Kartenspiel, und weder die Karten noch die Spielübersicht zeigen an, aus welchem Spiel sie stammen.", "Der Excel-Export des Katalogs hat keine Spalte „Spiel“ mehr."] },
+    it: { title: "Un solo mazzo", items: ["Tutte le carte si presentano ora allo stesso modo: il catalogo non filtra più per mazzo, e né le carte né il riepilogo della partita indicano più da quale mazzo provengono.", "L'esportazione Excel del catalogo non ha più la colonna «Mazzo»."] },
+    es: { title: "Un solo juego de cartas", items: ["Todas las cartas se presentan ahora igual: el catálogo ya no filtra por juego de cartas, y ni las cartas ni el resumen de la partida indican de qué juego proceden.", "La exportación a Excel del catálogo ya no tiene la columna «Juego»."] },
   },
   {
     date: "2026-11-30",

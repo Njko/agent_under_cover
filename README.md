@@ -140,11 +140,11 @@ Chaque carte indique son jeu :
 - `deck: "base"` : **jeu de base**, les cartes du jeu imprimé, validées (44 au départ) ;
 - `deck: "ext"` : **extension**, cartes à valider en atelier (88 au départ, 102 avec les cartes undercover plus subtiles), avec le métier dont la situation est tirée (`job`).
 
-Les parties se jouent toujours avec le jeu de base et l'extension (le choix a été retiré de la création de partie). L'application ne mentionne plus cette distinction : le catalogue « Toutes les cartes » et le débrief montrent toutes les cartes de la même façon. Elle reste dans les données (`deck` de chaque carte, colonne « Jeu » de l'export Excel) pour le travail de validation : une fois une carte validée, passez son `deck` à `"base"`.
+Les parties se jouent toujours avec le jeu de base et l'extension (le choix a été retiré de la création de partie). L'application ne mentionne plus cette distinction : le catalogue « Toutes les cartes » et le débrief montrent toutes les cartes de la même façon. Elle reste seulement dans les données (`deck` de chaque carte dans `js/cards.js`, absent de l'export Excel) : une fois une carte validée, passez son `deck` à `"base"`.
 
 ### Modifier les textes dans Excel
 
-Le bouton **« Exporter en Excel »** du catalogue (ou `npm run cartes:export`) produit un classeur `.xlsx` : un onglet « Cartes » (une ligne par carte : identifiant, règle, type, jeu, métier, texte, explication, longueur du texte), un onglet « Règles » (thème, énoncé, question de débrief) et un mode d'emploi. On y modifie les textes, ajoute une ligne pour une nouvelle carte (identifiant vide) ou supprime une ligne pour retirer une carte, puis on enregistre au format `.xlsx`.
+Le bouton **« Exporter en Excel »** du catalogue (ou `npm run cartes:export`) produit un classeur `.xlsx` : un onglet « Cartes » (une ligne par carte : identifiant, règle, type, métier, texte, explication, longueur du texte), un onglet « Règles » (thème, énoncé, question de débrief) et un mode d'emploi. On y modifie les textes, ajoute une ligne pour une nouvelle carte (identifiant vide) ou supprime une ligne pour retirer une carte, puis on enregistre au format `.xlsx`.
 
 Le classeur modifié est reporté dans `js/cards.js` par un **agent de code** (Claude Code, Codex…), à qui on le transmet avec la demande : il liste les modifications, vérifie le classeur, met à jour le fichier et publie. La procédure qu'il suit est décrite dans [AGENTS.md](AGENTS.md#importer-un-classeur-excel-de-cartes).
 
