@@ -9,6 +9,37 @@
 export const CHANGELOG = [
   {
     date: "2026-11-30",
+    title: "Suppression d'une partie sans rechargement",
+    items: [
+      "Sur l'accueil, supprimer une partie (ou toutes) ne recharge plus l'écran : seule la liste des parties change, l'éventail de cartes reste en place.",
+    ],
+    en: {
+      title: "Deleting a game without reloading",
+      items: [
+        "On the home screen, deleting a game (or all of them) no longer reloads the screen: only the list of games changes, the fan of cards stays in place.",
+      ],
+    },
+    de: {
+      title: "Spiel löschen ohne Neuladen",
+      items: [
+        "Auf der Startseite lädt das Löschen eines Spiels (oder aller Spiele) den Bildschirm nicht mehr neu: Nur die Liste der Spiele ändert sich, der Kartenfächer bleibt stehen.",
+      ],
+    },
+    it: {
+      title: "Eliminare una partita senza ricaricare",
+      items: [
+        "Nella pagina iniziale, eliminare una partita (o tutte) non ricarica più lo schermo: cambia solo l'elenco delle partite, il ventaglio di carte resta al suo posto.",
+      ],
+    },
+    es: {
+      title: "Borrar una partida sin recargar",
+      items: [
+        "En la pantalla de inicio, borrar una partida (o todas) ya no recarga la pantalla: solo cambia la lista de partidas y el abanico de cartas se queda en su sitio.",
+      ],
+    },
+  },
+  {
+    date: "2026-11-30",
     title: "Nouveau logo",
     items: [
       "Undercover change de logo : un masque d'agent secret aux yeux de pixels, prolongé par un circuit, pour « l'IA sous couverture ». Il apparaît dans la barre du haut, sur l'icône de l'application installée et dans l'aperçu des liens partagés.",

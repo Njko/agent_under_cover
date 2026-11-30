@@ -147,6 +147,8 @@ export default {
   "home.forgetAll": "Effacer toutes les parties de cet appareil",
   "home.forgetAllConfirm": "Effacer toutes les parties enregistrées sur cet appareil ?",
   "home.forgetAllOk": "Tout effacer",
+  "home.forgotten": "Partie supprimée.",
+  "home.forgottenAll": "Toutes les parties ont été effacées de cet appareil.",
 
   "news.title": "Nouveautés",
   "news.badge": "Nouveau",

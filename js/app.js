@@ -424,9 +424,39 @@ function confirmForget(code, label) {
     t("forget.ok"),
     () => {
       forgetGame(code);
-      go("#/");
+      // Depuis l'accueil, seule la liste des parties change : on ne redessine pas l'écran (l'éventail de
+      // cartes se rechargerait, texte puis illustration).
+      if (app.dataset.view === "home") refreshSavedGames();
+      else go("#/");
     },
     true
+  );
+}
+
+// Accueil : remplace la liste « Parties en cours » (et le lien « Effacer toutes les parties ») sans
+// toucher au reste de l'écran. Le focus va à la corbeille suivante de la liste, sinon au titre.
+function refreshSavedGames(message = "home.forgotten") {
+  const list = app.querySelector(".resume");
+  const index = list ? [...list.querySelectorAll("[data-forget]")].indexOf(document.activeElement) : -1;
+  const fresh = document.createElement("template");
+  fresh.innerHTML = savedGamesHtml().trim();
+  if (fresh.content.firstElementChild) list?.replaceWith(fresh.content.firstElementChild);
+  else list?.remove();
+  if (!hasSavedData()) document.getElementById("forget-all")?.closest("p")?.remove();
+  bindForgetButtons();
+  const buttons = [...app.querySelectorAll(".resume [data-forget]")];
+  const next = buttons[Math.min(Math.max(index, 0), buttons.length - 1)];
+  (next || app.querySelector("h1"))?.focus({ preventScroll: true });
+  announce(t(message));
+}
+
+function hasSavedData() {
+  return store.keys().some((k) => /^(host|names|player|title):/.test(k));
+}
+
+function bindForgetButtons() {
+  app.querySelectorAll("[data-forget]").forEach((btn) =>
+    btn.addEventListener("click", () => confirmForget(btn.dataset.forget, btn.dataset.label))
   );
 }
 
@@ -911,7 +941,7 @@ function savedGamesHtml() {
 }
 
 function viewHome() {
-  const hasData = store.keys().some((k) => /^(host|names|player|title):/.test(k));
+  const hasData = hasSavedData();
 
   app.innerHTML = `
     <section class="hero">
@@ -966,9 +996,7 @@ function viewHome() {
     ${languagePicker()}
     ${hasData ? `<p class="center-small"><button class="link-btn" id="forget-all">${t("home.forgetAll")}</button></p>` : ""}`;
 
-  app.querySelectorAll("[data-forget]").forEach((btn) =>
-    btn.addEventListener("click", () => confirmForget(btn.dataset.forget, btn.dataset.label))
-  );
+  bindForgetButtons();
   document.getElementById("install-tile").addEventListener("click", installApp);
   document.getElementById("forget-all")?.addEventListener("click", () =>
     confirmModal(
@@ -976,7 +1004,7 @@ function viewHome() {
       t("home.forgetAllOk"),
       () => {
         forgetAllGames();
-        render();
+        refreshSavedGames("home.forgottenAll");
       },
       true
     )

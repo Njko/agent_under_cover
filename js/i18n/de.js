@@ -146,6 +146,8 @@ export default {
   "home.forgetAll": "Alle Spiele von diesem Gerät löschen",
   "home.forgetAllConfirm": "Alle auf diesem Gerät gespeicherten Spiele löschen?",
   "home.forgetAllOk": "Alles löschen",
+  "home.forgotten": "Spiel gelöscht.",
+  "home.forgottenAll": "Alle Spiele wurden von diesem Gerät gelöscht.",
 
   "news.title": "Neuigkeiten",
   "news.badge": "Neu",

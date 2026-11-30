@@ -146,6 +146,8 @@ export default {
   "home.forgetAll": "Borrar todas las partidas de este dispositivo",
   "home.forgetAllConfirm": "¿Borrar todas las partidas guardadas en este dispositivo?",
   "home.forgetAllOk": "Borrar todo",
+  "home.forgotten": "Partida eliminada.",
+  "home.forgottenAll": "Todas las partidas se han borrado de este dispositivo.",
 
   "news.title": "Novedades",
   "news.badge": "Nuevo",

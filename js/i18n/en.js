@@ -151,6 +151,8 @@ export default {
   "home.forgetAll": "Erase all games from this device",
   "home.forgetAllConfirm": "Erase all games saved on this device?",
   "home.forgetAllOk": "Erase everything",
+  "home.forgotten": "Game deleted.",
+  "home.forgottenAll": "All games have been deleted from this device.",
 
   "news.title": "What's new",
   "news.badge": "New",

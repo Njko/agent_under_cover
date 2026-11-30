@@ -146,6 +146,8 @@ export default {
   "home.forgetAll": "Cancella tutte le partite da questo dispositivo",
   "home.forgetAllConfirm": "Cancellare tutte le partite salvate su questo dispositivo?",
   "home.forgetAllOk": "Cancella tutto",
+  "home.forgotten": "Partita eliminata.",
+  "home.forgottenAll": "Tutte le partite sono state eliminate da questo dispositivo.",
 
   "news.title": "Novità",
   "news.badge": "Nuovo",
