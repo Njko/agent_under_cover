@@ -2410,6 +2410,11 @@ document.getElementById("mode-toggle")?.addEventListener("click", () => setLowTe
 // Menu « Réglages d'affichage » (bouton burger en haut à gauche) : low-tech, mode Présentation et
 // taille du texte. Il se referme par le bouton, Échap, un clic ailleurs, la sortie du focus ou un
 // changement d'écran ; ses réglages s'appliquent sans le fermer.
+// Hauteur réelle de la barre du haut (collante) : décalage des éléments collants et des ancres.
+new ResizeObserver(([entry]) => {
+  document.documentElement.style.setProperty("--topbar-h", `${Math.round(entry.target.offsetHeight)}px`);
+}).observe(document.querySelector(".topbar"));
+
 const menuToggle = document.getElementById("menu-toggle");
 const settingsMenu = document.getElementById("settings-menu");
 function setMenu(open, restoreFocus = false) {

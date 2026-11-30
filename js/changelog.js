@@ -11,6 +11,15 @@
 export const CHANGELOG = [
   {
     date: "2026-11-30",
+    title: "Barre du haut toujours visible",
+    items: ["La barre du haut (menu, accueil, aide) reste collée en haut de l'écran : le contenu défile dessous."],
+    en: { title: "Top bar always visible", items: ["The top bar (menu, home, help) stays pinned to the top of the screen: content scrolls underneath."] },
+    de: { title: "Obere Leiste immer sichtbar", items: ["Die obere Leiste (Menü, Startseite, Hilfe) bleibt oben am Bildschirm: Der Inhalt scrollt darunter."] },
+    it: { title: "Barra in alto sempre visibile", items: ["La barra in alto (menu, home, aiuto) resta fissata in cima allo schermo: il contenuto scorre sotto."] },
+    es: { title: "Barra superior siempre visible", items: ["La barra superior (menú, inicio, ayuda) queda fija en la parte de arriba de la pantalla: el contenido se desplaza por debajo."] },
+  },
+  {
+    date: "2026-11-30",
     title: "Mode Présentation plus lisible",
     items: [
       "Les pastilles des numéros de joueurs grandissent avec le texte et gardent de la marge autour du chiffre, comme l'icône de l'œil sur le tableau de bord.",

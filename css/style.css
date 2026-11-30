@@ -41,6 +41,9 @@
 html, body { margin: 0; }
 /* Supprime le zoom au double tap : les boutons réagissent immédiatement à chaque appui. */
 html { touch-action: manipulation; -webkit-text-size-adjust: 100%; }
+/* Un élément atteint au clavier (ou par un lien) n'est jamais caché sous la barre collante.
+   --topbar-h : hauteur réelle de la barre, mesurée en JavaScript. */
+html { scroll-padding-top: calc(var(--topbar-h, 64px) + 8px); }
 
 body {
   background: var(--bg);
@@ -56,6 +59,8 @@ h1 { font-size: 1.6rem; line-height: 1.2; margin: 0.4em 0; }
 h2 { font-size: 1.15rem; margin: 1.4em 0 0.5em; }
 
 .topbar {
+  /* Barre collée en haut de l'écran : le contenu défile dessous (fond opaque, devant l'éventail). */
+  position: sticky; top: 0; z-index: 5;
   background: var(--bar);
   color: #ffffff;
   padding: 10px 16px;
@@ -867,7 +872,7 @@ a.chip { display: inline-flex; align-items: center; text-decoration: none; }
     display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); column-gap: clamp(32px, 5vw, 80px);
     align-items: start; align-content: start; min-height: calc(100vh - 80px);
   }
-  #app[data-view="home"] .hero { grid-column: 1; grid-row: 1 / span 6; text-align: left; padding-top: 8px; position: sticky; top: 24px; }
+  #app[data-view="home"] .hero { grid-column: 1; grid-row: 1 / span 6; text-align: left; padding-top: 8px; position: sticky; top: calc(var(--topbar-h, 64px) + 24px); }
   #app[data-view="home"] > :not(.hero) { grid-column: 2; }
   #app[data-view="home"] > .actions { margin-top: 56px; }
   #app[data-view="home"] .hero h1 { font-size: clamp(2.4rem, 3.6vw, 3.6rem); margin-top: 24px; }
@@ -898,7 +903,7 @@ a.chip { display: inline-flex; align-items: center; text-decoration: none; }
     display: grid; grid-template-columns: minmax(0, 1fr) clamp(300px, 26vw, 380px); gap: 32px; align-items: start;
   }
   #app[data-view="host"] .host-main { display: block; grid-column: 1; grid-row: 1; }
-  #app[data-view="host"] .host-side { display: block; grid-column: 2; grid-row: 1; position: sticky; top: 16px; }
+  #app[data-view="host"] .host-side { display: block; grid-column: 2; grid-row: 1; position: sticky; top: calc(var(--topbar-h, 64px) + 16px); }
   #app[data-view="host"] .host-side .share { flex-direction: column; align-items: stretch; text-align: center; gap: 12px; }
   #app[data-view="host"] .host-side .qr { width: 100%; max-width: 300px; margin: 0 auto; }
   #app[data-view="host"] .host-side .code { font-size: 2.3rem; }
@@ -917,7 +922,7 @@ a.chip { display: inline-flex; align-items: center; text-decoration: none; }
   #app[data-view="debrief"] .debrief-head, #app[data-view="debrief"] .unplayed-note, #app[data-view="debrief"] > section > .actions { grid-column: 1 / -1; }
   #app[data-view="debrief"] .debrief-head h1 { font-size: clamp(1.9rem, 2.6vw, 2.6rem); }
   #app[data-view="debrief"] .debrief-head .back--round { width: 120px; }
-  #app[data-view="debrief"] .debrief-uc { display: block; grid-column: 1; position: sticky; top: 16px; }
+  #app[data-view="debrief"] .debrief-uc { display: block; grid-column: 1; position: sticky; top: calc(var(--topbar-h, 64px) + 16px); }
   /* Deux cartes undercover : trop haut pour rester fixé à l'écran. */
   #app[data-view="debrief"] .debrief-uc--multi { position: static; }
   #app[data-view="debrief"] .debrief-civ { display: block; grid-column: 2; }
