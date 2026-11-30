@@ -12,11 +12,11 @@ export const CHANGELOG = [
   {
     date: "2026-11-30",
     title: "Cartes de même taille dans les deux éditions",
-    items: ["Dans le catalogue, les cartes de l'édition Product Owner ont la même hauteur que celles de l'édition classique. Les quelques cartes au texte plus long l'affichent un peu plus petit pour tenir."],
-    en: { title: "Same card size in both editions", items: ["In the catalogue, Product Owner edition cards are now as tall as classic edition cards. The few cards with a longer text show it slightly smaller to fit."] },
-    de: { title: "Gleiche Kartengröße in beiden Editionen", items: ["Im Katalog sind die Karten der Edition Product Owner jetzt so hoch wie die der klassischen Edition. Die wenigen Karten mit längerem Text zeigen ihn etwas kleiner an, damit er passt."] },
-    it: { title: "Carte della stessa altezza nelle due edizioni", items: ["Nel catalogo, le carte dell'edizione Product Owner hanno ora la stessa altezza di quelle dell'edizione classica. Le poche carte con un testo più lungo lo mostrano un po' più piccolo per farlo stare."] },
-    es: { title: "Cartas del mismo tamaño en las dos ediciones", items: ["En el catálogo, las cartas de la edición Product Owner tienen ahora la misma altura que las de la edición clásica. Las pocas cartas con un texto más largo lo muestran un poco más pequeño para que quepa."] },
+    items: ["Dans le catalogue, les cartes ont la même hauteur dans les deux éditions : celle de la carte la plus longue, toutes éditions confondues. Le catalogue garde le même aspect quand on passe d'une édition à l'autre."],
+    en: { title: "Same card size in both editions", items: ["In the catalogue, cards have the same height in both editions: that of the longest card across all editions. The catalogue looks the same when you switch editions."] },
+    de: { title: "Gleiche Kartengröße in beiden Editionen", items: ["Im Katalog haben die Karten in beiden Editionen dieselbe Höhe: die der längsten Karte aller Editionen. Der Katalog sieht beim Wechsel der Edition gleich aus."] },
+    it: { title: "Carte della stessa altezza nelle due edizioni", items: ["Nel catalogo, le carte hanno la stessa altezza nelle due edizioni: quella della carta più lunga, tutte le edizioni comprese. Il catalogo ha lo stesso aspetto quando si cambia edizione."] },
+    es: { title: "Cartas del mismo tamaño en las dos ediciones", items: ["En el catálogo, las cartas tienen la misma altura en las dos ediciones: la de la carta más larga, todas las ediciones incluidas. El catálogo mantiene el mismo aspecto al cambiar de edición."] },
   },
   {
     date: "2026-11-30",
