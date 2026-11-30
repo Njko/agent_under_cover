@@ -9,6 +9,37 @@
 export const CHANGELOG = [
   {
     date: "2026-11-30",
+    title: "Éventail de cartes animé",
+    items: [
+      "Sur l'accueil, l'éventail n'apparaît plus en deux temps (texte puis illustration) : il attend que ses images soient prêtes, puis le paquet monte et s'ouvre en éventail. Sans animation si votre appareil demande moins d'animations.",
+    ],
+    en: {
+      title: "Animated fan of cards",
+      items: [
+        "On the home screen, the fan no longer appears in two steps (text, then artwork): it waits until its images are ready, then the deck rises and opens into a fan. No animation if your device asks for reduced motion.",
+      ],
+    },
+    de: {
+      title: "Animierter Kartenfächer",
+      items: [
+        "Auf der Startseite erscheint der Fächer nicht mehr in zwei Schritten (erst Text, dann Bild): Er wartet, bis seine Bilder bereit sind, dann steigt der Stapel auf und öffnet sich zum Fächer. Ohne Animation, wenn Ihr Gerät weniger Bewegung wünscht.",
+      ],
+    },
+    it: {
+      title: "Ventaglio di carte animato",
+      items: [
+        "Nella pagina iniziale, il ventaglio non appare più in due tempi (prima il testo, poi l'illustrazione): aspetta che le immagini siano pronte, poi il mazzo sale e si apre a ventaglio. Senza animazione se il tuo dispositivo chiede meno movimento.",
+      ],
+    },
+    es: {
+      title: "Abanico de cartas animado",
+      items: [
+        "En la pantalla de inicio, el abanico ya no aparece en dos tiempos (primero el texto, luego la ilustración): espera a que sus imágenes estén listas y entonces el mazo sube y se abre en abanico. Sin animación si tu dispositivo pide menos movimiento.",
+      ],
+    },
+  },
+  {
+    date: "2026-11-30",
     title: "Suppression d'une partie sans rechargement",
     items: [
       "Sur l'accueil, supprimer une partie (ou toutes) ne recharge plus l'écran : seule la liste des parties change, l'éventail de cartes reste en place.",

@@ -874,6 +874,16 @@ function bindFan() {
   const fan = app.querySelector(".fan");
   unpresentFan = null;
   if (!fan) return;
+  // L'éventail reste invisible tant que ses images ne sont pas décodées (sinon le texte des dos de
+  // cartes apparaît avant les illustrations), puis s'ouvre (animation .fan--deal de css/style.css).
+  // Au plus 2 s d'attente : sur un réseau lent ou hors ligne, il s'affiche quand même.
+  const reveal = () => {
+    if (!fan.classList.contains("fan--loading")) return;
+    fan.classList.remove("fan--loading");
+    if (motionAllowed()) fan.classList.add("fan--deal");
+  };
+  Promise.allSettled([...fan.querySelectorAll("img")].map((img) => img.decode())).then(reveal);
+  setTimeout(reveal, 2000);
   const present = (card) => {
     fan.querySelectorAll(".fan-card").forEach((c) => c.classList.toggle("fan-card--presented", c === card));
     fan.classList.toggle("is-presenting", Boolean(card));
@@ -948,7 +958,7 @@ function viewHome() {
       ${
         isLowTech()
           ? `<p class="lt-logo" aria-hidden="true">UNDER←COVER</p>`
-          : `<div class="fan" aria-hidden="true">
+          : `<div class="fan fan--loading" aria-hidden="true">
               ${RULES.map(
                 (r, i) => `<span class="fan-card fan-${i}">${backImg(r, "fan-back", { lazy: false, small: true })}</span>`
               ).join("")}
