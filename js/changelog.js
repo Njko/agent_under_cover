@@ -9,6 +9,37 @@
 export const CHANGELOG = [
   {
     date: "2026-11-30",
+    title: "Nouveau logo",
+    items: [
+      "Undercover change de logo : un masque d'agent secret aux yeux de pixels, prolongé par un circuit, pour « l'IA sous couverture ». Il apparaît dans la barre du haut, sur l'icône de l'application installée et dans l'aperçu des liens partagés.",
+    ],
+    en: {
+      title: "New logo",
+      items: [
+        "Undercover has a new logo: a secret agent's mask with pixel eyes, extended by a circuit, for “AI undercover”. It appears in the top bar, on the installed app's icon and in the preview of shared links.",
+      ],
+    },
+    de: {
+      title: "Neues Logo",
+      items: [
+        "Undercover hat ein neues Logo: eine Geheimagenten-Maske mit Pixelaugen, die in einen Schaltkreis übergeht – „KI undercover“. Es erscheint in der oberen Leiste, auf dem Symbol der installierten App und in der Vorschau geteilter Links.",
+      ],
+    },
+    it: {
+      title: "Nuovo logo",
+      items: [
+        "Undercover cambia logo: una maschera da agente segreto con occhi di pixel, che si prolunga in un circuito, per «l'IA sotto copertura». Appare nella barra in alto, sull'icona dell'app installata e nell'anteprima dei link condivisi.",
+      ],
+    },
+    es: {
+      title: "Nuevo logo",
+      items: [
+        "Undercover estrena logo: una máscara de agente secreto con ojos de píxeles, que se prolonga en un circuito, para «la IA encubierta». Aparece en la barra superior, en el icono de la aplicación instalada y en la vista previa de los enlaces compartidos.",
+      ],
+    },
+  },
+  {
+    date: "2026-11-30",
     title: "Menu des réglages d'affichage",
     items: [
       "Les réglages d'affichage sont regroupés dans un menu, bouton ☰ en haut à gauche : mode low-tech et, sur ordinateur, mode Présentation et taille du texte. La barre du haut ne garde que le nom du jeu et l'aide.",
