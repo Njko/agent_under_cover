@@ -11,6 +11,15 @@
 export const CHANGELOG = [
   {
     date: "2026-11-30",
+    title: "Nombre de joueurs lisible en mode Présentation",
+    items: ["À la création de la partie, les champs du nombre de joueurs et de manches grandissent avec le texte : le chiffre reste lisible jusqu'à 200 %, et les petites flèches du champ, remplacées par les boutons − et +, ne le masquent plus."],
+    en: { title: "Number of players readable in presentation mode", items: ["When creating a game, the number of players and rounds fields grow with the text: the number stays readable up to 200%, and the field's tiny arrows, replaced by the − and + buttons, no longer hide it."] },
+    de: { title: "Spielerzahl im Präsentationsmodus lesbar", items: ["Beim Erstellen eines Spiels wachsen die Felder für Spieler- und Rundenzahl mit dem Text: Die Zahl bleibt bis 200 % lesbar, und die kleinen Pfeile des Feldes, ersetzt durch die Schaltflächen − und +, verdecken sie nicht mehr."] },
+    it: { title: "Numero di giocatori leggibile in modalità presentazione", items: ["Creando una partita, i campi del numero di giocatori e di manche crescono con il testo: il numero resta leggibile fino al 200% e le piccole frecce del campo, sostituite dai pulsanti − e +, non lo nascondono più."] },
+    es: { title: "Número de jugadores legible en modo presentación", items: ["Al crear una partida, los campos del número de jugadores y de rondas crecen con el texto: el número sigue legible hasta el 200 % y las pequeñas flechas del campo, sustituidas por los botones − y +, ya no lo tapan."] },
+  },
+  {
+    date: "2026-11-30",
     title: "Nouveautés classées par date",
     items: ["Cette page regroupe désormais les changements par jour de mise en ligne, le sujet de chacun en gras."],
     en: { title: "What's new, by date", items: ["This page now groups changes by release day, each one introduced by its topic in bold."] },

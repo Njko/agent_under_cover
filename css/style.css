@@ -164,8 +164,12 @@ input[type="number"], input.code-input, input.name {
 }
 .code-input { font-size: 1.6rem; letter-spacing: 0.2em; text-transform: uppercase; text-align: center; font-family: ui-monospace, Menlo, monospace; }
 .stepper { display: flex; gap: 8px; }
-.stepper input { width: 80px; text-align: center; font-size: 1.3rem; }
-.stepper button { width: 48px; font-size: 1.4rem; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); color: var(--text); }
+/* Nombre de joueurs, de manches : largeurs qui suivent la taille du texte (mode Présentation, texte
+   agrandi) sans descendre sous celles du mobile. Les petites flèches natives du champ sont masquées :
+   elles mangeaient la place du chiffre, et les boutons − / + font la même chose en plus grand. */
+.stepper input { width: max(80px, 3.4em); text-align: center; font-size: 1.3rem; appearance: textfield; -moz-appearance: textfield; }
+.stepper input::-webkit-inner-spin-button, .stepper input::-webkit-outer-spin-button { -webkit-appearance: none; appearance: none; margin: 0; }
+.stepper button { width: max(48px, 2em); font-size: 1.4rem; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); color: var(--text); }
 
 /* Cartes */
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 14px; }
