@@ -324,7 +324,6 @@ export default {
   "debrief.undercovers": { one: "The undercover card", other: "The undercover cards" },
   "debrief.civilians": "The teammates' cards",
   "debrief.questions": "Questions for discussion",
-  "debrief.q1": "Which exact sentence on the undercover card breaks the rule? Quote it.",
   "debrief.q2": "Have you ever come across this situation in your work?",
   "debrief.q3": "How could it be changed to follow rule {id}?",
   "debrief.q4": "Which of the good practices is the easiest / hardest to apply where you work?",

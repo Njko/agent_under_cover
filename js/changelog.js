@@ -11,6 +11,15 @@
 export const CHANGELOG = [
   {
     date: "2026-11-30",
+    title: "Questions du débrief",
+    items: ["La question « Quelle phrase précise de la carte undercover enfreint la règle ? » est retirée des questions pour la discussion."],
+    en: { title: "Debrief questions", items: ["The question “Which exact sentence on the undercover card breaks the rule?” has been removed from the discussion questions."] },
+    de: { title: "Fragen der Nachbesprechung", items: ["Die Frage „Welcher genaue Satz der Undercover-Karte verstößt gegen die Regel?“ wurde aus den Diskussionsfragen entfernt."] },
+    it: { title: "Domande del debriefing", items: ["La domanda «Quale frase precisa della carta undercover viola la regola?» è stata tolta dalle domande per la discussione."] },
+    es: { title: "Preguntas del debriefing", items: ["La pregunta «¿Qué frase exacta de la carta undercover incumple la regla?» se ha retirado de las preguntas para el debate."] },
+  },
+  {
+    date: "2026-11-30",
     title: "Barre du haut toujours visible",
     items: ["La barre du haut (menu, accueil, aide) reste collée en haut de l'écran : le contenu défile dessous."],
     en: { title: "Top bar always visible", items: ["The top bar (menu, home, help) stays pinned to the top of the screen: content scrolls underneath."] },

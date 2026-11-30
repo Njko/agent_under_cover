@@ -319,7 +319,6 @@ export default {
   "debrief.undercovers": { one: "La carta undercover", other: "Las cartas undercover" },
   "debrief.civilians": "Las cartas de los compañeros",
   "debrief.questions": "Preguntas para el debate",
-  "debrief.q1": "¿Qué frase exacta de la carta undercover incumple la regla? Citadla.",
   "debrief.q2": "¿Os habéis encontrado ya con esta situación en vuestro trabajo?",
   "debrief.q3": "¿Cómo transformarla para que respete la regla {id}?",
   "debrief.q4": "¿Cuál de las buenas prácticas es la más fácil / difícil de aplicar en vuestro caso?",

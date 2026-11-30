@@ -1936,7 +1936,6 @@ function viewDebrief(code, { round, names, back, mySeat = null, unplayed = false
       ${names ? "" : timerHtml(game.mode === "coop", "debrief")}
       <ul class="questions">
         <li><strong>${esc(ruleText(rule, "question"))}</strong></li>
-        <li>${t("debrief.q1")}</li>
         <li>${t("debrief.q2")}</li>
         <li>${t("debrief.q3", { id: rule.id })}</li>
         <li>${t("debrief.q4")}</li>

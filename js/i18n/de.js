@@ -319,7 +319,6 @@ export default {
   "debrief.undercovers": { one: "Die Undercover-Karte", other: "Die Undercover-Karten" },
   "debrief.civilians": "Die Karten der Teammitglieder",
   "debrief.questions": "Fragen für die Diskussion",
-  "debrief.q1": "Welcher genaue Satz der Undercover-Karte verstößt gegen die Regel? Zitieren Sie ihn.",
   "debrief.q2": "Haben Sie diese Situation in Ihrer Arbeit schon erlebt?",
   "debrief.q3": "Wie könnte man sie ändern, damit sie Regel {id} einhält?",
   "debrief.q4": "Welche der guten Praktiken ist bei Ihnen am leichtesten / schwersten umzusetzen?",
