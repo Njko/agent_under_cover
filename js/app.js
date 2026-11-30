@@ -1272,7 +1272,9 @@ function viewHostSetup() {
         </fieldset>
 
         ${
-          DECLARATION_FORM_URL
+          // Application installée : pas d'onglets ; sur iPhone, le formulaire ouvert ici recouvrirait la
+          // partie sans retour visible. Le lien est alors proposé sur l'écran de fin (viewEnd).
+          DECLARATION_FORM_URL && !isStandalone()
             ? `<div class="declare-pick">
                 <label class="check"><input type="checkbox" name="declare" checked aria-describedby="declare-hint"> <span>${t("setup.declare")}</span></label>
                 <p class="hint" id="declare-hint">${t("setup.declareHint")}</p>
@@ -1892,6 +1894,20 @@ function viewEnd(code) {
           <button class="btn btn--small" id="copy-results">${t("end.copy")}</button>
         </div>
       </div>
+      ${
+        // Application installée : la déclaration de l'atelier n'a pas été ouverte à la création de la
+        // partie (voir viewHostSetup) ; l'animateur l'ouvre ici, quand il le décide.
+        DECLARATION_FORM_URL && isStandalone()
+          ? `<div class="share share--declare">
+              <div>
+                <p class="label">${t("end.declare")}</p>
+                <p id="declare-end-hint">${t("end.declareHint")}</p>
+              </div>
+              <a class="btn btn--small" href="${esc(declarationUrl(DECLARATION_FORM_URL, { date: new Date(), edition: game.edition, players: game.players, code }))}"
+                target="_blank" rel="noopener noreferrer" aria-describedby="declare-end-hint">${t("end.declareOpen")}</a>
+            </div>`
+          : ""
+      }
 
       <div class="actions">
         <a class="btn btn--primary" href="#/host">${t("setup.title")}</a>

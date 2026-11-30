@@ -5,6 +5,7 @@ Ce guide s'adresse à l'équipe qui suit les ateliers. Il explique comment crée
 **Principe :**
 - Sur l'écran de création de partie, la case « Déclarer l'atelier en créant la partie » est cochée par défaut.
 - Quand l'animateur touche « Générer la partie », le formulaire s'ouvre dans un nouvel onglet. La date, l'édition, le nombre de joueurs et le code de partie sont déjà remplis.
+- Dans l'application installée sur l'écran d'accueil (qui n'a pas d'onglets), le formulaire ne s'ouvre pas à la création : l'animateur l'ouvre avec le bouton « Ouvrir le formulaire » de l'écran de fin de partie, prérempli de la même façon (date du jour de la fin).
 - L'animateur indique la première direction et son nombre de participants. Il répond « Oui » à « Ajouter une autre direction ? » autant de fois que nécessaire, jusqu'à 5 directions, puis il envoie.
 - **Une seule réponse par atelier.** C'est indispensable : « Envoyer une autre réponse » réinitialise le formulaire et perd les informations préremplies.
 - Rien ne s'affiche sur l'écran de la partie, projeté dans la salle. Aucun nom n'est demandé.

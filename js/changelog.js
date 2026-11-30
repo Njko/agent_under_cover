@@ -8,6 +8,37 @@
 
 export const CHANGELOG = [
   {
+    date: "2026-11-30",
+    title: "Déclarer l'atelier depuis l'application installée",
+    items: [
+      "Dans l'application installée (notamment sur iPhone), le formulaire de déclaration ne s'ouvre plus à la création de la partie, où il recouvrait la partie sans retour possible. Le bouton « Ouvrir le formulaire » est proposé sur l'écran de fin de partie de l'animateur. Dans le navigateur, rien ne change.",
+    ],
+    en: {
+      title: "Log the workshop from the installed app",
+      items: [
+        "In the installed app (on iPhone in particular), the logging form no longer opens when the game is created, where it covered the game with no way back. The “Open the form” button is offered on the facilitator's end-of-game screen. Nothing changes in the browser.",
+      ],
+    },
+    de: {
+      title: "Workshop aus der installierten App melden",
+      items: [
+        "In der installierten App (insbesondere auf dem iPhone) öffnet sich das Meldeformular nicht mehr beim Erstellen des Spiels, wo es das Spiel ohne Rückweg verdeckte. Die Schaltfläche „Formular öffnen“ erscheint auf dem Spielende-Bildschirm der Spielleitung. Im Browser ändert sich nichts.",
+      ],
+    },
+    it: {
+      title: "Registrare il workshop dall'app installata",
+      items: [
+        "Nell'app installata (in particolare su iPhone), il modulo di registrazione non si apre più alla creazione della partita, dove copriva la partita senza possibilità di tornare indietro. Il pulsante «Apri il modulo» è proposto nella schermata di fine partita di chi conduce. Nel browser non cambia nulla.",
+      ],
+    },
+    es: {
+      title: "Registrar el taller desde la aplicación instalada",
+      items: [
+        "En la aplicación instalada (sobre todo en iPhone), el formulario de registro ya no se abre al crear la partida, donde tapaba la partida sin forma de volver. El botón «Abrir el formulario» aparece en la pantalla de fin de partida de quien anima. En el navegador no cambia nada.",
+      ],
+    },
+  },
+  {
     date: "2026-11-29",
     title: "Installer l'application",
     items: [

@@ -530,6 +530,8 @@ body.has-update-banner main, body.has-update-banner .weight { padding-bottom: ca
 .unplayed-note { margin: 12px 0 0; }
 .share--results { margin-top: 20px; }
 .share--results p { margin: 4px 0 0; }
+.share--declare { margin-top: 12px; justify-content: space-between; }
+.share--declare p { margin: 4px 0 0; }
 
 /* =============================================================================================
    Mode low-tech — inspiré du site solaire de Low-tech Magazine
@@ -878,7 +880,7 @@ a.chip { display: inline-flex; align-items: center; text-decoration: none; }
   /* --- Fin de partie et résultats : score en grand à gauche, manches à droite -------------- */
   #app:is([data-view="end"], [data-view="results"]) .end {
     display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); column-gap: 40px; align-items: start;
-    grid-template-areas: "label label" "title title" "score rounds" "share rounds" "actions actions" "secondary secondary";
+    grid-template-areas: "label label" "title title" "score rounds" "share rounds" "declare rounds" "actions actions" "secondary secondary";
   }
   #app:is([data-view="end"], [data-view="results"]) .end > .label { grid-area: label; }
   #app:is([data-view="end"], [data-view="results"]) .end > h1 { grid-area: title; font-size: clamp(2.2rem, 3vw, 3rem); }
@@ -889,6 +891,7 @@ a.chip { display: inline-flex; align-items: center; text-decoration: none; }
   #app:is([data-view="end"], [data-view="results"]) .share--results { grid-area: share; flex-direction: column; align-items: stretch; text-align: center; }
   /* QR code des résultats assez grand pour être scanné depuis la salle, sur l'écran projeté. */
   #app:is([data-view="end"], [data-view="results"]) .share--results .qr { width: min(260px, 100%); margin: 0 auto; }
+  #app[data-view="end"] .share--declare { grid-area: declare; }
   #app:is([data-view="end"], [data-view="results"]) .end > .actions:not(.actions--secondary) { grid-area: actions; }
   #app:is([data-view="end"], [data-view="results"]) .end > .actions--secondary { grid-area: secondary; margin-top: 0; }
 
