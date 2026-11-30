@@ -1,5 +1,5 @@
 """Icônes de l'application installée (PWA) et logo de l'image d'aperçu des liens, dessinés d'après le
-logo icons/icon.svg (« masque circuit ») :
+logo icons/logo.svg (« masque circuit ») :
 
 - icons/icon-192.png, icons/icon-512.png : icônes standard (coins arrondis, fond transparent autour) ;
 - icons/icon-maskable-512.png : icône « adaptative » Android, fond plein et logo dans la zone de
@@ -27,7 +27,7 @@ BLANC = (255, 255, 255)
 ACCENT = (25, 181, 214)  # --accent : yeux et circuit
 SURECH = 8  # sur-échantillonnage, pour des bords lisses une fois réduit
 
-# Géométrie de icons/icon.svg (viewBox 64) : courbes de Bézier cubiques (départ, puis triplets de points).
+# Géométrie de icons/logo.svg (viewBox 64) : courbes de Bézier cubiques (départ, puis triplets de points).
 MASQUE = [(6, 29), [(8, 20), (20, 18), (32, 24)], [(44, 18), (56, 20), (58, 29)], [(58, 39), (46, 43), (38, 37)],
           [(35, 35), (29, 35), (26, 37)], [(18, 44), (6, 39), (6, 29)]]
 OEIL = [(14, 30.5), [(14, 27), (18.5, 25.5), (25, 27.5)], [(27, 30), (26, 34), (21, 34.5)], [(17, 35), (14, 33.5), (14, 30.5)]]
@@ -59,7 +59,7 @@ def miroir(points):
 
 
 def logo(taille, echelle=1.0, coins=True, inverse=False):
-    """Logo « masque circuit » (géométrie de icons/icon.svg) sur une image carrée de « taille » px.
+    """Logo « masque circuit » (géométrie de icons/logo.svg) sur une image carrée de « taille » px.
 
     echelle < 1 réduit le dessin autour du centre, sans réduire le fond.
     coins=False : fond plein jusqu'aux bords (icônes maskable et Apple).

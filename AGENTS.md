@@ -9,7 +9,7 @@ npm test               # tests du moteur de jeu et de l'export Excel (node --tes
 npm run cartes:export  # classeur Excel des cartes (même fichier que le bouton du catalogue)
 npm run liens:generer  # pages d'entrée des liens, par langue (links/), après un changement de textes link.* ou de langue
 npm run apercu         # images d'aperçu des liens par langue (img/apercu-<langue>.png ; Python + Pillow)
-npm run icones         # icônes PNG de l'application installée (icons/) et logo de l'aperçu des liens (scripts/apercu-logo.png) ; Python + Pillow, si le logo (icons/icon.svg) change
+npm run icones         # icônes PNG de l'application installée (icons/) et logo de l'aperçu des liens (scripts/apercu-logo.png) ; Python + Pillow, si le logo (icons/logo.svg) change
 npm run captures       # captures d'écran du manifeste (img/pwa/ ; Playwright), si ces écrans changent
 npm start              # serveur local : http://localhost:8000
 npm run docker:build   # image Docker

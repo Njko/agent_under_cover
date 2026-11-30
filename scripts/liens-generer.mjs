@@ -62,7 +62,7 @@ export async function liensPages() {
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="${attr(dict["link.imageAlt"])}">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="../../../icons/icon.svg" type="image/svg+xml">
+  <link rel="icon" href="../../../icons/logo.svg" type="image/svg+xml">
   <script src="../../../js/entree.js"></script>
 </head>
 <body>

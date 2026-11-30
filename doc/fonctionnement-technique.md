@@ -126,7 +126,7 @@ Toutes les requêtes sont des `GET` vers le site de l'application :
 | `js/xlsx.js` | Uniquement au clic sur « Exporter en Excel » (catalogue) : le classeur est créé sur l'appareil, rien n'est envoyé |
 | `img/dos/regle-N-mini.webp`, `img/dos/regle-N.webp` | Selon les écrans affichés (aucune en mode low-tech) |
 | `vendor/qrcode.min.js` | Uniquement sur les écrans qui affichent un QR code (animateur) |
-| `sw.js`, `manifest.webmanifest`, `icons/icon.svg` | Service worker et installation sur l'écran d'accueil |
+| `sw.js`, `manifest.webmanifest`, `icons/logo.svg` | Service worker et installation sur l'écran d'accueil |
 | `icons/*.png`, `img/pwa/*.jpg` | Lus par le navigateur lui-même pour installer l'application (icônes, captures d'écran de la fenêtre d'installation), jamais par la page |
 | `vendor/qrcode.min.js`, `img/dos/*.webp` | Application installée uniquement : préchargés quelques secondes après l'ouverture, pour que tout fonctionne ensuite sans réseau (images non chargées en mode low-tech) |
 
