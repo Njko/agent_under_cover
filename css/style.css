@@ -370,7 +370,11 @@ input:disabled + small, label:has(input:disabled) { opacity: 0.6; }
 /* Modale */
 .modal { position: fixed; inset: 0; background: rgba(10, 18, 38, 0.6); display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 10; }
 .modal[hidden] { display: none; }
-.modal-box { background: var(--surface); border-radius: var(--radius); padding: 20px; width: 100%; max-width: 420px; max-height: 90vh; overflow: auto; text-align: center; }
+.modal-box { background: var(--surface); border-radius: var(--radius); padding: 20px; width: 100%; max-width: 420px; max-height: 90vh; max-height: 90dvh; overflow: auto; overscroll-behavior: contain; text-align: center; }
+/* Boîte de dialogue ouverte : la page derrière ne défile pas, ni au doigt ni à la molette (le voile ne
+   transmet pas le défilement, la boîte le garde pour elle en arrivant au bout). */
+.modal-open, .modal-open body { overflow: hidden; }
+.modal { overscroll-behavior: contain; }
 .modal-box .actions { justify-content: center; }
 .modal-box .card { text-align: left; margin: 12px 0 16px; }
 .modal-box .actions .btn { flex: 1 1 120px; }

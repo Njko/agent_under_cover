@@ -292,8 +292,25 @@ function announce(message) {
 // Élément qui avait le focus avant l'ouverture de la modale, pour l'y ramener à la fermeture.
 let modalOpener = null;
 
+// Glisser le doigt sur le voile sombre (hors de la boîte) ne fait rien défiler, même sur les anciens iOS
+// qui ignorent overflow: hidden sur la page.
+modal.addEventListener("touchmove", (e) => {
+  if (!e.target.closest(".modal-box")) e.preventDefault();
+}, { passive: false });
+
 function setBackgroundInert(on) {
   for (const el of document.querySelectorAll("body > :not(#modal)")) el.inert = on;
+  // La page derrière la boîte de dialogue ne défile plus : seul le contenu de la boîte défile. Sur
+  // ordinateur, une marge remplace la barre de défilement masquée, pour que la page ne bouge pas.
+  const root = document.documentElement;
+  if (on === root.classList.contains("modal-open")) return; // boîte déjà ouverte (contenu remplacé)
+  if (on) {
+    const scrollbar = innerWidth - root.clientWidth;
+    if (scrollbar > 0) document.body.style.paddingRight = `${scrollbar}px`;
+  } else {
+    document.body.style.paddingRight = "";
+  }
+  root.classList.toggle("modal-open", on);
 }
 
 // --- Animations -----------------------------------------------------------------------------

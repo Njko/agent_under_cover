@@ -9,6 +9,37 @@
 export const CHANGELOG = [
   {
     date: "2026-11-30",
+    title: "Fenêtres qui ne font plus défiler la page",
+    items: [
+      "Quand une fenêtre est ouverte (toutes les cartes de la manche, confirmation, installation…), seul son contenu défile : la page derrière reste immobile, même en arrivant au bout de la fenêtre.",
+    ],
+    en: {
+      title: "Dialogs no longer scroll the page",
+      items: [
+        "When a dialog is open (all the cards of the round, confirmation, installation…), only its content scrolls: the page behind stays still, even when you reach the end of the dialog.",
+      ],
+    },
+    de: {
+      title: "Fenster scrollen die Seite nicht mehr",
+      items: [
+        "Ist ein Fenster geöffnet (alle Karten der Runde, Bestätigung, Installation …), scrollt nur dessen Inhalt: Die Seite dahinter bleibt stehen, auch am Ende des Fensters.",
+      ],
+    },
+    it: {
+      title: "Le finestre non fanno più scorrere la pagina",
+      items: [
+        "Quando una finestra è aperta (tutte le carte della manche, conferma, installazione…), scorre solo il suo contenuto: la pagina dietro resta ferma, anche arrivando in fondo alla finestra.",
+      ],
+    },
+    es: {
+      title: "Las ventanas ya no desplazan la página",
+      items: [
+        "Cuando hay una ventana abierta (todas las cartas de la ronda, confirmación, instalación…), solo se desplaza su contenido: la página de detrás se queda quieta, incluso al llegar al final de la ventana.",
+      ],
+    },
+  },
+  {
+    date: "2026-11-30",
     title: "Déclarer l'atelier depuis l'application installée",
     items: [
       "Dans l'application installée (notamment sur iPhone), le formulaire de déclaration ne s'ouvre plus à la création de la partie, où il recouvrait la partie sans retour possible. Le bouton « Ouvrir le formulaire » est proposé sur l'écran de fin de partie de l'animateur. Dans le navigateur, rien ne change.",
