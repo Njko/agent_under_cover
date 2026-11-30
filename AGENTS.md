@@ -74,7 +74,7 @@ C'est un engagement documenté dans `doc/fonctionnement-technique.md`. Ne le cas
 - **Mode low-tech :** pas d'image décorative ni d'animation, police du système.
 - **Animations (thème normal) :** courtes et sobres (transform et opacity), regroupées en fin de `css/style.css` sous `@media (prefers-reduced-motion: no-preference)` et `:root:not([data-lowtech])`. Un effet piloté en JavaScript vérifie `motionAllowed()`.
 - **Grands écrans (≥ 1024 px, vidéoprojecteur) :** les mises en page en colonnes sont regroupées en fin de `css/style.css` et ciblent l'écran via `#app[data-view="…"]` (posé par `render()`). Les conteneurs de colonnes (`.host-side`, `.host-main`, `.debrief-uc`, `.debrief-civ`, `.results-rounds`) sont en `display: contents` sur mobile : **le rendu mobile ne doit pas changer** quand on retouche le grand écran, et l'ordre du DOM reste celui du mobile.
-- **Mode Présentation (grand écran) :** `data-present` sur `<html>` multiplie la taille de base par `--present-scale` (125 à 200 %), réglée depuis la barre du haut (`js/app.js`, appliquée dès `js/boot.js`). Toute taille de texte s'exprime donc en `rem`/`em` (jamais en px) ; les largeurs en px qui contiennent du texte ont un équivalent en rem dans le bloc « Mode Présentation » de `css/style.css`.
+- **Mode Présentation (grand écran) :** `data-present` sur `<html>` multiplie la taille de base par `--present-scale` (125 à 200 %), réglée depuis le menu « Réglages d'affichage » (bouton burger de la barre du haut, `js/app.js`, appliquée dès `js/boot.js`). Toute taille de texte s'exprime donc en `rem`/`em` (jamais en px) ; les largeurs en px qui contiennent du texte ont un équivalent en rem dans le bloc « Mode Présentation » de `css/style.css`.
 
 ## Importer un classeur Excel de cartes
 

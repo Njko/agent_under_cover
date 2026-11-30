@@ -52,7 +52,7 @@ Limites, propres à iOS :
 
 ## Mode low-tech
 
-Le bouton **Low-tech** de l'en-tête bascule vers un affichage inspiré du [site solaire de Low-tech Magazine](https://solar.lowtechmagazine.com/) : police du système, deux encres (papier et noir, noir pur en thème sombre pour les écrans OLED), aucune ombre, couleur ni animation, dos de cartes rendus en texte avec un **dessin simplifié au trait** de chaque illustration (`js/icons.js`, SVG de moins de 1 Ko intégré à la page, qui prend la couleur du thème), images décoratives supprimées. Le choix est mémorisé ; il est activé d'office quand le téléphone est en mode « économie de données ». Une page « Pourquoi un Web low-tech ? » explique la démarche, et un indicateur affiche les données transférées.
+L'interrupteur **Mode low-tech** du menu *Réglages d'affichage* (bouton ☰ en haut à gauche) bascule vers un affichage inspiré du [site solaire de Low-tech Magazine](https://solar.lowtechmagazine.com/) : police du système, deux encres (papier et noir, noir pur en thème sombre pour les écrans OLED), aucune ombre, couleur ni animation, dos de cartes rendus en texte avec un **dessin simplifié au trait** de chaque illustration (`js/icons.js`, SVG de moins de 1 Ko intégré à la page, qui prend la couleur du thème), images décoratives supprimées. Le choix est mémorisé ; il est activé d'office quand le téléphone est en mode « économie de données ». Une page « Pourquoi un Web low-tech ? » explique la démarche, et un indicateur affiche les données transférées.
 
 Optimisations valables dans les deux modes : vignettes de 200 px (`-mini.webp`) pour les petits affichages, bibliothèque QR hébergée avec le site, minifiée et chargée seulement sur les écrans qui affichent un QR code, logo intégré au HTML, préchargement hors ligne limité au cœur de l'application.
 
@@ -83,11 +83,11 @@ Le texte grossit légèrement sur grand écran (17 px, puis 18 px à partir de 1
 
 ### Mode Présentation
 
-Pour un vidéoprojecteur, le bouton **Présentation** de la barre du haut (à partir de 1024 px de large, jamais sur téléphone) :
+Pour un vidéoprojecteur, l'interrupteur **Mode Présentation** du menu *Réglages d'affichage* (bouton ☰ en haut à gauche ; à partir de 1024 px de large, jamais sur téléphone) :
 
-- agrandit tous les textes, à 150 % par défaut ; la barre **A− / A+** qui le remplace à gauche règle la taille de 125 à 200 %, sans raccourci clavier à connaître ;
+- agrandit tous les textes, à 150 % par défaut ; la ligne **Taille du texte A− / A+** du même menu règle la taille de 125 à 200 %, sans raccourci clavier à connaître ;
 - passe en plein écran (Échap rend la fenêtre, le mode reste actif) et donne toute la largeur au contenu ;
-- s'applique à tous les écrans (tableau de bord, débrief, fin de partie, règles, catalogue) et reste mémorisé sur l'ordinateur ; un nouvel appui sur **Présentation** revient à l'affichage normal.
+- s'applique à tous les écrans (tableau de bord, débrief, fin de partie, règles, catalogue) et reste mémorisé sur l'ordinateur ; désactiver l'interrupteur revient à l'affichage normal.
 
 ## Accessibilité
 

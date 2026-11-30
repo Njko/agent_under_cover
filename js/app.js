@@ -528,7 +528,7 @@ function stepPresentScale(direction) {
 function syncPresent() {
   const on = isPresenting();
   const toggle = document.getElementById("present-toggle");
-  toggle.setAttribute("aria-pressed", String(on));
+  toggle.setAttribute("aria-checked", String(on));
   toggle.title = t(on ? "present.exit" : "present.enter");
   const scale = presentScale();
   document.getElementById("present-size").textContent = t("present.size", { n: Math.round(scale * 100) });
@@ -2220,7 +2220,8 @@ function announceView() {
   const h1 = app.querySelector("h1");
   const name = h1?.textContent.replace(/\s+/g, " ").trim();
   document.title = name ? `${name} – ${t("app.name")}` : t("app.name");
-  if (h1 && !firstRender) {
+  // Un réglage du menu d'affichage (low-tech) redessine l'écran : le focus reste alors dans le menu.
+  if (h1 && !firstRender && !document.activeElement?.closest("#settings-menu:not([hidden])")) {
     h1.tabIndex = -1;
     h1.focus({ preventScroll: true });
   }
@@ -2321,11 +2322,14 @@ function render() {
 
 // Textes fixes de index.html (barre du haut), dans la langue de l'interface.
 function localizeShell() {
-  document.querySelector(".switch-label").textContent = t("lowtech.switch");
+  document.getElementById("lowtech-label").textContent = t("menu.lowtech");
+  const menuToggle = document.getElementById("menu-toggle");
+  menuToggle.setAttribute("aria-label", t("menu.label"));
+  menuToggle.title = t("menu.label");
   document.querySelector(".brand").setAttribute("aria-label", t("common.home"));
   document.querySelector(".brand small").textContent = t("app.tagline");
-  document.querySelector(".present-label").textContent = t("present.label");
-  document.getElementById("present-bar").setAttribute("aria-label", t("present.textSize"));
+  document.getElementById("present-label").textContent = t("present.label");
+  document.getElementById("present-bar-label").textContent = t("present.textSize");
   document.getElementById("present-smaller").setAttribute("aria-label", t("present.smaller"));
   document.getElementById("present-larger").setAttribute("aria-label", t("present.larger"));
   document.getElementById("present-smaller").title = t("present.smaller");
@@ -2337,6 +2341,31 @@ await loadLanguage(pickLanguage(store.get("lang", null), store.get("linkLang", n
 document.documentElement.lang = lang;
 localizeShell();
 document.getElementById("mode-toggle")?.addEventListener("click", () => setLowTech(!isLowTech()));
+
+// Menu « Réglages d'affichage » (bouton burger en haut à gauche) : low-tech, mode Présentation et
+// taille du texte. Il se referme par le bouton, Échap, un clic ailleurs, la sortie du focus ou un
+// changement d'écran ; ses réglages s'appliquent sans le fermer.
+const menuToggle = document.getElementById("menu-toggle");
+const settingsMenu = document.getElementById("settings-menu");
+function setMenu(open, restoreFocus = false) {
+  // Le focus ne reste pas sur un bouton masqué : il revient au burger (Échap) ou quitte le menu.
+  if (!open && settingsMenu.contains(document.activeElement) && !restoreFocus) document.activeElement.blur();
+  settingsMenu.hidden = !open;
+  menuToggle.setAttribute("aria-expanded", String(open));
+  if (open) settingsMenu.querySelector("button")?.focus();
+  else if (restoreFocus) menuToggle.focus();
+}
+menuToggle.addEventListener("click", () => setMenu(settingsMenu.hidden));
+document.addEventListener("click", (e) => {
+  if (!settingsMenu.hidden && !e.target.closest(".topbar-start")) setMenu(false);
+});
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && !settingsMenu.hidden) setMenu(false, true);
+});
+document.querySelector(".topbar-start").addEventListener("focusout", (e) => {
+  if (!settingsMenu.hidden && e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) setMenu(false);
+});
+window.addEventListener("hashchange", () => setMenu(false));
 document.getElementById("present-toggle").addEventListener("click", () => setPresenting(!isPresenting()));
 document.getElementById("present-smaller").addEventListener("click", () => stepPresentScale(-1));
 document.getElementById("present-larger").addEventListener("click", () => stepPresentScale(1));
@@ -2344,7 +2373,7 @@ window.addEventListener("load", paintWeight);
 // Retour visuel à l'appui : la classe .is-pressed reste au moins 150 ms, même pour un toucher très
 // bref (l'état :active seul est souvent invisible sur mobile). L'écouteur « touchstart » active
 // aussi :active sur Safari iPhone.
-const PRESSABLE = ".btn, .chip, .seat-btn, .tile, .resume-item a, .stepper button, .icon-btn, .mode-toggle, .topbar-help, .topbar-present, .present-step, .link-btn";
+const PRESSABLE = ".btn, .chip, .seat-btn, .tile, .resume-item a, .stepper button, .icon-btn, .mode-toggle, .topbar-help, .menu-toggle, .present-step, .link-btn";
 document.addEventListener("touchstart", () => {}, { passive: true });
 document.addEventListener("pointerdown", (e) => {
   const el = e.target.closest(PRESSABLE);

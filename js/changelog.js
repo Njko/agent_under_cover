@@ -9,6 +9,37 @@
 export const CHANGELOG = [
   {
     date: "2026-11-30",
+    title: "Menu des réglages d'affichage",
+    items: [
+      "Les réglages d'affichage sont regroupés dans un menu, bouton ☰ en haut à gauche : mode low-tech et, sur ordinateur, mode Présentation et taille du texte. La barre du haut ne garde que le nom du jeu et l'aide.",
+    ],
+    en: {
+      title: "Display settings menu",
+      items: [
+        "Display settings are grouped in a menu, ☰ button at the top left: low-tech mode and, on a computer, presentation mode and text size. The top bar keeps only the game's name and the help.",
+      ],
+    },
+    de: {
+      title: "Menü für die Anzeigeeinstellungen",
+      items: [
+        "Die Anzeigeeinstellungen sind in einem Menü zusammengefasst, Schaltfläche ☰ oben links: Low-Tech-Modus und, auf dem Computer, Präsentationsmodus und Textgröße. Die obere Leiste zeigt nur noch den Namen des Spiels und die Hilfe.",
+      ],
+    },
+    it: {
+      title: "Menu delle impostazioni di visualizzazione",
+      items: [
+        "Le impostazioni di visualizzazione sono riunite in un menu, pulsante ☰ in alto a sinistra: modalità low-tech e, sul computer, modalità presentazione e dimensione del testo. La barra in alto mostra solo il nome del gioco e l'aiuto.",
+      ],
+    },
+    es: {
+      title: "Menú de ajustes de visualización",
+      items: [
+        "Los ajustes de visualización se agrupan en un menú, botón ☰ arriba a la izquierda: modo low-tech y, en el ordenador, modo presentación y tamaño del texto. La barra superior solo muestra el nombre del juego y la ayuda.",
+      ],
+    },
+  },
+  {
+    date: "2026-11-30",
     title: "Mode Présentation pour le vidéoprojecteur",
     items: [
       "Sur un ordinateur, le bouton « Présentation » de la barre du haut agrandit tous les textes et passe en plein écran, pour que la salle lise le tableau de bord, le débrief et les résultats de loin. Les boutons A− et A+ règlent la taille de 125 à 200 %, et le choix est gardé pour les parties suivantes. Sur téléphone, rien ne change.",

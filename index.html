@@ -34,14 +34,26 @@
 <body>
   <header class="topbar">
     <div class="topbar-start">
-      <button type="button" class="mode-toggle" id="mode-toggle" role="switch" aria-checked="false">
-        <span class="switch" aria-hidden="true"><span class="switch-thumb"></span></span>
-        <span class="switch-label">Low-tech</span>
+      <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="settings-menu" aria-label="Réglages d'affichage" title="Réglages d'affichage">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 6.5h16M4 12h16M4 17.5h16" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
       </button>
-      <div class="present-bar" id="present-bar" role="group" aria-label="Taille du texte">
-        <button type="button" class="present-step" id="present-smaller" aria-label="Réduire le texte">A−</button>
-        <span class="present-size" id="present-size">150 %</span>
-        <button type="button" class="present-step" id="present-larger" aria-label="Agrandir le texte">A+</button>
+      <div class="settings-menu" id="settings-menu" hidden>
+        <button type="button" class="mode-toggle" id="mode-toggle" role="switch" aria-checked="false">
+          <span class="switch-label" id="lowtech-label">Mode low-tech</span>
+          <span class="switch" aria-hidden="true"><span class="switch-thumb"></span></span>
+        </button>
+        <button type="button" class="mode-toggle present-toggle" id="present-toggle" role="switch" aria-checked="false">
+          <span class="switch-label" id="present-label">Mode Présentation</span>
+          <span class="switch" aria-hidden="true"><span class="switch-thumb"></span></span>
+        </button>
+        <div class="present-bar" id="present-bar" role="group" aria-labelledby="present-bar-label">
+          <span class="present-bar-label" id="present-bar-label">Taille du texte</span>
+          <span class="present-controls">
+            <button type="button" class="present-step" id="present-smaller" aria-label="Réduire le texte">A−</button>
+            <span class="present-size" id="present-size">150 %</span>
+            <button type="button" class="present-step" id="present-larger" aria-label="Agrandir le texte">A+</button>
+          </span>
+        </div>
       </div>
     </div>
     <a href="#/" class="brand" aria-label="Accueil">
@@ -49,13 +61,7 @@
       <span>Undercover <small>IA responsable</small></span>
       <span class="edition-badge" id="edition-badge" hidden></span>
     </a>
-    <div class="topbar-end">
-      <button type="button" class="topbar-present" id="present-toggle" aria-pressed="false">
-        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="2.5" y="4" width="19" height="12" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 16v4M8 20.5h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-        <span class="present-label">Présentation</span>
-      </button>
-      <a href="#/rules" class="topbar-help" aria-label="Comment jouer ?" title="Comment jouer ?">?</a>
-    </div>
+    <a href="#/rules" class="topbar-help" aria-label="Comment jouer ?" title="Comment jouer ?">?</a>
   </header>
   <main id="app" tabindex="-1"></main>
   <footer class="weight" id="weight" hidden></footer>
