@@ -136,6 +136,8 @@ main { max-width: 760px; margin: 0 auto; padding-block: 16px 48px; padding-left:
 .btn--ghost { border-color: transparent; background: transparent; }
 .btn--small { min-height: 44px; padding: 4px 12px; font-size: 0.9rem; flex-direction: row; }
 .btn--icon { min-width: 44px; padding: 4px; }
+/* L'icône grandit avec le texte (mode Présentation), sans descendre sous 22 px. */
+.btn--icon svg { width: max(22px, 1.4em); height: max(22px, 1.4em); }
 .btn:disabled { opacity: 0.35; cursor: default; }
 
 .resume, .links { display: flex; flex-direction: column; gap: 8px; align-items: center; margin: 16px 0; }
@@ -299,7 +301,8 @@ input[type="number"], input.code-input, input.name {
 /* Configuration : prénoms et règles */
 .name-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; counter-reset: seat; }
 .name-list li { display: flex; align-items: center; gap: 8px; counter-increment: seat; }
-.name-list li::before { content: counter(seat); flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--primary); color: var(--primary-text); font-size: 0.8rem; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+/* Pastilles numérotées : diamètre proportionnel au chiffre (em), jamais sous la taille mobile (px). */
+.name-list li::before { content: counter(seat); flex: none; width: max(26px, 2em); height: max(26px, 2em); border-radius: 50%; background: var(--primary); color: var(--primary-text); font-size: 0.8rem; font-weight: 700; display: flex; align-items: center; justify-content: center; }
 .name-input { flex: 1; min-width: 0; font: inherit; padding: 8px 10px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); color: var(--text); }
 .rule-picks { display: flex; flex-direction: column; gap: 6px; }
 .form label.check.rule-pick { align-items: center; padding: 6px 10px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); }
@@ -374,7 +377,7 @@ input:disabled + small, label:has(input:disabled) { opacity: 0.6; }
 .players li { display: flex; align-items: center; gap: 10px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 8px 10px; }
 .players li.out { border-style: dashed; }
 .players li.out .name { text-decoration: line-through; }
-.seat { width: 32px; height: 32px; border-radius: 50%; background: var(--primary); color: var(--primary-text); display: flex; align-items: center; justify-content: center; font-weight: 700; flex: none; }
+.seat { width: max(32px, 2em); height: max(32px, 2em); border-radius: 50%; background: var(--primary); color: var(--primary-text); display: flex; align-items: center; justify-content: center; font-weight: 700; flex: none; }
 .players .name { flex: 1; min-width: 0; min-height: 44px; padding: 6px 8px; border-color: transparent; }
 .players .name:focus { border-color: var(--border); }
 .score { font-size: 0.85rem; color: var(--muted); white-space: nowrap; }
@@ -522,7 +525,7 @@ body.has-update-banner main, body.has-update-banner .weight { padding-bottom: ca
 .is-me { outline: 3px solid var(--primary); outline-offset: -1px; }
 .ranking, .recap { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 6px; }
 .ranking li { display: flex; align-items: center; gap: 12px; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 8px 12px; }
-.ranking .rank { width: 28px; height: 28px; flex: none; border-radius: 50%; background: var(--bg); display: flex; align-items: center; justify-content: center; font-weight: 700; font-variant-numeric: tabular-nums; }
+.ranking .rank { width: max(28px, 1.75em); height: max(28px, 1.75em); flex: none; border-radius: 50%; background: var(--bg); display: flex; align-items: center; justify-content: center; font-weight: 700; font-variant-numeric: tabular-nums; }
 .ranking .who { flex: 1; min-width: 0; overflow-wrap: anywhere; }
 .ranking .pts { font-weight: 700; font-variant-numeric: tabular-nums; }
 /* Vignette | titre et undercover, puis badge de résultat en dessous | flèche (manche cliquable) :
@@ -973,16 +976,17 @@ a.chip { display: inline-flex; align-items: center; text-decoration: none; }
   :root[data-present] .seat-grid { grid-template-columns: repeat(auto-fill, minmax(4rem, 1fr)); }
   :root[data-present] .seat-grid--names { grid-template-columns: repeat(auto-fill, minmax(min(100%, 8rem), 1fr)); }
   :root[data-present] .tiles { grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); }
+  /* Assez large pour le prénom à côté des boutons « œil » et « Désigner ». */
+  :root[data-present] #app[data-view="host"] .players { grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr)); }
+  :root[data-present] #app[data-view="host"] .round-bar .back--round { width: 7rem; }
+  /* Carte undercover et cartes des équipiers en proportions : une largeur en rem écraserait la seconde colonne. */
+  :root[data-present] #app[data-view="debrief"] > section { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); column-gap: 32px; }
+  :root[data-present] #app[data-view="debrief"] .debrief-head .back--round { width: 6.5rem; }
+  :root[data-present] #app[data-view="cards"] .grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr)); }
 }
 /* Écran Full HD : la taille habituelle y est de 18 px. */
 @media (min-width: 1600px) {
   :root[data-present] { font-size: calc(var(--present-scale, 1.5) * 18px); }
-  :root[data-present] #app[data-view="host"] .players { grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); }
-  :root[data-present] #app[data-view="host"] .round-bar .back--round { width: 7rem; }
-  :root[data-present] #app[data-view="debrief"] > section { grid-template-columns: minmax(16rem, 22rem) minmax(0, 1fr); column-gap: 32px; }
-  :root[data-present] #app[data-view="debrief"] .debrief-head .back--round { width: 6.5rem; }
-  :root[data-present] #app[data-view="host"] .round-bar h1 { white-space: nowrap; }
-  :root[data-present] #app[data-view="cards"] .grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr)); }
 }
 
 /* Énoncé de la règle d'or (cartes, tableau de bord, débrief, catalogue) */

@@ -11,6 +11,18 @@
 export const CHANGELOG = [
   {
     date: "2026-11-30",
+    title: "Mode Présentation plus lisible",
+    items: [
+      "Les pastilles des numéros de joueurs grandissent avec le texte et gardent de la marge autour du chiffre, comme l'icône de l'œil sur le tableau de bord.",
+      "Sur les vidéoprojecteurs courants (1024 à 1600 px de large), les prénoms des joueurs ne sont plus coupés et le débrief garde deux colonnes équilibrées, quelle que soit la taille du texte.",
+    ],
+    en: { title: "More readable presentation mode", items: ["Player number badges grow with the text and keep some space around the number, like the eye icon on the dashboard.", "On common projectors (1024 to 1600 px wide), player names are no longer cut off and the debrief keeps two balanced columns, whatever the text size."] },
+    de: { title: "Besser lesbarer Präsentationsmodus", items: ["Die Nummernkreise der Spieler wachsen mit dem Text und lassen Platz um die Zahl, ebenso das Augensymbol im Dashboard.", "Auf gängigen Beamern (1024 bis 1600 px breit) werden die Vornamen nicht mehr abgeschnitten, und die Nachbesprechung behält zwei ausgewogene Spalten, unabhängig von der Textgröße."] },
+    it: { title: "Modalità presentazione più leggibile", items: ["I cerchi con il numero dei giocatori crescono con il testo e lasciano spazio intorno alla cifra, come l'icona dell'occhio nel pannello.", "Sui proiettori più comuni (da 1024 a 1600 px di larghezza), i nomi dei giocatori non sono più tagliati e il debriefing mantiene due colonne equilibrate, qualunque sia la dimensione del testo."] },
+    es: { title: "Modo presentación más legible", items: ["Los círculos con el número de los jugadores crecen con el texto y dejan margen alrededor de la cifra, igual que el icono del ojo en el panel.", "En los proyectores habituales (de 1024 a 1600 px de ancho), los nombres de los jugadores ya no se cortan y el debriefing mantiene dos columnas equilibradas, sea cual sea el tamaño del texto."] },
+  },
+  {
+    date: "2026-11-30",
     title: "Nombre de joueurs lisible en mode Présentation",
     items: ["À la création de la partie, les champs du nombre de joueurs et de manches grandissent avec le texte : le chiffre reste lisible jusqu'à 200 %, et les petites flèches du champ, remplacées par les boutons − et +, ne le masquent plus."],
     en: { title: "Number of players readable in presentation mode", items: ["When creating a game, the number of players and rounds fields grow with the text: the number stays readable up to 200%, and the field's tiny arrows, replaced by the − and + buttons, no longer hide it."] },
