@@ -33,16 +33,29 @@
 </head>
 <body>
   <header class="topbar">
-    <button type="button" class="mode-toggle" id="mode-toggle" role="switch" aria-checked="false">
-      <span class="switch" aria-hidden="true"><span class="switch-thumb"></span></span>
-      <span class="switch-label">Low-tech</span>
-    </button>
+    <div class="topbar-start">
+      <button type="button" class="mode-toggle" id="mode-toggle" role="switch" aria-checked="false">
+        <span class="switch" aria-hidden="true"><span class="switch-thumb"></span></span>
+        <span class="switch-label">Low-tech</span>
+      </button>
+      <div class="present-bar" id="present-bar" role="group" aria-label="Taille du texte">
+        <button type="button" class="present-step" id="present-smaller" aria-label="Réduire le texte">A−</button>
+        <span class="present-size" id="present-size">150 %</span>
+        <button type="button" class="present-step" id="present-larger" aria-label="Agrandir le texte">A+</button>
+      </div>
+    </div>
     <a href="#/" class="brand" aria-label="Accueil">
       <svg class="brand-logo" viewBox="0 0 64 64" width="28" height="28" aria-hidden="true"><rect width="64" height="64" rx="14" fill="currentColor" opacity=".15"/><path d="M14 30c4-12 32-12 36 0z" fill="currentColor"/><rect x="10" y="29" width="44" height="4" rx="2" fill="currentColor"/><circle cx="24" cy="42" r="6" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="40" cy="42" r="6" fill="none" stroke="currentColor" stroke-width="4"/><path d="M30 42h4" stroke="currentColor" stroke-width="4"/></svg>
       <span>Undercover <small>IA responsable</small></span>
       <span class="edition-badge" id="edition-badge" hidden></span>
     </a>
-    <a href="#/rules" class="topbar-help" aria-label="Comment jouer ?" title="Comment jouer ?">?</a>
+    <div class="topbar-end">
+      <button type="button" class="topbar-present" id="present-toggle" aria-pressed="false">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="2.5" y="4" width="19" height="12" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 16v4M8 20.5h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <span class="present-label">Présentation</span>
+      </button>
+      <a href="#/rules" class="topbar-help" aria-label="Comment jouer ?" title="Comment jouer ?">?</a>
+    </div>
   </header>
   <main id="app" tabindex="-1"></main>
   <footer class="weight" id="weight" hidden></footer>

@@ -9,6 +9,37 @@
 export const CHANGELOG = [
   {
     date: "2026-11-30",
+    title: "Mode Présentation pour le vidéoprojecteur",
+    items: [
+      "Sur un ordinateur, le bouton « Présentation » de la barre du haut agrandit tous les textes et passe en plein écran, pour que la salle lise le tableau de bord, le débrief et les résultats de loin. Les boutons A− et A+ règlent la taille de 125 à 200 %, et le choix est gardé pour les parties suivantes. Sur téléphone, rien ne change.",
+    ],
+    en: {
+      title: "Presentation mode for the projector",
+      items: [
+        "On a computer, the “Present” button in the top bar enlarges all text and switches to full screen, so the room can read the dashboard, the debrief and the results from afar. The A− and A+ buttons set the size from 125 to 200%, and your choice is kept for the next games. Nothing changes on phones.",
+      ],
+    },
+    de: {
+      title: "Präsentationsmodus für den Beamer",
+      items: [
+        "Auf einem Computer vergrößert die Schaltfläche „Präsentation“ oben alle Texte und schaltet in den Vollbildmodus, damit der Raum Dashboard, Nachbesprechung und Ergebnisse aus der Ferne lesen kann. Mit A− und A+ stellen Sie die Größe von 125 bis 200 % ein; die Wahl bleibt für die nächsten Spiele erhalten. Auf dem Telefon ändert sich nichts.",
+      ],
+    },
+    it: {
+      title: "Modalità presentazione per il proiettore",
+      items: [
+        "Su un computer, il pulsante «Presentazione» nella barra in alto ingrandisce tutti i testi e passa a schermo intero, così la sala può leggere da lontano il pannello, il debriefing e i risultati. I pulsanti A− e A+ regolano la dimensione dal 125 al 200% e la scelta resta per le partite successive. Sul telefono non cambia nulla.",
+      ],
+    },
+    es: {
+      title: "Modo presentación para el proyector",
+      items: [
+        "En un ordenador, el botón «Presentación» de la barra superior amplía todos los textos y pasa a pantalla completa, para que la sala lea de lejos el panel, el debriefing y los resultados. Los botones A− y A+ ajustan el tamaño del 125 al 200 % y la elección se guarda para las siguientes partidas. En el móvil no cambia nada.",
+      ],
+    },
+  },
+  {
+    date: "2026-11-30",
     title: "Fenêtres qui ne font plus défiler la page",
     items: [
       "Quand une fenêtre est ouverte (toutes les cartes de la manche, confirmation, installation…), seul son contenu défile : la page derrière reste immobile, même en arrivant au bout de la fenêtre.",

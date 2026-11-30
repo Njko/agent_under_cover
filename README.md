@@ -81,6 +81,14 @@ L'animateur présente le jeu depuis son ordinateur, souvent projeté. À partir 
 
 Le texte grossit légèrement sur grand écran (17 px, puis 18 px à partir de 1600 px) pour rester lisible du fond de la salle.
 
+### Mode Présentation
+
+Pour un vidéoprojecteur, le bouton **Présentation** de la barre du haut (à partir de 1024 px de large, jamais sur téléphone) :
+
+- agrandit tous les textes, à 150 % par défaut ; la barre **A− / A+** qui le remplace à gauche règle la taille de 125 à 200 %, sans raccourci clavier à connaître ;
+- passe en plein écran (Échap rend la fenêtre, le mode reste actif) et donne toute la largeur au contenu ;
+- s'applique à tous les écrans (tableau de bord, débrief, fin de partie, règles, catalogue) et reste mémorisé sur l'ordinateur ; un nouvel appui sur **Présentation** revient à l'affichage normal.
+
 ## Accessibilité
 
 Audit WCAG 2.1 AA réalisé sur les deux thèmes (normal et low-tech, clair et sombre) : scan axe-core sur 13 écrans × 4 thèmes sans violation, puis tests manuels.

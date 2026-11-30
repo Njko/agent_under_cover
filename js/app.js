@@ -484,6 +484,58 @@ function setLowTech(on) {
   render();
 }
 
+// --- Mode Présentation (vidéoprojecteur) ------------------------------------------------------
+// Sur un écran d'au moins 1024 px, le bouton « Présentation » de la barre du haut agrandit tous les
+// textes (l'interface est dimensionnée en rem) et passe en plein écran. La barre « A− / A+ » règle la
+// taille par crans. Le choix est mémorisé sur l'appareil (appliqué dès js/boot.js) ; en dessous de
+// 1024 px, la feuille de style l'ignore.
+const PRESENT_SCALES = [1.25, 1.5, 1.75, 2];
+const PRESENT_DEFAULT = 1.5;
+
+function isPresenting() {
+  return document.documentElement.hasAttribute("data-present");
+}
+
+function presentScale() {
+  const scale = store.get("presentScale", PRESENT_DEFAULT);
+  return PRESENT_SCALES.includes(scale) ? scale : PRESENT_DEFAULT;
+}
+
+function setPresenting(on) {
+  const root = document.documentElement;
+  root.toggleAttribute("data-present", on);
+  store.set("present", on);
+  if (on) {
+    root.style.setProperty("--present-scale", String(presentScale()));
+    // Plein écran demandé au clic (exigence des navigateurs) ; refusé ou indisponible : on reste en fenêtre.
+    if (!document.fullscreenElement) root.requestFullscreen?.().catch(() => {});
+  } else if (document.fullscreenElement) {
+    document.exitFullscreen?.().catch(() => {});
+  }
+  syncPresent();
+  announce(t(on ? "present.on" : "present.off"));
+}
+
+function stepPresentScale(direction) {
+  const i = PRESENT_SCALES.indexOf(presentScale()) + direction;
+  if (i < 0 || i >= PRESENT_SCALES.length) return;
+  store.set("presentScale", PRESENT_SCALES[i]);
+  document.documentElement.style.setProperty("--present-scale", String(PRESENT_SCALES[i]));
+  syncPresent();
+  announce(t("present.sizeAnnounce", { n: Math.round(PRESENT_SCALES[i] * 100) }));
+}
+
+function syncPresent() {
+  const on = isPresenting();
+  const toggle = document.getElementById("present-toggle");
+  toggle.setAttribute("aria-pressed", String(on));
+  toggle.title = t(on ? "present.exit" : "present.enter");
+  const scale = presentScale();
+  document.getElementById("present-size").textContent = t("present.size", { n: Math.round(scale * 100) });
+  document.getElementById("present-smaller").disabled = scale <= PRESENT_SCALES[0];
+  document.getElementById("present-larger").disabled = scale >= PRESENT_SCALES.at(-1);
+}
+
 function syncModeToggle() {
   const btn = document.getElementById("mode-toggle");
   if (!btn) return;
@@ -2272,17 +2324,27 @@ function localizeShell() {
   document.querySelector(".switch-label").textContent = t("lowtech.switch");
   document.querySelector(".brand").setAttribute("aria-label", t("common.home"));
   document.querySelector(".brand small").textContent = t("app.tagline");
+  document.querySelector(".present-label").textContent = t("present.label");
+  document.getElementById("present-bar").setAttribute("aria-label", t("present.textSize"));
+  document.getElementById("present-smaller").setAttribute("aria-label", t("present.smaller"));
+  document.getElementById("present-larger").setAttribute("aria-label", t("present.larger"));
+  document.getElementById("present-smaller").title = t("present.smaller");
+  document.getElementById("present-larger").title = t("present.larger");
+  syncPresent();
 }
 
 await loadLanguage(pickLanguage(store.get("lang", null), store.get("linkLang", null), navigator.languages || [navigator.language]));
 document.documentElement.lang = lang;
 localizeShell();
 document.getElementById("mode-toggle")?.addEventListener("click", () => setLowTech(!isLowTech()));
+document.getElementById("present-toggle").addEventListener("click", () => setPresenting(!isPresenting()));
+document.getElementById("present-smaller").addEventListener("click", () => stepPresentScale(-1));
+document.getElementById("present-larger").addEventListener("click", () => stepPresentScale(1));
 window.addEventListener("load", paintWeight);
 // Retour visuel à l'appui : la classe .is-pressed reste au moins 150 ms, même pour un toucher très
 // bref (l'état :active seul est souvent invisible sur mobile). L'écouteur « touchstart » active
 // aussi :active sur Safari iPhone.
-const PRESSABLE = ".btn, .chip, .seat-btn, .tile, .resume-item a, .stepper button, .icon-btn, .mode-toggle, .topbar-help, .link-btn";
+const PRESSABLE = ".btn, .chip, .seat-btn, .tile, .resume-item a, .stepper button, .icon-btn, .mode-toggle, .topbar-help, .topbar-present, .present-step, .link-btn";
 document.addEventListener("touchstart", () => {}, { passive: true });
 document.addEventListener("pointerdown", (e) => {
   const el = e.target.closest(PRESSABLE);

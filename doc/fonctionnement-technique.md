@@ -109,6 +109,7 @@ Tout est stocké dans le `localStorage` du navigateur, sur l'appareil, et n'en s
 | `lang` | Langue choisie avec le sélecteur de l'accueil, de l'écran « Rejoindre une partie » ou de l'écran du joueur | Tous |
 | `linkLang` | Langue du dernier lien ouvert (page d'entrée `links/<langue>/…`), utilisée si aucune langue n'a été choisie | Tous |
 | `lowtech`, `timerDuration`, `debriefDuration` | Préférences d'affichage et durées des minuteurs (débat, discussion du débrief) | Tous |
+| `present`, `presentScale` | Mode Présentation (vidéoprojecteur) et taille des textes choisie | Animateur, sur grand écran |
 | `cardsFilter`, `cardsOpen`, `seenChangelog` | Catalogue (filtre, règles dépliées) et dernière page « Nouveautés » vue | Tous |
 
 Le service worker garde aussi une copie des fichiers de l'application (Cache Storage) pour fonctionner hors ligne.
