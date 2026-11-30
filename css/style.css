@@ -1002,8 +1002,6 @@ a.chip { display: inline-flex; align-items: center; text-decoration: none; }
   border-left: 3px solid var(--rule); border-bottom: 1px solid var(--border);
 }
 [data-lowtech] .card-summary { background: transparent; color: var(--text); border-left-color: var(--text); border-bottom: 1px dashed var(--text); }
-.card-deck { align-self: flex-start; margin: 0 18px 12px; padding: 2px 8px; font-size: 0.78rem; font-weight: 700; color: var(--muted); border: 1px dashed var(--muted); border-radius: 6px; }
-[data-lowtech] .card-deck { border-radius: 0; }
 section > .chips { flex-wrap: wrap; margin: 8px 0 16px; }
 .rule-summary { margin: 0 0 8px; font-style: italic; color: var(--muted); max-width: 70ch; }
 .round-bar .rule-summary { margin-bottom: 4px; }

@@ -140,7 +140,7 @@ Chaque carte indique son jeu :
 - `deck: "base"` : **jeu de base**, les cartes du jeu imprimé, validées (44 au départ) ;
 - `deck: "ext"` : **extension**, cartes à valider en atelier (88 au départ, 102 avec les cartes undercover plus subtiles), avec le métier dont la situation est tirée (`job`).
 
-Les parties se jouent toujours avec le jeu de base et l'extension (le choix a été retiré de la création de partie). Le catalogue « Toutes les cartes » peut n'afficher que l'un ou l'autre, et les cartes de l'extension y sont marquées « Extension », comme au débrief (jamais pendant le jeu, pour ne pas aider à deviner un rôle). Une fois une carte validée, passez son `deck` à `"base"`.
+Les parties se jouent toujours avec le jeu de base et l'extension (le choix a été retiré de la création de partie). L'application ne mentionne plus cette distinction : le catalogue « Toutes les cartes » et le débrief montrent toutes les cartes de la même façon. Elle reste dans les données (`deck` de chaque carte, colonne « Jeu » de l'export Excel) pour le travail de validation : une fois une carte validée, passez son `deck` à `"base"`.
 
 ### Modifier les textes dans Excel
 

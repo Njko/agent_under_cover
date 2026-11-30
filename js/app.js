@@ -461,9 +461,7 @@ function bindForgetButtons() {
 }
 
 function cardHtml({ ruleId, text, kind = "civilian", label, theme, summary, note, card }) {
-  // card : objet carte de js/cards.js. Sa mention « Extension » n'est montrée qu'au catalogue et au
-  // débrief, jamais pendant le jeu : elle pourrait aider à deviner un rôle.
-  const ext = card?.deck === "ext";
+  // card : objet carte de js/cards.js. Le jeu d'origine de la carte (base ou ext) n'est pas affiché.
   // L'en-tête nomme la règle d'or (numéro et titre), sur toutes les cartes.
   const rule = RULES.find((r) => r.id === ruleId);
   const ruleTheme = theme ?? (rule ? ruleText(rule, "theme") : "");
@@ -475,7 +473,6 @@ function cardHtml({ ruleId, text, kind = "civilian", label, theme, summary, note
       </header>
       ${summary ? `<p class="card-summary">${esc(summary)}</p>` : ""}
       <p class="card-text">${esc(text ?? cardText(card))}</p>
-      ${ext ? `<p class="card-deck">${t("deck.ext")}</p>` : ""}
       ${note ? `<p class="card-note">${note}</p>` : ""}
       ${kind === "undercover" ? `<footer class="card-foot">${t("card.undercover")}</footer>` : ""}
       ${label ? `<footer class="card-label">${esc(label)}</footer>` : ""}
@@ -1139,19 +1136,12 @@ function viewCards(edition) {
   if (!EDITION_IDS.includes(edition)) edition = "classique";
   applyEdition(edition);
   const rules = rulesOf(edition);
-  const filter = store.get("cardsFilter", "all");
   const opened = new Set(store.get("cardsOpen", []));
-  const shown = (card) => filter === "all" || card.deck === filter;
   app.innerHTML = `
     <section class="catalog">
       <h1>${t("cards.title")}</h1>
       <div class="chips" role="group" aria-label="${t("setup.edition")}">
         ${EDITION_IDS.map((id) => `<a class="chip" href="#/cards/${id}" aria-current="${id === edition}">${esc(t(`edition.${id}`))}</a>`).join("")}
-      </div>
-      <div class="chips" role="group" aria-label="${t("cards.filter")}">
-        ${["all", "base", "ext"]
-          .map((value) => `<button type="button" class="chip" data-filter="${value}" aria-pressed="${filter === value}">${t(value === "all" ? "cards.all" : `deck.${value}`)}</button>`)
-          .join("")}
       </div>
       <div class="catalog-actions">
         <button type="button" class="btn btn--small" id="toggle-all"></button>
@@ -1159,8 +1149,7 @@ function viewCards(edition) {
       </div>
       <p class="hint" id="export-xlsx-hint">${t("cards.exportHint")}</p>
       ${rules.map((r) => {
-        const civilians = r.civilians.filter(shown);
-        const undercovers = r.undercovers.filter(shown);
+        const { civilians, undercovers } = r;
         return `
         <section class="rule-section" data-rule="${r.id}">
           <h2 class="rule-head">
@@ -1250,13 +1239,6 @@ function viewCards(edition) {
     }
   };
 
-  app.querySelector(".chips").addEventListener("click", (e) => {
-    const chip = e.target.closest("[data-filter]");
-    if (!chip) return;
-    store.set("cardsFilter", chip.dataset.filter);
-    render();
-    app.querySelector(`[data-filter="${chip.dataset.filter}"]`).focus();
-  });
   equalizeCards();
 }
 
@@ -1569,7 +1551,6 @@ function viewHost(code) {
     t("host.undercovers", { n: game.undercovers }) + (game.undercovers > 1 && game.ucCards === "distinct" && game.deck === "ext" ? ` ${t("host.ucDistinct")}` : ""),
     t("setup.roundCount", { n: game.rounds }),
     game.rules.length === RULES.length ? t("host.allRules") : t("host.someRules", { n: game.rules.length, list: game.rules.join(", ") }),
-    t(game.deck === "ext" ? "host.deckExt" : "host.deckBase"),
   ].join(" · ");
 
   app.innerHTML = `
@@ -1703,7 +1684,7 @@ function viewHost(code) {
   );
 
   // Coopératif : toutes les cartes de la manche d'un coup, pour comparer avant de désigner. Comme pour
-  // une carte seule, ni rôle ni mention « Extension », et la manche continue.
+  // une carte seule, sans rôle, et la manche continue.
   document.getElementById("show-all")?.addEventListener("click", () => {
     const s = hostState(code);
     openModal(`
