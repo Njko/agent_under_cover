@@ -3,10 +3,21 @@
 // l'accueil signale « Nouveau » tant que la personne n'a pas ouvert la page.
 //
 // date : date de mise en ligne (AAAA-MM-JJ) ; items : changements, du point de vue des joueurs.
+// La page regroupe les notes d'une même date sous un seul titre (le jour) ; title, en gras, introduit
+// le premier point de chaque note.
 // Traductions : une propriété par langue de js/i18n.js ({ title, items }), par exemple en. Toute nouvelle
 // entrée est écrite dans toutes les langues ; les entrées plus anciennes s'affichent en français.
 
 export const CHANGELOG = [
+  {
+    date: "2026-11-30",
+    title: "Nouveautés classées par date",
+    items: ["Cette page regroupe désormais les changements par jour de mise en ligne, le sujet de chacun en gras."],
+    en: { title: "What's new, by date", items: ["This page now groups changes by release day, each one introduced by its topic in bold."] },
+    de: { title: "Neuigkeiten nach Datum", items: ["Diese Seite fasst die Änderungen jetzt nach Veröffentlichungstag zusammen, jeweils mit dem Thema in Fettschrift."] },
+    it: { title: "Novità per data", items: ["Questa pagina raggruppa ora le modifiche per giorno di pubblicazione, ognuna introdotta dal suo argomento in grassetto."] },
+    es: { title: "Novedades por fecha", items: ["Esta página agrupa ahora los cambios por día de publicación, cada uno introducido por su tema en negrita."] },
+  },
   {
     date: "2026-11-30",
     title: "Éventail de cartes animé",

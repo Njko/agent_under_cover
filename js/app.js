@@ -1036,6 +1036,22 @@ function viewRules() {
 
 // --- Notes de version ---------------------------------------------------------------------------
 
+// Typographie française : espace insécable avant « : ; ! ? » et à l'intérieur des guillemets, pour
+// qu'une ponctuation ne se retrouve jamais seule en début de ligne. Sans effet dans les autres langues.
+function nbsp(text) {
+  return lang === "fr" ? text.replace(/ ([:;!?»])/g, "\u00a0$1").replace(/« /g, "«\u00a0") : text;
+}
+
+// Notes de version regroupées par date de mise en ligne (une rubrique par jour, la plus récente en tête).
+function changelogByDate() {
+  const days = [];
+  for (const release of CHANGELOG) {
+    if (days.at(-1)?.date === release.date) days.at(-1).releases.push(release);
+    else days.push({ date: release.date, releases: [release] });
+  }
+  return days;
+}
+
 function viewChangelog() {
   // Une fois la page vue, l'accueil ne signale plus « Nouveau » jusqu'à la prochaine mise à jour.
   store.set("seenChangelog", LATEST_CHANGE);
@@ -1043,14 +1059,25 @@ function viewChangelog() {
     <section class="prose">
       <h1>${t("news.title")}</h1>
       <p>${t("news.intro")}</p>
-      ${CHANGELOG.map((release) => {
-        // Texte dans la langue active s'il existe (release.en…), sinon en français.
-        const { title, items } = release[lang] || release;
-        return `
-        <h2>${formatDate(release.date)} · ${esc(title)}</h2>
-        <ul>${items.map((item) => `<li>${esc(item)}</li>`).join("")}</ul>`;
-      }
-      ).join("")}
+      ${changelogByDate()
+        .map(
+          ({ date, releases }) => `
+        <h2>${formatDate(date)}</h2>
+        <ul>${releases
+          .map((release) => {
+            // Texte dans la langue active s'il existe (release.en…), sinon en français. Le sujet de la
+            // note introduit son premier point.
+            const { title, items } = release[lang] || release;
+            return items
+              .map((raw, i) => {
+                const item = nbsp(esc(raw));
+                return `<li>${i === 0 ? t("news.item", { title: nbsp(esc(title)), text: item }) : item}</li>`;
+              })
+              .join("");
+          })
+          .join("")}</ul>`
+        )
+        .join("")}
       <p><a class="btn" href="#/">${t("common.backHome")}</a></p>
     </section>`;
 }

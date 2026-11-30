@@ -157,6 +157,7 @@ export default {
   "news.title": "What's new",
   "news.badge": "New",
   "news.intro": "What changed with each update of the app, from the most recent to the oldest.",
+  "news.item": "<strong>{title}</strong>: {text}",
   "install.title": "Install the app",
   "install.tile": "On your home screen, works offline",
   "install.iosTitle": "Install on iPhone or iPad",

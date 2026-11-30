@@ -152,6 +152,7 @@ export default {
   "news.title": "Novità",
   "news.badge": "Nuovo",
   "news.intro": "Cosa è cambiato a ogni aggiornamento dell'app, dal più recente al più vecchio.",
+  "news.item": "<strong>{title}</strong>: {text}",
   "install.title": "Installa l'app",
   "install.tile": "Sulla schermata Home, utilizzabile senza rete",
   "install.iosTitle": "Installa su iPhone o iPad",
