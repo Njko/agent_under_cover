@@ -1165,7 +1165,11 @@ function viewCards(edition) {
           <p class="rule-summary">${esc(ruleText(r, "summary"))}</p>
           <h3 class="cards-sub">${t("cards.civilians")}</h3>
           <div class="grid">
-            ${backImg(r, "back back--grid")}
+            ${
+              // Dos illustré posé sur un fond de sa couleur, à la taille exacte d'une carte : l'image garde
+              // ses proportions, centrée (voir .back-plate dans css/style.css).
+              isLowTech() ? backImg(r, "back back--grid") : `<div class="back-plate back--r${r.id}">${backImg(r, "back back--grid")}</div>`
+            }
             ${civilians.map((c) => cardHtml({ ruleId: r.id, card: c })).join("")}
           </div>
           <h3 class="cards-sub">${t("cards.undercovers")}</h3>
