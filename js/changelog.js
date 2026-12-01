@@ -10,6 +10,42 @@
 
 export const CHANGELOG = [
   {
+    date: "2026-12-01",
+    title: "Nouvel écran « Comment jouer ? »",
+    items: [
+      "L'aide commence par l'objectif du jeu : démasquer la pratique qui enfreint la règle d'or. Elle présente ensuite la partie en 4 étapes illustrées, puis les modes de jeu, les points et le débrief, avec un sommaire pour aller droit à la bonne section.",
+      "Un encadré « Préparer l'atelier » réunit pour l'animateur ce qu'il faut prévoir (joueurs, écran, durée) et les 4 étapes de mise en place, avec un bouton pour créer la partie.",
+    ],
+    en: {
+      title: "New “How to play” screen",
+      items: [
+        "Help now opens with the goal of the game: unmask the practice that breaks the golden rule. It then shows the game in 4 illustrated steps, followed by the game modes, points and debrief, with a table of contents to jump straight to the right section.",
+        "A “Preparing the workshop” box gathers what the facilitator needs (players, screen, time) and the 4 setup steps, with a button to create the game.",
+      ],
+    },
+    de: {
+      title: "Neuer Bildschirm „Spielanleitung“",
+      items: [
+        "Die Hilfe beginnt mit dem Ziel des Spiels: die Praxis entlarven, die gegen die goldene Regel verstößt. Danach zeigt sie das Spiel in 4 bebilderten Schritten, dann die Spielmodi, die Punkte und die Nachbesprechung, mit einem Inhaltsverzeichnis, um direkt zum richtigen Abschnitt zu springen.",
+        "Ein Kasten „Den Workshop vorbereiten“ fasst für die Spielleitung zusammen, was nötig ist (Spieler, Bildschirm, Dauer), und die 4 Schritte der Vorbereitung, mit einer Schaltfläche zum Erstellen des Spiels.",
+      ],
+    },
+    it: {
+      title: "Nuova schermata «Come si gioca?»",
+      items: [
+        "L'aiuto si apre con l'obiettivo del gioco: smascherare la pratica che viola la regola d'oro. Presenta poi la partita in 4 tappe illustrate, quindi le modalità di gioco, i punti e il debriefing, con un sommario per andare dritti alla sezione giusta.",
+        "Un riquadro «Preparare il workshop» riunisce per chi conduce ciò che serve (giocatori, schermo, durata) e le 4 tappe di preparazione, con un pulsante per creare la partita.",
+      ],
+    },
+    es: {
+      title: "Nueva pantalla «¿Cómo se juega?»",
+      items: [
+        "La ayuda empieza por el objetivo del juego: desenmascarar la práctica que incumple la regla de oro. Después presenta la partida en 4 pasos ilustrados y luego los modos de juego, los puntos y el debriefing, con un índice para ir directo a la sección adecuada.",
+        "Un recuadro «Preparar el taller» reúne para quien dirige lo que hay que prever (jugadores, pantalla, duración) y los 4 pasos de preparación, con un botón para crear la partida.",
+      ],
+    },
+  },
+  {
     date: "2026-11-30",
     title: "Cartes de même taille dans les deux éditions",
     items: ["Dans le catalogue, les cartes ont la même hauteur dans les deux éditions : celle de la carte la plus longue, toutes éditions confondues. Le catalogue garde le même aspect quand on passe d'une édition à l'autre."],

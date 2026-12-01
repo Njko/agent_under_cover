@@ -404,6 +404,142 @@ input:disabled + small, label:has(input:disabled) { opacity: 0.6; }
 .prose ol, .prose ul { padding-left: 1.3em; }
 .prose li { margin-bottom: 6px; }
 
+/* --- Aide « Comment jouer ? » (viewRules) -----------------------------------------------------
+   L'objectif en tête (bandeau), la partie en 4 étapes, un bloc isolé « Préparer l'atelier » pour
+   l'animateur, puis modes de jeu, points et débrief. Sommaire en pastilles (mobile) ou en colonne
+   collante (grand écran, voir le bloc ≥ 1024 px plus bas). */
+/* --help-ink : part de la couleur de l'étape dans ses étiquettes (le reste vient du texte), plus faible
+   en thème sombre pour garder le contraste. */
+:root { --prep-bg: #fffaf0; --prep-border: #f4c442; --prep-ink: #6b4e00; --help-ink: 70%; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --prep-bg: #2a2412; --prep-border: #8a6d1a; --prep-ink: #f4c442; --help-ink: 30%; }
+}
+:root[data-theme="dark"] { --prep-bg: #2a2412; --prep-border: #8a6d1a; --prep-ink: #f4c442; --help-ink: 30%; }
+
+.help { overflow-wrap: break-word; hyphens: manual; }
+.help-hero {
+  margin: -16px -16px 0; padding: 28px 20px 24px; color: #ffffff;
+  background: radial-gradient(120% 90% at 100% 0%, rgba(25, 181, 214, 0.35), transparent 60%), linear-gradient(135deg, #3b1fb8 0%, #00008f 55%, #0a4f6b 100%);
+}
+.help-kicker { margin: 0; font-size: 0.78rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #a9ecf7; }
+.help-hero h1 { margin: 6px 0 14px; font-size: 1.75rem; line-height: 1.15; }
+.help-goal {
+  margin: 0; padding: 14px 16px; font-size: 1.12rem; line-height: 1.4;
+  background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.28); border-radius: var(--radius);
+}
+.help-goal strong { color: #ffd166; }
+.help-learn { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 8px; counter-reset: learn; }
+.help-learn li { display: flex; gap: 10px; align-items: flex-start; counter-increment: learn; }
+.help-learn li > span { min-width: 0; overflow-wrap: anywhere; }
+.help-learn li::before {
+  content: counter(learn); flex: none; width: max(26px, 1.6em); height: max(26px, 1.6em); border-radius: 50%;
+  display: flex; align-items: center; justify-content: center; background: #ffffff; color: #00008f; font-size: 0.8rem; font-weight: 800;
+}
+.help-facts { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 0; padding: 0; }
+.help-facts li { background: #ffffff; color: #00008f; border-radius: 999px; padding: 4px 12px; font-size: 0.85rem; font-weight: 700; }
+
+.help-chips { display: flex; gap: 8px; overflow-x: auto; margin: 0 -16px; padding: 12px 16px 4px; scrollbar-width: none; }
+.help-chip {
+  flex: none; display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 999px;
+  border: 1.5px solid var(--primary); color: var(--primary); background: var(--surface); font-weight: 700; font-size: 0.85rem; text-decoration: none;
+}
+.help-toc { display: none; }
+.help-main { min-width: 0; }
+.help-main > section, .help-bottom > section { scroll-margin-top: calc(var(--topbar-h, 64px) + 12px); }
+.help-hero { scroll-margin-top: var(--topbar-h, 64px); }
+.help-h2 { font-size: 1.3rem; margin: 32px 0 10px; outline: none; }
+.help-lead { margin: 0 0 14px; color: var(--muted); }
+
+/* La partie en 4 étapes : une couleur de règle d'or par étape (--c). */
+.help-step--r1 { --c: var(--rule1); }
+.help-step--r4 { --c: var(--rule4); }
+.help-step--r6 { --c: var(--rule6); }
+.help-step--alert { --c: var(--danger); }
+.help-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.help-step {
+  display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px; align-items: start; padding: 14px;
+  background: var(--surface); border: 1px solid var(--border); border-left: 6px solid var(--c); border-radius: var(--radius);
+}
+.help-pic { width: 52px; height: 52px; border-radius: 14px; background: var(--c); color: #ffffff; display: flex; align-items: center; justify-content: center; }
+.help-pic svg { width: 30px; height: 30px; }
+.help-step h3 { margin: 0; font-size: 1.05rem; }
+.help-step h3 small {
+  display: block; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase;
+  color: color-mix(in srgb, var(--c) var(--help-ink), var(--text));
+}
+.help-step p { margin: 4px 0 0; }
+.help-who {
+  display: inline-block; margin-top: 8px; padding: 2px 8px; border-radius: 6px; font-size: 0.78rem; font-weight: 700;
+  background: color-mix(in srgb, var(--c) 12%, var(--surface)); color: color-mix(in srgb, var(--c) var(--help-ink), var(--text));
+}
+
+/* Préparer l'atelier : bloc isolé, repérable sans avoir tout lu. */
+.help-prep { margin-top: 32px; padding: 18px 16px; background: var(--prep-bg); border: 2px solid var(--prep-border); border-radius: var(--radius); }
+.help-tag {
+  display: inline-block; margin: 0; padding: 3px 10px; border-radius: 999px; background: #f4c442; color: #3d2c00;
+  font-size: 0.78rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase;
+}
+.help-prep .help-h2 { margin-top: 10px; }
+.help-needs { list-style: none; margin: 4px 0 16px; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr)); gap: 10px; }
+.help-needs li { padding: 10px 12px; border-radius: 12px; background: var(--surface); border: 1px solid var(--border); color: var(--muted); font-size: 0.88rem; }
+.help-needs strong { display: block; font-size: 1.25rem; color: var(--prep-ink); }
+.help-check { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; counter-reset: check; }
+.help-check li { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 10px; counter-increment: check; }
+.help-check li::before {
+  content: counter(check); grid-row: span 2; width: max(30px, 1.8em); height: max(30px, 1.8em); border-radius: 50%;
+  display: flex; align-items: center; justify-content: center; background: var(--prep-ink); color: var(--prep-bg); font-weight: 800; font-size: 0.9rem;
+}
+.help-check span { color: var(--muted); }
+.help-cta { margin: 16px 0 0; }
+.help-cta .btn { width: auto; }
+
+/* Modes de jeu */
+.help-modes { display: grid; gap: 12px; }
+.help-mode { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+.help-mode--coop { --c: var(--rule1); }
+.help-mode--compet { --c: var(--rule3); }
+.help-mode header { padding: 12px 16px; background: var(--c); color: #ffffff; }
+.help-mode h3 { margin: 0; font-size: 1.1rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; }
+.help-mode header p { margin: 2px 0 0; font-size: 0.9rem; }
+.help-badge { background: #ffffff; color: var(--c); border-radius: 999px; padding: 2px 8px; font-size: 0.72rem; font-weight: 800; }
+.help-mode ul { margin: 0; padding: 12px 16px 14px 34px; display: grid; gap: 6px; }
+
+/* Points et débrief */
+.help-points { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.help-points li { padding: 10px 4px; text-align: center; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; color: var(--muted); font-size: 0.8rem; }
+.help-points strong { display: block; font-size: 1.6rem; color: var(--win); }
+.help-points li:last-child strong { color: var(--muted); }
+.help-note { margin: 10px 0 0; color: var(--muted); font-size: 0.92rem; }
+.help-debrief {
+  --c: var(--rule6);
+  display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px; align-items: start; padding: 14px 16px;
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+}
+.help-debrief .help-pic { width: 44px; height: 44px; border-radius: 12px; }
+.help-debrief .help-pic svg { width: 26px; height: 26px; }
+.help-debrief p { margin: 0; }
+.help-more { margin-top: 10px; padding: 0 14px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; }
+.help-more summary { min-height: 44px; display: flex; align-items: center; font-weight: 700; cursor: pointer; }
+.help-more p { margin: 0 0 12px; }
+.help-close { margin: 28px 0 0; }
+
+/* Low-tech : deux encres, pas de pictogramme ni de dégradé. */
+[data-lowtech] .help-hero { margin: 0; background: none; color: var(--text); border: 2px solid var(--text); }
+[data-lowtech] .help-kicker, [data-lowtech] .help-goal strong { color: var(--text); }
+[data-lowtech] .help-goal { background: none; border-color: var(--text); }
+[data-lowtech] .help-learn li::before, [data-lowtech] .help-facts li { background: none; color: var(--text); border: 1px solid var(--text); }
+[data-lowtech] .help-pic { display: none; }
+[data-lowtech] .help-step { grid-template-columns: minmax(0, 1fr); border-left-width: 1px; }
+[data-lowtech] .help-step h3 small, [data-lowtech] .help-who { color: var(--text); background: none; padding: 0; }
+[data-lowtech] .help-prep { background: none; border-style: double; border-width: 4px; border-color: var(--text); }
+[data-lowtech] .help-tag { background: none; color: var(--text); border: 1px solid var(--text); }
+[data-lowtech] .help-needs strong { color: var(--text); }
+[data-lowtech] .help-check li::before { background: none; color: var(--text); border: 1px solid var(--text); }
+[data-lowtech] .help-mode header { background: none; color: var(--text); border-bottom: 1px solid var(--text); }
+[data-lowtech] .help-badge { color: var(--text); background: none; border: 1px solid var(--text); }
+[data-lowtech] .help-debrief { grid-template-columns: minmax(0, 1fr); }
+[data-lowtech] .help-chip { border-radius: 0; }
+
 /* Modale */
 .modal { position: fixed; inset: 0; background: rgba(10, 18, 38, 0.6); display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 10; }
 .modal[hidden] { display: none; }
@@ -992,6 +1128,38 @@ a.chip { display: inline-flex; align-items: center; text-decoration: none; }
 /* Écran Full HD : la taille habituelle y est de 18 px. */
 @media (min-width: 1600px) {
   :root[data-present] { font-size: calc(var(--present-scale, 1.5) * 18px); }
+}
+
+/* --- Aide « Comment jouer ? » sur grand écran : bandeau en deux colonnes, sommaire collant à gauche,
+   étapes en ligne, préparation et modes côte à côte. Lignes de texte limitées à ~70 caractères. */
+@media (min-width: 1024px) {
+  #app[data-view="rules"], :root[data-present] #app[data-view="rules"] { max-width: none; }
+  .help { max-width: 72rem; margin: 0 auto; }
+  .help-hero { margin: 0; border-radius: 20px; padding: 36px 40px; display: grid; grid-template-columns: 1.1fr 1fr; gap: 32px; align-items: center; }
+  [data-lowtech] .help-hero { border-radius: 0; }
+  .help-hero h1 { font-size: clamp(2rem, 2.6vw, 2.5rem); }
+  .help-goal { font-size: 1.25rem; }
+  .help-chips { display: none; }
+  .help-layout { display: grid; grid-template-columns: 13rem minmax(0, 1fr); gap: 40px; }
+  .help-toc { display: block; position: sticky; top: calc(var(--topbar-h, 64px) + 24px); align-self: start; margin-top: 32px; }
+  .help-toc-title { margin: 0 0 8px; font-size: 0.75rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+  .help-toc-link {
+    display: flex; align-items: center; min-height: 44px; padding: 6px 12px; border-left: 3px solid transparent; border-radius: 10px;
+    color: var(--text); font-weight: 600; text-decoration: none;
+  }
+  .help-toc-link:hover { background: var(--press-bg); }
+  .help-toc-link[aria-current] { background: var(--press-bg); border-left-color: var(--primary); color: var(--primary); }
+  [data-lowtech] .help-toc-link[aria-current] { background: none; text-decoration: underline; color: var(--text); border-left-color: var(--text); }
+  .help-lead, .help-note { max-width: 70ch; }
+  .help-steps { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .help-step { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; align-content: start; border-left-width: 1px; border-top: 6px solid var(--c); }
+  [data-lowtech] .help-step { border-top-width: 1px; }
+  .help-prep { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 8px 32px; padding: 24px 28px; }
+  .help-prep-head { grid-column: 1; }
+  .help-check { grid-column: 2; grid-row: 1 / span 2; align-self: center; }
+  .help-cta { grid-column: 1; }
+  .help-modes { grid-template-columns: 1fr 1fr; }
+  .help-bottom { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; }
 }
 
 /* Énoncé de la règle d'or (cartes, tableau de bord, débrief, catalogue) */

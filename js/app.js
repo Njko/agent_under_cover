@@ -9,6 +9,7 @@ import {
   MAX_ROUNDS,
   MIN_PLAYERS,
   MAX_PLAYERS,
+  MIN_COMPET_PLAYERS,
   MIN_PLAYERS_TWO_UNDERCOVERS,
   decodeCode,
   dealRound,
@@ -1022,13 +1023,173 @@ function viewHome() {
 
 const TRASH_ICON = `<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M10 11v6M14 11v6M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg>`;
 
+// Pictogrammes de l'aide (décoratifs, masqués en low-tech) : trait blanc sur la pastille colorée.
+const HELP_ICONS = {
+  join: '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3M21 14v7h-7"/>',
+  read: '<rect x="6" y="3" width="12" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/>',
+  debate: '<path d="M4 5h11v8H8l-4 3z"/><path d="M15 9h5v8l-3-2h-6v-2"/>',
+  designate: '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/>',
+  debrief: '<path d="M12 3a7 7 0 0 0-4 12.7V19h8v-3.3A7 7 0 0 0 12 3zM10 22h4"/>',
+};
+const helpIcon = (name) =>
+  `<span class="help-pic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${HELP_ICONS[name]}</svg></span>`;
+
+// Écran « Comment jouer ? » : l'objectif en tête, la partie en 4 étapes, un bloc isolé pour préparer
+// l'atelier, puis les modes de jeu, les points et le débrief. Sommaire : pastilles sur mobile, colonne
+// collante sur grand écran (lien actif selon la section visible).
 function viewRules() {
+  // Typographie française (espaces insécables avant « : ; ! ? ») sur tous les textes de l'aide.
+  const ht = (key, params) => nbsp(t(key, params));
+  const players = { min: MIN_PLAYERS, max: MAX_PLAYERS };
+  const steps = [
+    { icon: "join", rule: 1, who: "help.whoAll" },
+    { icon: "read", rule: 4, who: "help.whoAll" },
+    { icon: "debate", rule: 6, who: "help.whoTeam" },
+    { icon: "designate", rule: 0, who: "help.whoHost" },
+  ];
+  const sections = [
+    ["help-goal", "help.tocGoal"],
+    ["help-steps", "help.stepsTitle"],
+    ["help-prep", "help.prepTitle"],
+    ["help-modes", "help.modesTitle"],
+    ["help-points", "help.pointsTitle"],
+    ["help-debrief", "help.debriefTitle"],
+  ];
+  const tocLinks = (cls) => sections.map(([id, key]) => `<a class="${cls}" href="#${id}" data-goto="${id}">${ht(key)}</a>`).join("");
   app.innerHTML = `
-    <section class="prose">
-      ${t("rules.html")}
-      <p><button class="btn" id="back">${t("help.close")}</button></p>
-    </section>`;
+    <div class="help">
+      <section class="help-hero" id="help-goal" aria-labelledby="help-title">
+        <div>
+          <p class="help-kicker">${ht("help.title")}</p>
+          <h1 id="help-title">${ht("help.goalTitle")}</h1>
+          <p class="help-goal">${ht("help.goalText")}</p>
+        </div>
+        <div>
+          <h2 class="visually-hidden">${ht("help.learnTitle")}</h2>
+          <ol class="help-learn">
+            <li><span>${ht("help.learn1")}</span></li>
+            <li><span>${ht("help.learn2")}</span></li>
+            <li><span>${ht("help.learn3")}</span></li>
+          </ol>
+          <ul class="help-facts">
+            <li>${ht("help.factPlayers", players)}</li>
+            <li>${ht("help.factRound")}</li>
+            <li>${ht("help.factPhone")}</li>
+          </ul>
+        </div>
+      </section>
+
+      <nav class="help-chips" aria-label="${ht("help.toc")}">${tocLinks("help-chip")}</nav>
+
+      <div class="help-layout">
+        <nav class="help-toc" aria-label="${ht("help.toc")}">
+          <p class="help-toc-title" aria-hidden="true">${ht("help.toc")}</p>
+          ${tocLinks("help-toc-link")}
+        </nav>
+
+        <div class="help-main">
+          <section id="help-steps" aria-labelledby="help-steps-title">
+            <h2 class="help-h2" id="help-steps-title" tabindex="-1">${ht("help.stepsTitle")}</h2>
+            <p class="help-lead">${ht("help.stepsLead")}</p>
+            <ol class="help-steps">
+              ${steps
+                .map(
+                  (step, i) => `
+              <li class="help-step help-step--${step.rule ? `r${step.rule}` : "alert"}">
+                ${helpIcon(step.icon)}
+                <div>
+                  <h3><small>${ht("help.step", { n: i + 1 })}</small>${ht(`help.step${i + 1}Title`)}</h3>
+                  <p>${ht(`help.step${i + 1}Text`)}</p>
+                  <span class="help-who">${ht(step.who)}</span>
+                </div>
+              </li>`
+                )
+                .join("")}
+            </ol>
+          </section>
+
+          <section class="help-prep" id="help-prep" aria-labelledby="help-prep-title">
+            <div class="help-prep-head">
+              <p class="help-tag">${ht("help.prepTag")}</p>
+              <h2 class="help-h2" id="help-prep-title" tabindex="-1">${ht("help.prepTitle")}</h2>
+              <ul class="help-needs">
+                <li><strong>${ht("help.needPlayersValue", players)}</strong>${ht("help.needPlayers")}</li>
+                <li><strong>${ht("help.needScreenValue")}</strong>${ht("help.needScreen")}</li>
+                <li><strong>${ht("help.needTimeValue")}</strong>${ht("help.needTime")}</li>
+                <li><strong>${ht("help.needAccountValue")}</strong>${ht("help.needAccount")}</li>
+              </ul>
+            </div>
+            <ol class="help-check">
+              ${[1, 2, 3, 4].map((n) => `<li><strong>${ht(`help.prep${n}Title`)}</strong><span>${ht(`help.prep${n}`)}</span></li>`).join("")}
+            </ol>
+            <p class="help-cta"><a class="btn btn--primary" href="#/host">${ht("help.prepCta")}</a></p>
+          </section>
+
+          <section id="help-modes" aria-labelledby="help-modes-title">
+            <h2 class="help-h2" id="help-modes-title" tabindex="-1">${ht("help.modesTitle")}</h2>
+            <p class="help-lead">${ht("help.modesLead")}</p>
+            <div class="help-modes">
+              <article class="help-mode help-mode--coop">
+                <header><h3>${ht("help.coopTitle")} <span class="help-badge">${ht("help.recommended")}</span></h3><p>${ht("help.coopSub")}</p></header>
+                <ul>${[1, 2, 3, 4].map((n) => `<li>${ht(`help.coop${n}`)}</li>`).join("")}</ul>
+              </article>
+              <article class="help-mode help-mode--compet">
+                <header><h3>${ht("help.competTitle")}</h3><p>${ht("help.competSub", { n: MIN_COMPET_PLAYERS })}</p></header>
+                <ul>${[1, 2, 3, 4].map((n) => `<li>${ht(`help.compet${n}`)}</li>`).join("")}</ul>
+              </article>
+            </div>
+          </section>
+
+          <div class="help-bottom">
+            <section id="help-points" aria-labelledby="help-points-title">
+              <h2 class="help-h2" id="help-points-title" tabindex="-1">${ht("help.pointsTitle")}</h2>
+              <p class="help-lead">${ht("help.pointsLead")}</p>
+              <ul class="help-points">
+                ${[
+                  [3, "help.vote1"],
+                  [2, "help.vote2"],
+                  [1, "help.vote3"],
+                  [0, "help.voteLater"],
+                ]
+                  .map(([points, key]) => `<li><strong>${points}</strong><span>${ht(key)}</span></li>`)
+                  .join("")}
+              </ul>
+              <p class="help-note">${ht("help.competScore")}</p>
+              <details class="help-more"><summary>${ht("help.endTitle")}</summary><p>${ht("help.endText")}</p></details>
+            </section>
+            <section id="help-debrief" aria-labelledby="help-debrief-title">
+              <h2 class="help-h2" id="help-debrief-title" tabindex="-1">${ht("help.debriefTitle")}</h2>
+              <div class="help-debrief">${helpIcon("debrief")}<p>${ht("help.debriefText")}</p></div>
+              <details class="help-more"><summary>${ht("help.rotationTitle")}</summary><p>${ht("help.rotationText")}</p></details>
+            </section>
+          </div>
+
+          <p class="help-close"><button class="btn" id="back">${ht("help.close")}</button></p>
+        </div>
+      </div>
+    </div>`;
+
   document.getElementById("back").onclick = closeHelp;
+  // Liens du sommaire : défilement vers la section, sans passer par le routeur (fragment #/…).
+  app.querySelectorAll("[data-goto]").forEach((link) =>
+    link.addEventListener("click", (e) => {
+      e.preventDefault();
+      const section = document.getElementById(link.dataset.goto);
+      section.scrollIntoView({ behavior: motionAllowed() ? "smooth" : "auto", block: "start" });
+      (section.querySelector("[tabindex='-1']") || section.querySelector("h1"))?.focus({ preventScroll: true });
+    })
+  );
+  // Sommaire de grand écran : le lien de la section visible est mis en évidence.
+  const tocLinks2 = [...app.querySelectorAll(".help-toc-link")];
+  const observer = new IntersectionObserver(
+    (entries) => {
+      const visible = entries.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
+      if (!visible) return;
+      tocLinks2.forEach((a) => a.toggleAttribute("aria-current", a.dataset.goto === visible.target.id));
+    },
+    { rootMargin: "-30% 0px -60% 0px" }
+  );
+  sections.forEach(([id]) => observer.observe(document.getElementById(id)));
 }
 
 // --- Notes de version ---------------------------------------------------------------------------
