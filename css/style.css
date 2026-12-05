@@ -304,6 +304,21 @@ input[type="number"], input.code-input, input.name {
 .play-head { display: flex; justify-content: space-between; align-items: center; font-size: 1.1rem; }
 .round-switch { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 12px; padding: 8px; background: var(--surface); border-radius: 12px; border: 1px solid var(--border); }
 
+
+/* Anti-sèche de l'animateur (téléphone, #/guide/<code>) */
+.guide h2 { font-size: 1.05rem; margin: 20px 0 8px; }
+.guide-rule { display: flex; align-items: flex-start; gap: 12px; margin-top: 16px; }
+.guide-back { flex: none; width: 4.5rem; }
+.guide-rule > div { min-width: 0; }
+.guide-steps { margin: 0; padding: 0; list-style: none; counter-reset: step; display: grid; gap: 8px; }
+.guide-steps li { counter-increment: step; display: flex; gap: 10px; padding: 10px 12px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; }
+.guide-steps li::before { content: counter(step); flex: none; width: max(26px, 1.7em); height: max(26px, 1.7em); border-radius: 50%; background: var(--primary); color: var(--primary-text); font-size: 0.85rem; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+.guide-question { margin: 0; padding: 10px 12px; border-left: 4px solid var(--primary); background: var(--surface); border-radius: 0 12px 12px 0; }
+.guide-keys { margin: 0; padding-left: 1.2em; display: grid; gap: 6px; }
+.guide kbd { display: inline-block; min-width: 1.6em; padding: 0 0.35em; border: 1px solid var(--border); border-bottom-width: 2px; border-radius: 6px; background: var(--surface); font: inherit; font-weight: 700; text-align: center; }
+.guide-names { margin-top: 20px; }
+.guide-names summary { min-height: 44px; box-sizing: border-box; padding: 10px 0; cursor: pointer; font-weight: 700; }
+.guide-names ol { margin: 0; padding-left: 1.6em; }
 /* Configuration : prénoms et règles */
 .name-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; counter-reset: seat; }
 .name-list li { display: flex; align-items: center; gap: 8px; counter-increment: seat; }

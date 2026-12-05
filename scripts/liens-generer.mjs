@@ -24,6 +24,8 @@ export const PAGES = {
   cards: "#/cards",
   rules: "#/rules",
   news: "#/nouveautes",
+  // Anti-sèche de l'animateur : le lien porte toujours le fragment #/guide/<code>.
+  guide: "#/",
 };
 
 const attr = (s) => String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");

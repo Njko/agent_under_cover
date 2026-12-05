@@ -2204,6 +2204,7 @@ function viewHostStage(code, game, state, deal, result, url) {
       ${stageNavHtml(ctl, {
         more: `
           ${coop && !result ? `<button class="btn btn--small" id="show-all">${t("host.showAll")}</button>` : ""}
+          <button class="btn btn--small" id="stage-guide">${t("stage.guide")}</button>
           <button class="btn btn--small" id="stage-names">${t("stage.names")}</button>
           <button class="btn btn--small" id="seat-qrs">${t("host.seatQrs")}</button>
           <button class="btn btn--small" id="copy">${t("host.copy")}</button>
@@ -2215,8 +2216,18 @@ function viewHostStage(code, game, state, deal, result, url) {
 
   app.querySelectorAll(".stage-players").forEach((ul) => stageCols(ul, deal.roles.length));
   document.getElementById("stage-names").addEventListener("click", () => editNames(code, game));
+  document.getElementById("stage-guide").addEventListener("click", () => showGuideQr(code, game));
   bindStageNav(ctl);
   bindHost(code, game, deal, result, url);
+}
+
+// QR de l'anti-sèche, distinct de celui des joueurs : l'animateur le scanne avec son téléphone.
+function showGuideQr(code, game) {
+  openModal(`
+    <h2>${t("stage.guide")}</h2>
+    ${qrSlot(guideUrl(code, hostState(code).names, game.players), t("stage.guideQr"), 8, "qr--big")}
+    <p class="small">${t("stage.guideHint")}</p>
+    <div class="actions"><button class="btn btn--primary" data-close>${t("common.close")}</button></div>`);
 }
 
 // Prénoms modifiables pendant la partie (vidéoprojecteur) : ils sont intégrés aux QR codes, comme
@@ -2743,6 +2754,88 @@ function viewResults(code, token, round) {
   animateFinalScore();
 }
 
+// --- Anti-sèche de l'animateur (téléphone) ----------------------------------------------------
+// Ouverte par le QR « Anti-sèche de l'animateur » du vidéoprojecteur. Lecture seule : le code de partie
+// suffit à recalculer la règle et le premier joueur de chaque manche, sans échange réseau. Les rôles
+// ne sont jamais affichés (l'animateur joue parfois, et son téléphone peut être vu).
+function guideUrl(code, names, players) {
+  const token = encodeNames(names, players, gameTitle(code));
+  return `${entryUrl("guide")}#/guide/${code}${token ? `/${token}` : ""}`;
+}
+
+function viewGuide(code, token) {
+  const game = decodeCode(code);
+  if (!game) return viewInvalid(code);
+  const fromLink = token ? decodeNames(token, game.players) : { names: {}, title: "" };
+  if (fromLink.title) store.set(`title:${game.code}`, fromLink.title);
+  const names = { ...knownNames(game.code), ...hostState(game.code).names, ...fromLink.names };
+  const nameOf = (seat) => names[seat] || t("player.n", { n: seat });
+  const key = `guide:${game.code}`;
+  const round = Math.min(game.rounds, Math.max(1, store.get(key, 1)));
+  const deal = dealRound(game, round);
+  const rule = deal.rule;
+  const coop = game.mode === "coop";
+  const mode = coop ? "coop" : "compet";
+  const last = round >= game.rounds;
+  const title = gameTitle(game.code);
+  const steps = [
+    t("guide.step.join", { round }),
+    t(`guide.step.talk.${mode}`, { name: esc(nameOf(deal.starter)) }),
+    t(`guide.step.debate.${mode}`),
+    t(`guide.step.vote.${mode}`),
+    t("guide.step.result"),
+    t("guide.step.debrief"),
+    t(last ? "guide.step.end" : "guide.step.next"),
+  ];
+
+  app.innerHTML = `
+    <section class="guide">
+      <h1>${t("guide.title")}</h1>
+      <p class="small">${title ? `${esc(title)} · ` : ""}${esc(prettyCode(game.code))} · ${t(`guide.mode.${mode}`)} · ${t("guide.players", { n: game.players })}</p>
+      <p class="hint">${t("guide.intro")}</p>
+
+      <div class="round-switch">
+        <button class="btn btn--small" id="prev" ${round <= 1 ? "disabled" : ""} aria-label="${t("guide.prevRound")}">←</button>
+        <strong>${t("round.title", { round, rounds: game.rounds })}</strong>
+        <button class="btn btn--small" id="next" ${last ? "disabled" : ""} aria-label="${t("guide.nextRound")}">→</button>
+      </div>
+
+      <div class="guide-rule">
+        ${backImg(rule, "back guide-back", { small: true })}
+        <div>${ruleTag(rule)}</div>
+      </div>
+
+      <h2>${t("guide.steps")}</h2>
+      <ol class="guide-steps">${steps.map((step) => `<li><span>${step}</span></li>`).join("")}</ol>
+
+      <h2>${t("guide.question")}</h2>
+      <p class="guide-question">${esc(ruleText(rule, "question"))}</p>
+
+      <h2>${t("guide.keys")}</h2>
+      <ul class="guide-keys">
+        <li>${t("guide.key.present")}</li>
+        <li>${t("guide.key.arrows")}</li>
+        <li>${t("guide.key.space")}</li>
+        <li>${t("guide.key.more")}</li>
+      </ul>
+
+      <details class="guide-names">
+        <summary>${t("guide.playersList")}</summary>
+        <ol>${Array.from({ length: game.players }, (_, i) => `<li>${esc(nameOf(i + 1))}</li>`).join("")}</ol>
+      </details>
+      ${languagePicker()}
+    </section>`;
+
+  bindLanguagePicker();
+  const move = (step) => {
+    store.set(key, round + step);
+    render();
+    document.getElementById(step < 0 ? "prev" : "next")?.focus();
+  };
+  document.getElementById("prev").addEventListener("click", () => move(-1));
+  document.getElementById("next").addEventListener("click", () => move(1));
+}
+
 function viewJoin(prefill, seatPrefill, namesToken) {
   const game = prefill ? decodeCode(prefill) : null;
   if (game && namesToken) {
@@ -2953,7 +3046,7 @@ function applyEdition(id) {
 
 function editionOf(route, code) {
   if (route === "host" && !code) return store.get("hostPrefs", {}).edition;
-  const inGame = ["host", "debrief", "end", "results", "join", "play", "over", "pass"].includes(route);
+  const inGame = ["host", "debrief", "end", "results", "join", "play", "over", "pass", "guide"].includes(route);
   return inGame ? decodeCode(code)?.edition : null;
 }
 
@@ -2999,6 +3092,9 @@ function render() {
       break;
     case "pass":
       viewPass(a);
+      break;
+    case "guide":
+      viewGuide(a, b);
       break;
     case "rules":
       viewRules();
