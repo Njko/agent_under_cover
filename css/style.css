@@ -993,7 +993,7 @@ a.chip { display: inline-flex; align-items: center; text-decoration: none; }
    colonnes avec action collante (création), comparaison côte à côte (débrief), héros + liste
    (fin de partie), largeur de lecture limitée (pages de texte), typographie fluide (projection).
    ============================================================================================= */
-.host-side, .host-main, .debrief-uc, .debrief-civ, .results-rounds { display: contents; }
+.host-side, .host-main, .host-live, .debrief-uc, .debrief-civ, .debrief-talk, .results-rounds { display: contents; }
 
 @media (min-width: 1024px) {
   body { font-size: 17px; }
@@ -1058,10 +1058,12 @@ a.chip { display: inline-flex; align-items: center; text-decoration: none; }
   #app[data-view="debrief"] .debrief-head, #app[data-view="debrief"] .unplayed-note, #app[data-view="debrief"] > section > .actions { grid-column: 1 / -1; }
   #app[data-view="debrief"] .debrief-head h1 { font-size: clamp(1.9rem, 2.6vw, 2.6rem); }
   #app[data-view="debrief"] .debrief-head .back--round { width: 120px; }
-  #app[data-view="debrief"] .debrief-uc { display: block; grid-column: 1; position: sticky; top: calc(var(--topbar-h, 64px) + 16px); }
+  /* Carte undercover sur la hauteur des cartes des équipiers et des questions (deux rangées). */
+  #app[data-view="debrief"] .debrief-uc { display: block; grid-column: 1; grid-row: span 2; position: sticky; top: calc(var(--topbar-h, 64px) + 16px); }
   /* Deux cartes undercover : trop haut pour rester fixé à l'écran. */
   #app[data-view="debrief"] .debrief-uc--multi { position: static; }
   #app[data-view="debrief"] .debrief-civ { display: block; grid-column: 2; }
+  #app[data-view="debrief"] .debrief-talk { display: block; grid-column: 2; }
   #app[data-view="debrief"] .questions { font-size: 1.1rem; }
 
   /* --- Fin de partie et résultats : score en grand à gauche, manches à droite -------------- */
@@ -1099,7 +1101,9 @@ a.chip { display: inline-flex; align-items: center; text-decoration: none; }
 @media (min-width: 1024px) {
   .settings-menu .present-toggle { display: flex; }
   /* Pourcentage affiché = rapport à la taille habituelle de l'écran : 17 px de 1024 à 1599 px de large. */
-  :root[data-present] { font-size: calc(var(--present-scale, 1.5) * 17px); }
+  /* Plafond : environ 30 lignes de base sur la hauteur de l'écran, pour que l'écran de manche y tienne
+     (vidéoprojecteur 1280 × 720 : environ 140 % au lieu de 200 %). Le menu affiche la taille appliquée. */
+  :root[data-present] { font-size: min(calc(var(--present-scale, 1.5) * 17px), calc(100vh / 30)); }
   :root[data-present] body { font-size: 1rem; }
   :root[data-present] .brand small { display: none; }
   :root[data-present] .settings-menu .present-bar { display: flex; }
@@ -1119,15 +1123,74 @@ a.chip { display: inline-flex; align-items: center; text-decoration: none; }
   :root[data-present] .tiles { grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); }
   /* Assez large pour le prénom à côté des boutons « œil » et « Désigner ». */
   :root[data-present] #app[data-view="host"] .players { grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr)); }
-  :root[data-present] #app[data-view="host"] .round-bar .back--round { width: 7rem; }
-  /* Carte undercover et cartes des équipiers en proportions : une largeur en rem écraserait la seconde colonne. */
-  :root[data-present] #app[data-view="debrief"] > section { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); column-gap: 32px; }
-  :root[data-present] #app[data-view="debrief"] .debrief-head .back--round { width: 6.5rem; }
   :root[data-present] #app[data-view="cards"] .grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr)); }
+
+  /* Écran de manche : l'essentiel tient sur la hauteur de l'écran (environ 30 rem, voir le plafond
+     ci-dessous) : en-tête compact, score à côté du minuteur, joueurs sur deux colonnes. */
+  :root[data-present] #app[data-view="host"] .round-bar { gap: 0.8rem; }
+  :root[data-present] #app[data-view="host"] .round-bar .back--round { width: 3.2rem; }
+  /* « Manche 1 / 5 » et la règle d'or sur la même ligne ; énoncé et consigne en dessous. */
+  :root[data-present] #app[data-view="host"] .round-bar > div { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 0.8rem; }
+  :root[data-present] #app[data-view="host"] .round-bar > div > :not(h1, .round-theme) { flex-basis: 100%; }
+  :root[data-present] #app[data-view="host"] .round-bar h1 { font-size: 1.6rem; }
+  :root[data-present] #app[data-view="host"] .round-theme { font-size: 1.05rem; margin: 0.15rem 0; }
+  :root[data-present] #app[data-view="host"] .round-bar p:not(.round-theme) { font-size: 0.85rem; }
+  :root[data-present] #app[data-view="host"] .round-bar .round-reminder { margin-top: 0.2rem; padding: 0.15rem 0.4rem; }
+  :root[data-present] #app[data-view="host"] .host-live {
+    display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.5rem; margin: 0.5rem 0; align-items: stretch;
+  }
+  :root[data-present] #app[data-view="host"] .host-live > :only-child { grid-column: 1 / -1; }
+  :root[data-present] #app[data-view="host"] .host-live .team-score { margin: 0; flex-direction: column; align-items: flex-start; justify-content: center; padding: 0.4rem 0.6rem; }
+  :root[data-present] #app[data-view="host"] .timer { margin: 0; padding: 0.4rem 0.6rem; gap: 0.3rem; }
+  :root[data-present] #app[data-view="host"] .timer-main { justify-content: flex-start; gap: 0.6rem; }
+  :root[data-present] #app[data-view="host"] .timer-face { font-size: 2.6rem; }
+  :root[data-present] .timer-done-msg { font-size: 1rem; padding: 0.15rem 0.5rem; }
+  :root[data-present] .timer-controls { gap: 0.3rem; }
+  :root[data-present] .timer-controls .btn { flex: 1 1 auto; white-space: nowrap; }
+  :root[data-present] #app[data-view="host"] .starter { font-size: 0.85rem; padding: 0.3rem 0.6rem; }
+  :root[data-present] #app[data-view="host"] .starter p + p { margin-top: 0.1rem; }
+  :root[data-present] #app[data-view="host"] .show-all { margin: 0.4rem 0 0; }
+  /* Deux colonnes de joueurs : le prénom tient à côté des boutons « œil » et « Désigner ». */
+  :root[data-present] #app[data-view="host"] .players { grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); gap: 0.3rem 0.5rem; margin: 0.4rem 0; }
+  :root[data-present] #app[data-view="host"] .players li { padding: 0.1rem 0.3rem; gap: 0.3rem; }
+  :root[data-present] #app[data-view="host"] .host-main > .actions { margin-top: 0.4rem; }
+  /* QR code sur toute la largeur de la colonne, pour être scanné depuis la salle. */
+  :root[data-present] #app[data-view="host"] .host-side .qr { max-width: none; }
+  :root[data-present] #app[data-view="host"] .host-side .share .btn { width: 100%; margin: 0.3rem 0 0; }
+
+  /* Fenêtres : largeur qui suit le texte (au lieu de 420 px), titres et boutons sans césure. */
+  :root[data-present] .modal-box { max-width: 32rem; padding: 0.8rem 1rem; }
+  :root[data-present] .modal-box :is(h2, .btn, .role-reveal, .card-rule-title) { hyphens: manual; overflow-wrap: normal; }
+  :root[data-present] .role-reveal { font-size: 1.6rem; margin: 0.2rem 0 0.5rem; padding: 0.3rem; }
+  :root[data-present] .reassure { font-size: 0.85rem; }
+  /* Toutes les cartes de la manche : toute la largeur, jusqu'à 5 cartes sur une ligne. */
+  :root[data-present] .modal-box:has(.all-cards) { max-width: none; }
+  :root[data-present] .all-cards { grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr)); gap: 0.5rem; margin: 0.5rem 0; }
+  :root[data-present] .all-cards .card-head { padding: 0.4rem 0.6rem; }
+  :root[data-present] .all-cards .card-rule-title { font-size: 0.8rem; }
+  :root[data-present] .all-cards .card-text { font-size: 0.78rem; padding: 0.4rem 0.6rem; }
+  :root[data-present] .all-cards .card-label { margin: 0 0.6rem 0.4rem; }
+
+  /* Débrief : carte undercover, explication et questions à gauche ; cartes des équipiers à droite. */
+  :root[data-present] #app[data-view="debrief"] > section { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); column-gap: 32px; }
+  :root[data-present] #app[data-view="debrief"] .debrief-head .back--round { width: 4.5rem; }
+  :root[data-present] #app[data-view="debrief"] .debrief-head h1 { font-size: 1.6rem; }
+  :root[data-present] #app[data-view="debrief"] .debrief-uc { position: static; grid-row: auto; }
+  :root[data-present] #app[data-view="debrief"] .debrief-civ { grid-row: span 2; }
+  :root[data-present] #app[data-view="debrief"] .debrief-talk { grid-column: 1; }
+  :root[data-present] #app[data-view="debrief"] .questions { font-size: 0.95rem; }
+  :root[data-present] #app[data-view="debrief"] .debrief-head { gap: 0.8rem; margin-bottom: 0.3rem; }
+  :root[data-present] #app[data-view="debrief"] .debrief-head .rule-summary { font-size: 0.85rem; margin: 0.1rem 0 0; }
+  :root[data-present] #app[data-view="debrief"] :is(.debrief-uc, .debrief-civ, .debrief-talk) > h2 { font-size: 1rem; margin: 0.3rem 0; }
+  :root[data-present] #app[data-view="debrief"] .card-head { padding: 0.3rem 0.6rem; }
+  :root[data-present] #app[data-view="debrief"] .card-rule-title { font-size: 0.8rem; }
+  :root[data-present] #app[data-view="debrief"] .card-text { font-size: 0.8rem; padding: 0.4rem 0.6rem; }
+  :root[data-present] #app[data-view="debrief"] .why { font-size: 0.8rem; padding: 0.4rem 0.6rem; margin: 0.4rem 0; }
+  :root[data-present] #app[data-view="debrief"] .debrief-civ .grid { gap: 0.5rem; }
 }
 /* Écran Full HD : la taille habituelle y est de 18 px. */
 @media (min-width: 1600px) {
-  :root[data-present] { font-size: calc(var(--present-scale, 1.5) * 18px); }
+  :root[data-present] { font-size: min(calc(var(--present-scale, 1.5) * 18px), calc(100vh / 30)); }
 }
 
 /* --- Aide « Comment jouer ? » sur grand écran : bandeau en deux colonnes, sommaire collant à gauche,
@@ -1332,7 +1395,7 @@ section > .chips { flex-wrap: wrap; margin: 8px 0 16px; }
   :root:not([data-lowtech]) #app[data-view="debrief"] .debrief-uc > .card { animation: rise-in 0.35s ease-out both; }
   :root:not([data-lowtech]) #app[data-view="debrief"] .debrief-uc > .why { animation: rise-in 0.35s ease-out 0.35s both; }
   :root:not([data-lowtech]) #app[data-view="debrief"] .debrief-civ .grid > .card { animation: rise-in 0.3s ease-out both; animation-delay: calc(0.55s + var(--i, 0) * 40ms); }
-  :root:not([data-lowtech]) #app[data-view="debrief"] .debrief-civ > :is(h2, .timer, .questions) { animation: rise-in 0.3s ease-out 0.8s both; }
+  :root:not([data-lowtech]) #app[data-view="debrief"] .debrief-talk > :is(h2, .timer, .questions) { animation: rise-in 0.3s ease-out 0.8s both; }
 
   /* Fin de partie : le score monte depuis 0 (compteur en JavaScript), puis le verdict et les manches
      apparaissent une à une. */

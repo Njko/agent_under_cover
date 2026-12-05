@@ -381,7 +381,9 @@ function openModal(html) {
   modal.hidden = false;
   setBackgroundInert(true);
   hydrateQr(modal);
-  modal.querySelector("button, a, input")?.focus();
+  // Sans défilement : un bouton en bas de la fenêtre (« Continuer ») ne doit pas cacher son début (verdict).
+  modal.querySelector("button, a, input")?.focus({ preventScroll: true });
+  modal.firstElementChild.scrollTop = 0;
 }
 
 function confirmModal(message, okLabel, onConfirm, danger = false) {
@@ -550,7 +552,7 @@ function stepPresentScale(direction) {
   store.set("presentScale", PRESENT_SCALES[i]);
   document.documentElement.style.setProperty("--present-scale", String(PRESENT_SCALES[i]));
   syncPresent();
-  announce(t("present.sizeAnnounce", { n: Math.round(PRESENT_SCALES[i] * 100) }));
+  announce(t("present.sizeAnnounce", { n: Math.round(Math.min(PRESENT_SCALES[i], appliedPresentScale()) * 100) }));
 }
 
 function syncPresent() {
@@ -559,9 +561,20 @@ function syncPresent() {
   toggle.setAttribute("aria-checked", String(on));
   toggle.title = t(on ? "present.exit" : "present.enter");
   const scale = presentScale();
-  document.getElementById("present-size").textContent = t("present.size", { n: Math.round(scale * 100) });
+  // La taille est plafonnée par la hauteur de l'écran (css/style.css) : on affiche celle qui s'applique.
+  const applied = on ? appliedPresentScale() : scale;
+  const capped = applied < scale - 0.01;
+  document.getElementById("present-size").textContent = t(capped ? "present.sizeCapped" : "present.size", {
+    n: Math.round((capped ? applied : scale) * 100),
+  });
   document.getElementById("present-smaller").disabled = scale <= PRESENT_SCALES[0];
-  document.getElementById("present-larger").disabled = scale >= PRESENT_SCALES.at(-1);
+  document.getElementById("present-larger").disabled = capped || scale >= PRESENT_SCALES.at(-1);
+}
+
+// Rapport entre la taille de base appliquée et la taille habituelle du grand écran (17 px, 18 px dès 1600 px).
+function appliedPresentScale() {
+  const usual = matchMedia("(min-width: 1600px)").matches ? 18 : 17;
+  return parseFloat(getComputedStyle(document.documentElement).fontSize) / usual;
 }
 
 function syncModeToggle() {
@@ -1775,9 +1788,11 @@ function viewHost(code) {
         </div>
       </div>
 
+      <div class="host-live">
       ${teamScoreHtml(game, state.results)}
 
       ${result ? "" : timerHtml(coop)}
+      </div>
 
       ${
         result
@@ -2104,7 +2119,9 @@ function viewDebrief(code, { round, names, back, mySeat = null, unplayed = false
       <div class="grid">
         ${distributed.map((c) => cardHtml({ ruleId: rule.id, card: c, label: holders(c) })).join("")}
       </div>
+      </div>
 
+      <div class="debrief-talk">
       <h2>${t("debrief.questions")}</h2>
       ${names ? "" : timerHtml(game.mode === "coop", "debrief")}
       <ul class="questions">
@@ -2611,6 +2628,10 @@ window.addEventListener("hashchange", () => setMenu(false));
 document.getElementById("present-toggle").addEventListener("click", () => setPresenting(!isPresenting()));
 document.getElementById("present-smaller").addEventListener("click", () => stepPresentScale(-1));
 document.getElementById("present-larger").addEventListener("click", () => stepPresentScale(1));
+// La taille appliquée dépend de la hauteur de l'écran (plafond) : le menu la suit.
+window.addEventListener("resize", () => {
+  if (isPresenting()) syncPresent();
+});
 window.addEventListener("load", paintWeight);
 // Retour visuel à l'appui : la classe .is-pressed reste au moins 150 ms, même pour un toucher très
 // bref (l'état :active seul est souvent invisible sur mobile). L'écouteur « touchstart » active

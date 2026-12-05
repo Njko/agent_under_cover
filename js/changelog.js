@@ -10,6 +10,52 @@
 
 export const CHANGELOG = [
   {
+    date: "2026-12-05",
+    title: "Mode Présentation : tout tient sur l'écran",
+    items: [
+      "Sur l'écran de la manche, le minuteur, les joueurs et leurs boutons « Désigner » tiennent sur l'écran, même avec le texte à 200 %.",
+      "Le verdict s'affiche dès l'ouverture de la fenêtre, sans avoir à remonter, et « Afficher toutes les cartes » montre les cartes sur une seule ligne.",
+      "Au débrief, la carte undercover et son explication apparaissent sans défiler ; les questions et le minuteur suivent juste en dessous.",
+      "Sur un petit vidéoprojecteur, la taille du texte s'adapte à la hauteur de l'écran : le menu d'affichage indique la taille maximale utilisable.",
+    ],
+    en: {
+      title: "Presentation mode: everything fits on screen",
+      items: [
+        "On the round screen, the timer, the players and their “Accuse” buttons fit on screen, even with text at 200%.",
+        "The verdict shows as soon as the window opens, without scrolling back up, and “Show all cards” displays the cards on a single row.",
+        "In the debrief, the undercover card and its explanation appear without scrolling; the questions and the timer follow just below.",
+        "On a small projector, the text size adapts to the screen height: the display menu shows the largest size available.",
+      ],
+    },
+    de: {
+      title: "Präsentationsmodus: alles passt auf den Bildschirm",
+      items: [
+        "Auf dem Rundenbildschirm passen der Timer, die Spieler und ihre Schaltflächen „Benennen“ auf den Bildschirm, auch mit Text in 200 %.",
+        "Das Urteil ist sofort beim Öffnen des Fensters sichtbar, ohne nach oben zu scrollen, und „Alle Karten anzeigen“ zeigt die Karten in einer einzigen Reihe.",
+        "In der Nachbesprechung erscheinen die Undercover-Karte und ihre Erklärung ohne Scrollen; die Fragen und der Timer folgen direkt darunter.",
+        "Auf einem kleinen Beamer passt sich die Textgröße der Bildschirmhöhe an: Das Anzeigemenü nennt die größte nutzbare Größe.",
+      ],
+    },
+    it: {
+      title: "Modalità Presentazione: tutto entra nello schermo",
+      items: [
+        "Nella schermata del turno, il timer, i giocatori e i loro pulsanti «Indica» entrano nello schermo, anche con il testo al 200%.",
+        "Il verdetto è visibile appena si apre la finestra, senza dover risalire, e «Mostra tutte le carte» presenta le carte su una sola riga.",
+        "Nel debriefing, la carta undercover e la sua spiegazione appaiono senza scorrere; le domande e il timer seguono subito sotto.",
+        "Su un piccolo videoproiettore, la dimensione del testo si adatta all'altezza dello schermo: il menu di visualizzazione indica la dimensione massima utilizzabile.",
+      ],
+    },
+    es: {
+      title: "Modo Presentación: todo cabe en la pantalla",
+      items: [
+        "En la pantalla de la ronda, el temporizador, los jugadores y sus botones «Señalar» caben en la pantalla, incluso con el texto al 200 %.",
+        "El veredicto se ve en cuanto se abre la ventana, sin tener que subir, y «Mostrar todas las cartas» presenta las cartas en una sola fila.",
+        "En el debriefing, la carta undercover y su explicación aparecen sin desplazarse; las preguntas y el temporizador siguen justo debajo.",
+        "En un proyector pequeño, el tamaño del texto se adapta a la altura de la pantalla: el menú de visualización indica el tamaño máximo utilizable.",
+      ],
+    },
+  },
+  {
     date: "2026-12-01",
     title: "Nouvel écran « Comment jouer ? »",
     items: [

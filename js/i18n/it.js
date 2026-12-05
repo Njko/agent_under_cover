@@ -65,6 +65,7 @@ export default {
   "present.smaller": "Riduci il testo",
   "present.larger": "Ingrandisci il testo",
   "present.size": "{n}%",
+  "present.sizeCapped": "{n}% (max. per questo schermo)",
   "present.sizeAnnounce": "Dimensione del testo: {n}%",
   "present.on": "Modalità presentazione attivata. Esc esce dallo schermo intero.",
   "present.off": "Modalità presentazione disattivata.",
