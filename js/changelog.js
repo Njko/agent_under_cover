@@ -11,6 +11,29 @@
 export const CHANGELOG = [
   {
     date: "2026-12-05",
+    title: "Écran de la manche allégé",
+    items: [
+      "Le bouton « Manche suivante » quitte l'écran de la manche : on passe à la manche suivante depuis le débrief, après avoir révélé les rôles.",
+    ],
+    en: {
+      title: "Lighter round screen",
+      items: ["The “Next round” button leaves the round screen: you move on to the next round from the debrief, once the roles are revealed."],
+    },
+    de: {
+      title: "Aufgeräumter Rundenbildschirm",
+      items: ["Die Schaltfläche „Nächste Runde“ verschwindet vom Rundenbildschirm: Zur nächsten Runde geht es über die Nachbesprechung, nachdem die Rollen aufgedeckt sind."],
+    },
+    it: {
+      title: "Schermata della manche alleggerita",
+      items: ["Il pulsante «Manche successiva» lascia la schermata della manche: si passa alla manche successiva dal debriefing, dopo aver rivelato i ruoli."],
+    },
+    es: {
+      title: "Pantalla de la ronda más ligera",
+      items: ["El botón «Siguiente ronda» deja la pantalla de la ronda: se pasa a la siguiente ronda desde el debate final, tras revelar los roles."],
+    },
+  },
+  {
+    date: "2026-12-05",
     title: "Animation plus claire, au vidéoprojecteur comme sur téléphone",
     items: [
       "Nouvelle manche : un seul encadré, identique à chaque manche, indique la manche à afficher sur les téléphones ; la fenêtre qui répétait cette consigne a disparu. Le nom de la règle d'or s'affiche dans la couleur du texte principal.",

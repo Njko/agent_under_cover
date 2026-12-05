@@ -351,8 +351,6 @@ export default {
   "host.cardOf": "Carta de {name}",
   "host.revealConfirm": "La ronda no ha terminado. ¿Revelar todos los roles?",
   "host.revealOk": "Revelar",
-  "host.skipConfirm": "La ronda en curso no ha terminado. ¿Pasar a la siguiente?",
-  "host.skipOk": "Pasar",
   "host.finishConfirm": "La última ronda no ha terminado. ¿Mostrar los resultados de todos modos?",
   "host.endNowOne": "¿Terminar la partida ahora? La ronda {round} no se jugará: no contará en la puntuación, pero sus cartas seguirán consultables al final de la partida.",
   "host.endNowMany": "¿Terminar la partida ahora? Las rondas {from} a {to} no se jugarán: no contarán en la puntuación, pero sus cartas seguirán consultables al final de la partida.",

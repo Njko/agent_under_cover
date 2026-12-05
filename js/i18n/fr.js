@@ -352,8 +352,6 @@ export default {
   "host.cardOf": "Carte de {name}",
   "host.revealConfirm": "La manche n'est pas terminée. Révéler tous les rôles ?",
   "host.revealOk": "Révéler",
-  "host.skipConfirm": "La manche en cours n'est pas terminée. Passer à la suivante ?",
-  "host.skipOk": "Passer",
   "host.finishConfirm": "La dernière manche n'est pas terminée. Afficher quand même les résultats ?",
   "host.endNowOne": "Terminer la partie maintenant ? La manche {round} ne sera pas jouée : elle ne comptera pas dans le score, mais ses cartes resteront consultables en fin de partie.",
   "host.endNowMany": "Terminer la partie maintenant ? Les manches {from} à {to} ne seront pas jouées : elles ne compteront pas dans le score, mais leurs cartes resteront consultables en fin de partie.",

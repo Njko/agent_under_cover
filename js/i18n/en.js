@@ -356,8 +356,6 @@ export default {
   "host.cardOf": "{name}'s card",
   "host.revealConfirm": "The round is not over. Reveal all roles?",
   "host.revealOk": "Reveal",
-  "host.skipConfirm": "The current round is not over. Move on to the next one?",
-  "host.skipOk": "Move on",
   "host.finishConfirm": "The last round is not over. Show the results anyway?",
   "host.endNowOne": "End the game now? Round {round} will not be played: it will not count towards the score, but its cards can still be viewed at the end of the game.",
   "host.endNowMany": "End the game now? Rounds {from} to {to} will not be played: they will not count towards the score, but their cards can still be viewed at the end of the game.",

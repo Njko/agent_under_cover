@@ -351,8 +351,6 @@ export default {
   "host.cardOf": "Karte von {name}",
   "host.revealConfirm": "Die Runde ist nicht beendet. Alle Rollen aufdecken?",
   "host.revealOk": "Aufdecken",
-  "host.skipConfirm": "Die laufende Runde ist nicht beendet. Zur nächsten wechseln?",
-  "host.skipOk": "Wechseln",
   "host.finishConfirm": "Die letzte Runde ist nicht beendet. Ergebnisse trotzdem anzeigen?",
   "host.endNowOne": "Spiel jetzt beenden? Runde {round} wird nicht gespielt: Sie zählt nicht zur Wertung, ihre Karten bleiben aber am Spielende einsehbar.",
   "host.endNowMany": "Spiel jetzt beenden? Die Runden {from} bis {to} werden nicht gespielt: Sie zählen nicht zur Wertung, ihre Karten bleiben aber am Spielende einsehbar.",

@@ -1855,10 +1855,9 @@ function viewHost(code) {
         ${/* Option « Distribuer sur ce téléphone » masquée : sans objet quand l'animateur projette son écran. La route #/pass reste en place. */ ""}
         ${!result ? `<button class="btn btn--ghost" id="debrief">${t("host.reveal")}</button>` : ""}
         ${
-          // « Manche suivante » (ou « Voir les résultats ») toujours en dernier : à droite, ou en bas sur téléphone.
-          lastRound
-            ? `<a class="btn" href="#/end/${code}" id="finish">${t("host.results")}</a>`
-            : `<button class="btn" id="next">${t("round.next")}</button>`
+          // Pas de « Manche suivante » ici : on y passe par le débrief. À la dernière manche,
+          // « Voir les résultats » reste en dernier : à droite, ou en bas sur téléphone.
+          lastRound ? `<a class="btn" href="#/end/${code}" id="finish">${t("host.results")}</a>` : ""
         }
       </div>
       ${!lastRound ? `<div class="actions actions--secondary"><button class="btn btn--ghost" id="end-now">${t("host.endNow")}</button></div>` : ""}
@@ -1938,11 +1937,6 @@ function viewHost(code) {
       go(`#/debrief/${code}`);
     });
   };
-
-  const nextRound = () => startNextRound(code, game);
-  document.getElementById("next")?.addEventListener("click", () =>
-    result ? nextRound() : confirmModal(t("host.skipConfirm"), t("host.skipOk"), nextRound)
-  );
 
   const endGame = () => {
     const s = hostState(code);
