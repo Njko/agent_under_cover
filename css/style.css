@@ -97,17 +97,8 @@ h2 { font-size: 1.15rem; margin: 1.4em 0 0.5em; }
 }
 .mode-toggle[aria-checked="true"] .switch { background: var(--primary); border-color: var(--primary); }
 .mode-toggle[aria-checked="true"] .switch-thumb { transform: translateX(16px); background: var(--surface); }
-/* Mode Présentation et taille du texte : grand écran seulement (voir la fin du fichier). */
-.settings-menu .present-toggle, .settings-menu .present-bar { display: none; }
-.present-bar { align-items: center; justify-content: space-between; gap: 16px; padding: 4px 10px; border-top: 1px solid var(--border); margin-top: 4px; padding-top: 8px; }
-.present-bar-label { font-weight: 600; }
-.present-controls { display: flex; align-items: center; gap: 6px; }
-.present-step {
-  min-width: 44px; min-height: 44px; padding: 0 10px; border-radius: 10px; cursor: pointer;
-  border: 2px solid var(--primary); background: transparent; color: var(--primary); font: inherit; font-weight: 800;
-}
-.present-step:disabled { opacity: 0.45; cursor: default; }
-.present-size { min-width: 3.6em; text-align: center; font-weight: 700; font-variant-numeric: tabular-nums; }
+/* Mode Présentation : grand écran seulement (voir la fin du fichier). */
+.settings-menu .present-toggle { display: none; }
 @media (prefers-reduced-motion: reduce) { .switch, .switch-thumb { transition: none; } }
 @media (max-width: 359px) { .brand-logo { display: none; } }
 .weight { max-width: 760px; margin: 0 auto; padding-block: 0 24px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); font-size: 0.8rem; color: var(--muted); }
@@ -786,7 +777,6 @@ body.has-update-banner main, body.has-update-banner .weight { padding-bottom: ca
 [data-lowtech] .menu-toggle[aria-expanded="true"],
 [data-lowtech] .menu-toggle[aria-expanded="true"]:is(:hover, :active, .is-pressed) { background-color: var(--text); color: var(--bg); }
 [data-lowtech] .settings-menu { background: var(--bg); border: 2px solid var(--text); border-radius: 0; box-shadow: none; }
-[data-lowtech] .present-bar { border-top-color: var(--text); }
 /* Les états survol et appui ne doivent pas effacer l'état « aide ouverte » (texte invisible sinon). */
 .topbar-help.topbar-help--open:is(:hover, :active, .is-pressed) { background-color: #e6e8ff; color: var(--bar); }
 [data-lowtech] .topbar-help.topbar-help--open,
@@ -1116,17 +1106,16 @@ a.chip { display: inline-flex; align-items: center; text-decoration: none; }
 }
 
 /* --- Mode Présentation (menu « Réglages d'affichage », grand écran) ---------------------------------
-   Tous les textes suivent la taille de base (rem) : on l'agrandit de --present-scale (125 à 200 %,
-   réglée par « A− / A+ ») et on donne toute la largeur de l'écran au contenu. Les largeurs exprimées
+   Tous les textes suivent la taille de base (rem) : on la double (200 %, taille unique du mode) et on
+   donne toute la largeur de l'écran au contenu. Les largeurs exprimées
    en px sont reprises en rem pour grandir avec le texte. */
 @media (min-width: 1024px) {
   .settings-menu .present-toggle { display: flex; }
-  /* Pourcentage affiché = rapport à la taille habituelle de l'écran : 17 px de 1024 à 1599 px de large. */
+  /* 200 % de la taille habituelle de l'écran : 17 px de 1024 à 1599 px de large. */
   /* Plafond : environ 30 lignes de base sur la hauteur de l'écran, pour que l'écran de manche y tienne
-     (vidéoprojecteur 1280 × 720 : environ 140 % au lieu de 200 %). Le menu affiche la taille appliquée. */
-  :root[data-present] { font-size: min(calc(var(--present-scale, 1.5) * 17px), calc(100vh / 30)); }
+     (vidéoprojecteur 1280 × 720 : environ 140 % au lieu de 200 %). */
+  :root[data-present] { font-size: min(34px, calc(100vh / 30)); }
   :root[data-present] body { font-size: 1rem; }
-  :root[data-present] .settings-menu .present-bar { display: flex; }
   :root[data-present] .topbar { padding-block: 6px; }
   :root[data-present] main, :root[data-present] .weight { max-width: none; }
   /* Marges latérales proportionnelles : beaucoup de vidéoprojecteurs rognent les bords de l'image. */
@@ -1442,7 +1431,7 @@ a.chip { display: inline-flex; align-items: center; text-decoration: none; }
 }
 /* Écran Full HD : la taille habituelle y est de 18 px. */
 @media (min-width: 1600px) {
-  :root[data-present] { font-size: min(calc(var(--present-scale, 1.5) * 18px), calc(100vh / 30)); }
+  :root[data-present] { font-size: min(36px, calc(100vh / 30)); }
 }
 
 /* --- Aide « Comment jouer ? » sur grand écran : bandeau en deux colonnes, sommaire collant à gauche,

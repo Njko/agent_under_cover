@@ -85,7 +85,7 @@ Le texte grossit légèrement sur grand écran (17 px, puis 18 px à partir de 1
 
 Pour un vidéoprojecteur, l'interrupteur **Mode Présentation** du menu *Réglages d'affichage* (bouton ☰ en haut à gauche ; à partir de 1024 px de large, jamais sur téléphone) :
 
-- agrandit tous les textes, à 150 % par défaut ; la ligne **Taille du texte A− / A+** du même menu règle la taille de 125 à 200 %, sans raccourci clavier à connaître ;
+- agrandit tous les textes à 200 % (taille unique, sans réglage ; sur un écran peu haut comme un vidéoprojecteur 1280 × 720, la taille est réduite pour que l'écran de la manche tienne sans défiler) ;
 - passe en plein écran (Échap rend la fenêtre, le mode reste actif) et donne toute la largeur au contenu ;
 - s'applique à tous les écrans (tableau de bord, débrief, fin de partie, règles, catalogue) et reste mémorisé sur l'ordinateur ; désactiver l'interrupteur revient à l'affichage normal.
 

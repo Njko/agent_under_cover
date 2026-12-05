@@ -65,12 +65,6 @@ export default {
   "menu.on": "Activé",
   "menu.off": "Désactivé",
   "timer.shortcut": "Raccourci clavier : barre d'espace",
-  "present.textSize": "Taille du texte",
-  "present.smaller": "Réduire le texte",
-  "present.larger": "Agrandir le texte",
-  "present.size": "{n} %",
-  "present.sizeCapped": "{n} % (max. de cet écran)",
-  "present.sizeAnnounce": "Taille du texte : {n} %",
   "present.on": "Mode Présentation activé. Échap quitte le plein écran.",
   "present.off": "Mode Présentation désactivé.",
 

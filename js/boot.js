@@ -10,9 +10,9 @@ try {
   // Mode Présentation (vidéoprojecteur) : textes agrandis, sans effet en dessous de 1024 px de large.
   if (localStorage.getItem("present") === "true") {
     document.documentElement.setAttribute("data-present", "");
-    var scale = Number(localStorage.getItem("presentScale"));
-    if ([1.25, 1.5, 1.75, 2].indexOf(scale) >= 0) document.documentElement.style.setProperty("--present-scale", String(scale));
   }
+  // Ancien réglage de la taille du texte (125 à 200 %) : le mode Présentation est désormais toujours à 200 %.
+  localStorage.removeItem("presentScale");
 } catch (e) {
   /* stockage indisponible : affichage normal */
 }

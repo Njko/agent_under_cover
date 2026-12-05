@@ -64,12 +64,6 @@ export default {
   "menu.on": "Activado",
   "menu.off": "Desactivado",
   "timer.shortcut": "Atajo de teclado: barra espaciadora",
-  "present.textSize": "Tamaño del texto",
-  "present.smaller": "Reducir el texto",
-  "present.larger": "Ampliar el texto",
-  "present.size": "{n} %",
-  "present.sizeCapped": "{n} % (máx. para esta pantalla)",
-  "present.sizeAnnounce": "Tamaño del texto: {n} %",
   "present.on": "Modo presentación activado. Esc sale de la pantalla completa.",
   "present.off": "Modo presentación desactivado.",
 

@@ -64,12 +64,6 @@ export default {
   "menu.on": "An",
   "menu.off": "Aus",
   "timer.shortcut": "Tastenkürzel: Leertaste",
-  "present.textSize": "Textgröße",
-  "present.smaller": "Text verkleinern",
-  "present.larger": "Text vergrößern",
-  "present.size": "{n} %",
-  "present.sizeCapped": "{n} % (max. für diesen Bildschirm)",
-  "present.sizeAnnounce": "Textgröße: {n} %",
   "present.on": "Präsentationsmodus aktiviert. Esc beendet das Vollbild.",
   "present.off": "Präsentationsmodus deaktiviert.",
 

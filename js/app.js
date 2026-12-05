@@ -516,19 +516,11 @@ function setLowTech(on) {
 
 // --- Mode Présentation (vidéoprojecteur) ------------------------------------------------------
 // Sur un écran d'au moins 1024 px, le bouton « Présentation » de la barre du haut agrandit tous les
-// textes (l'interface est dimensionnée en rem) et passe en plein écran. La barre « A− / A+ » règle la
-// taille par crans. Le choix est mémorisé sur l'appareil (appliqué dès js/boot.js) ; en dessous de
-// 1024 px, la feuille de style l'ignore.
-const PRESENT_SCALES = [1.25, 1.5, 1.75, 2];
-const PRESENT_DEFAULT = 1.5;
-
+// textes à 200 %, taille unique du mode (l'interface est dimensionnée en rem ; css/style.css), et passe
+// en plein écran. Le choix est mémorisé sur l'appareil (appliqué dès js/boot.js) ; en dessous de 1024 px,
+// la feuille de style l'ignore.
 function isPresenting() {
   return document.documentElement.hasAttribute("data-present");
-}
-
-function presentScale() {
-  const scale = store.get("presentScale", PRESENT_DEFAULT);
-  return PRESENT_SCALES.includes(scale) ? scale : PRESENT_DEFAULT;
 }
 
 function setPresenting(on) {
@@ -536,7 +528,6 @@ function setPresenting(on) {
   root.toggleAttribute("data-present", on);
   store.set("present", on);
   if (on) {
-    root.style.setProperty("--present-scale", String(presentScale()));
     // Plein écran demandé au clic (exigence des navigateurs) ; refusé ou indisponible : on reste en fenêtre.
     if (!document.fullscreenElement) root.requestFullscreen?.().catch(() => {});
   } else if (document.fullscreenElement) {
@@ -548,15 +539,6 @@ function setPresenting(on) {
   announce(t(on ? "present.on" : "present.off"));
 }
 
-function stepPresentScale(direction) {
-  const i = PRESENT_SCALES.indexOf(presentScale()) + direction;
-  if (i < 0 || i >= PRESENT_SCALES.length) return;
-  store.set("presentScale", PRESENT_SCALES[i]);
-  document.documentElement.style.setProperty("--present-scale", String(PRESENT_SCALES[i]));
-  syncPresent();
-  announce(t("present.sizeAnnounce", { n: Math.round(Math.min(PRESENT_SCALES[i], appliedPresentScale()) * 100) }));
-}
-
 function syncPresent() {
   const on = isPresenting();
   const toggle = document.getElementById("present-toggle");
@@ -564,21 +546,6 @@ function syncPresent() {
   toggle.title = t(on ? "present.exit" : "present.enter");
   // État écrit à côté de l'interrupteur (lisible en low-tech, où le curseur seul est ambigu).
   document.getElementById("present-state").textContent = t(on ? "menu.on" : "menu.off");
-  const scale = presentScale();
-  // La taille est plafonnée par la hauteur de l'écran (css/style.css) : on affiche celle qui s'applique.
-  const applied = on ? appliedPresentScale() : scale;
-  const capped = applied < scale - 0.01;
-  document.getElementById("present-size").textContent = t(capped ? "present.sizeCapped" : "present.size", {
-    n: Math.round((capped ? applied : scale) * 100),
-  });
-  document.getElementById("present-smaller").disabled = scale <= PRESENT_SCALES[0];
-  document.getElementById("present-larger").disabled = capped || scale >= PRESENT_SCALES.at(-1);
-}
-
-// Rapport entre la taille de base appliquée et la taille habituelle du grand écran (17 px, 18 px dès 1600 px).
-function appliedPresentScale() {
-  const usual = matchMedia("(min-width: 1600px)").matches ? 18 : 17;
-  return parseFloat(getComputedStyle(document.documentElement).fontSize) / usual;
 }
 
 function syncModeToggle() {
@@ -3138,11 +3105,6 @@ function localizeShell() {
   document.querySelector(".brand").setAttribute("aria-label", t("common.home"));
   document.querySelector(".brand small").textContent = t("app.tagline");
   document.getElementById("present-label").textContent = t("present.label");
-  document.getElementById("present-bar-label").textContent = t("present.textSize");
-  document.getElementById("present-smaller").setAttribute("aria-label", t("present.smaller"));
-  document.getElementById("present-larger").setAttribute("aria-label", t("present.larger"));
-  document.getElementById("present-smaller").title = t("present.smaller");
-  document.getElementById("present-larger").title = t("present.larger");
   syncPresent();
 }
 
@@ -3181,8 +3143,6 @@ document.querySelector(".topbar-start").addEventListener("focusout", (e) => {
 });
 window.addEventListener("hashchange", () => setMenu(false));
 document.getElementById("present-toggle").addEventListener("click", () => setPresenting(!isPresenting()));
-document.getElementById("present-smaller").addEventListener("click", () => stepPresentScale(-1));
-document.getElementById("present-larger").addEventListener("click", () => stepPresentScale(1));
 // Passage du seuil des 1024 px en mode Présentation : l'écran de la manche passe en phases (ou en sort).
 matchMedia("(min-width: 1024px)").addEventListener("change", () => {
   if (isPresenting() && ["host", "debrief", "end"].includes(app.dataset.view) && modal.hidden) render();

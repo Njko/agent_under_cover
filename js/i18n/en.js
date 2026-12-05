@@ -69,12 +69,6 @@ export default {
   "menu.on": "On",
   "menu.off": "Off",
   "timer.shortcut": "Keyboard shortcut: space bar",
-  "present.textSize": "Text size",
-  "present.smaller": "Smaller text",
-  "present.larger": "Larger text",
-  "present.size": "{n}%",
-  "present.sizeCapped": "{n}% (max. for this screen)",
-  "present.sizeAnnounce": "Text size: {n}%",
   "present.on": "Presentation mode on. Esc leaves full screen.",
   "present.off": "Presentation mode off.",
 
