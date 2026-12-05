@@ -11,41 +11,46 @@
 export const CHANGELOG = [
   {
     date: "2026-12-05",
-    title: "Vidéoprojecteur : la manche étape par étape",
+    title: "Vidéoprojecteur : la partie étape par étape",
     items: [
       "En mode Présentation, l'écran de la manche n'affiche plus qu'une étape à la fois, en très grand : Rejoindre (QR code), Tour de parole, Débat (minuteur), Vote, Résultat. Les flèches du clavier ou d'une télécommande de présentation passent d'une étape à l'autre ; un suspect disculpé ramène au débat, minuteur remis à zéro.",
-      "Les commandes rares (QR par joueur, copier le lien, terminer la partie…) sont rangées dans « Autres actions ». Sur téléphone, l'écran ne change pas.",
+      "Le débrief suit le même principe : la carte undercover, pourquoi elle enfreint la règle, les cartes des équipiers, puis les questions avec le minuteur. La fin de partie aussi : le score, les manches, puis le QR code des résultats.",
+      "Les commandes rares (QR par joueur, modifier les prénoms, copier le lien, terminer la partie…) sont rangées dans « Autres actions ». Sur téléphone, l'écran ne change pas.",
       "Le bouton « Manche suivante » quitte l'écran de la manche : on passe à la manche suivante depuis le débrief, après avoir révélé les rôles.",
     ],
     en: {
-      title: "Projector: the round step by step",
+      title: "Projector: the game step by step",
       items: [
         "In Presentation mode, the round screen now shows a single step at a time, very large: Join (QR code), Speaking turn, Debate (timer), Vote, Result. The keyboard arrows or a presentation remote move between steps; a cleared suspect brings you back to the debate, with the timer reset.",
-        "Less frequent controls (QR per player, copy the link, end the game…) are in “More actions”. On phones, the screen is unchanged.",
+        "The debrief works the same way: the undercover card, why it breaks the rule, the teammates' cards, then the questions with the timer. So does the end of the game: the score, the rounds, then the results QR code.",
+        "Less frequent controls (QR per player, edit names, copy the link, end the game…) are in “More actions”. On phones, the screen is unchanged.",
         "The “Next round” button leaves the round screen: you move on to the next round from the debrief, once the roles are revealed.",
       ],
     },
     de: {
-      title: "Beamer: die Runde Schritt für Schritt",
+      title: "Beamer: das Spiel Schritt für Schritt",
       items: [
         "Im Präsentationsmodus zeigt der Rundenbildschirm nur noch einen Schritt auf einmal, sehr groß: Beitreten (QR-Code), Redezug, Debatte (Timer), Abstimmung, Ergebnis. Die Pfeiltasten oder eine Präsentationsfernbedienung wechseln zwischen den Schritten; ein entlasteter Verdächtiger führt zurück zur Debatte, mit zurückgesetztem Timer.",
-        "Seltene Befehle (QR pro Spieler, Link kopieren, Spiel beenden…) stehen unter „Weitere Aktionen“. Auf dem Handy bleibt der Bildschirm unverändert.",
+        "Die Nachbesprechung funktioniert genauso: die Undercover-Karte, warum sie gegen die Regel verstößt, die Karten der Teammitglieder, dann die Fragen mit dem Timer. Ebenso das Spielende: Punktestand, Runden, dann der QR-Code der Ergebnisse.",
+        "Seltene Befehle (QR pro Spieler, Namen ändern, Link kopieren, Spiel beenden…) stehen unter „Weitere Aktionen“. Auf dem Handy bleibt der Bildschirm unverändert.",
         "Die Schaltfläche „Nächste Runde“ verschwindet vom Rundenbildschirm: Zur nächsten Runde geht es über die Nachbesprechung, nachdem die Rollen aufgedeckt sind.",
       ],
     },
     it: {
-      title: "Videoproiettore: la manche passo dopo passo",
+      title: "Videoproiettore: la partita passo dopo passo",
       items: [
         "In modalità Presentazione, la schermata della manche mostra una sola fase alla volta, molto grande: Partecipa (codice QR), Giro di parola, Dibattito (timer), Voto, Risultato. Le frecce della tastiera o di un telecomando per presentazioni passano da una fase all'altra; un sospettato scagionato riporta al dibattito, con il timer azzerato.",
-        "I comandi meno frequenti (QR per giocatore, copia il link, termina la partita…) sono in «Altre azioni». Sul telefono la schermata non cambia.",
+        "Il debriefing segue lo stesso principio: la carta undercover, perché viola la regola, le carte dei compagni, poi le domande con il timer. Così anche la fine della partita: il punteggio, le manche, poi il codice QR dei risultati.",
+        "I comandi meno frequenti (QR per giocatore, modifica i nomi, copia il link, termina la partita…) sono in «Altre azioni». Sul telefono la schermata non cambia.",
         "Il pulsante «Manche successiva» lascia la schermata della manche: si passa alla manche successiva dal debriefing, dopo aver rivelato i ruoli.",
       ],
     },
     es: {
-      title: "Proyector: la ronda paso a paso",
+      title: "Proyector: la partida paso a paso",
       items: [
         "En el modo Presentación, la pantalla de la ronda muestra una sola etapa a la vez, muy grande: Unirse (código QR), Turno de palabra, Debate (temporizador), Votación, Resultado. Las flechas del teclado o de un mando de presentación pasan de una etapa a otra; un sospechoso exculpado devuelve al debate, con el temporizador a cero.",
-        "Los mandos menos frecuentes (QR por jugador, copiar el enlace, terminar la partida…) están en «Otras acciones». En el teléfono, la pantalla no cambia.",
+        "El debate final sigue el mismo principio: la carta undercover, por qué incumple la regla, las cartas de los compañeros y luego las preguntas con el temporizador. Igual que el final de la partida: la puntuación, las rondas y luego el código QR de los resultados.",
+        "Los mandos menos frecuentes (QR por jugador, editar los nombres, copiar el enlace, terminar la partida…) están en «Otras acciones». En el teléfono, la pantalla no cambia.",
         "El botón «Siguiente ronda» deja la pantalla de la ronda: se pasa a la siguiente ronda desde el debate final, tras revelar los roles.",
       ],
     },

@@ -100,7 +100,7 @@ Tout est stocké dans le `localStorage` du navigateur, sur l'appareil, et n'en s
 
 | Clé | Contenu | Appareil |
 | --- | --- | --- |
-| `host:CODE` | Manche en cours, joueurs éliminés ou désignés, prénoms, résultats des manches, étape de la manche affichée au vidéoprojecteur (mode Présentation) | Animateur |
+| `host:CODE` | Manche en cours, joueurs éliminés ou désignés, prénoms, résultats des manches, étape affichée au vidéoprojecteur pour la manche, le débrief et la fin de partie (mode Présentation) | Animateur |
 | `hostPrefs` | Derniers réglages de création de partie. Les prénoms saisis ne sont pas remis d'office : un bouton « Reprendre les prénoms de la partie précédente » les propose | Animateur |
 | `lastHost` | Code de la dernière partie animée | Animateur |
 | `names:CODE` | Prénoms reçus via le QR code | Joueur |

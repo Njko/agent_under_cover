@@ -1247,7 +1247,7 @@ a.chip { display: inline-flex; align-items: center; text-decoration: none; }
   :root[data-present] #app[data-stage] { max-width: none; }
   :root[data-present] .stage {
     display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: 0.6rem;
-    min-height: calc(100vh - var(--topbar-h, 64px) - 48px); min-height: calc(100dvh - var(--topbar-h, 64px) - 48px);
+    height: calc(100vh - var(--topbar-h, 64px) - 48px); height: calc(100dvh - var(--topbar-h, 64px) - 48px);
   }
   :root[data-present] :where(.stage p) { margin: 0; }
   :root[data-present] .stage-head { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 1.2rem; }
@@ -1256,7 +1256,7 @@ a.chip { display: inline-flex; align-items: center; text-decoration: none; }
   :root[data-present] .stage-head .team-score { margin: 0 0 0 auto; font-size: 0.85rem; padding: 0.2rem 0.7rem; align-items: center; gap: 0 0.6rem; }
   :root[data-present] .stage-head .team-score-value { font-size: 1rem; }
 
-  :root[data-present] .stage-body { display: grid; place-items: center; min-height: 0; padding: 0.5rem 0; }
+  :root[data-present] .stage-body { display: grid; place-items: center; place-items: safe center; min-height: 0; padding: 0.5rem 0; overflow: auto; }
   :root[data-present] .stage-body > * { width: min(100%, 58rem); }
   :root[data-present] .stage-title { margin: 0 0 0.6rem; font-size: 2.4rem; line-height: 1.15; hyphens: manual; }
   :root[data-present] .stage-lead { font-size: 1.35rem; line-height: 1.35; }
@@ -1335,7 +1335,8 @@ a.chip { display: inline-flex; align-items: center; text-decoration: none; }
     display: flex; align-items: center; justify-content: center; width: 1.3rem; height: 1.3rem; border-radius: 50%;
     border: 1px solid currentColor; font-size: 0.7rem;
   }
-  :root[data-present] .stage-more { position: relative; margin-left: auto; }
+  :root[data-present] .stage-end { display: flex; align-items: center; gap: 0.4rem; margin-left: auto; }
+  :root[data-present] .stage-more { position: relative; }
   :root[data-present] .stage-more summary { list-style: none; }
   :root[data-present] .stage-more summary::-webkit-details-marker { display: none; }
   :root[data-present] .stage-more-menu {
@@ -1343,6 +1344,62 @@ a.chip { display: inline-flex; align-items: center; text-decoration: none; }
     padding: 0.4rem; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: 0 10px 30px rgba(0, 0, 40, 0.25);
   }
   :root[data-present] .stage-more-menu .btn { justify-content: flex-start; }
+
+  /* Débrief : la carte undercover, son explication, les cartes des équipiers, puis les questions.
+     Les règles du débrief habituel (#app[data-view="debrief"]) sont neutralisées par #app[data-stage]. */
+  :root[data-present] #app[data-stage] > .stage { display: grid; grid-template-columns: minmax(0, 1fr); align-items: stretch; }
+  :root[data-present] .stage-uc, :root[data-present] .stage-civ, :root[data-present] .stage-why { text-align: center; }
+  :root[data-present] .stage-cards { display: grid; gap: 0.8rem; grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr)); text-align: left; margin-top: 0.4rem; }
+  :root[data-present] #app[data-stage] .stage-cards .card { margin: 0; min-height: 0; }
+    /* La règle est dans l'en-tête de l'écran : le bandeau des cartes garde sa couleur, sans texte. */
+  :root[data-present] #app[data-stage] .stage-cards .card-head { padding: 0; min-height: 0.35rem; }
+  :root[data-present] #app[data-stage] .stage-cards .card-head > * { display: none; }
+  :root[data-present] .stage-uc .stage-title, :root[data-present] .stage-civ .stage-title, :root[data-present] .stage-why .stage-title { font-size: 1.5rem; }
+  :root[data-present] .stage-civ .stage-title { font-size: 1.2rem; margin-bottom: 0.3rem; }
+  :root[data-present] .stage-civ .stage-cards { gap: 0.5rem; }
+  /* Équipiers : taille du texte selon le nombre de cartes (jusqu'à 9 sur trois lignes). */
+  :root[data-present] #app[data-stage] .stage-civ .card-text { font-size: var(--card-size, 1rem); line-height: 1.3; padding: 0.4rem 0.7rem; }
+  :root[data-present] #app[data-stage] .stage-civ .card-label { font-size: max(0.6rem, calc(var(--card-size, 1rem) * 0.85)); font-weight: 700; margin: 0 0.7rem 0.4rem; padding-top: 0.2rem; }
+  :root[data-present] .stage-cards--uc { width: min(100%, 44rem); margin-inline: auto; gap: 1.2rem; }
+  :root[data-present] #app[data-stage] .stage-cards--uc .card-text { font-size: 1.55rem; line-height: 1.3; padding: 0.8rem 1.2rem; }
+  :root[data-present] #app[data-stage] .stage-cards--uc .card-label { font-size: 1.2rem; font-weight: 700; }
+  :root[data-present] #app[data-stage] .stage-cards--uc:has(.card + .card) .card-text { font-size: 1.15rem; }
+  :root[data-present] .stage-why-item { margin: 0 auto 1rem; max-width: 48rem; text-align: left; }
+  :root[data-present] .stage-quote { margin: 0 0 0.6rem; padding-left: 0.8rem; border-left: 4px solid var(--danger); font-size: 1rem; color: var(--muted); }
+  :root[data-present] #app[data-stage] .stage-why .why { margin: 0; font-size: 1.6rem; line-height: 1.35; padding: 0.9rem 1.2rem; }
+  :root[data-present] #app[data-stage] .stage-why:has(.stage-why-item + .stage-why-item) .why { font-size: 1.15rem; padding: 0.6rem 1rem; }
+  :root[data-present] .stage-why:has(.stage-why-item + .stage-why-item) .stage-quote { font-size: 0.8rem; margin-bottom: 0.4rem; }
+  :root[data-present] .stage-questions { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 17rem); align-items: center; gap: 2rem; }
+  :root[data-present] .stage-questions .stage-title { font-size: 1rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+  :root[data-present] .stage-question { font-size: 1.5rem; font-weight: 700; line-height: 1.25; margin-bottom: 1rem; }
+  :root[data-present] .stage-more-questions { margin: 0; padding-left: 1.2em; font-size: 0.95rem; line-height: 1.35; display: grid; gap: 0.3rem; }
+  :root[data-present] #app[data-stage] .stage-questions .timer { display: flex; flex-direction: column; gap: 0.5rem; margin: 0; padding: 0.8rem; }
+  :root[data-present] #app[data-stage] .stage-questions .timer-main { flex-direction: column; align-items: center; }
+  :root[data-present] #app[data-stage] .stage-questions .timer-face { font-size: 3.6rem; }
+  :root[data-present] #app[data-stage] .stage-questions .timer-controls { justify-content: center; }
+  :root[data-present] #app[data-stage] .stage-questions .timer-controls :is(.btn, .chip) { font-size: 0.7rem; }
+  :root[data-present] #app[data-stage] .stage-questions .timer-done-msg { font-size: 0.9rem; }
+
+  /* Fin de partie : score en grand, récapitulatif des manches sur deux colonnes, QR des résultats. */
+  :root[data-present] .stage-head > .label { font-size: 0.8rem; }
+  :root[data-present] #app[data-stage] .stage-score .team-score--big { margin: 0 auto; width: min(100%, 36rem); padding: 1.6rem; gap: 0.6rem; }
+  :root[data-present] #app[data-stage] .stage-score .label { font-size: 1rem; }
+  :root[data-present] #app[data-stage] .stage-score .team-score-value { font-size: 2.2rem; }
+  :root[data-present] #app[data-stage] .stage-score .team-score-value strong { font-size: 5rem; }
+  :root[data-present] #app[data-stage] .stage-score p:last-child { font-size: 1.4rem; }
+    /* Le titre « Les manches » est déjà dans la barre des étapes : gardé pour les lecteurs d'écran. */
+  :root[data-present] #app[data-stage] .stage-rounds .section-title {
+    position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; margin: 0;
+  }
+  :root[data-present] #app[data-stage] .stage-rounds .hint { font-size: 0.75rem; margin: 0 0 0.5rem; text-align: center; }
+  :root[data-present] #app[data-stage] .stage-rounds .recap { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.4rem 1rem; }
+  :root[data-present] #app[data-stage] .stage-rounds .recap li { margin: 0; }
+  :root[data-present] #app[data-stage] .stage-rounds .recap { font-size: 0.8rem; }
+  :root[data-present] #app[data-stage] .stage-rounds .recap li { padding: 0.3rem 0.6rem; column-gap: 0.6rem; }
+  :root[data-present] #app[data-stage] .stage-rounds .recap-title { font-size: 0.85rem; line-height: 1.25; }
+  :root[data-present] #app[data-stage] .stage-rounds .recap :is(.small, .result) { font-size: 0.7rem; }
+  :root[data-present] #app[data-stage] .stage-rounds .recap .result { padding: 0.05rem 0.5rem; }
+  :root[data-present] #app[data-stage] .stage-rounds .back--thumb { width: 1.6rem; }
 
   /* Fenêtres sur la scène (carte d'un joueur, révélation) : plus grandes, lisibles depuis la salle. */
   :root[data-present]:has(#app[data-stage]) .modal-box { max-width: 40rem; padding: 1.2rem 1.6rem; }

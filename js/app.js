@@ -544,7 +544,7 @@ function setPresenting(on) {
   }
   syncPresent();
   // L'écran de la manche change de forme (phases du vidéoprojecteur) : on le redessine.
-  if (app.dataset.view === "host") render();
+  if (["host", "debrief", "end"].includes(app.dataset.view)) render();
   announce(t(on ? "present.on" : "present.off"));
 }
 
@@ -1972,12 +1972,22 @@ function bindHost(code, game, deal, result, url) {
   document.getElementById("forget")?.addEventListener("click", () => confirmForget(code, "game"));
 }
 
-// --- Vidéoprojecteur : la manche en phases ---------------------------------------------------
-// En mode Présentation sur grand écran, l'écran de la manche n'affiche qu'une étape à la fois, en très
-// grand : Rejoindre, Tour de parole, Débat, Vote, Résultat. Les phases suivent l'état de la partie :
-// une manche gagnée affiche « Résultat » ; un suspect disculpé (ou un équipier éliminé) ramène au
-// débat (voir eliminate). Ailleurs (téléphone, fenêtre étroite, mode désactivé), viewHost est inchangé.
+// --- Vidéoprojecteur : écrans en phases -------------------------------------------------------
+// En mode Présentation sur grand écran, la manche, le débrief et la fin de partie n'affichent qu'une
+// étape à la fois, en très grand, avec une barre d'étapes en bas. Ailleurs (téléphone, fenêtre étroite,
+// mode désactivé), ces écrans sont inchangés.
+// - Manche : Rejoindre, Tour de parole, Débat, Vote, Résultat. Les phases suivent l'état de la partie :
+//   une manche gagnée affiche « Résultat » ; un suspect disculpé (ou un équipier éliminé) ramène au
+//   débat (voir eliminate).
+// - Débrief : carte undercover, pourquoi elle enfreint la règle, cartes des équipiers, questions.
+// - Fin de partie : score, récapitulatif des manches, résultats pour les joueurs (QR code).
+// L'étape affichée est mémorisée dans l'état de l'animateur (hostState) : un rechargement la retrouve.
 const STAGE_PHASES = ["join", "talk", "debate", "vote", "result"];
+const STAGE_DEBRIEF = ["uc", "why", "civ", "talk"];
+const STAGE_END = ["score", "rounds", "share"];
+
+// Écran en phases affiché : { phases, phase, label(p), locked(p), go(p) }. Remis à zéro par render().
+let stage = null;
 
 function isStage() {
   return isPresenting() && matchMedia("(min-width: 1024px)").matches;
@@ -1988,32 +1998,66 @@ function stagePhase(state, result) {
   return STAGE_PHASES.includes(state.phase) && state.phase !== "result" ? state.phase : "join";
 }
 
-function setStagePhase(code, phase) {
+// Mémorise l'étape (clé de hostState) et redessine l'écran.
+function saveStagePhase(code, key, value, label) {
   const s = hostState(code);
-  if (s.phase === phase) return;
-  s.phase = phase;
+  if (JSON.stringify(s[key]) === JSON.stringify(value)) return;
+  s[key] = value;
   saveHostState(code, s);
   render();
-  announce(t("stage.announce", { name: t(`stage.phase.${phase}`) }));
+  announce(t("stage.announce", { name: label }));
 }
 
-// Phase précédente ou suivante (flèches, Page précédente / suivante des télécommandes de présentation).
+// Étape précédente ou suivante (flèches, Page précédente / suivante des télécommandes de présentation).
 function stepStage(direction) {
-  const code = app.dataset.stage;
-  const game = code && decodeCode(code);
-  if (!game) return;
-  const state = hostState(code);
-  const result = state.finished || roundOutcome(game, dealRound(game, state.round), state.eliminated);
-  if (result) return;
-  const i = STAGE_PHASES.indexOf(stagePhase(state, result)) + direction;
-  // « Résultat » n'est atteint que par une désignation qui termine la manche.
-  if (i >= 0 && i < STAGE_PHASES.length - 1) setStagePhase(code, STAGE_PHASES[i]);
+  if (!stage) return;
+  const i = stage.phases.indexOf(stage.phase) + direction;
+  if (i >= 0 && i < stage.phases.length && !stage.locked(stage.phases[i])) stage.go(stage.phases[i]);
 }
 
-// Menu « Autres actions » : se referme par Échap ou par un clic ailleurs.
+// Barre du bas : étape précédente, étapes, étape suivante, action principale et menu « Autres actions ».
+function stageNavHtml(ctl, { main = "", more = "" } = {}) {
+  const i = ctl.phases.indexOf(ctl.phase);
+  const blocked = (j) => j < 0 || j >= ctl.phases.length || ctl.locked(ctl.phases[j]);
+  return `
+    <nav class="stage-nav" aria-label="${t("stage.nav")}">
+      <button class="btn btn--small stage-step" id="stage-prev" ${blocked(i - 1) ? "disabled" : ""}>
+        <span aria-hidden="true">←</span> <span class="visually-hidden">${t("stage.prev")}</span></button>
+      <ol class="stage-steps">
+        ${ctl.phases
+          .map(
+            (p, n) => `<li><button class="stage-dot" data-phase="${p}" ${p === ctl.phase ? 'aria-current="step"' : ""} ${ctl.locked(p) ? "disabled" : ""}>
+              <span class="stage-dot-n" aria-hidden="true">${n + 1}</span> ${ctl.label(p)}</button></li>`
+          )
+          .join("")}
+      </ol>
+      <button class="btn btn--small stage-step" id="stage-next" ${blocked(i + 1) ? "disabled" : ""}>
+        <span class="visually-hidden">${t("stage.next")}</span> <span aria-hidden="true">→</span></button>
+      <div class="stage-end">
+        ${main}
+        ${
+          more
+            ? `<details class="stage-more">
+                <summary class="btn btn--small">${t("stage.more")}</summary>
+                <div class="stage-more-menu">${more}</div>
+              </details>`
+            : ""
+        }
+      </div>
+    </nav>`;
+}
+
+function bindStageNav(ctl) {
+  stage = ctl;
+  app.querySelectorAll("[data-phase]").forEach((btn) => btn.addEventListener("click", () => ctl.go(btn.dataset.phase)));
+  document.getElementById("stage-prev").addEventListener("click", () => stepStage(-1));
+  document.getElementById("stage-next").addEventListener("click", () => stepStage(1));
+}
+
+// Menu « Autres actions » : se referme par Échap, par un clic ailleurs ou une fois l'action choisie.
 document.addEventListener("click", (e) => {
   const open = app.querySelector(".stage-more[open]");
-  if (open && !open.contains(e.target)) open.open = false;
+  if (open && (!open.contains(e.target) || e.target.closest(".stage-more-menu .btn"))) open.open = false;
 });
 document.addEventListener("keydown", (e) => {
   const open = app.querySelector(".stage-more[open]");
@@ -2024,7 +2068,7 @@ document.addEventListener("keydown", (e) => {
 });
 
 document.addEventListener("keydown", (e) => {
-  if (!app.dataset.stage || !modal.hidden || e.ctrlKey || e.metaKey || e.altKey) return;
+  if (!stage || !modal.hidden || e.ctrlKey || e.metaKey || e.altKey) return;
   if (!document.getElementById("settings-menu").hidden) return;
   if (e.target.closest?.("input, textarea, select, [contenteditable]")) return;
   const direction = { ArrowRight: 1, PageDown: 1, ArrowLeft: -1, PageUp: -1 }[e.key];
@@ -2033,12 +2077,18 @@ document.addEventListener("keydown", (e) => {
   stepStage(direction);
 });
 
+// Colonnes d'une grille de la scène : une ligne jusqu'à « max » éléments, sinon des lignes égales.
+function stageCols(list, n, max = 5) {
+  const rows = Math.ceil(n / max);
+  list?.style.setProperty("--cols", Math.max(1, Math.ceil(n / rows)));
+}
+
 function viewHostStage(code, game, state, deal, result, url) {
   const coop = game.mode === "coop";
   const phase = stagePhase(state, result);
   const lastRound = state.round >= game.rounds;
   const rule = deal.rule;
-  app.dataset.stage = code;
+  app.dataset.stage = "round";
   const outNames = state.eliminated.map((seat) => esc(playerName(state, seat))).join(", ");
 
   const body = {
@@ -2074,21 +2124,29 @@ function viewHostStage(code, game, state, deal, result, url) {
       <div class="stage-vote">
         <h2 class="stage-title">${t(coop ? "stage.voteCoop" : "stage.voteCompet")}</h2>
         <p class="stage-lead">${t(coop ? "stage.voteHintCoop" : "stage.voteHintCompet")}</p>
-        <ul class="stage-players" data-count="${deal.roles.length}">
+        <ul class="stage-players">
           ${deal.roles.map((r) => stagePlayer(state, r, coop, false)).join("")}
         </ul>
       </div>`,
     result: () => `
       <div class="stage-result">
         ${resultBanner(result, "h2", state.results[state.round]).replace('class="banner', 'class="stage-banner banner')}
-        <ul class="stage-players stage-players--roles" data-count="${deal.roles.length}">
+        <ul class="stage-players stage-players--roles">
           ${deal.roles.map((r) => stagePlayer(state, r, coop, true)).join("")}
         </ul>
         <p><button class="btn btn--primary stage-cta" id="debrief">${t("host.debrief")}</button></p>
       </div>`,
   }[phase]();
 
-  const index = STAGE_PHASES.indexOf(phase);
+  const ctl = {
+    phases: STAGE_PHASES,
+    phase,
+    label: (p) => t(`stage.phase.${p}`),
+    // Phases inaccessibles : « Résultat » avant la fin de la manche, les autres une fois la manche jouée.
+    locked: (p) => (result ? p !== "result" : p === "result"),
+    go: (p) => saveStagePhase(code, "phase", p, t(`stage.phase.${p}`)),
+  };
+
   app.innerHTML = `
     <section class="stage stage--${phase}">
       <header class="stage-head">
@@ -2099,41 +2157,179 @@ function viewHostStage(code, game, state, deal, result, url) {
 
       <div class="stage-body">${body}</div>
 
-      <nav class="stage-nav" aria-label="${t("stage.nav")}">
-        <button class="btn btn--small stage-step" id="stage-prev" ${result || index === 0 ? "disabled" : ""}>
-          <span aria-hidden="true">←</span> <span class="visually-hidden">${t("stage.prev")}</span></button>
-        <ol class="stage-steps">
-          ${STAGE_PHASES.map((p, i) => {
-            const current = p === phase;
-            // Phases inaccessibles : « Résultat » avant la fin de la manche, les autres une fois la manche jouée.
-            const locked = result ? p !== "result" : p === "result";
-            return `<li><button class="stage-dot" data-phase="${p}" ${current ? 'aria-current="step"' : ""} ${locked ? "disabled" : ""}>
-              <span class="stage-dot-n" aria-hidden="true">${i + 1}</span> ${t(`stage.phase.${p}`)}</button></li>`;
-          }).join("")}
-        </ol>
-        <button class="btn btn--small stage-step" id="stage-next" ${result || index >= STAGE_PHASES.length - 2 ? "disabled" : ""}>
-          <span class="visually-hidden">${t("stage.next")}</span> <span aria-hidden="true">→</span></button>
-        <details class="stage-more">
-          <summary class="btn btn--small">${t("stage.more")}</summary>
-          <div class="stage-more-menu">
-            ${coop && !result ? `<button class="btn btn--small" id="show-all">${t("host.showAll")}</button>` : ""}
-            <button class="btn btn--small" id="seat-qrs">${t("host.seatQrs")}</button>
-            <button class="btn btn--small" id="copy">${t("host.copy")}</button>
-            ${!result ? `<button class="btn btn--small" id="debrief">${t("host.reveal")}</button>` : ""}
-            ${lastRound ? `<a class="btn btn--small" href="#/end/${code}" id="finish">${t("host.results")}</a>` : `<button class="btn btn--small" id="end-now">${t("host.endNow")}</button>`}
-            <button class="btn btn--small btn--danger" id="forget">${t("host.forget")}</button>
-          </div>
-        </details>
-      </nav>
+      ${stageNavHtml(ctl, {
+        more: `
+          ${coop && !result ? `<button class="btn btn--small" id="show-all">${t("host.showAll")}</button>` : ""}
+          <button class="btn btn--small" id="stage-names">${t("stage.names")}</button>
+          <button class="btn btn--small" id="seat-qrs">${t("host.seatQrs")}</button>
+          <button class="btn btn--small" id="copy">${t("host.copy")}</button>
+          ${!result ? `<button class="btn btn--small" id="debrief">${t("host.reveal")}</button>` : ""}
+          ${lastRound ? `<a class="btn btn--small" href="#/end/${code}" id="finish">${t("host.results")}</a>` : `<button class="btn btn--small" id="end-now">${t("host.endNow")}</button>`}
+          <button class="btn btn--small btn--danger" id="forget">${t("host.forget")}</button>`,
+      })}
     </section>`;
 
-  // Tuiles des joueurs : une ligne jusqu'à 5 joueurs, sinon deux lignes égales.
-  const cols = deal.roles.length <= 5 ? deal.roles.length : Math.ceil(deal.roles.length / 2);
-  app.querySelectorAll(".stage-players").forEach((ul) => ul.style.setProperty("--cols", cols));
-  app.querySelectorAll("[data-phase]").forEach((btn) => btn.addEventListener("click", () => setStagePhase(code, btn.dataset.phase)));
-  document.getElementById("stage-prev").addEventListener("click", () => stepStage(-1));
-  document.getElementById("stage-next").addEventListener("click", () => stepStage(1));
+  app.querySelectorAll(".stage-players").forEach((ul) => stageCols(ul, deal.roles.length));
+  document.getElementById("stage-names").addEventListener("click", () => editNames(code, game));
+  bindStageNav(ctl);
   bindHost(code, game, deal, result, url);
+}
+
+// Prénoms modifiables pendant la partie (vidéoprojecteur) : ils sont intégrés aux QR codes, comme
+// depuis la liste des joueurs de l'écran habituel.
+function editNames(code, game) {
+  const s = hostState(code);
+  openModal(`
+    <h2>${t("stage.names")}</h2>
+    <form id="names-form" class="names-form">
+      <ol class="name-list">
+        ${Array.from(
+          { length: game.players },
+          (_, i) => `<li><input class="name-input" name="${i + 1}" maxlength="${MAX_NAME_LENGTH}" autocomplete="off"
+            value="${esc(s.names[i + 1] || "")}" placeholder="${t("player.n", { n: i + 1 })}" aria-label="${t("player.nameLabel", { n: i + 1 })}"></li>`
+        ).join("")}
+      </ol>
+      <div class="actions">
+        <button class="btn btn--primary" type="submit">${t("stage.namesSave")}</button>
+        <button class="btn" type="button" data-close>${t("common.cancel")}</button>
+      </div>
+    </form>`);
+  document.getElementById("names-form").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const state = hostState(code);
+    for (const input of e.target.querySelectorAll("input")) {
+      const name = cleanName(input.value);
+      if (name) state.names[input.name] = name;
+      else delete state.names[input.name];
+    }
+    saveHostState(code, state);
+    closeModal(false);
+    render();
+    announce(t("stage.namesSaved"));
+  });
+}
+
+// Débrief au vidéoprojecteur : une étape à la fois (voir l'en-tête de cette section).
+function viewDebriefStage(code, game, deal, shown, { label, holders, distributed, action, unplayed }) {
+  const rule = deal.rule;
+  const s = hostState(code);
+  const phase = s.stageDebrief?.round === shown && STAGE_DEBRIEF.includes(s.stageDebrief.phase) ? s.stageDebrief.phase : "uc";
+  app.dataset.stage = "debrief";
+  const ucCards = deal.undercovers.map((u) => cardHtml({ ruleId: rule.id, card: u, kind: "undercover", label: holders(u) })).join("");
+
+  const body = {
+    uc: () => `
+      <div class="stage-uc">
+        ${unplayed ? `<p class="stage-out">${t("debrief.unplayedNote")}</p>` : ""}
+        <h2 class="stage-title">${t("debrief.undercovers", { n: deal.undercovers.length })}</h2>
+        <div class="stage-cards stage-cards--uc">${ucCards}</div>
+      </div>`,
+    why: () => `
+      <div class="stage-why">
+        <h2 class="stage-title">${t("stage.whyTitle")}</h2>
+        ${deal.undercovers
+          .map(
+            (u) => `<figure class="stage-why-item">
+              <blockquote class="stage-quote">${esc(cardText(u))}</blockquote>
+              <figcaption class="why">${esc(cardText(u, "why"))}</figcaption>
+            </figure>`
+          )
+          .join("")}
+      </div>`,
+    civ: () => `
+      <div class="stage-civ">
+        <h2 class="stage-title">${t("debrief.civilians")}</h2>
+        <div class="stage-cards">${distributed.map((c) => cardHtml({ ruleId: rule.id, card: c, label: holders(c) })).join("")}</div>
+      </div>`,
+    talk: () => `
+      <div class="stage-questions">
+        <div>
+          <h2 class="stage-title">${t("debrief.questions")}</h2>
+          <p class="stage-question">${esc(ruleText(rule, "question"))}</p>
+          <ul class="stage-more-questions">
+            <li>${t("debrief.q2")}</li>
+            <li>${t("debrief.q3", { id: rule.id })}</li>
+            <li>${t("debrief.q4")}</li>
+          </ul>
+        </div>
+        ${timerHtml(game.mode === "coop", "debrief")}
+      </div>`,
+  }[phase]();
+
+  const ctl = {
+    phases: STAGE_DEBRIEF,
+    phase,
+    label: (p) => t(`stage.debrief.${p}`),
+    locked: () => false,
+    go: (p) => saveStagePhase(code, "stageDebrief", { round: shown, phase: p }, t(`stage.debrief.${p}`)),
+  };
+
+  app.innerHTML = `
+    <section class="stage stage--debrief-${phase}">
+      <header class="stage-head">
+        <h1>${t("round.plain", { round: shown, rounds: game.rounds })} · ${t(unplayed ? "debrief.unplayed" : "debrief.label")}</h1>
+        <p class="round-theme round-theme--${rule.id}"><span>${t("rule.n", { id: rule.id })}</span> ${esc(ruleText(rule, "theme"))}</p>
+      </header>
+      <div class="stage-body">${body}</div>
+      ${stageNavHtml(ctl, { main: action })}
+    </section>`;
+
+  const civ = app.querySelector(".stage-civ .stage-cards");
+  stageCols(civ, distributed.length, distributed.length > 6 ? 3 : 4);
+  civ?.style.setProperty("--card-size", distributed.length > 6 ? "0.58rem" : distributed.length > 3 ? "0.8rem" : "1rem");
+  stageCols(app.querySelector(".stage-cards--uc"), deal.undercovers.length);
+  if (phase === "talk") mountTimer(`debrief:${code}:${shown}`, "debrief");
+  bindStageNav(ctl);
+  document.getElementById("debrief-next")?.addEventListener("click", () => startNextRound(code, game));
+}
+
+// Fin de partie au vidéoprojecteur : score, récapitulatif des manches, puis QR code des résultats.
+function viewEndStage(code, game, state, results, shareUrl) {
+  const phase = STAGE_END.includes(state.stageEnd) ? state.stageEnd : "score";
+  app.dataset.stage = "end";
+  const body = {
+    score: () => `<div class="stage-score">${teamScoreHtml(game, results, true)}</div>`,
+    rounds: () => `<div class="stage-rounds">${recapHtml(game, state.names, results, null, (round) => `#/debrief/${code}/${round}`)}</div>`,
+    share: () => `
+      <div class="stage-join">
+        ${qrSlot(shareUrl, t("end.qr"), 6, "stage-qr")}
+        <div>
+          <h2 class="stage-title">${t("end.share")}</h2>
+          <p class="stage-lead">${t("end.shareHint")}</p>
+        </div>
+      </div>`,
+  }[phase]();
+
+  const ctl = {
+    phases: STAGE_END,
+    phase,
+    label: (p) => t(`stage.end.${p}`),
+    locked: () => false,
+    go: (p) => saveStagePhase(code, "stageEnd", p, t(`stage.end.${p}`)),
+  };
+
+  app.innerHTML = `
+    <section class="stage stage--end-${phase}">
+      <header class="stage-head">
+        <h1>${t("end.title")}</h1>
+        <p class="label">${t("end.game", { code: esc(prettyCode(code)) })}</p>
+      </header>
+      <div class="stage-body">${body}</div>
+      ${stageNavHtml(ctl, {
+        main: `<a class="btn btn--small btn--primary" href="#/host">${t("setup.title")}</a>`,
+        more: `
+          <button class="btn btn--small" id="copy-results">${t("end.copy")}</button>
+          ${
+            DECLARATION_FORM_URL && isStandalone()
+              ? `<a class="btn btn--small" href="${esc(declarationUrl(DECLARATION_FORM_URL, { date: new Date(), edition: game.edition, players: game.players, code }))}"
+                  target="_blank" rel="noopener noreferrer">${t("end.declareOpen")}</a>`
+              : ""
+          }
+          <a class="btn btn--small" href="#/">${t("common.backHome")}</a>
+          <button class="btn btn--small btn--danger" id="forget">${t("host.forget")}</button>`,
+      })}
+    </section>`;
+  bindStageNav(ctl);
 }
 
 // Joueur de la phase « Vote » (bouton : désigner ou éliminer) ou de la phase « Résultat » (rôle révélé).
@@ -2301,6 +2497,16 @@ function viewDebrief(code, { round, names, back, mySeat = null, unplayed = false
       .map((r) => label(r.seat))
       .join(", ");
   const distributed = rule.civilians.filter((c) => holders(c));
+  // Débrief de la manche en cours : on enchaîne sur la manche suivante (ou les résultats), sans
+  // repasser par l'écran d'animation de la manche terminée.
+  const action = (small = "") =>
+    back || round
+      ? `<a class="btn btn--primary ${small}" href="${back ? back[0] : `#/end/${code}`}">${back ? back[1] : t("debrief.backResults")}</a>`
+      : shown >= game.rounds
+        ? `<a class="btn btn--primary ${small}" href="#/end/${code}">${t("host.results")}</a>`
+        : `<button class="btn btn--primary ${small}" id="debrief-next">${t("round.next")}</button>`;
+  // Vidéoprojecteur (animateur) : le débrief en étapes. Les joueurs (names) gardent l'écran habituel.
+  if (!names && isStage()) return viewDebriefStage(code, game, deal, shown, { label, holders, distributed, action: action("btn--small"), unplayed });
 
   app.innerHTML = `
     <section>
@@ -2342,17 +2548,7 @@ function viewDebrief(code, { round, names, back, mySeat = null, unplayed = false
       </ul>
       </div>
 
-      <div class="actions">
-        ${
-          // Débrief de la manche en cours : on enchaîne sur la manche suivante (ou les résultats), sans
-          // repasser par l'écran d'animation de la manche terminée.
-          back || round
-            ? `<a class="btn btn--primary" href="${back ? back[0] : `#/end/${code}`}">${back ? back[1] : t("debrief.backResults")}</a>`
-            : shown >= game.rounds
-              ? `<a class="btn btn--primary" href="#/end/${code}">${t("host.results")}</a>`
-              : `<button class="btn btn--primary" id="debrief-next">${t("round.next")}</button>`
-        }
-      </div>
+      <div class="actions">${action()}</div>
     </section>`;
   app.querySelectorAll(".debrief-civ .grid > .card").forEach((card, i) => card.style.setProperty("--i", Math.min(i, 16)));
   if (!names) mountTimer(`debrief:${code}:${shown}`, "debrief");
@@ -2362,11 +2558,15 @@ function viewDebrief(code, { round, names, back, mySeat = null, unplayed = false
 // Classement et récapitulatif des manches, partagés par l'écran animateur et les téléphones.
 // roundHref(round) : lien vers le débrief de la manche (qui avait quelle carte).
 function resultsHtml(game, names, results, mySeat, roundHref) {
+  return teamScoreHtml(game, results, true) + recapHtml(game, names, results, mySeat, roundHref);
+}
+
+// Récapitulatif des manches (thème, undercover, résultat), avec un lien vers le débrief de chacune.
+function recapHtml(game, names, results, mySeat, roundHref) {
   const label = (seat) => names[seat] || t("player.n", { n: seat });
   const rounds = Object.keys(results).map(Number).sort((a, b) => a - b);
 
   return `
-    ${teamScoreHtml(game, results, true)}
     ${
       rounds.length
         ? `<div class="results-rounds">
@@ -2415,7 +2615,8 @@ function viewEnd(code) {
   );
   const shareUrl = resultsUrl(code, game, state);
 
-  app.innerHTML = `
+  if (isStage()) viewEndStage(code, game, state, results, shareUrl);
+  else app.innerHTML = `
     <section class="end">
       <p class="label center-text">${t("end.game", { code: esc(prettyCode(code)) })}</p>
       <h1 class="center-text">${t("end.title")}</h1>
@@ -2453,7 +2654,7 @@ function viewEnd(code) {
         <button class="btn btn--small btn--danger" id="forget">${t("host.forget")}</button>
       </div>
     </section>`;
-  document.getElementById("copy-results").onclick = async (e) => {
+  document.getElementById("copy-results").addEventListener("click", async (e) => {
     try {
       await navigator.clipboard.writeText(shareUrl);
       e.target.textContent = t("common.copied");
@@ -2465,7 +2666,7 @@ function viewEnd(code) {
         <button class="btn btn--primary" data-close>${t("common.close")}</button>`);
       document.getElementById("share-url").select();
     }
-  };
+  });
   document.getElementById("forget").onclick = () => confirmForget(code, "game");
   animateFinalScore();
 }
@@ -2718,7 +2919,8 @@ function render() {
   const viewName = location.hash.replace(/^#\/?/, "").split(/[/~-]/)[0] || "home";
   app.dataset.view = viewName === "host" && !location.hash.split("/")[2] ? "setup" : viewName;
   clearInterval(timer.interval);
-  delete app.dataset.stage; // posé par viewHostStage (phases du vidéoprojecteur)
+  delete app.dataset.stage; // posé par les écrans en phases du vidéoprojecteur
+  stage = null;
   const hash = location.hash.replace(/^#/, "");
   const join = hash.match(/^join-([A-Za-z0-9]+)(?:-(\d+))?(?:~([A-Za-z0-9_-]+))?$/);
   const results = hash.match(/^results-([A-Za-z0-9]+)~([A-Za-z0-9_-]+)(?:~(\d+))?$/);
@@ -2844,7 +3046,7 @@ document.getElementById("present-smaller").addEventListener("click", () => stepP
 document.getElementById("present-larger").addEventListener("click", () => stepPresentScale(1));
 // Passage du seuil des 1024 px en mode Présentation : l'écran de la manche passe en phases (ou en sort).
 matchMedia("(min-width: 1024px)").addEventListener("change", () => {
-  if (isPresenting() && app.dataset.view === "host" && modal.hidden) render();
+  if (isPresenting() && ["host", "debrief", "end"].includes(app.dataset.view) && modal.hidden) render();
 });
 // La taille appliquée dépend de la hauteur de l'écran (plafond) : le menu la suit.
 window.addEventListener("resize", () => {
