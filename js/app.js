@@ -2,7 +2,7 @@ import { EDITION_IDS, RULES, rulesOf } from "./cards.js";
 import { CHANGELOG, LATEST_CHANGE } from "./changelog.js";
 import { DECLARATION_FORM_URL, declarationUrl } from "./declaration.js";
 import { ICONS } from "./icons.js";
-import { LANGUAGES, cardText, cardTranslations, formatDate, formatDecimal, lang, loadLanguage, pickLanguage, ruleText, t } from "./i18n.js";
+import { LANGUAGES, cardText, cardTranslations, formatDate, formatDecimal, lang, loadLanguage, pickLanguage, ruleText, t, typo } from "./i18n.js";
 import fr from "./i18n/fr.js";
 import {
   CODE_LENGTH,
@@ -560,6 +560,8 @@ function syncPresent() {
   const toggle = document.getElementById("present-toggle");
   toggle.setAttribute("aria-checked", String(on));
   toggle.title = t(on ? "present.exit" : "present.enter");
+  // État écrit à côté de l'interrupteur (lisible en low-tech, où le curseur seul est ambigu).
+  document.getElementById("present-state").textContent = t(on ? "menu.on" : "menu.off");
   const scale = presentScale();
   // La taille est plafonnée par la hauteur de l'écran (css/style.css) : on affiche celle qui s'applique.
   const applied = on ? appliedPresentScale() : scale;
@@ -582,6 +584,7 @@ function syncModeToggle() {
   if (!btn) return;
   btn.setAttribute("aria-checked", String(isLowTech()));
   btn.title = t(isLowTech() ? "lowtech.toggleOn" : "lowtech.toggleOff");
+  document.getElementById("lowtech-state").textContent = t(isLowTech() ? "menu.on" : "menu.off");
 }
 
 // Poids réellement transféré depuis l'ouverture de la page (0 pour ce qui vient du cache).
@@ -778,14 +781,14 @@ function timerHtml(coop, kind = "debate") {
         <p class="timer-face" id="timer-face" role="timer" aria-live="off"></p>
       </div>
       <p class="timer-done-msg" id="timer-done-msg" hidden>
-        <span aria-hidden="true">⏰ </span>${t(`timer.${kind}.${kind === "debate" && coop ? "doneCoop" : "done"}`)}
+        <span class="emoji" aria-hidden="true">⏰ </span>${t(`timer.${kind}.${kind === "debate" && coop ? "doneCoop" : "done"}`)}
       </p>
       <div class="timer-bar"><i id="timer-bar"></i></div>
       <div class="timer-controls">
         <div class="chips" role="group" aria-label="${t("timer.duration")}">
           ${cfg.durations.map((d) => `<button type="button" class="chip" data-duration="${d}">${durationLabel(d)}</button>`).join("")}
         </div>
-        <button type="button" class="btn btn--small btn--primary" id="timer-toggle"></button>
+        <button type="button" class="btn btn--small btn--primary" id="timer-toggle" aria-keyshortcuts="Space" title="${t("timer.shortcut")}"></button>
         <button type="button" class="btn btn--small" id="timer-reset">${t("timer.reset")}</button>
       </div>
     </section>`;
@@ -873,6 +876,17 @@ function mountTimer(key, kind = "debate") {
   paintTimer();
 }
 
+// Barre d'espace : lance ou met en pause le minuteur affiché (télécommande de présentation, clavier),
+// sauf si le focus est sur un champ ou un bouton (l'espace y garde son rôle) ou si une fenêtre est ouverte.
+document.addEventListener("keydown", (e) => {
+  if (e.key !== " " || e.repeat || e.ctrlKey || e.metaKey || e.altKey || !modal.hidden) return;
+  if (e.target.closest?.("input, textarea, select, button, a, [contenteditable], [role='switch']")) return;
+  const toggle = document.getElementById("timer-toggle");
+  if (!toggle) return;
+  e.preventDefault();
+  toggle.click();
+});
+
 // --- Écrans -----------------------------------------------------------------------------------
 
 // --- Éventail de l'accueil ------------------------------------------------------------------
@@ -944,7 +958,7 @@ function savedGamesHtml() {
       <button class="icon-btn" data-forget="${code}" data-label="${label}" aria-label="${t(forgetKey, { code: esc(prettyCode(code)) })}">${TRASH_ICON}</button>
     </li>`;
   const items = [
-    ...hosted.map(({ code, state }) =>
+    ...hosted.filter(({ state }) => !state.ended).map(({ code, state }) =>
       item(`#/host/${code}`, gameTitle(code), "home.resumeHost", "home.asHost",
         t("home.hostGame", { code: esc(prettyCode(code)), round: state.round, rounds: decodeCode(code).rounds }), code, "host", "home.forgetHost")
     ),
@@ -953,10 +967,21 @@ function savedGamesHtml() {
         t("home.playerGame", { code: esc(prettyCode(code)), name: esc(knownNames(code)[seat] || t("player.seat", { n: seat })) }), code, "game", "home.forgetGame")
     ),
   ];
-  return items.length
+  // Animations arrivées à l'écran de fin : listées à part, le lien ouvre les résultats.
+  const ended = hosted
+    .filter(({ state }) => state.ended)
+    .map(({ code }) =>
+      item(`#/end/${code}`, gameTitle(code), "home.resumeHost", "home.asHost", t("home.hostGameEnded", { code: esc(prettyCode(code)) }), code, "host", "home.forgetHost")
+    );
+  const list = (id, title, entries) =>
+    entries.length
+      ? `<h2 class="section-title" id="${id}">${t(title)}</h2>
+        <ul class="resume-list" aria-labelledby="${id}">${entries.join("")}</ul>`
+      : "";
+  return items.length || ended.length
     ? `<section class="resume">
-        <h2 class="section-title" id="resume-title">${t("home.resume")}</h2>
-        <ul class="resume-list" aria-labelledby="resume-title">${items.join("")}</ul>
+        ${list("resume-title", "home.resume", items)}
+        ${list("ended-title", "home.ended", ended)}
       </section>`
     : "";
 }
@@ -1051,8 +1076,8 @@ const helpIcon = (name) =>
 // l'atelier, puis les modes de jeu, les points et le débrief. Sommaire : pastilles sur mobile, colonne
 // collante sur grand écran (lien actif selon la section visible).
 function viewRules() {
-  // Typographie française (espaces insécables avant « : ; ! ? ») sur tous les textes de l'aide.
-  const ht = (key, params) => nbsp(t(key, params));
+  // Typographie française : t() pose déjà les espaces insécables avant « : ; ! ? ».
+  const ht = t;
   const players = { min: MIN_PLAYERS, max: MAX_PLAYERS };
   const steps = [
     { icon: "join", rule: 1, who: "help.whoAll" },
@@ -1207,12 +1232,6 @@ function viewRules() {
 
 // --- Notes de version ---------------------------------------------------------------------------
 
-// Typographie française : espace insécable avant « : ; ! ? » et à l'intérieur des guillemets, pour
-// qu'une ponctuation ne se retrouve jamais seule en début de ligne. Sans effet dans les autres langues.
-function nbsp(text) {
-  return lang === "fr" ? text.replace(/ ([:;!?»])/g, "\u00a0$1").replace(/« /g, "«\u00a0") : text;
-}
-
 // Notes de version regroupées par date de mise en ligne (une rubrique par jour, la plus récente en tête).
 function changelogByDate() {
   const days = [];
@@ -1241,8 +1260,8 @@ function viewChangelog() {
             const { title, items } = release[lang] || release;
             return items
               .map((raw, i) => {
-                const item = nbsp(esc(raw));
-                return `<li>${i === 0 ? t("news.item", { title: nbsp(esc(title)), text: item }) : item}</li>`;
+                const item = typo(esc(raw));
+                return `<li>${i === 0 ? t("news.item", { title: typo(esc(title)), text: item }) : item}</li>`;
               })
               .join("");
           })
@@ -1756,7 +1775,9 @@ function viewHost(code) {
     t("host.undercovers", { n: game.undercovers }) + (game.undercovers > 1 && game.ucCards === "distinct" && game.deck === "ext" ? ` ${t("host.ucDistinct")}` : ""),
     t("setup.roundCount", { n: game.rounds }),
     game.rules.length === RULES.length ? t("host.allRules") : t("host.someRules", { n: game.rules.length, list: game.rules.join(", ") }),
-  ].join(" · ");
+  ]
+    .map((item) => `<span class="summary-item">${item}</span>`)
+    .join(" · ");
 
   app.innerHTML = `
     <section class="host">
@@ -1781,9 +1802,10 @@ function viewHost(code) {
           <h1>${t("round.title", { round: state.round, rounds: game.rounds })}</h1>
           ${ruleTag(deal.rule)}
           ${
-            state.round > 1 && !result
-              ? `<p class="round-reminder"><span aria-hidden="true">📱 </span>${t("host.reminder", { round: state.round })}</p>`
-              : `<p>${t("host.showRound", { round: state.round })}</p>`
+            // Même encadré à chaque manche : la manche à afficher sur les téléphones.
+            result
+              ? `<p>${t("host.showRound", { round: state.round })}</p>`
+              : `<p class="round-reminder"><span class="emoji" aria-hidden="true">📱 </span>${t(state.round > 1 ? "host.reminder" : "host.showRound", { round: state.round })}</p>`
           }
         </div>
       </div>
@@ -1798,7 +1820,7 @@ function viewHost(code) {
         result
           ? resultBanner(result, "div", state.results[state.round])
           : `<div class="starter">
-              <p><span aria-hidden="true">🎙️ </span>${t(coop ? "host.starterCoop" : "host.starterCompet", { name: esc(playerName(state, deal.starter)) })}</p>
+              <p><span class="emoji" aria-hidden="true">🎙️ </span>${t(coop ? "host.starterCoop" : "host.starterCompet", { name: esc(playerName(state, deal.starter)) })}</p>
               <p class="small">${t(coop ? "host.afterCoop" : "host.afterCompet")}</p>
             </div>`
       }
@@ -1959,14 +1981,12 @@ function startNextRound(code, game) {
   s.round += 1;
   s.eliminated = [];
   s.finished = null;
+  delete s.ended; // partie reprise après l'écran de fin
   saveHostState(code, s);
   history.replaceState(null, "", `#/host/${code}`);
   render();
-  openModal(`
-    <h2>${t("round.plain", { round: s.round, rounds: game.rounds })}</h2>
-    ${ruleTag(dealRound(game, s.round).rule)}
-    <p>${t("host.nextRoundInfo")}</p>
-    <button class="btn btn--primary" data-close>${t("common.ok")}</button>`);
+  // L'encadré de l'écran indique déjà la manche à afficher sur les téléphones : pas de fenêtre en plus.
+  announce(t("round.plain", { round: s.round, rounds: game.rounds }));
 }
 
 function resultBanner(result, tag = "p", code = "") {
@@ -1979,7 +1999,7 @@ function resultBanner(result, tag = "p", code = "") {
       : result === "impostors"
         ? ["🕵️", t("banner.impostors")]
         : ["", t("banner.revealed")];
-  return `<${tag} class="banner banner--${result === "civilians" || result === "found" ? "win" : "lose"}">${icon ? `<span aria-hidden="true">${icon} </span>` : ""}${text}</${tag}>`;
+  return `<${tag} class="banner banner--${result === "civilians" || result === "found" ? "win" : "lose"}">${icon ? `<span class="emoji" aria-hidden="true">${icon} </span>` : ""}${text}</${tag}>`;
 }
 
 // Compétitif : le joueur éliminé quitte la manche. Coopératif : l'équipe désigne un suspect ;
@@ -2052,7 +2072,7 @@ function showSeatQrs(code, game, state) {
       ${qrSlot(joinUrl(code, seat, state.names, game.players), t("qr.seatLabel", { name: playerName(state, seat) }), 8, "qr--big")}
       <p class="small">${t("qr.seatHint")}</p>
       <div class="actions">
-        <button class="btn" id="qr-prev" ${index === 0 ? "disabled" : ""}>←</button>
+        <button class="btn" id="qr-prev" ${index === 0 ? "disabled" : ""}>${t("qr.prev")}</button>
         <button class="btn btn--primary" id="qr-next">${t(index === seats.length - 1 ? "qr.done" : "qr.next")}</button>
       </div>`);
     document.getElementById("qr-prev").onclick = () => {
@@ -2197,6 +2217,8 @@ function viewEnd(code) {
   const game = decodeCode(code);
   if (!game) return viewInvalid(code);
   const state = hostState(code);
+  // Partie terminée : l'accueil la range dans « Parties terminées » (voir savedGamesHtml).
+  if (store.get(`host:${code}`, null) && !state.ended) saveHostState(code, { ...state, ended: true });
   // Partie terminée plus tôt : les manches jamais jouées restent consultables (« Non jouée », hors score).
   const results = Object.fromEntries(
     Array.from({ length: game.rounds }, (_, i) => [i + 1, i < playedRounds(state) ? state.results[i + 1] || "s" : "n"])
@@ -2236,8 +2258,9 @@ function viewEnd(code) {
         <a class="btn btn--primary" href="#/host">${t("setup.title")}</a>
         <a class="btn" href="#/">${t("common.backHome")}</a>
       </div>
-      <div class="actions actions--secondary">
-        <button class="btn btn--ghost btn--ghost-danger" id="forget">${t("host.forget")}</button>
+      <div class="danger-zone">
+        <p class="small">${t("host.forgetHint")}</p>
+        <button class="btn btn--small btn--danger" id="forget">${t("host.forget")}</button>
       </div>
     </section>`;
   document.getElementById("copy-results").onclick = async (e) => {

@@ -57,7 +57,15 @@ export function t(key, params = {}) {
     const category = "ord" in params ? pluralCategory("ordinal", params.ord) : pluralCategory("cardinal", params.n);
     text = text[category] ?? text.other;
   }
-  return text.replace(/\{(\w+)\}/g, (match, name) => (name in params ? String(params[name]) : match));
+  return typo(text.replace(/\{(\w+)\}/g, (match, name) => (name in params ? String(params[name]) : match)));
+}
+
+/**
+ * Typographie française : espace insécable avant « : ; ! ? » et à l'intérieur des guillemets, pour
+ * qu'une ponctuation ne se retrouve jamais seule en début de ligne. Sans effet dans les autres langues.
+ */
+export function typo(text) {
+  return lang === "fr" ? text.replace(/ ([:;!?»])/g, "\u00a0$1").replace(/« /g, "«\u00a0") : text;
 }
 
 /** Textes traduits des cartes et des règles dans toutes les langues autres que le français (export Excel). */
@@ -69,12 +77,12 @@ export async function cardTranslations() {
 
 /** Texte d'une carte dans la langue active : field « text » (la carte) ou « why » (l'explication). */
 export function cardText(card, field = "text") {
-  return content.cards[card.id]?.[field] ?? card[field];
+  return typo(content.cards[card.id]?.[field] ?? card[field]);
 }
 
 /** Texte d'une règle d'or dans la langue active : field « theme », « summary » ou « question ». */
 export function ruleText(rule, field) {
-  return content.rules[rule.id]?.[field] ?? rule[field];
+  return typo(content.rules[rule.id]?.[field] ?? rule[field]);
 }
 
 /** Date AAAA-MM-JJ en toutes lettres (« 23 novembre 2026 »). */

@@ -11,6 +11,62 @@
 export const CHANGELOG = [
   {
     date: "2026-12-05",
+    title: "Animation plus claire, au vidéoprojecteur comme sur téléphone",
+    items: [
+      "Nouvelle manche : un seul encadré, identique à chaque manche, indique la manche à afficher sur les téléphones ; la fenêtre qui répétait cette consigne a disparu. Le nom de la règle d'or s'affiche dans la couleur du texte principal.",
+      "La barre d'espace lance ou met en pause le minuteur, pratique avec une télécommande de présentation.",
+      "« QR par joueur » : le bouton « Joueur précédent » porte son nom.",
+      "Fin de partie : une manche arrêtée en cours est marquée « Interrompue », et la suppression de la partie est rangée à l'écart. À l'accueil, les parties terminées sont listées à part et ouvrent leurs résultats.",
+      "Mode Présentation : le message « Temps écoulé » s'affiche à côté du minuteur sans repousser les joueurs, les QR codes et les icônes suivent la taille du texte, le formulaire de création est mieux réparti et les marges protègent les bords de l'image.",
+      "Low-tech : plus d'emoji en couleur, et l'état « Activé » ou « Désactivé » est écrit à côté de chaque interrupteur du menu.",
+    ],
+    en: {
+      title: "Clearer facilitation, on the projector and on phones",
+      items: [
+        "New round: a single box, the same every round, shows which round phones should display; the window that repeated this instruction is gone. The golden rule's name is shown in the main text colour.",
+        "The space bar starts or pauses the timer, handy with a presentation remote.",
+        "“QR per player”: the “Previous player” button now shows its name.",
+        "End of game: a round stopped midway is marked “Interrupted”, and deleting the game is set apart. On the home screen, finished games are listed separately and open their results.",
+        "Presentation mode: the “Time's up” message appears next to the timer without pushing the players down, QR codes and icons follow the text size, the setup form is better balanced and margins protect the edges of the picture.",
+        "Low-tech: no more colour emoji, and “On” or “Off” is written next to each switch in the menu.",
+      ],
+    },
+    de: {
+      title: "Klarere Spielleitung, am Beamer wie auf dem Handy",
+      items: [
+        "Neue Runde: Ein einziger Kasten, in jeder Runde gleich, zeigt, welche Runde die Handys anzeigen sollen; das Fenster, das diesen Hinweis wiederholte, entfällt. Der Name der goldenen Regel erscheint in der Hauptfarbe des Textes.",
+        "Die Leertaste startet oder pausiert den Timer, praktisch mit einer Präsentationsfernbedienung.",
+        "„QR pro Spieler“: Die Schaltfläche „Vorheriger Spieler“ trägt ihren Namen.",
+        "Spielende: Eine mittendrin beendete Runde ist als „Abgebrochen“ markiert, und das Löschen des Spiels steht abseits. Auf der Startseite stehen beendete Spiele in einer eigenen Liste und öffnen ihre Ergebnisse.",
+        "Präsentationsmodus: Die Meldung „Zeit abgelaufen“ erscheint neben dem Timer, ohne die Spieler nach unten zu schieben, QR-Codes und Symbole wachsen mit dem Text, das Formular zum Erstellen ist besser aufgeteilt und Ränder schützen die Bildkanten.",
+        "Low-Tech: keine farbigen Emojis mehr, und „An“ oder „Aus“ steht neben jedem Schalter im Menü.",
+      ],
+    },
+    it: {
+      title: "Conduzione più chiara, al videoproiettore come sul telefono",
+      items: [
+        "Nuova manche: un solo riquadro, uguale a ogni manche, indica la manche da mostrare sui telefoni; la finestra che ripeteva questa indicazione è sparita. Il nome della regola d'oro è nel colore del testo principale.",
+        "La barra spaziatrice avvia o mette in pausa il timer, comodo con un telecomando per presentazioni.",
+        "«QR per giocatore»: il pulsante «Giocatore precedente» riporta il suo nome.",
+        "Fine partita: una manche fermata a metà è indicata come «Interrotta», e l'eliminazione della partita è messa in disparte. Nella home, le partite terminate sono elencate a parte e aprono i loro risultati.",
+        "Modalità Presentazione: il messaggio «Tempo scaduto» compare accanto al timer senza spingere giù i giocatori, codici QR e icone seguono la dimensione del testo, il modulo di creazione è meglio distribuito e i margini proteggono i bordi dell'immagine.",
+        "Low-tech: niente più emoji a colori, e «Attiva» o «Disattiva» è scritto accanto a ogni interruttore del menu.",
+      ],
+    },
+    es: {
+      title: "Una animación más clara, en el proyector y en el teléfono",
+      items: [
+        "Nueva ronda: un único recuadro, igual en cada ronda, indica la ronda que deben mostrar los teléfonos; la ventana que repetía esta indicación ha desaparecido. El nombre de la regla de oro aparece en el color del texto principal.",
+        "La barra espaciadora inicia o pausa el temporizador, práctico con un mando de presentación.",
+        "«QR por jugador»: el botón «Jugador anterior» lleva su nombre.",
+        "Fin de la partida: una ronda detenida a medias se marca como «Interrumpida», y eliminar la partida queda aparte. En el inicio, las partidas terminadas aparecen en su propia lista y abren sus resultados.",
+        "Modo Presentación: el mensaje «Se acabó el tiempo» aparece junto al temporizador sin desplazar a los jugadores, los códigos QR y los iconos siguen el tamaño del texto, el formulario de creación está mejor repartido y los márgenes protegen los bordes de la imagen.",
+        "Low-tech: ya no hay emojis en color, y «Activado» o «Desactivado» aparece junto a cada interruptor del menú.",
+      ],
+    },
+  },
+  {
+    date: "2026-12-05",
     title: "Mode Présentation : tout tient sur l'écran",
     items: [
       "Sur l'écran de la manche, le minuteur, les joueurs et leurs boutons « Désigner » tiennent sur l'écran, même avec le texte à 200 %.",
