@@ -386,6 +386,7 @@ export default {
   "stage.namesSave": "Enregistrer",
   "stage.namesSaved": "Prénoms enregistrés.",
   "stage.whyTitle": "Pourquoi cette carte enfreint la règle",
+  "stage.panorama": "Cartes, à faire défiler horizontalement",
   "stage.debrief.uc": "Carte undercover",
   "stage.debrief.why": "Pourquoi",
   "stage.debrief.civ": "Bonnes pratiques",

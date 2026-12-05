@@ -390,6 +390,7 @@ export default {
   "stage.namesSave": "Save",
   "stage.namesSaved": "Names saved.",
   "stage.whyTitle": "Why this card breaks the rule",
+  "stage.panorama": "Cards, scroll horizontally",
   "stage.debrief.uc": "Undercover card",
   "stage.debrief.why": "Why",
   "stage.debrief.civ": "Good practices",

@@ -385,6 +385,7 @@ export default {
   "stage.namesSave": "Speichern",
   "stage.namesSaved": "Namen gespeichert.",
   "stage.whyTitle": "Warum diese Karte gegen die Regel verstößt",
+  "stage.panorama": "Karten, horizontal scrollen",
   "stage.debrief.uc": "Undercover-Karte",
   "stage.debrief.why": "Warum",
   "stage.debrief.civ": "Gute Praktiken",

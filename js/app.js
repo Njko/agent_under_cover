@@ -2071,10 +2071,54 @@ document.addEventListener("keydown", (e) => {
   if (!stage || !modal.hidden || e.ctrlKey || e.metaKey || e.altKey) return;
   if (!document.getElementById("settings-menu").hidden) return;
   if (e.target.closest?.("input, textarea, select, [contenteditable]")) return;
+  // Panorama de cartes sélectionné : les flèches le font défiler ; Page précédente / suivante changent d'étape.
+  if (e.target.closest?.(".stage-cards--panorama") && e.key.startsWith("Arrow")) return;
   const direction = { ArrowRight: 1, PageDown: 1, ArrowLeft: -1, PageUp: -1 }[e.key];
   if (!direction) return;
   e.preventDefault();
   stepStage(direction);
+});
+
+// Cartes de la scène (débrief) : si elles dépassent la hauteur de l'écran, elles passent côte à côte
+// sur une seule ligne, en panorama (défilement horizontal uniquement), sans réduire leur texte.
+// La molette fait défiler le panorama ; il est atteignable au clavier (zone focalisable).
+function fitStageCards() {
+  const body = app.querySelector(".stage-body");
+  const list = body?.querySelector(".stage-cards");
+  if (!list) return;
+  const panorama = list.classList.contains("stage-cards--panorama");
+  list.classList.remove("stage-cards--panorama");
+  const overflows = body.scrollHeight > body.clientHeight + 1;
+  list.classList.toggle("stage-cards--panorama", overflows);
+  if (overflows) {
+    list.tabIndex = 0;
+    list.setAttribute("role", "region");
+    list.setAttribute("aria-label", t("stage.panorama"));
+  } else {
+    list.removeAttribute("tabindex");
+    list.removeAttribute("role");
+    list.removeAttribute("aria-label");
+  }
+  if (overflows && !panorama) {
+    list.addEventListener(
+      "wheel",
+      (e) => {
+        if (!list.classList.contains("stage-cards--panorama") || Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
+        e.preventDefault();
+        list.scrollLeft += e.deltaY;
+      },
+      { passive: false }
+    );
+    // Début et Fin : première et dernière carte.
+    list.addEventListener("keydown", (e) => {
+      if (!list.classList.contains("stage-cards--panorama") || !["Home", "End"].includes(e.key)) return;
+      e.preventDefault();
+      list.scrollLeft = e.key === "Home" ? 0 : list.scrollWidth;
+    });
+  }
+}
+window.addEventListener("resize", () => {
+  if (app.dataset.stage === "debrief") fitStageCards();
 });
 
 // Colonnes d'une grille de la scène : une ligne jusqu'à « max » éléments, sinon des lignes égales.
@@ -2274,10 +2318,9 @@ function viewDebriefStage(code, game, deal, shown, { label, holders, distributed
       ${stageNavHtml(ctl, { main: action })}
     </section>`;
 
-  const civ = app.querySelector(".stage-civ .stage-cards");
-  stageCols(civ, distributed.length, distributed.length > 6 ? 3 : 4);
-  civ?.style.setProperty("--card-size", distributed.length > 6 ? "0.58rem" : distributed.length > 3 ? "0.8rem" : "1rem");
+  stageCols(app.querySelector(".stage-civ .stage-cards"), distributed.length, 3);
   stageCols(app.querySelector(".stage-cards--uc"), deal.undercovers.length);
+  fitStageCards();
   if (phase === "talk") mountTimer(`debrief:${code}:${shown}`, "debrief");
   bindStageNav(ctl);
   document.getElementById("debrief-next")?.addEventListener("click", () => startNextRound(code, game));

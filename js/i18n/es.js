@@ -385,6 +385,7 @@ export default {
   "stage.namesSave": "Guardar",
   "stage.namesSaved": "Nombres guardados.",
   "stage.whyTitle": "Por qué esta carta incumple la regla",
+  "stage.panorama": "Cartas, desplazar en horizontal",
   "stage.debrief.uc": "Carta undercover",
   "stage.debrief.why": "Por qué",
   "stage.debrief.civ": "Buenas prácticas",
