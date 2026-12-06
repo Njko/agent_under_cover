@@ -71,6 +71,12 @@ export default {
   "timer.shortcut": "Keyboard shortcut: space bar",
   "present.on": "Presentation mode on. Esc leaves full screen.",
   "present.off": "Presentation mode off.",
+  "timerStyle.label": "Timer style",
+  "timerStyle.classic": "Classic",
+  "timerStyle.flip": "Flip clock",
+  "timerStyle.nixie": "Nixie",
+  "timerStyle.lowtech": "Low-tech mode keeps the classic timer.",
+  "timerStyle.changed": "Timer style: {name}.",
 
   "unit.ko": "{n} kB",
   "unit.seconds": "{n} s",

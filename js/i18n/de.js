@@ -66,6 +66,12 @@ export default {
   "timer.shortcut": "Tastenkürzel: Leertaste",
   "present.on": "Präsentationsmodus aktiviert. Esc beendet das Vollbild.",
   "present.off": "Präsentationsmodus deaktiviert.",
+  "timerStyle.label": "Timer-Stil",
+  "timerStyle.classic": "Klassisch",
+  "timerStyle.flip": "Klappzahlen",
+  "timerStyle.nixie": "Nixie",
+  "timerStyle.lowtech": "Der Low-Tech-Modus behält den klassischen Timer.",
+  "timerStyle.changed": "Timer-Stil: {name}.",
 
   "unit.ko": "{n} kB",
   "unit.seconds": "{n} s",

@@ -66,6 +66,12 @@ export default {
   "timer.shortcut": "Scorciatoia da tastiera: barra spaziatrice",
   "present.on": "Modalità presentazione attivata. Esc esce dallo schermo intero.",
   "present.off": "Modalità presentazione disattivata.",
+  "timerStyle.label": "Stile del timer",
+  "timerStyle.classic": "Classico",
+  "timerStyle.flip": "A palette",
+  "timerStyle.nixie": "Nixie",
+  "timerStyle.lowtech": "La modalità low-tech mantiene il timer classico.",
+  "timerStyle.changed": "Stile del timer: {name}.",
 
   "unit.ko": "{n} kB",
   "unit.seconds": "{n} s",

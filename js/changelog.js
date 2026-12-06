@@ -10,6 +10,42 @@
 
 export const CHANGELOG = [
   {
+    date: "2026-12-06",
+    title: "Minuteur : trois styles au choix",
+    items: [
+      "Dans le menu « Réglages d'affichage », l'animateur choisit le style du minuteur : classique, horloge à flaps façon réveil des années 80, ou tubes nixie à la lueur orangée. Le choix est mémorisé sur l'appareil et vaut pour le débat comme pour le débrief, au téléphone comme au vidéoprojecteur.",
+      "Le mode low-tech garde toujours le minuteur classique.",
+    ],
+    en: {
+      title: "Timer: three styles to choose from",
+      items: [
+        "In the “Display settings” menu, the facilitator picks the timer style: classic, an 80s-style flip clock, or glowing orange nixie tubes. The choice is saved on the device and applies to both the debate and the debrief, on a phone or on a projector.",
+        "Low-tech mode always keeps the classic timer.",
+      ],
+    },
+    de: {
+      title: "Timer: drei Stile zur Auswahl",
+      items: [
+        "Im Menü „Anzeigeeinstellungen“ wählt die Spielleitung den Stil des Timers: klassisch, Klappzahlenuhr wie ein Wecker aus den 80ern oder orange leuchtende Nixie-Röhren. Die Wahl wird auf dem Gerät gespeichert und gilt für Debatte und Nachbesprechung, am Handy wie am Beamer.",
+        "Der Low-Tech-Modus behält immer den klassischen Timer.",
+      ],
+    },
+    it: {
+      title: "Timer: tre stili a scelta",
+      items: [
+        "Nel menu «Impostazioni di visualizzazione», il facilitatore sceglie lo stile del timer: classico, orologio a palette come una sveglia degli anni '80, o tubi nixie dal bagliore arancione. La scelta è salvata sul dispositivo e vale per il dibattito e il debriefing, sul telefono come al proiettore.",
+        "La modalità low-tech mantiene sempre il timer classico.",
+      ],
+    },
+    es: {
+      title: "Temporizador: tres estilos a elegir",
+      items: [
+        "En el menú «Ajustes de visualización», el facilitador elige el estilo del temporizador: clásico, reloj de paletas como un despertador de los años 80, o tubos nixie de brillo anaranjado. La elección se guarda en el dispositivo y vale para el debate y el debriefing, en el teléfono o en el proyector.",
+        "El modo low-tech mantiene siempre el temporizador clásico.",
+      ],
+    },
+  },
+  {
     date: "2026-12-05",
     title: "Vidéoprojecteur : la partie étape par étape",
     items: [

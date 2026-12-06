@@ -67,6 +67,12 @@ export default {
   "timer.shortcut": "Raccourci clavier : barre d'espace",
   "present.on": "Mode Présentation activé. Échap quitte le plein écran.",
   "present.off": "Mode Présentation désactivé.",
+  "timerStyle.label": "Style du minuteur",
+  "timerStyle.classic": "Classique",
+  "timerStyle.flip": "À flaps",
+  "timerStyle.nixie": "Nixie",
+  "timerStyle.lowtech": "Le mode low-tech garde le minuteur classique.",
+  "timerStyle.changed": "Style du minuteur : {name}.",
 
   "unit.ko": "{n} Ko",
   "unit.seconds": "{n} s",

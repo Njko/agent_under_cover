@@ -66,6 +66,12 @@ export default {
   "timer.shortcut": "Atajo de teclado: barra espaciadora",
   "present.on": "Modo presentación activado. Esc sale de la pantalla completa.",
   "present.off": "Modo presentación desactivado.",
+  "timerStyle.label": "Estilo del temporizador",
+  "timerStyle.classic": "Clásico",
+  "timerStyle.flip": "De paletas",
+  "timerStyle.nixie": "Nixie",
+  "timerStyle.lowtech": "El modo low-tech mantiene el temporizador clásico.",
+  "timerStyle.changed": "Estilo del temporizador: {name}.",
 
   "unit.ko": "{n} kB",
   "unit.seconds": "{n} s",

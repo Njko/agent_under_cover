@@ -359,6 +359,83 @@ input:disabled + small, label:has(input:disabled) { opacity: 0.6; }
 @keyframes timer-alert { 50% { transform: scale(1.03); box-shadow: 0 0 0 8px var(--danger-bg); } }
 @media (prefers-reduced-motion: reduce) { .timer-bar i { transition: none; } }
 
+/* --- Styles du minuteur (menu « Réglages d'affichage ») -------------------------------------
+   Cadrans « à flaps » (réveil des années 80) et « nixie » : des objets sombres et lumineux,
+   identiques en thème clair et sombre. Toutes les tailles sont en em, relatives à .timer-face :
+   le cadran suit donc les tailles du grand écran et du mode Présentation. Jamais en low-tech
+   (js/app.js garde alors le cadran classique). */
+.menu-choice { display: grid; gap: 6px; padding: 6px 10px 8px; font-weight: 600; }
+.menu-choice-options { flex-wrap: wrap; }
+.menu-choice-options .chip { flex: 1 1 auto; }
+.menu-choice-note { font-weight: 400; color: var(--muted); max-width: 16rem; }
+.timer--fancy .timer-face { line-height: 0; }
+.timer-dial { display: inline-block; font-size: 0.9em; line-height: 1; vertical-align: middle; }
+
+/* Horloge à flaps : boîtier noir, une plaquette par paire de chiffres, coupée en deux à l'horizontale. */
+.flip-clock {
+  display: inline-flex; gap: 0.1em; padding: 0.11em; border-radius: 0.14em;
+  background: linear-gradient(#3b3b40, #121214 55%, #1d1d20);
+  box-shadow: inset 0 0.02em 0 rgba(255, 255, 255, 0.25), inset 0 -0.03em 0 rgba(0, 0, 0, 0.6), 0 0.05em 0.12em rgba(0, 0, 40, 0.35);
+}
+.flip-card {
+  position: relative; display: block; width: 1.48em; height: 1.18em; perspective: 4em;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-weight: 700; letter-spacing: -0.02em;
+}
+.flip-half {
+  position: absolute; left: 0; right: 0; height: 50%; overflow: hidden; display: block;
+  color: #f5f2e9; backface-visibility: hidden;
+}
+.flip-top { top: 0; border-radius: 0.07em 0.07em 0 0; transform-origin: 50% 100%; background: linear-gradient(#323236, #232326); }
+.flip-bottom { bottom: 0; border-radius: 0 0 0.07em 0.07em; transform-origin: 50% 0; background: linear-gradient(#1b1b1e, #29292d); }
+.flip-half > span { position: absolute; left: 0; right: 0; height: 200%; display: flex; align-items: center; justify-content: center; }
+.flip-top > span { top: 0; }
+.flip-bottom > span { bottom: 0; }
+/* Fente entre les deux volets et axes de rotation sur les côtés. */
+.flip-card::after { content: ""; position: absolute; z-index: 3; left: 0; right: 0; top: 50%; height: max(1px, 0.025em); background: #050505; }
+.flip-card::before {
+  content: ""; position: absolute; z-index: 4; left: -0.03em; right: -0.03em; top: calc(50% - 0.07em); height: 0.14em;
+  background: linear-gradient(90deg, #8a8a90 0 0.05em, transparent 0.05em calc(100% - 0.05em), #8a8a90 0);
+}
+.flip-leaf-out, .flip-leaf-in { display: none; z-index: 2; }
+.timer--urgent .flip-half { color: #ffb45e; }
+.timer--done .flip-half { color: #ff8a80; }
+
+/* Tubes nixie : ampoules de verre sur un socle sombre, chiffres orange incandescents. */
+.nixie {
+  display: inline-flex; align-items: center; gap: 0.07em; padding: 0.1em 0.13em; border-radius: 0.12em;
+  background: linear-gradient(#2e2622, #151110);
+  box-shadow: inset 0 0.02em 0 rgba(255, 255, 255, 0.15), 0 0.05em 0.12em rgba(0, 0, 40, 0.35);
+}
+.nixie-tube {
+  position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden;
+  width: 0.74em; height: 1.28em; border-radius: 0.37em 0.37em 0.08em 0.08em;
+  border: max(1px, 0.015em) solid rgba(255, 214, 170, 0.28);
+  background: radial-gradient(ellipse 70% 55% at 50% 50%, rgba(255, 110, 20, 0.2), rgba(255, 110, 20, 0) 75%), linear-gradient(#1a120d, #0c0806);
+  box-shadow: inset 0 -0.08em 0 #3a3532, inset 0.04em 0 0.08em rgba(255, 255, 255, 0.1);
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-weight: 300;
+}
+/* Grille d'anode (losanges) et reflet sur le verre. */
+.nixie-tube::before {
+  content: ""; position: absolute; inset: 0;
+  background:
+    repeating-linear-gradient(60deg, rgba(255, 190, 140, 0.08) 0 max(1px, 0.012em), transparent 0 0.07em),
+    repeating-linear-gradient(-60deg, rgba(255, 190, 140, 0.08) 0 max(1px, 0.012em), transparent 0 0.07em);
+}
+.nixie-tube::after {
+  content: ""; position: absolute; top: 8%; left: 13%; width: 14%; height: 55%; border-radius: 999px;
+  background: linear-gradient(rgba(255, 255, 255, 0.32), rgba(255, 255, 255, 0));
+}
+.nixie-ghost, .nixie-digit { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 0.98em; }
+/* Les autres cathodes, éteintes, se devinent derrière le chiffre allumé. */
+.nixie-ghost { color: rgba(255, 175, 120, 0.1); }
+.nixie-digit {
+  z-index: 1; color: #ffbf73;
+  text-shadow: 0 0 0.03em #fff4e2, 0 0 0.08em #ff9a2e, 0 0 0.2em #ff6a00, 0 0 0.42em rgba(255, 90, 0, 0.55);
+}
+.nixie-sep { display: flex; flex-direction: column; justify-content: center; gap: 0.24em; padding: 0 0.03em; }
+.nixie-sep i { display: block; width: 0.1em; height: 0.1em; border-radius: 50%; background: #ffbf73; box-shadow: 0 0 0.06em #ff9a2e, 0 0 0.18em #ff6a00; }
+.timer--urgent .nixie-digit { color: #ff9a7a; text-shadow: 0 0 0.03em #ffe8e0, 0 0 0.08em #ff5a2e, 0 0 0.2em #ff2a00, 0 0 0.42em rgba(255, 40, 0, 0.55); }
+
 /* Choix du numéro */
 .seat-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); gap: 10px; }
 .seat-grid--names { grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); }
@@ -1653,3 +1730,16 @@ section > .chips { flex-wrap: wrap; margin: 8px 0 16px; }
   10% { opacity: 1; }
   35% { opacity: 1; transform: translateX(calc(var(--i) * -1 * (var(--w) + 2 * var(--m)))) translateY(0) rotate(0deg) scale(1); }
 }
+
+/* Styles du minuteur : bascule des volets de l'horloge à flaps, allumage des tubes nixie, deux-points
+   qui clignotent pendant le décompte. */
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-lowtech]) .flip-card.is-flipping .flip-leaf-out { display: block; animation: flip-out 0.22s ease-in both; }
+  :root:not([data-lowtech]) .flip-card.is-flipping .flip-leaf-in { display: block; animation: flip-in 0.22s ease-out 0.22s both; }
+  :root:not([data-lowtech]) .nixie-tube.is-lit .nixie-digit { animation: nixie-lit 0.3s ease-out; }
+  :root:not([data-lowtech]) .timer--running .nixie-sep i { animation: nixie-blink 1s steps(1) infinite; }
+}
+@keyframes flip-out { from { transform: rotateX(0deg); } to { transform: rotateX(-90deg); } }
+@keyframes flip-in { from { transform: rotateX(90deg); } to { transform: rotateX(0deg); } }
+@keyframes nixie-lit { from { opacity: 0.25; } 40% { opacity: 1; } 60% { opacity: 0.7; } to { opacity: 1; } }
+@keyframes nixie-blink { 50% { opacity: 0.25; } }
