@@ -340,15 +340,12 @@ input:disabled + small, label:has(input:disabled) { opacity: 0.6; }
 .timer { margin: 14px 0; padding: 14px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); display: flex; flex-direction: column; gap: 10px; }
 .timer-main { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
 .timer-face { margin: 0; font-size: 2.6rem; font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1; color: var(--text); }
-.timer-bar { height: 8px; border-radius: 999px; background: var(--border); overflow: hidden; }
-.timer-bar i { display: block; height: 100%; width: 100%; background: var(--primary); transition: width 0.25s linear; }
 .timer-controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .timer-controls .btn { flex: 1 1 120px; }
 .chips { display: flex; gap: 6px; }
 .chip { font: inherit; font-size: 0.85rem; min-height: 44px; min-width: 44px; padding: 6px 10px; border-radius: 999px; border: 1px solid var(--border); background: var(--bg); color: var(--text); cursor: pointer; font-variant-numeric: tabular-nums; }
 .chip[aria-pressed="true"] { background: var(--primary); border-color: var(--primary); color: var(--primary-text); font-weight: 700; }
 .timer--urgent .timer-face { color: var(--timer-urgent); }
-.timer--urgent .timer-bar i { background: var(--timer-urgent); }
 /* Fin du débat : signal visuel fort, lisible au vidéoprojecteur (en plus des bips et de la vibration). */
 .timer--done { border: 3px solid var(--danger); background: var(--danger-bg); }
 .timer--done .timer-face { color: var(--danger); }
@@ -357,7 +354,6 @@ input:disabled + small, label:has(input:disabled) { opacity: 0.6; }
   :root:not([data-lowtech]) .timer--done { animation: timer-alert 0.6s ease-in-out 3; }
 }
 @keyframes timer-alert { 50% { transform: scale(1.03); box-shadow: 0 0 0 8px var(--danger-bg); } }
-@media (prefers-reduced-motion: reduce) { .timer-bar i { transition: none; } }
 
 /* --- Styles du minuteur (menu « Réglages d'affichage ») -------------------------------------
    Cadrans « à flaps » (réveil des années 80) et « nixie » : des objets sombres et lumineux,
@@ -910,7 +906,6 @@ body.has-update-banner main, body.has-update-banner .weight { padding-bottom: ca
 [data-lowtech] .banner--lose { border-style: double; border-width: 4px; }
 [data-lowtech] .role-reveal { border: 2px solid var(--text); }
 [data-lowtech] .podium-step--1 { border-width: 3px; border-style: double; }
-[data-lowtech] .timer-bar { border: 1px solid var(--text); background: transparent; }
 /* La puce sélectionnée garde son fond d'encre (sinon son texte, couleur papier, devient invisible). */
 [data-lowtech] .chip { border-color: var(--text); }
 [data-lowtech] .chip:not([aria-pressed="true"]) { background: transparent; }
@@ -1361,7 +1356,6 @@ a.chip { display: inline-flex; align-items: center; text-decoration: none; }
   :root[data-present] #app[data-stage] .stage-debate .timer { display: flex; flex-direction: column; align-items: stretch; gap: 0.6rem; width: min(100%, 34rem); margin: 0; padding: 0.8rem 1.2rem; }
   :root[data-present] #app[data-stage] .stage-debate .timer-main { flex-direction: column; align-items: center; gap: 0.2rem; }
   :root[data-present] #app[data-stage] .stage-debate .timer-face { font-size: min(7rem, 20vh); }
-  :root[data-present] #app[data-stage] .stage-debate .timer-bar { height: 0.5rem; }
   :root[data-present] #app[data-stage] .stage-debate .timer-done-msg { font-size: 1.3rem; padding: 0.3rem 0.8rem; }
   :root[data-present] #app[data-stage] .stage-debate .timer-controls { justify-content: center; }
   :root[data-present] #app[data-stage] .stage-debate .timer-controls :is(.btn, .chip) { font-size: 0.75rem; }

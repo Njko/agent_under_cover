@@ -753,7 +753,6 @@ function timerHtml(coop, kind = "debate") {
       <p class="timer-done-msg" id="timer-done-msg" hidden>
         <span class="emoji" aria-hidden="true">⏰ </span>${t(`timer.${kind}.${kind === "debate" && coop ? "doneCoop" : "done"}`)}
       </p>
-      <div class="timer-bar"><i id="timer-bar"></i></div>
       <div class="timer-controls">
         <div class="chips" role="group" aria-label="${t("timer.duration")}">
           ${cfg.durations.map((d) => `<button type="button" class="chip" data-duration="${d}">${durationLabel(d)}</button>`).join("")}
@@ -912,7 +911,6 @@ function paintTimer() {
   el.classList.toggle("timer--fancy", !isLowTech() && timerStyle() !== "classic");
   paintTimerFace(document.getElementById("timer-face"), left);
   document.getElementById("timer-done-msg").hidden = !done;
-  document.getElementById("timer-bar").style.width = `${(left / (timer.duration * 1000)) * 100}%`;
   document.getElementById("timer-toggle").textContent = t(running ? "timer.pause" : done ? "timer.restart" : left < timer.duration * 1000 ? "timer.resume" : `timer.${timer.kind}.start`);
   el.querySelectorAll("[data-duration]").forEach((b) => b.setAttribute("aria-pressed", String(Number(b.dataset.duration) === timer.duration)));
 }
