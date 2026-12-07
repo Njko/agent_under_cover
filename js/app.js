@@ -2388,6 +2388,7 @@ function viewHostStage(code, game, state, deal, result, url) {
         <h1>${t("round.title", { round: state.round, rounds: game.rounds })}</h1>
         ${["join", "talk"].includes(phase) ? "" : `<p class="round-theme round-theme--${rule.id}"><span>${t("rule.n", { id: rule.id })}</span> ${esc(ruleText(rule, "theme"))}</p>`}
         ${teamScoreHtml(game, state.results)}
+        ${["join", "talk"].includes(phase) ? "" : `<p class="stage-head-summary">${esc(ruleText(rule, "summary"))}</p>`}
       </header>
 
       <div class="stage-body">${body}</div>

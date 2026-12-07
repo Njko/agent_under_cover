@@ -1382,6 +1382,8 @@ a.chip { display: inline-flex; align-items: center; text-decoration: none; }
   :root[data-present] .stage-head .round-theme { margin: 0; font-size: 1rem; }
   :root[data-present] .stage-head .team-score { margin: 0 0 0 auto; font-size: 0.85rem; padding: 0.2rem 0.7rem; align-items: center; gap: 0 0.6rem; }
   :root[data-present] .stage-head .team-score-value { font-size: 1rem; }
+  /* Énoncé de la règle d'or, sur sa propre ligne sous le titre (sauf « Rejoindre » et « Tour de parole », qui l'affichent déjà). */
+  :root[data-present] .stage-head-summary { flex-basis: 100%; order: 1; margin: -0.2rem 0 0; font-size: 0.85rem; font-style: italic; color: var(--muted); }
 
   :root[data-present] .stage-body { display: grid; place-items: center; place-items: safe center; min-height: 0; padding: 0.5rem 0; overflow: auto; }
   :root[data-present] .stage-body > * { width: min(100%, 58rem); }
