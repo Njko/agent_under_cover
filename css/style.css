@@ -296,7 +296,7 @@ input[type="number"], input.code-input, input.name {
 .round-switch { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 12px; padding: 8px; background: var(--surface); border-radius: 12px; border: 1px solid var(--border); }
 
 
-/* Anti-sèche de l'animateur (téléphone, #/guide/<code>) */
+/* Guide de l'animateur (téléphone, #/guide/<code>) */
 .guide h2 { font-size: 1.05rem; margin: 20px 0 8px; }
 .guide-rule { display: flex; align-items: flex-start; gap: 12px; margin-top: 16px; }
 .guide-back { flex: none; width: 4.5rem; }

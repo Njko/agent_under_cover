@@ -24,7 +24,7 @@ export const PAGES = {
   cards: "#/cards",
   rules: "#/rules",
   news: "#/nouveautes",
-  // Anti-sèche de l'animateur : le lien porte toujours le fragment #/guide/<code>.
+  // Guide de l'animateur : le lien porte toujours le fragment #/guide/<code>.
   guide: "#/",
 };
 

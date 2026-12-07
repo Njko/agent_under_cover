@@ -2435,7 +2435,7 @@ function viewHostStage(code, game, state, deal, result, url) {
   bindHost(code, game, deal, result, url);
 }
 
-// QR de l'anti-sèche, distinct de celui des joueurs : l'animateur le scanne avec son téléphone.
+// QR du guide, distinct de celui des joueurs : l'animateur le scanne avec son téléphone.
 function showGuideQr(code, game) {
   openModal(`
     <h2>${t("stage.guide")}</h2>
@@ -2968,8 +2968,8 @@ function viewResults(code, token, round) {
   animateFinalScore();
 }
 
-// --- Anti-sèche de l'animateur (téléphone) ----------------------------------------------------
-// Ouverte par le QR « Anti-sèche de l'animateur » du vidéoprojecteur. Lecture seule : le code de partie
+// --- Guide de l'animateur (téléphone) ----------------------------------------------------
+// Ouverte par le QR « Guide de l'animateur » du vidéoprojecteur. Lecture seule : le code de partie
 // suffit à recalculer la règle et le premier joueur de chaque manche, sans échange réseau. Les rôles
 // ne sont jamais affichés (l'animateur joue parfois, et son téléphone peut être vu).
 function guideUrl(code, names, players) {

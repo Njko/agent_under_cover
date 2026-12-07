@@ -68,16 +68,16 @@ Teams et les messageries lisent le HTML d'un lien sans exécuter le JavaScript e
 | --- | --- | --- |
 | `join/` | liens et QR codes de la partie (`joinUrl`), dans la langue de l'animateur | « Rejoindre une partie » |
 | `results/` | lien des résultats (`resultsUrl`), dans la langue de l'animateur | « Résultats de la partie » |
-| `guide/` | QR de l'anti-sèche de l'animateur (`guideUrl`, menu « Autres actions » du vidéoprojecteur), dans la langue de l'animateur | « Anti-sèche de l'animateur » |
+| `guide/` | QR du guide de l'animateur (`guideUrl`, menu « Autres actions » du vidéoprojecteur), dans la langue de l'animateur | « Guide de l'animateur » |
 | `cards/`, `rules/`, `news/` | à coller à la main (l'application ne les génère pas) | catalogue, règles, nouveautés |
 
 Ces pages sont **générées** par `npm run liens:generer` (`scripts/liens-generer.mjs`) à partir des textes `link.*` de `js/i18n/<langue>.js` et de la CSP d'`index.html`, puis versionnées : le site reste statique. Les images d'aperçu sont générées par `npm run apercu` (`scripts/apercu.py`, Python avec Pillow et Node.js) à partir des dos de cartes et des mêmes textes. Le test `tests/liens.test.js` vérifie que les pages sont à jour et que leurs images existent. Les anciennes pages `liens/<page>/` (en français, sans langue de lien) restent en place pour les liens déjà partagés.
 
 L'accueil (`index.html`) porte les mêmes balises, en français. Le code de partie, les prénoms et les scores restent dans le fragment : ils ne partent ni vers le serveur ni vers Teams, et **l'aperçu ne peut donc pas décrire la partie** (édition, joueurs). Pour ajouter une page : ajoutez-la à `PAGES` dans `scripts/liens-generer.mjs`, avec ses textes `link.<page>.title` et `link.<page>.description` dans chaque langue. Teams garde l'aperçu en cache : les liens déjà envoyés ne changent pas. `og:image` doit être une adresse absolue (les messageries ne résolvent pas les chemins relatifs) : elle pointe sur GitHub Pages (`SITE` dans `scripts/liens-generer.mjs`). Sur un autre hébergement (image Docker, autre domaine), le titre et la description restent corrects mais la vignette vient de GitHub Pages : changez cette adresse dans le script, `index.html` et les pages de `liens/` si le site est publié ailleurs.
 
-### Anti-sèche de l'animateur
+### Guide de l'animateur
 
-En mode Présentation, « Autres actions » › « Anti-sèche de l'animateur » projette un QR code distinct de celui des joueurs. Il ouvre sur le téléphone de l'animateur la route `#/guide/<code>[/<prénoms>]` (`viewGuide` dans `js/app.js`), en passant par la page d'entrée `links/<langue>/guide/`. Le code de partie suffit à recalculer, pour chaque manche, la règle d'or et le joueur qui commence (`dealRound`) ; les prénoms et le nom de la partie voyagent dans le lien, encodés comme ceux des joueurs. La page est en **lecture seule** et n'affiche **jamais les rôles** : elle ne pilote pas le vidéoprojecteur (il n'y a pas de serveur), l'animateur y choisit lui-même la manche en cours.
+En mode Présentation, « Autres actions » › « Guide de l'animateur » projette un QR code distinct de celui des joueurs. Il ouvre sur le téléphone de l'animateur la route `#/guide/<code>[/<prénoms>]` (`viewGuide` dans `js/app.js`), en passant par la page d'entrée `links/<langue>/guide/`. Le code de partie suffit à recalculer, pour chaque manche, la règle d'or et le joueur qui commence (`dealRound`) ; les prénoms et le nom de la partie voyagent dans le lien, encodés comme ceux des joueurs. La page est en **lecture seule** et n'affiche **jamais les rôles** : elle ne pilote pas le vidéoprojecteur (il n'y a pas de serveur), l'animateur y choisit lui-même la manche en cours.
 
 ### Mode « Distribuer sur ce téléphone » (masqué)
 
@@ -111,7 +111,7 @@ Tout est stocké dans le `localStorage` du navigateur, sur l'appareil, et n'en s
 | `names:CODE` | Prénoms reçus via le QR code | Joueur |
 | `player:CODE:N` | Manche affichée par le joueur N | Joueur |
 | `lastPlayer` | Dernière partie rejointe | Joueur |
-| `guide:CODE` | Manche affichée sur l'anti-sèche de l'animateur | Téléphone de l'animateur |
+| `guide:CODE` | Manche affichée sur le guide de l'animateur | Téléphone de l'animateur |
 | `lang` | Langue choisie avec le sélecteur de l'accueil, de l'écran « Rejoindre une partie » ou de l'écran du joueur | Tous |
 | `linkLang` | Langue du dernier lien ouvert (page d'entrée `links/<langue>/…`), utilisée si aucune langue n'a été choisie | Tous |
 | `lowtech`, `timerDuration`, `debriefDuration` | Préférences d'affichage et durées des minuteurs (débat, discussion du débrief) | Tous |
