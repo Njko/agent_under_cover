@@ -1357,6 +1357,7 @@ a.chip { display: inline-flex; align-items: center; text-decoration: none; }
   :root[data-present] .stage-debate { display: flex; flex-direction: column; align-items: center; gap: 1rem; text-align: center; }
   :root[data-present] #app[data-stage] .stage-debate .timer { display: flex; flex-direction: column; align-items: stretch; gap: 0.6rem; width: min(100%, 34rem); margin: 0; padding: 0.8rem 1.2rem; }
   :root[data-present] #app[data-stage] .stage-debate .timer-main { flex-direction: column; align-items: center; gap: 0.2rem; }
+  :root[data-present] #app[data-stage] .stage-debate .timer-main > .label { display: none; } /* redondant avec la phase et la consigne */
   :root[data-present] #app[data-stage] .stage-debate .timer-face { font-size: min(7rem, 20vh); }
   :root[data-present] #app[data-stage] .stage-debate .timer-done-msg { font-size: 1.3rem; padding: 0.3rem 0.8rem; }
   :root[data-present] #app[data-stage] .stage-debate .timer-controls { justify-content: center; }
