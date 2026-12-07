@@ -503,7 +503,6 @@ export default {
   "elim.cleared": "Ce n'est pas l'undercover : {name} est disculpé. Relisez les cartes et désignez un autre suspect.",
   "elim.clearedWorth": { one: "Ce n'est pas l'undercover : {name} est disculpé. Relisez les cartes et désignez un autre suspect (la manche vaut maintenant {n} point).", other: "Ce n'est pas l'undercover : {name} est disculpé. Relisez les cartes et désignez un autre suspect (la manche vaut maintenant {n} points)." },
   "elim.continue": "La manche continue : nouveau tour de parole !",
-  "elim.reassureUndercover": "{name} ne pouvait pas savoir que sa carte enfreignait la règle : c'est la pratique qu'on discute, pas la personne.",
   "elim.had": "{name} avait…",
   "elim.was": "{name} était…",
   "elim.undercoverCard": "La carte undercover",

@@ -502,7 +502,6 @@ export default {
   "elim.cleared": "No es el undercover: {name} queda exculpado. Releed las cartas y señalad a otro sospechoso.",
   "elim.clearedWorth": { one: "No es el undercover: {name} queda exculpado. Releed las cartas y señalad a otro sospechoso (ahora la ronda vale {n} punto).", other: "No es el undercover: {name} queda exculpado. Releed las cartas y señalad a otro sospechoso (ahora la ronda vale {n} puntos)." },
   "elim.continue": "La ronda sigue: ¡nuevo turno de palabra!",
-  "elim.reassureUndercover": "{name} no podía saber que su carta incumplía la regla: se debate la práctica, no la persona.",
   "elim.had": "{name} tenía…",
   "elim.was": "{name} era…",
   "elim.undercoverCard": "La carta undercover",

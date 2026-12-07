@@ -502,7 +502,6 @@ export default {
   "elim.cleared": "Nicht der Undercover: {name} ist entlastet. Lesen Sie die Karten noch einmal und benennen Sie einen anderen Verdächtigen.",
   "elim.clearedWorth": { one: "Nicht der Undercover: {name} ist entlastet. Lesen Sie die Karten noch einmal und benennen Sie einen anderen Verdächtigen (die Runde ist jetzt {n} Punkt wert).", other: "Nicht der Undercover: {name} ist entlastet. Lesen Sie die Karten noch einmal und benennen Sie einen anderen Verdächtigen (die Runde ist jetzt {n} Punkte wert)." },
   "elim.continue": "Die Runde geht weiter: neue Redeschleife!",
-  "elim.reassureUndercover": "{name} konnte nicht wissen, dass die eigene Karte gegen die Regel verstieß: Wir diskutieren die Praxis, nicht die Person.",
   "elim.had": "{name} hatte…",
   "elim.was": "{name} war…",
   "elim.undercoverCard": "Die Undercover-Karte",
