@@ -466,7 +466,7 @@ export default {
   "guide.step.join": "<strong>Partecipa.</strong> Ognuno mostra la manche {round} sul proprio telefono. Alla prima manche, i giocatori scansionano il codice QR proiettato e scelgono il proprio nome.",
   "guide.step.talk.coop": "<strong>Giro di parola.</strong> Inizia <strong>{name}</strong>, poi si fa il giro del tavolo. Ognuno legge la propria carta ad alta voce, parola per parola.",
   "guide.step.talk.compet": "<strong>Giro di parola.</strong> Inizia <strong>{name}</strong>, poi si fa il giro del tavolo. Ognuno descrive la propria carta con parole sue, senza leggerla.",
-  "guide.step.debate.coop": "<strong>Dibattito.</strong> Le carte lette sono coperte: «Rivela le carte» le gira. Avvia il timer con la barra spaziatrice. La squadra cerca insieme la carta che viola la regola e la indica con il pulsante sotto la carta.",
+  "guide.step.debate.coop": "<strong>Dibattito.</strong> Le carte lette sono coperte: «Rivela le carte» le gira. Avvia il timer con la barra spaziatrice. La squadra cerca insieme la carta che viola la regola, poi la indica nella fase «Voto».",
   "guide.step.debate.compet": "<strong>Dibattito.</strong> Avvia il timer con la barra spaziatrice. Ognuno può fare una domanda a un giocatore.",
   "guide.step.vote.coop": "<strong>Voto.</strong> Tocca il nome del sospettato indicato dalla squadra. Se è scagionato, lo schermo torna al dibattito con il timer azzerato. 3 punti al primo voto, 2 al secondo, 1 al terzo.",
   "guide.step.vote.compet": "<strong>Voto.</strong> Tocca il nome del giocatore che ha ricevuto più voti. Se è un compagno, lo schermo torna al dibattito. I compagni vincono quando tutti gli undercover sono eliminati, l'undercover quando resta un solo compagno.",

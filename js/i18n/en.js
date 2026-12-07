@@ -471,7 +471,7 @@ export default {
   "guide.step.join": "<strong>Join.</strong> Everyone displays round {round} on their phone. In the first round, players scan the projected QR code and pick their name.",
   "guide.step.talk.coop": "<strong>Speaking turn.</strong> <strong>{name}</strong> starts, then go around the table. Everyone reads their card aloud, word for word.",
   "guide.step.talk.compet": "<strong>Speaking turn.</strong> <strong>{name}</strong> starts, then go around the table. Everyone describes their card in their own words, without reading it.",
-  "guide.step.debate.coop": "<strong>Debate.</strong> The cards read are shown face down: “Reveal the cards” turns them over. Start the timer with the space bar. The team looks together for the card that breaks the rule and accuses it with the button under the card.",
+  "guide.step.debate.coop": "<strong>Debate.</strong> The cards read are shown face down: “Reveal the cards” turns them over. Start the timer with the space bar. The team looks together for the card that breaks the rule, then accuses it at the “Vote” step.",
   "guide.step.debate.compet": "<strong>Debate.</strong> Start the timer with the space bar. Everyone may ask one player a question.",
   "guide.step.vote.coop": "<strong>Vote.</strong> Tap the name of the suspect chosen by the team. If they are cleared, the screen goes back to the debate with the timer reset. 3 points on the first vote, 2 on the second, 1 on the third.",
   "guide.step.vote.compet": "<strong>Vote.</strong> Tap the name of the player with the most votes. If it is a teammate, the screen goes back to the debate. Teammates win once every undercover is out; the undercover wins when only one teammate is left.",

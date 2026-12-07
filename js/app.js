@@ -2586,7 +2586,7 @@ function speakingOrder(deal) {
 
 // Vidéoprojecteur, mode coopératif, phase « Débat » : les cartes lues, face cachée côte à côte dans l'ordre
 // de parole, sous un minuteur compact. « Révéler les cartes » les retourne une à une (1 s en tout, voir
-// revealReadCards) ; chaque carte a son bouton « Désigner » en dessous. Si elles ne tiennent pas sur la
+// revealReadCards) ; sous une carte désignée, « Disculpé » (on désigne dans la phase « Vote »). Si elles ne tiennent pas sur la
 // largeur de l'écran, elles défilent en panorama ; sinon, aucun défilement (fitReadCards).
 function readCardsHtml(state, deal, outNames) {
   const revealed = state.readRevealed === state.round;
@@ -2594,7 +2594,6 @@ function readCardsHtml(state, deal, outNames) {
   const cards = speakingOrder(deal)
     .map((seat) => {
       const r = deal.roles[seat - 1];
-      const name = esc(playerName(state, seat));
       const out = state.eliminated.includes(seat);
       return `
         <li class="read-card ${revealed ? "is-flipped" : ""}">
@@ -2602,13 +2601,7 @@ function readCardsHtml(state, deal, outNames) {
             <div class="flip-face flip-back" ${revealed ? 'aria-hidden="true"' : ""}>${backImg(rule, "back", { lazy: false })}</div>
             <div class="flip-face flip-front" ${revealed ? "" : 'aria-hidden="true"'}>${cardHtml({ ruleId: rule.id, text: cardText(r.card), label: playerName(state, seat) })}</div>
           </div></div>
-          <div class="read-card-foot">
-            ${
-              out
-                ? `<span class="stage-status">${t(r.role === "undercover" ? "host.unmasked" : "host.cleared")}</span>`
-                : `<button class="btn btn--small" data-eliminate="${seat}" aria-label="${t("stage.designateAria", { name })}">${t("host.designate")}</button>`
-            }
-          </div>
+          ${out ? `<p class="read-card-foot"><span class="stage-status">${t(r.role === "undercover" ? "host.unmasked" : "host.cleared")}</span></p>` : ""}
         </li>`;
     })
     .join("");
@@ -2630,7 +2623,7 @@ function fitReadCards() {
   const list = app.querySelector(".read-cards");
   if (!list) return;
   const items = [...list.children];
-  const foot = items[0]?.querySelector(".read-card-foot");
+  const foot = list.querySelector(".read-card-foot");
   const gap = parseFloat(getComputedStyle(list).columnGap) || 0;
   const pad = parseFloat(getComputedStyle(list).paddingTop) + parseFloat(getComputedStyle(list).paddingBottom);
   // Hauteur disponible ; si les cartes ne tiennent pas sur la largeur, elles rétrécissent jusqu'à 70 %

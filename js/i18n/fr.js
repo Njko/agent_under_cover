@@ -467,7 +467,7 @@ export default {
   "guide.step.join": "<strong>Rejoindre.</strong> Chacun affiche la manche {round} sur son téléphone. À la première manche, les joueurs scannent le QR code projeté et choisissent leur prénom.",
   "guide.step.talk.coop": "<strong>Tour de parole.</strong> <strong>{name}</strong> commence, puis on fait le tour de la table. Chacun lit sa carte à voix haute, mot pour mot.",
   "guide.step.talk.compet": "<strong>Tour de parole.</strong> <strong>{name}</strong> commence, puis on fait le tour de la table. Chacun décrit sa carte avec ses mots, sans la lire.",
-  "guide.step.debate.coop": "<strong>Débat.</strong> Les cartes lues sont affichées face cachée : « Révéler les cartes » les retourne. Lancez le minuteur avec la barre d'espace. L'équipe cherche ensemble la carte qui enfreint la règle et la désigne avec le bouton sous la carte.",
+  "guide.step.debate.coop": "<strong>Débat.</strong> Les cartes lues sont affichées face cachée : « Révéler les cartes » les retourne. Lancez le minuteur avec la barre d'espace. L'équipe cherche ensemble la carte qui enfreint la règle, puis la désigne à l'étape « Vote ».",
   "guide.step.debate.compet": "<strong>Débat.</strong> Lancez le minuteur avec la barre d'espace. Chacun peut poser une question à un joueur.",
   "guide.step.vote.coop": "<strong>Vote.</strong> Touchez le prénom du suspect désigné par l'équipe. S'il est disculpé, l'écran revient au débat, minuteur remis à zéro. 3 points au premier vote, 2 au deuxième, 1 au troisième.",
   "guide.step.vote.compet": "<strong>Vote.</strong> Touchez le prénom du joueur qui a reçu le plus de voix. Si c'est un équipier, l'écran revient au débat. Les équipiers gagnent quand tous les undercovers sont éliminés, l'undercover quand il ne reste qu'un équipier.",
