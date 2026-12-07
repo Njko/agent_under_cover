@@ -43,7 +43,7 @@ const howTo = (edition) => [
   "Quand vous modifiez un texte français, vérifiez ses traductions sur la même ligne. Une nouvelle carte peut laisser ses traductions vides : elles seront proposées puis relues.",
   "Modifier un texte : changez-le dans l'onglet « Cartes » (colonnes « Texte de la carte » et « Pourquoi elle enfreint la règle ») ou « Règles » (énoncé et question de débrief).",
   "Ajouter une carte : ajoutez une ligne avec la règle, le type (Équipier ou Undercover) et le texte, en laissant l'identifiant vide. Une carte undercover a besoin d'une explication.",
-  "Difficulté (undercover) : « Facile » si l'infraction se voit d'emblée, « Moyenne » ou « Difficile » si elle se cache dans un détail. Chaque règle compte 2 cartes de chaque niveau.",
+  "Difficulté (undercover) : « Facile » si l'infraction se voit d'emblée, « Moyenne » ou « Difficile » si elle se cache dans un détail.",
   "Supprimer une carte : supprimez sa ligne.",
   "Ne modifiez pas les identifiants : ils relient chaque ligne à sa carte.",
   "Longueur conseillée : 100 à 170 caractères, la même pour les cartes des équipiers et undercover (une carte undercover plus longue se repère trop vite).",

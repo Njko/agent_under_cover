@@ -11,6 +11,37 @@
 export const CHANGELOG = [
   {
     date: "2026-12-07",
+    title: "Cartes reformulées",
+    items: [
+      "Douze cartes de l'édition classique ont été reformulées après relecture : situations plus concrètes (sinistre auto, prime, Copilot 365) et infractions plus claires. Six cartes undercover, désormais plus faciles à repérer, changent de difficulté.",
+    ],
+    en: {
+      title: "Reworded cards",
+      items: [
+        "Twelve cards in the classic edition were reworded after review: more concrete situations (car claims, premiums, Copilot 365) and clearer breaches. Six undercover cards, now easier to spot, change difficulty level.",
+      ],
+    },
+    de: {
+      title: "Überarbeitete Karten",
+      items: [
+        "Zwölf Karten der klassischen Edition wurden nach einer Durchsicht neu formuliert: konkretere Situationen (Kfz-Schaden, Prämie, Copilot 365) und klarere Verstöße. Sechs Undercover-Karten sind jetzt leichter zu erkennen und wechseln den Schwierigkeitsgrad.",
+      ],
+    },
+    it: {
+      title: "Carte riformulate",
+      items: [
+        "Dodici carte dell'edizione classica sono state riformulate dopo una revisione: situazioni più concrete (sinistro auto, premio, Copilot 365) e infrazioni più chiare. Sei carte undercover, ora più facili da individuare, cambiano livello di difficoltà.",
+      ],
+    },
+    es: {
+      title: "Cartas reformuladas",
+      items: [
+        "Doce cartas de la edición clásica se han reformulado tras una revisión: situaciones más concretas (siniestro de coche, prima, Copilot 365) e infracciones más claras. Seis cartas undercover, ahora más fáciles de detectar, cambian de nivel de dificultad.",
+      ],
+    },
+  },
+  {
+    date: "2026-12-07",
     title: "Minuteur : en secondes si vous préférez",
     items: [
       "Dans le menu « Réglages d'affichage », l'animateur choisit l'affichage du minuteur : minutes et secondes (1:30) ou secondes seules (90). Le choix est mémorisé sur l'appareil et vaut pour tous les styles de minuteur, low-tech compris.",

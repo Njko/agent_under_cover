@@ -8,9 +8,10 @@
 //   - back        : image du dos de carte (img/dos/)
 //   - civilians   : cartes « bonne pratique » distribuées aux équipiers
 //   - undercovers : cartes UNDERCOVER (pratiques qui enfreignent la règle), avec leur explication
-//                   (why) affichée au débrief et leur difficulté (level) : 2 « easy » (infraction
-//                   visible d'emblée), 2 « medium » et 2 « hard » (infraction cachée dans un détail,
-//                   à peine plus longue que la bonne pratique correspondante) par règle
+//                   (why) affichée au débrief et leur difficulté (level) : « easy » (infraction
+//                   visible d'emblée), « medium » ou « hard » (infraction cachée dans un détail,
+//                   à peine plus longue que la bonne pratique correspondante). Le jeu de base garde
+//                   une seule undercover par règle, facile
 //
 // Chaque carte indique son jeu (deck) :
 //   - "base" : jeu de base, cartes validées ;
@@ -40,7 +41,7 @@ export const RULES = [
       "Vérifier chaque résultat de l'IA (règle 1) ou surveiller le système dans la durée (règle 2) : qui fait quoi chez vous ?",
     civilians: [
       { deck: "base", text: "L'IA produit du code. Chaque livraison passe par revue de code et tests." },
-      { deck: "base", text: "Une IA suggère des réponses aux clients. Le conseiller choisit toujours la réponse finale parmi celles suggérées par l'IA." },
+      { deck: "base", text: "Avec Copilot 365, le conseiller prépare une réponse sur une franchise. Il vérifie le contrat et valide le message avant envoi." },
       { deck: "base", text: "Nous utilisons Copilot pour rédiger des comptes-rendus. Le manager relit et valide systématiquement avant diffusion." },
       { deck: "base", text: "Un modèle recommande des fraudes potentielles. L'expert fraude décide de lancer ou non une investigation." },
       { deck: "ext", job: "Gestion des sinistres", text: "Un outil d'IA lit les constats amiables et propose un partage de responsabilité. Le gestionnaire le valide ou le corrige avant d'informer l'assuré." },
@@ -58,7 +59,7 @@ export const RULES = [
       {
         deck: "base",
         level: "easy",
-        text: "Les décisions d'augmentation tarifaire sont prises automatiquement par l'IA sans intervention humaine.",
+        text: "Une IA propose une hausse de prime auto. Le nouveau tarif est appliqué aux dossiers sensibles sans contrôle humain prévu.",
         why: "Une décision à fort impact pour le client est prise sans aucune supervision humaine : l'IA décide seule au lieu d'assister.",
       },
       {
@@ -85,8 +86,8 @@ export const RULES = [
       {
         deck: "ext",
         job: "Gestion des sinistres",
-        level: "hard",
-        text: "Une IA propose un partage de responsabilité à partir des constats amiables. Le gestionnaire valide les propositions dont le niveau de confiance est faible.",
+        level: "medium",
+        text: "L'IA propose un partage de responsabilité sur un sinistre auto. Le gestionnaire ne contrôle que les dossiers jugés incertains.",
         why: "Les propositions jugées fiables par l'IA ne sont jamais validées : un niveau de confiance élevé ne garantit pas l'exactitude, et c'est là que personne ne regarde.",
       },
       {
@@ -126,7 +127,7 @@ export const RULES = [
       {
         deck: "base",
         level: "easy",
-        text: "Le modèle de tri des demandes a convaincu les métiers lors d'une démonstration. Il est mis en production la semaine suivante.",
+        text: "Après une démonstration réussie, l'équipe déploie un assistant IA de tri des réclamations sans tester les demandes atypiques.",
         why: "Une démonstration réussie ne remplace pas des tests représentatifs : le modèle part en production sans validation de sa fiabilité.",
       },
       {
@@ -153,8 +154,8 @@ export const RULES = [
       {
         deck: "ext",
         job: "Comptabilité et recouvrement",
-        level: "hard",
-        text: "Le service mesure chaque mois la fiabilité de l'outil de lecture de factures à partir des factures que les comptables ont corrigées.",
+        level: "medium",
+        text: "L'équipe mesure la fiabilité de lecture des factures IA uniquement à partir des erreurs déjà signalées par les comptables.",
         why: "Seules les erreurs remarquées par les comptables sont comptées : les erreurs non détectées échappent à la mesure, la fiabilité est surestimée.",
       },
       {
@@ -194,7 +195,7 @@ export const RULES = [
       {
         deck: "base",
         level: "easy",
-        text: "Une équipe met à disposition de ses collègues un assistant IA qu'elle a développé. Elle le déclarera à la gouvernance une fois la version finale prête.",
+        text: "Une équipe ouvre son assistant IA de recherche documentaire aux collègues avant de le déclarer au circuit de gouvernance.",
         why: "C'est du « shadow AI » : l'outil est déployé avant toute déclaration à la gouvernance IA, sans contrôle conformité ni sécurité.",
       },
       {
@@ -290,8 +291,8 @@ export const RULES = [
         deck: "ext",
         job: "Gestion des contrats",
         level: "hard",
-        text: "Un petit modèle résume les avenants. Le gestionnaire peut régénérer le résumé jusqu'à ce que le ton lui convienne.",
-        why: "Les régénérations successives multiplient les requêtes : le gain d'un petit modèle est annulé, faute de limite fixée.",
+        text: "Pour chaque avenant, le gestionnaire relance l'IA jusqu'à obtenir le ton souhaité, sans réutiliser les modèles validés.",
+        why: "Les régénérations successives multiplient les requêtes pour une simple question de ton, alors qu'un modèle déjà validé suffirait.",
       },
       {
         deck: "ext",
@@ -344,8 +345,8 @@ export const RULES = [
         deck: "ext",
         job: "Relation client",
         level: "medium",
-        text: "Un assistant IA propose des réponses aux clients. Le conseiller les relit, les signe de son nom et les envoie depuis sa messagerie.",
-        why: "Le client ignore que l'IA a participé : relire une réponse ne dispense pas d'informer sur l'usage de l'IA.",
+        text: "Un conseiller envoie une réponse préparée par l'IA. Le processus ne prévoit aucune information sur cette assistance lorsque celle-ci est requise.",
+        why: "Le client ignore que l'IA a préparé la réponse : même relue par le conseiller, elle doit être signalée quand l'information est requise.",
       },
       {
         deck: "ext",
@@ -364,9 +365,9 @@ export const RULES = [
       {
         deck: "ext",
         job: "Gestion des contrats",
-        level: "hard",
-        text: "Les résumés IA de dossiers portent la mention « généré par IA » ; le gestionnaire la retire après relecture, même s'il n'a modifié qu'une phrase.",
-        why: "Un résumé relu reste en grande partie produit par l'IA : sans la mention, le lecteur ne sait plus ce qu'il doit revérifier.",
+        level: "easy",
+        text: "Les synthèses IA sont intégrées aux dossiers sans trace de leur origine ni des vérifications réalisées par le gestionnaire.",
+        why: "Sans trace de l'origine ni des vérifications, le lecteur du dossier ne sait plus ce qui vient de l'IA ni ce qu'il doit revérifier.",
       },
     ],
   },
@@ -425,8 +426,8 @@ export const RULES = [
       {
         deck: "ext",
         job: "Prestations santé et prévoyance",
-        level: "hard",
-        text: "Les inscriptions à la formation à l'IA ouvrent un lundi à 9 h pour 30 places, attribuées dans l'ordre ; les équipes de terrain sont alors en rendez-vous clients.",
+        level: "medium",
+        text: "La formation IA est attribuée aux trente premiers inscrits à 9 h. Les équipes en rendez-vous n'ont aucun autre créneau.",
         why: "Les places partent au premier arrivé : les équipes de terrain, en rendez-vous à cette heure, sont écartées, l'accès n'est pas équitable.",
       },
       {
@@ -493,15 +494,15 @@ export const RULES = [
       {
         deck: "ext",
         job: "Relation client",
-        level: "hard",
-        text: "Un assistant IA répond aux questions courantes et propose au client de reformuler sa demande ou de consulter la foire aux questions.",
+        level: "easy",
+        text: "Après deux réponses infructueuses du chatbot IA, le client ne peut toujours pas demander à parler à un conseiller.",
         why: "Le client en difficulté n'est pas orienté vers un conseiller : l'IA le garde alors qu'elle devrait libérer du temps pour les cas complexes.",
       },
       {
         deck: "ext",
         job: "Prestations santé et prévoyance",
-        level: "hard",
-        text: "Une IA prépare le dossier avant chaque appel d'assuré. L'équipe suit l'évolution du nombre d'appels traités par heure et par gestionnaire.",
+        level: "easy",
+        text: "L'IA prépare les dossiers d'appel. L'équipe mesure uniquement les appels par heure, sans suivre la qualité du conseil aux assurés.",
         why: "Le temps gagné est réinvesti en cadence et non en écoute : l'IA devait libérer du temps pour le conseil.",
       },
     ],
