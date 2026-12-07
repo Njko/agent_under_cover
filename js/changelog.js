@@ -13,30 +13,35 @@ export const CHANGELOG = [
     date: "2026-12-07",
     title: "Options du minuteur à portée de main",
     items: [
-      "Le style du minuteur (classique, à flaps, nixie) et son affichage (minutes et secondes, ou secondes) se règlent désormais depuis l'écran de l'animateur : dans le menu « Autres actions » au vidéoprojecteur, ou sous le minuteur (« Options du minuteur »). Ils ne sont plus dans le menu des réglages d'affichage.",
+      "Le style du minuteur (classique, à flaps, nixie) et son affichage (minutes et secondes, ou secondes) se règlent désormais depuis l'écran de l'animateur en mode Présentation, dans le menu « Autres actions ». Ils ne sont plus dans le menu des réglages d'affichage.",
+      "Écran de la manche sans mode Présentation : minuteur du débat sans titre et centré, « Révéler et débriefer » et « Terminer la partie maintenant » côte à côte.",
     ],
     en: {
       title: "Timer options at hand",
       items: [
-        "The timer style (classic, flip clock, nixie) and its display (minutes and seconds, or seconds) are now set from the host screen: in the “More actions” menu on the projector, or under the timer (“Timer options”). They are no longer in the display settings menu.",
+        "The timer style (classic, flip clock, nixie) and its display (minutes and seconds, or seconds) are now set from the host screen in Presentation mode, in the “More actions” menu. They are no longer in the display settings menu.",
+        "Round screen without Presentation mode: debate timer without a title and centred, “Reveal and debrief” and “End the game now” side by side.",
       ],
     },
     de: {
       title: "Timer-Optionen griffbereit",
       items: [
-        "Stil des Timers (klassisch, Klappzahlen, Nixie) und Anzeige (Minuten und Sekunden oder Sekunden) werden jetzt auf dem Bildschirm der Spielleitung eingestellt: im Menü „Weitere Aktionen“ am Beamer oder unter dem Timer („Timer-Optionen“). Sie sind nicht mehr im Menü der Anzeigeeinstellungen.",
+        "Stil des Timers (klassisch, Klappzahlen, Nixie) und Anzeige (Minuten und Sekunden oder Sekunden) werden jetzt auf dem Bildschirm der Spielleitung eingestellt im Präsentationsmodus, im Menü „Weitere Aktionen“. Sie sind nicht mehr im Menü der Anzeigeeinstellungen.",
+        "Rundenbildschirm ohne Präsentationsmodus: Debatten-Timer ohne Titel und zentriert, die beiden Aktionen zum Aufdecken und Beenden nebeneinander.",
       ],
     },
     it: {
       title: "Opzioni del timer a portata di mano",
       items: [
-        "Lo stile del timer (classico, a palette, nixie) e la sua visualizzazione (minuti e secondi, o secondi) si regolano ora dalla schermata dell'animatore: nel menu «Altre azioni» al proiettore, o sotto il timer («Opzioni del timer»). Non sono più nel menu delle impostazioni di visualizzazione.",
+        "Lo stile del timer (classico, a palette, nixie) e la sua visualizzazione (minuti e secondi, o secondi) si regolano ora dalla schermata dell'animatore in modalità Presentazione, nel menu «Altre azioni». Non sono più nel menu delle impostazioni di visualizzazione.",
+        "Schermata della manche senza modalità Presentazione: timer del dibattito senza titolo e centrato, le azioni per rivelare e per terminare la partita affiancate.",
       ],
     },
     es: {
       title: "Opciones del temporizador a mano",
       items: [
-        "El estilo del temporizador (clásico, de paletas, nixie) y su visualización (minutos y segundos, o segundos) se ajustan ahora desde la pantalla del animador: en el menú «Otras acciones» del proyector, o bajo el temporizador («Opciones del temporizador»). Ya no están en el menú de ajustes de visualización.",
+        "El estilo del temporizador (clásico, de paletas, nixie) y su visualización (minutos y segundos, o segundos) se ajustan ahora desde la pantalla del animador en modo Presentación, en el menú «Otras acciones». Ya no están en el menú de ajustes de visualización.",
+        "Pantalla de la ronda sin modo Presentación: temporizador del debate sin título y centrado, las acciones para revelar y para terminar la partida una al lado de la otra.",
       ],
     },
   },

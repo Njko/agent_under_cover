@@ -342,6 +342,8 @@ input:disabled + small, label:has(input:disabled) { opacity: 0.6; }
 .timer-face { margin: 0; font-size: 2.6rem; font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1; color: var(--text); }
 .timer-controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .timer-controls .btn { flex: 1 1 120px; }
+/* Minuteur du débat, sans titre : cadran et commandes centrés. */
+.timer--debate .timer-main, .timer--debate .timer-controls { justify-content: center; }
 .chips { display: flex; gap: 6px; }
 .chip { font: inherit; font-size: 0.85rem; min-height: 44px; min-width: 44px; padding: 6px 10px; border-radius: 999px; border: 1px solid var(--border); background: var(--bg); color: var(--text); cursor: pointer; font-variant-numeric: tabular-nums; }
 .chip[aria-pressed="true"] { background: var(--primary); border-color: var(--primary); color: var(--primary-text); font-weight: 700; }
@@ -364,10 +366,6 @@ input:disabled + small, label:has(input:disabled) { opacity: 0.6; }
 .menu-choice-options { flex-wrap: wrap; }
 .menu-choice-options .chip { flex: 1 1 auto; }
 .menu-choice-note { font-weight: 400; color: var(--muted); max-width: 16rem; }
-/* Options du minuteur repliées sous le cadran (écrans habituels). */
-.timer-more { margin-top: 8px; text-align: left; }
-.timer-more summary { min-height: 44px; display: inline-flex; align-items: center; font-weight: 600; cursor: pointer; color: var(--muted); }
-.timer-more .menu-choice { padding: 4px 0 8px; }
 /* Dans le menu « Autres actions » du vidéoprojecteur : séparées des actions par un filet. */
 .stage-more-menu .timer-options { border-top: 1px solid var(--border); margin-top: 0.2rem; padding-top: 0.2rem; }
 .stage-more-menu .menu-choice { padding: 0.3rem 0.4rem; font-size: 0.85rem; }
@@ -1395,7 +1393,6 @@ a.chip { display: inline-flex; align-items: center; text-decoration: none; }
   :root[data-present] .stage-debate { display: flex; flex-direction: column; align-items: center; gap: 1rem; text-align: center; }
   :root[data-present] #app[data-stage] .stage-debate .timer { display: flex; flex-direction: column; align-items: stretch; gap: 0.6rem; width: min(100%, 34rem); margin: 0; padding: 0.8rem 1.2rem; }
   :root[data-present] #app[data-stage] .stage-debate .timer-main { flex-direction: column; align-items: center; gap: 0.2rem; }
-  :root[data-present] #app[data-stage] .stage-debate .timer-main > .label { display: none; } /* redondant avec la phase et la consigne */
   :root[data-present] #app[data-stage] .stage-debate .timer-face { font-size: min(7rem, 20vh); }
   :root[data-present] #app[data-stage] .stage-debate .timer-done-msg { font-size: 1.3rem; padding: 0.3rem 0.8rem; }
   :root[data-present] #app[data-stage] .stage-debate .timer-controls { justify-content: center; }

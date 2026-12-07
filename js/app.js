@@ -754,7 +754,7 @@ function durationLabel(seconds) {
 }
 
 // Options du minuteur : style du cadran et affichage en minutes et secondes ou en secondes seules.
-// Au vidéoprojecteur, elles sont dans le menu « Autres actions » ; ailleurs, repliées sous le cadran.
+// Elles sont dans le menu « Autres actions » du vidéoprojecteur (mode Présentation).
 function timerOptionsHtml() {
   const [style, format] = [timerStyle(), timerFormat()];
   const chip = (attr, value, current, label) => `<button type="button" class="chip" ${attr}="${value}" aria-pressed="${value === current}">${label}</button>`;
@@ -779,9 +779,9 @@ function timerOptionsHtml() {
 function timerHtml(coop, kind = "debate") {
   const cfg = TIMERS[kind];
   return `
-    <section class="timer" id="timer" aria-label="${t(`timer.${kind}.aria`)}">
+    <section class="timer timer--${kind}" id="timer" aria-label="${t(`timer.${kind}.aria`)}">
       <div class="timer-main">
-        <p class="label">${t(`timer.${kind}.label`)}</p>
+        ${kind === "debate" ? "" : `<p class="label">${t(`timer.${kind}.label`)}</p>`}
         <p class="timer-face" id="timer-face" role="timer" aria-live="off"></p>
       </div>
       <p class="timer-done-msg" id="timer-done-msg" hidden>
@@ -794,7 +794,6 @@ function timerHtml(coop, kind = "debate") {
         <button type="button" class="btn btn--small btn--primary" id="timer-toggle" aria-keyshortcuts="Space" title="${t("timer.shortcut")}"></button>
         <button type="button" class="btn btn--small" id="timer-reset">${t("timer.reset")}</button>
       </div>
-      ${isStage() ? "" : `<details class="timer-more"><summary>${t("timer.options")}</summary>${timerOptionsHtml()}</details>`}
     </section>`;
 }
 
@@ -2073,10 +2072,9 @@ function viewHost(code) {
         ${
           // Pas de « Manche suivante » ici : on y passe par le débrief. À la dernière manche,
           // « Voir les résultats » reste en dernier : à droite, ou en bas sur téléphone.
-          lastRound ? `<a class="btn" href="#/end/${code}" id="finish">${t("host.results")}</a>` : ""
+          lastRound ? `<a class="btn" href="#/end/${code}" id="finish">${t("host.results")}</a>` : `<button class="btn btn--ghost" id="end-now">${t("host.endNow")}</button>`
         }
       </div>
-      ${!lastRound ? `<div class="actions actions--secondary"><button class="btn btn--ghost" id="end-now">${t("host.endNow")}</button></div>` : ""}
       <div class="danger-zone">
         <p class="small">${t("host.forgetHint")}</p>
         <button class="btn btn--small btn--danger" id="forget">${t("host.forget")}</button>
@@ -3456,7 +3454,7 @@ document.querySelector(".topbar-start").addEventListener("focusout", (e) => {
 });
 window.addEventListener("hashchange", () => setMenu(false));
 document.getElementById("present-toggle").addEventListener("click", () => setPresenting(!isPresenting()));
-// Options du minuteur : menu « Autres actions » du vidéoprojecteur, ou « Options du minuteur » sous le cadran.
+// Options du minuteur : menu « Autres actions » du vidéoprojecteur.
 app.addEventListener("click", (e) => {
   const style = e.target.closest("[data-timer-style]");
   if (style) setTimerStyle(style.dataset.timerStyle);

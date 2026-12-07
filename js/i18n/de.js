@@ -125,7 +125,6 @@ export default {
   "timer.debrief.announce": "Zeit abgelaufen: Schließen Sie die Diskussion ab.",
   "timer.duration": "Dauer",
   "timer.reset": "Zurücksetzen",
-  "timer.options": "Timer-Optionen",
   "timer.pause": "Pause",
   "timer.restart": "Neu starten",
   "timer.resume": "Fortsetzen",

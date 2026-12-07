@@ -130,7 +130,6 @@ export default {
   "timer.debrief.announce": "Time's up: wrap up the discussion.",
   "timer.duration": "Duration",
   "timer.reset": "Reset",
-  "timer.options": "Timer options",
   "timer.pause": "Pause",
   "timer.restart": "Restart",
   "timer.resume": "Resume",

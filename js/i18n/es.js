@@ -125,7 +125,6 @@ export default {
   "timer.debrief.announce": "Se acabó el tiempo: cerrad la discusión.",
   "timer.duration": "Duración",
   "timer.reset": "Reiniciar",
-  "timer.options": "Opciones del temporizador",
   "timer.pause": "Pausa",
   "timer.restart": "Volver a empezar",
   "timer.resume": "Reanudar",

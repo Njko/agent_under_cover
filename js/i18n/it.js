@@ -125,7 +125,6 @@ export default {
   "timer.debrief.announce": "Tempo scaduto: concludete la discussione.",
   "timer.duration": "Durata",
   "timer.reset": "Azzera",
-  "timer.options": "Opzioni del timer",
   "timer.pause": "Pausa",
   "timer.restart": "Riavvia",
   "timer.resume": "Riprendi",
