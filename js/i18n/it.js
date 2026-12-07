@@ -503,7 +503,6 @@ export default {
   "elim.clearedWorth": { one: "Non è l'undercover: {name} è scagionato. Rileggete le carte e indicate un altro sospettato (ora la manche vale {n} punto).", other: "Non è l'undercover: {name} è scagionato. Rileggete le carte e indicate un altro sospettato (ora la manche vale {n} punti)." },
   "elim.continue": "La manche continua: nuovo giro di parola!",
   "elim.reassureUndercover": "{name} non poteva sapere che la sua carta violava la regola: si discute la pratica, non la persona.",
-  "elim.reassureCivilian": "Non è un suo errore: la sua carta descrive una buona pratica, e l'app non rivela a nessuno chi ha la carta undercover.",
   "elim.had": "{name} aveva…",
   "elim.was": "{name} era…",
   "elim.undercoverCard": "La carta undercover",

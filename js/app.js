@@ -2832,11 +2832,9 @@ function eliminate(code, game, deal, seat) {
           : t("elim.clearedWorth", { name: esc(name), n: coopPoints(errors) })
       : t("elim.continue");
     // On débat des pratiques, pas des personnes : personne ne choisit sa carte.
-    const reassure = !coop
-      ? ""
-      : player.role === "undercover"
-        ? t("elim.reassureUndercover", { name: esc(name) })
-        : t("elim.reassureCivilian");
+    const reassure = coop && player.role === "undercover"
+      ? t("elim.reassureUndercover", { name: esc(name) })
+      : "";
     openModal(`
       <p class="label">${t(coop ? "elim.had" : "elim.was", { name: esc(name) })}</p>
       <p class="role-reveal role--${player.role}">${t(coop ? (player.role === "undercover" ? "elim.undercoverCard" : "elim.goodPractice") : `role.${player.role}`)}</p>

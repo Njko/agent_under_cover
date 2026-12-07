@@ -508,7 +508,6 @@ export default {
   "elim.clearedWorth": { one: "Not the undercover: {name} is cleared. Read the cards again and name another suspect (the round is now worth {n} point).", other: "Not the undercover: {name} is cleared. Read the cards again and name another suspect (the round is now worth {n} points)." },
   "elim.continue": "The round goes on: new speaking round!",
   "elim.reassureUndercover": "{name} could not know that their card broke the rule: we are discussing the practice, not the person.",
-  "elim.reassureCivilian": "This is not their mistake: their card describes a good practice, and the app reveals to no one who has the undercover card.",
   "elim.had": "{name} had…",
   "elim.was": "{name} was…",
   "elim.undercoverCard": "The undercover card",
