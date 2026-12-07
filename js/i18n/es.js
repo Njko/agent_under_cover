@@ -114,7 +114,7 @@ export default {
   "timer.debate.label": "Debate",
   "timer.debate.aria": "Temporizador del debate",
   "timer.debate.start": "Iniciar el debate",
-  "timer.debate.done": "Se acabó el tiempo: ¡a votar!",
+  "timer.debate.done": "¡Se acabó el tiempo!",
   "timer.debate.doneCoop": "¡Se acabó el tiempo!",
   "timer.debate.announce": "Se acabó el tiempo: a votar.",
   "timer.debrief.label": "Debate final",
