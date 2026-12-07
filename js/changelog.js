@@ -10,6 +10,37 @@
 
 export const CHANGELOG = [
   {
+    date: "2026-12-07",
+    title: "Minuteur : en secondes si vous préférez",
+    items: [
+      "Dans le menu « Réglages d'affichage », l'animateur choisit l'affichage du minuteur : minutes et secondes (1:30) ou secondes seules (90). Le choix est mémorisé sur l'appareil et vaut pour tous les styles de minuteur, low-tech compris.",
+    ],
+    en: {
+      title: "Timer: in seconds if you prefer",
+      items: [
+        "In the “Display settings” menu, the facilitator picks how the timer is shown: minutes and seconds (1:30) or seconds only (90). The choice is saved on the device and applies to every timer style, low-tech included.",
+      ],
+    },
+    de: {
+      title: "Timer: auf Wunsch in Sekunden",
+      items: [
+        "Im Menü „Anzeigeeinstellungen“ wählt die Spielleitung die Timer-Anzeige: Minuten und Sekunden (1:30) oder nur Sekunden (90). Die Wahl wird auf dem Gerät gespeichert und gilt für alle Timer-Stile, auch im Low-Tech-Modus.",
+      ],
+    },
+    it: {
+      title: "Timer: in secondi, se preferite",
+      items: [
+        "Nel menu «Impostazioni di visualizzazione», il facilitatore sceglie come mostrare il timer: minuti e secondi (1:30) o solo secondi (90). La scelta è salvata sul dispositivo e vale per tutti gli stili del timer, low-tech compresa.",
+      ],
+    },
+    es: {
+      title: "Temporizador: en segundos si lo prefieres",
+      items: [
+        "En el menú «Ajustes de visualización», el facilitador elige cómo se muestra el temporizador: minutos y segundos (1:30) o solo segundos (90). La elección se guarda en el dispositivo y vale para todos los estilos del temporizador, incluido el modo low-tech.",
+      ],
+    },
+  },
+  {
     date: "2026-12-06",
     title: "Minuteur : trois styles au choix",
     items: [

@@ -733,8 +733,10 @@ function resetTimer(key) {
   timer.remaining = timer.duration * 1000;
 }
 
+// Temps restant affiché par le minuteur : « 1:30 » ou, si l'animateur l'a choisi, « 90 » (secondes seules).
 function formatSeconds(ms) {
   const total = Math.ceil(ms / 1000);
+  if (timerFormat() === "sec") return String(total);
   return `${Math.floor(total / 60)}:${String(total % 60).padStart(2, "0")}`;
 }
 
@@ -787,9 +789,39 @@ function syncTimerStyle() {
   document.getElementById("timer-style-note").hidden = !isLowTech();
 }
 
-// Chiffres affichés par les cadrans à flaps et nixie : minutes et secondes sur deux chiffres (« 01 30 »).
+// --- Affichage du minuteur (menu « Réglages d'affichage ») ------------------------------------
+// Minutes et secondes (« 1:30 ») ou secondes seules (« 90 »), mémorisé sur l'appareil. Vaut pour
+// tous les cadrans, low-tech compris, et pour le texte lu par les lecteurs d'écran.
+const TIMER_FORMATS = ["minsec", "sec"];
+
+function timerFormat() {
+  const chosen = store.get("timerFormat", "minsec");
+  return TIMER_FORMATS.includes(chosen) ? chosen : "minsec";
+}
+
+function setTimerFormat(format) {
+  store.set("timerFormat", format);
+  syncTimerFormat();
+  paintTimer();
+  announce(t("timerFormat.changed", { name: t(`timerFormat.${format}`) }));
+}
+
+function syncTimerFormat() {
+  const format = timerFormat();
+  document.querySelectorAll("[data-timer-format]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.timerFormat === format)));
+}
+
+// Nombre de chiffres du cadran en secondes seules : celui de la durée choisie (« 120 » : trois
+// chiffres, « 60 » : deux), pour que le cadran garde la même largeur pendant le décompte.
+function secondsWidth() {
+  return Math.max(2, String(timer.duration).length);
+}
+
+// Chiffres affichés par les cadrans à flaps et nixie : minutes et secondes sur deux chiffres
+// (« 01 30 »), ou un seul groupe en secondes seules, sans zéro devant (« 90 », « 120 »).
 function clockDigits(ms) {
   const total = Math.ceil(ms / 1000);
+  if (timerFormat() === "sec") return [String(total)];
   return [String(Math.floor(total / 60)).padStart(2, "0"), String(total % 60).padStart(2, "0")];
 }
 
@@ -809,17 +841,35 @@ function nixieTubeHtml(d) {
   return `<span class="nixie-tube"><span class="nixie-ghost">8</span><span class="nixie-digit">${d}</span></span>`;
 }
 
+// Disposition du cadran : style, affichage et, en secondes seules, nombre de chiffres. Le cadran est
+// redessiné quand elle change (réglage, ou durée qui passe de 90 à 120 secondes).
+function timerLayout(style) {
+  if (style === "classic") return style;
+  return timerFormat() === "sec" ? `${style}-sec${secondsWidth()}` : style;
+}
+
 function buildTimerFace(face, style, ms) {
-  face.dataset.style = style;
+  face.dataset.style = timerLayout(style);
   if (style === "classic") {
     face.textContent = formatSeconds(ms);
     return;
   }
-  const [min, sec] = clockDigits(ms);
-  const dial =
-    style === "flip"
-      ? `<span class="flip-clock">${flipCardHtml(min)}${flipCardHtml(sec)}</span>`
-      : `<span class="nixie">${[...min].map(nixieTubeHtml).join("")}<span class="nixie-sep"><i></i><i></i></span>${[...sec].map(nixieTubeHtml).join("")}</span>`;
+  let dial;
+  if (timerFormat() === "sec") {
+    // Une seule plaquette, élargie au nombre de chiffres ; en nixie, les tubes en trop restent éteints.
+    const width = secondsWidth();
+    const [sec] = clockDigits(ms);
+    dial =
+      style === "flip"
+        ? `<span class="flip-clock flip-clock--w${width}">${flipCardHtml(sec)}</span>`
+        : `<span class="nixie">${[...sec.padStart(width, " ")].map(nixieTubeHtml).join("")}</span>`;
+  } else {
+    const [min, sec] = clockDigits(ms);
+    dial =
+      style === "flip"
+        ? `<span class="flip-clock">${flipCardHtml(min)}${flipCardHtml(sec)}</span>`
+        : `<span class="nixie">${[...min].map(nixieTubeHtml).join("")}<span class="nixie-sep"><i></i><i></i></span>${[...sec].map(nixieTubeHtml).join("")}</span>`;
+  }
   face.innerHTML = `<span class="visually-hidden timer-text">${formatSeconds(ms)}</span><span class="timer-dial" aria-hidden="true">${dial}</span>`;
 }
 
@@ -850,7 +900,7 @@ function updateFlipCard(card, v) {
 
 function paintTimerFace(face, ms) {
   const style = isLowTech() ? "classic" : timerStyle();
-  if (face.dataset.style !== style) buildTimerFace(face, style, ms);
+  if (face.dataset.style !== timerLayout(style)) buildTimerFace(face, style, ms);
   if (style === "classic") {
     face.textContent = formatSeconds(ms);
     return;
@@ -861,7 +911,8 @@ function paintTimerFace(face, ms) {
     face.querySelectorAll(".flip-card").forEach((card, i) => updateFlipCard(card, digits[i]));
     return;
   }
-  [...digits.join("")].forEach((d, i) => {
+  const tubes = timerFormat() === "sec" ? digits[0].padStart(secondsWidth(), " ") : digits.join("");
+  [...tubes].forEach((d, i) => {
     const tube = face.querySelectorAll(".nixie-tube")[i];
     const digit = tube.querySelector(".nixie-digit");
     if (digit.textContent === d) return;
@@ -3218,8 +3269,11 @@ function localizeShell() {
   document.getElementById("timer-style-label").textContent = t("timerStyle.label");
   document.querySelectorAll("[data-timer-style]").forEach((b) => (b.textContent = t(`timerStyle.${b.dataset.timerStyle}`)));
   document.getElementById("timer-style-note").textContent = t("timerStyle.lowtech");
+  document.getElementById("timer-format-label").textContent = t("timerFormat.label");
+  document.querySelectorAll("[data-timer-format]").forEach((b) => (b.textContent = t(`timerFormat.${b.dataset.timerFormat}`)));
   syncPresent();
   syncTimerStyle();
+  syncTimerFormat();
 }
 
 await loadLanguage(pickLanguage(store.get("lang", null), store.get("linkLang", null), navigator.languages || [navigator.language]));
@@ -3227,7 +3281,7 @@ document.documentElement.lang = lang;
 localizeShell();
 document.getElementById("mode-toggle")?.addEventListener("click", () => setLowTech(!isLowTech()));
 
-// Menu « Réglages d'affichage » (bouton burger en haut à gauche) : low-tech, mode Présentation et
+// Menu « Réglages d'affichage » (bouton burger en haut à gauche) : low-tech, mode Présentation,
 // style du minuteur. Il se referme par le bouton, Échap, un clic ailleurs, la sortie du focus ou un
 // changement d'écran ; ses réglages s'appliquent sans le fermer.
 // Hauteur réelle de la barre du haut (collante) : décalage des éléments collants et des ancres.
@@ -3257,9 +3311,11 @@ document.querySelector(".topbar-start").addEventListener("focusout", (e) => {
 });
 window.addEventListener("hashchange", () => setMenu(false));
 document.getElementById("present-toggle").addEventListener("click", () => setPresenting(!isPresenting()));
-document.querySelector(".menu-choice").addEventListener("click", (e) => {
-  const choice = e.target.closest("[data-timer-style]");
-  if (choice) setTimerStyle(choice.dataset.timerStyle);
+settingsMenu.addEventListener("click", (e) => {
+  const style = e.target.closest("[data-timer-style]");
+  if (style) setTimerStyle(style.dataset.timerStyle);
+  const format = e.target.closest("[data-timer-format]");
+  if (format) setTimerFormat(format.dataset.timerFormat);
 });
 // Passage du seuil des 1024 px en mode Présentation : l'écran de la manche passe en phases (ou en sort).
 matchMedia("(min-width: 1024px)").addEventListener("change", () => {

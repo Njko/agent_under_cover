@@ -393,6 +393,8 @@ input:disabled + small, label:has(input:disabled) { opacity: 0.6; }
   background: linear-gradient(90deg, #8a8a90 0 0.05em, transparent 0.05em calc(100% - 0.05em), #8a8a90 0);
 }
 .flip-leaf-out, .flip-leaf-in { display: none; z-index: 2; }
+/* Secondes seules sur trois chiffres (« 120 ») : une plaquette plus large. */
+.flip-clock--w3 .flip-card { width: 2.1em; }
 .timer--urgent .flip-half { color: #ffb45e; }
 .timer--done .flip-half { color: #ff8a80; }
 

@@ -77,6 +77,10 @@ export default {
   "timerStyle.nixie": "Nixie",
   "timerStyle.lowtech": "Low-tech mode keeps the classic timer.",
   "timerStyle.changed": "Timer style: {name}.",
+  "timerFormat.label": "Timer display",
+  "timerFormat.minsec": "Minutes and seconds",
+  "timerFormat.sec": "Seconds",
+  "timerFormat.changed": "Timer display: {name}.",
 
   "unit.ko": "{n} kB",
   "unit.seconds": "{n} s",
