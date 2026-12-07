@@ -1099,6 +1099,16 @@ document.addEventListener("keydown", (e) => {
 // agrandie, centrée), sans être retournée. Un second clic, un clic ailleurs ou Échap la remet en place.
 let unpresentFan = null;
 
+// Ouverture de l'éventail déjà jouée dans cet onglet (sessionStorage : oubliée à la fermeture de l'onglet).
+function fanDealt(set = false) {
+  try {
+    if (set) sessionStorage.setItem("fanDealt", "1");
+    return sessionStorage.getItem("fanDealt") === "1";
+  } catch {
+    return false; // stockage indisponible : l'animation se joue comme avant
+  }
+}
+
 function bindFan() {
   const fan = app.querySelector(".fan");
   unpresentFan = null;
@@ -1106,10 +1116,13 @@ function bindFan() {
   // L'éventail reste invisible tant que ses images ne sont pas décodées (sinon le texte des dos de
   // cartes apparaît avant les illustrations), puis s'ouvre (animation .fan--deal de css/style.css).
   // Au plus 2 s d'attente : sur un réseau lent ou hors ligne, il s'affiche quand même.
+  // L'ouverture ne se joue qu'une fois par onglet : un retour à l'accueil ou un rechargement de la page
+  // affiche l'éventail déjà ouvert.
   const reveal = () => {
     if (!fan.classList.contains("fan--loading")) return;
     fan.classList.remove("fan--loading");
-    if (motionAllowed()) fan.classList.add("fan--deal");
+    if (motionAllowed() && !fanDealt()) fan.classList.add("fan--deal");
+    fanDealt(true);
   };
   Promise.allSettled([...fan.querySelectorAll("img")].map((img) => img.decode())).then(reveal);
   setTimeout(reveal, 2000);
@@ -3499,6 +3512,7 @@ function render() {
     case "demo":
       // Lien de la visite guidée (tuile de l'accueil) : la visite part de l'accueil.
       history.replaceState(null, "", "#/");
+      app.dataset.view = "home"; // mise en page grand écran de l'accueil
       viewHome();
       setTimeout(startDemo);
       break;

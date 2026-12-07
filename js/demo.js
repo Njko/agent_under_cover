@@ -136,7 +136,8 @@ export function createTour({ t, go }) {
     step.before?.();
     if (step.route) {
       expected = step.route;
-      go(step.route);
+      // Écran déjà affiché : pas de nouveau rendu, qui relancerait ses animations (éventail de l'accueil).
+      if (location.hash !== step.route) go(step.route);
     } else expected = location.hash;
     target = step.target ? await waitFor(step.target, mine) : null;
     if (mine !== token) return;
