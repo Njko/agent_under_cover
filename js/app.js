@@ -2267,6 +2267,35 @@ document.addEventListener("keydown", (e) => {
   stepStage(direction);
 });
 
+// Panorama à la souris : on attrape les cartes et on les fait glisser, comme au doigt sur un écran
+// tactile (le toucher garde le défilement natif). Sans sélection de texte ; l'aimantation des cartes
+// (scroll-snap) est suspendue pendant le glissement et reprend au lâcher. Actif seulement si la classe
+// « active » est sur la liste (panorama qui déborde).
+function dragScroll(list, active) {
+  let start = null;
+  list.addEventListener("dragstart", (e) => e.preventDefault());
+  list.addEventListener("pointerdown", (e) => {
+    if (e.pointerType !== "mouse" || e.button !== 0 || !list.classList.contains(active)) return;
+    start = { x: e.clientX, left: list.scrollLeft, moved: false };
+    list.setPointerCapture(e.pointerId);
+  });
+  list.addEventListener("pointermove", (e) => {
+    if (!start) return;
+    const dx = e.clientX - start.x;
+    if (!start.moved && Math.abs(dx) < 4) return;
+    start.moved = true;
+    list.classList.add("is-dragging");
+    list.scrollLeft = start.left - dx;
+  });
+  const end = () => {
+    if (!start) return;
+    start = null;
+    list.classList.remove("is-dragging");
+  };
+  list.addEventListener("pointerup", end);
+  list.addEventListener("pointercancel", end);
+}
+
 // Cartes de la scène (débrief) : si elles dépassent la hauteur de l'écran, elles passent côte à côte
 // sur une seule ligne, en panorama (défilement horizontal uniquement), sans réduire leur texte.
 // La molette fait défiler le panorama ; il est atteignable au clavier (zone focalisable).
@@ -2288,6 +2317,7 @@ function fitStageCards() {
     list.removeAttribute("aria-label");
   }
   if (overflows && !panorama) {
+    dragScroll(list, "stage-cards--panorama");
     list.addEventListener(
       "wheel",
       (e) => {
@@ -2656,6 +2686,7 @@ function fitReadCards() {
   }
   if (!list.dataset.bound) {
     list.dataset.bound = "1";
+    dragScroll(list, "is-panorama");
     list.addEventListener(
       "wheel",
       (e) => {

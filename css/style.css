@@ -1428,6 +1428,10 @@ a.chip { display: inline-flex; align-items: center; text-decoration: none; }
     overflow: hidden; text-align: left;
   }
   :root[data-present] .read-cards.is-panorama { justify-content: flex-start; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; }
+  /* Panorama à la souris (dragScroll) : toute la bande s'attrape et glisse, sans sélectionner le texte. */
+  :root[data-present] :is(.read-cards.is-panorama, .stage-cards.stage-cards--panorama) { cursor: grab; user-select: none; -webkit-user-select: none; }
+  :root[data-present] :is(.read-cards, .stage-cards).is-dragging { cursor: grabbing; scroll-snap-type: none; scroll-behavior: auto; }
+  :root[data-present] :is(.read-cards, .stage-cards) img { -webkit-user-drag: none; }
   :root[data-present] .read-cards.is-panorama:focus-visible { outline: 3px solid var(--focus); outline-offset: -3px; border-radius: var(--radius); }
   :root[data-present] .read-card { flex: 0 0 var(--card-w, 10rem); display: flex; flex-direction: column; align-items: center; gap: 0.3rem; scroll-snap-align: start; }
   :root[data-present] .flip { width: var(--card-w, 10rem); height: var(--card-h, 14rem); perspective: 1200px; }

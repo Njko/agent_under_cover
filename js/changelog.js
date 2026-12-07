@@ -75,30 +75,30 @@ export const CHANGELOG = [
     date: "2026-12-07",
     title: "Les cartes lues, retournées au vidéoprojecteur",
     items: [
-      "En mode coopératif, le débat montre les cartes de la manche face cachée, dans l'ordre de parole. « Révéler les cartes » les retourne toutes d'un coup.",
+      "En mode coopératif, le débat montre les cartes de la manche face cachée, dans l'ordre de parole. « Révéler les cartes » les retourne toutes d'un coup. Quand elles dépassent l'écran, on les fait défiler en les glissant à la souris.",
     ],
     en: {
       title: "The cards read, turned over on the projector",
       items: [
-        "In cooperative mode, the debate shows the round's cards face down, in speaking order. “Reveal the cards” turns them all over at once.",
+        "In cooperative mode, the debate shows the round's cards face down, in speaking order. “Reveal the cards” turns them all over at once. When they don't fit the screen, drag them with the mouse to scroll.",
       ],
     },
     de: {
       title: "Die gelesenen Karten, am Beamer aufgedeckt",
       items: [
-        "Im kooperativen Modus zeigt die Debatte die Karten der Runde verdeckt, in der Redereihenfolge. „Karten aufdecken“ dreht sie alle auf einmal um.",
+        "Im kooperativen Modus zeigt die Debatte die Karten der Runde verdeckt, in der Redereihenfolge. „Karten aufdecken“ dreht sie alle auf einmal um. Passen sie nicht auf den Bildschirm, zieht man sie mit der Maus zur Seite.",
       ],
     },
     it: {
       title: "Le carte lette, girate al proiettore",
       items: [
-        "In modalità cooperativa, il dibattito mostra le carte della manche coperte, nell'ordine di parola. «Rivela le carte» le gira tutte in una volta.",
+        "In modalità cooperativa, il dibattito mostra le carte della manche coperte, nell'ordine di parola. «Rivela le carte» le gira tutte in una volta. Se non entrano nello schermo, si fanno scorrere trascinandole con il mouse.",
       ],
     },
     es: {
       title: "Las cartas leídas, giradas en el proyector",
       items: [
-        "En modo cooperativo, el debate muestra las cartas de la ronda boca abajo, en el orden de palabra. «Revelar las cartas» las gira todas a la vez.",
+        "En modo cooperativo, el debate muestra las cartas de la ronda boca abajo, en el orden de palabra. «Revelar las cartas» las gira todas a la vez. Si no caben en la pantalla, se desplazan arrastrándolas con el ratón.",
       ],
     },
   },
