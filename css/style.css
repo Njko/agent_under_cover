@@ -1428,9 +1428,9 @@ a.chip { display: inline-flex; align-items: center; text-decoration: none; }
     overflow: hidden; text-align: left;
   }
   :root[data-present] .read-cards.is-panorama { justify-content: flex-start; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; }
-  /* Panorama bord à bord : la bande dépasse les marges de la page ; petite marge avant la première carte
-     et après la dernière (le padding de fin d'un conteneur flex défilant n'est pas fiable : un espaceur). */
-  :root[data-present] .read-cards.is-panorama { margin-inline: calc(-1 * max(24px, 3vw)); padding-left: 0.6rem; padding-right: 0; scroll-padding-inline: 0.6rem; }
+  /* Panorama bord à bord : la bande dépasse les marges de la page ; marge avant la première carte et après
+     la dernière égale à l'espace entre deux cartes (le padding de fin d'un conteneur flex défilant n'est pas fiable : un espaceur). */
+  :root[data-present] .read-cards.is-panorama { margin-inline: calc(-1 * max(24px, 3vw)); padding-left: 0.8rem; padding-right: 0; scroll-padding-inline: 0.8rem; }
   :root[data-present] .read-cards.is-panorama::after { content: ""; flex: 0 0 1px; }
   /* Panorama à la souris (dragScroll) : toute la bande s'attrape et glisse, sans sélectionner le texte. */
   :root[data-present] :is(.read-cards.is-panorama, .stage-cards.stage-cards--panorama) { cursor: grab; user-select: none; -webkit-user-select: none; }
@@ -1534,7 +1534,7 @@ a.chip { display: inline-flex; align-items: center; text-decoration: none; }
   :root[data-present] .stage-cards--panorama::after { content: ""; flex: 0 0 1px; }
   :root[data-present] .stage-cards.stage-cards--panorama {
     display: flex; align-items: stretch; gap: 1rem; overflow-x: auto; overflow-y: hidden;
-    scroll-snap-type: x mandatory; scroll-padding-inline: 0.6rem; padding: 0.2rem 0 0.8rem 0.6rem; overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory; scroll-padding-inline: 1rem; padding: 0.2rem 0 0.8rem 1rem; overscroll-behavior-x: contain;
   }
   :root[data-present] .stage-cards--panorama > .card { flex: 0 0 calc((100% - max(24px, 3vw) - 3rem) / 3.3); scroll-snap-align: start; }
   :root[data-present] .stage-cards--panorama:focus-visible { outline: 3px solid var(--focus); outline-offset: -3px; border-radius: var(--radius); }
