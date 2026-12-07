@@ -1,7 +1,7 @@
 // Exporte le contenu des cartes dans un classeur Excel, comme le bouton « Exporter en Excel » du
 // catalogue, avec les traductions en colonnes.
 //   npm run cartes:export -- [fichier.xlsx] [édition]
-// Par défaut : cartes-undercover.xlsx, édition classique (autre édition : po).
+// Par défaut : cartes-undercover.xlsx, édition classique (autres éditions : po, testeur, dev, ops).
 
 import { writeFileSync } from "node:fs";
 import { EDITIONS } from "../js/cards.js";

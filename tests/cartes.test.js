@@ -50,27 +50,34 @@ test("l'export contient chaque carte avec son identifiant, et chaque règle", ()
   }
 });
 
-test("l'export ajoute les traductions en colonnes, sur la ligne de chaque carte", async () => {
-  const { EDITIONS } = await import("../js/cards.js");
-  const { cardTranslations } = await import("../js/i18n.js");
-  const translations = await cardTranslations();
-  const rules = EDITIONS.po.rules;
-  const files = unzipStored(buildXlsx(cardsWorkbook(rules, translations, "Product Owner")));
-  const cards = files.get("xl/worksheets/sheet1.xml");
-  const ruleSheet = files.get("xl/worksheets/sheet2.xml");
-  for (const lang of Object.keys(translations)) {
-    const code = lang.toUpperCase();
-    assert.ok(cards.includes(`>Texte ${code}<`) && cards.includes(`>Pourquoi ${code} (undercover)<`), `colonnes ${code}`);
-    assert.ok(ruleSheet.includes(`>Thème ${code}<`), `règles ${code}`);
-    for (const rule of rules) {
-      assert.ok(ruleSheet.includes(xml(translations[lang].rules[rule.id].summary)), `${code} : règle ${rule.id}`);
-      // Chaque traduction est sur la ligne de sa carte (même ligne que le texte français).
-      for (const card of [rule.civilians[0], rule.undercovers[0]]) {
-        const row = cards.split("<row ").find((r) => r.includes(`>${xml(card.text)}<`));
-        assert.ok(row?.includes(xml(translations[lang].cards[card.id].text)), `${code} : ${card.id}`);
-        if (card.why) assert.ok(row.includes(xml(translations[lang].cards[card.id].why)), `${code} : explication de ${card.id}`);
+// Chaque édition (classique, PO et éditions métier) s'exporte avec toutes ses traductions, sur la ligne de
+// chaque carte : un classeur relu peut ainsi être reporté dans toutes les langues.
+for (const [edition, label] of [["classique", "Classique"], ["po", "Product Owner"], ["testeur", "Testeur"], ["dev", "Développeur"], ["ops", "Ops"]]) {
+  test(`l'export de l'édition ${label} ajoute les traductions en colonnes, sur la ligne de chaque carte`, async () => {
+    const { EDITIONS } = await import("../js/cards.js");
+    const { cardTranslations } = await import("../js/i18n.js");
+    const { default: fr } = await import("../js/i18n/fr.js");
+    assert.equal(fr[`edition.${edition}`], label);
+    const translations = await cardTranslations();
+    const rules = EDITIONS[edition].rules;
+    const files = unzipStored(buildXlsx(cardsWorkbook(rules, translations, label)));
+    const cards = files.get("xl/worksheets/sheet1.xml");
+    const rows = cards.split("<row ");
+    const ruleSheet = files.get("xl/worksheets/sheet2.xml");
+    for (const lang of Object.keys(translations)) {
+      const code = lang.toUpperCase();
+      assert.ok(cards.includes(`>Texte ${code}<`) && cards.includes(`>Pourquoi ${code} (undercover)<`), `colonnes ${code}`);
+      assert.ok(ruleSheet.includes(`>Thème ${code}<`), `règles ${code}`);
+      for (const rule of rules) {
+        assert.ok(ruleSheet.includes(xml(translations[lang].rules[rule.id].summary)), `${code} : règle ${rule.id}`);
+        // Chaque traduction est sur la ligne de sa carte (même ligne que le texte français).
+        for (const card of [...rule.civilians, ...rule.undercovers]) {
+          const row = rows.find((r) => r.includes(`>${xml(card.text)}<`));
+          assert.ok(row?.includes(xml(translations[lang].cards[card.id].text)), `${code} : ${card.id}`);
+          if (card.why) assert.ok(row.includes(xml(translations[lang].cards[card.id].why)), `${code} : explication de ${card.id}`);
+        }
       }
     }
-  }
-  assert.ok(files.get("xl/worksheets/sheet3.xml").includes("édition Product Owner"));
-});
+    assert.ok(files.get("xl/worksheets/sheet3.xml").includes(`édition ${label}`));
+  });
+}

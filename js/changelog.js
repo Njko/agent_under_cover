@@ -11,6 +11,42 @@
 export const CHANGELOG = [
   {
     date: "2026-12-07",
+    title: "Éditions Testeur, Développeur et Ops traduites",
+    items: [
+      "Les cartes des éditions Testeur, Développeur et Ops existent maintenant en anglais, en allemand, en italien et en espagnol, comme les autres éditions.",
+      "L'export Excel de ces éditions contient leurs traductions en colonnes, pour les faire relire.",
+    ],
+    en: {
+      title: "Tester, Developer and Ops editions translated",
+      items: [
+        "The cards of the Tester, Developer and Ops editions are now available in English, German, Italian and Spanish, like the other editions.",
+        "The Excel export of these editions contains their translations in columns, so they can be reviewed.",
+      ],
+    },
+    de: {
+      title: "Editionen Tester, Entwickler und Ops übersetzt",
+      items: [
+        "Die Karten der Editionen Tester, Entwickler und Ops gibt es jetzt auf Englisch, Deutsch, Italienisch und Spanisch, wie die anderen Editionen.",
+        "Der Excel-Export dieser Editionen enthält ihre Übersetzungen in Spalten, damit sie geprüft werden können.",
+      ],
+    },
+    it: {
+      title: "Edizioni Tester, Sviluppatore e Ops tradotte",
+      items: [
+        "Le carte delle edizioni Tester, Sviluppatore e Ops sono ora disponibili in inglese, tedesco, italiano e spagnolo, come le altre edizioni.",
+        "L'esportazione Excel di queste edizioni contiene le loro traduzioni in colonne, per farle rivedere.",
+      ],
+    },
+    es: {
+      title: "Ediciones Tester, Desarrollador y Ops traducidas",
+      items: [
+        "Las cartas de las ediciones Tester, Desarrollador y Ops ya están disponibles en inglés, alemán, italiano y español, como las demás ediciones.",
+        "La exportación a Excel de estas ediciones contiene sus traducciones en columnas, para que se revisen.",
+      ],
+    },
+  },
+  {
+    date: "2026-12-07",
     title: "Une couleur par édition spéciale",
     items: [
       "Les éditions Product Owner, Testeur, Développeur et Ops ont chacune leur couleur : vert sarcelle, violet, orange cuivré et bordeaux. À la création de la partie, leurs descriptions suivent la même forme.",

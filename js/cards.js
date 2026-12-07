@@ -1165,8 +1165,7 @@ const poRule = (r) => ({
 
 // Cartes d'une édition métier (Testeur, Développeur, Ops) au format du jeu. Jeu de base : les 4 premières
 // bonnes pratiques et la première undercover (facile) de chaque règle ; extension : le reste. Avec 8 bonnes
-// pratiques par règle, ces éditions se jouent à 9 joueurs au plus. Textes en français seulement pour
-// l'instant (traductions après validation) : les autres langues affichent le français.
+// pratiques par règle, ces éditions se jouent à 9 joueurs au plus.
 const jobRule = (cards) => (r) => ({
   ...r,
   civilians: cards[r.id].civilians.map((text, i) => ({ deck: i < 4 ? "base" : "ext", text })),
@@ -1182,8 +1181,6 @@ export const EDITIONS = {
   dev: { label: "Développeur", rules: RULES.map(jobRule(JOB_DEV)) },
   ops: { label: "Ops", rules: RULES.map(jobRule(JOB_OPS)) },
 };
-// Éditions dont les cartes ne sont pas encore traduites : les autres langues affichent le français.
-export const FRENCH_ONLY_EDITIONS = ["testeur", "dev", "ops"];
 export const EDITION_IDS = Object.keys(EDITIONS);
 
 /** Identifiant d'une carte dans sa règle : R<règle>-C<n> (équipier) ou R<règle>-U<n> (undercover). */

@@ -26,7 +26,7 @@ npm run k8s:render     # rendu Kustomize des manifestes Kubernetes
 | `js/app.js` | Écrans, routeur (fragment d'URL `#/…`), minuteur, accessibilité |
 | `js/demo.js` | Visite guidée (mode démo) : projecteur et bulle d'explication ; les étapes et la partie de démonstration sont dans `js/app.js` (`startDemo`, route `#/demo`) |
 | `js/game.js` | Moteur déterministe : code de partie, distribution, conditions de victoire, scores |
-| `js/cards.js` | Textes français (référence) des 7 règles d'or et des cartes de chaque édition (`EDITIONS`) : 146 cartes par édition, 44 du jeu de base (`deck: "base"`, validées) et 102 de l'extension (`deck: "ext"`, à valider) ; les éditions métier `testeur`, `dev` et `ops` ont 84 cartes (8 bonnes pratiques et 4 undercovers par règle), en français seulement (`FRENCH_ONLY_EDITIONS`) |
+| `js/cards.js` | Textes français (référence) des 7 règles d'or et des cartes de chaque édition (`EDITIONS`) : 146 cartes par édition, 44 du jeu de base (`deck: "base"`, validées) et 102 de l'extension (`deck: "ext"`, à valider) ; les éditions métier `testeur`, `dev` et `ops` ont 84 cartes (8 bonnes pratiques et 4 undercovers par règle) |
 | `js/i18n.js`, `js/i18n/` | Langues proposées (`LANGUAGES`) et textes traduits : interface (`<langue>.js`, `fr.js` : référence, fonction `t()`), cartes et règles (`cards-<langue>.js`, par identifiant de carte) |
 | `js/changelog.js` | Notes de version (page « Nouveautés ») |
 | `js/xlsx.js` | Export Excel des cartes (navigateur et scripts), sans dépendance |
@@ -80,15 +80,15 @@ C'est un engagement documenté dans `doc/fonctionnement-technique.md`. Ne le cas
 
 ## Importer un classeur Excel de cartes
 
-Les textes des cartes se modifient dans Excel : le bouton « Exporter en Excel » du catalogue (ou `npm run cartes:export -- fichier.xlsx [classique|po]`) produit le classeur d'une édition, avec ses traductions en colonnes. L'équipe le modifie, puis demande à un agent de reporter les modifications. **Il n'y a pas de script d'import : c'est vous qui mettez à jour `js/cards.js` (français, référence) et `js/i18n/cards-<langue>.js` (traductions).** Ces fichiers restent la source de données, publiée par un commit sur `main`.
+Les textes des cartes se modifient dans Excel : le bouton « Exporter en Excel » du catalogue (ou `npm run cartes:export -- fichier.xlsx [classique|po|testeur|dev|ops]`) produit le classeur d'une édition, avec ses traductions en colonnes. L'équipe le modifie, puis demande à un agent de reporter les modifications. **Il n'y a pas de script d'import : c'est vous qui mettez à jour `js/cards.js` (français, référence) et `js/i18n/cards-<langue>.js` (traductions).** Ces fichiers restent la source de données, publiée par un commit sur `main`.
 
 ### Le classeur
 
-- **Édition** : nommée dans la première ligne de l'onglet « Mode d'emploi » (et dans le nom du fichier exporté, `-po` pour l'édition Product Owner). Demandez-la si elle manque : les identifiants sont les mêmes d'une édition à l'autre.
+- **Édition** : nommée dans la première ligne de l'onglet « Mode d'emploi » (et dans le nom du fichier exporté : `-po`, `-testeur`, `-dev` ou `-ops` pour les éditions spéciales). Demandez-la si elle manque : les identifiants sont les mêmes d'une édition à l'autre.
 - **Onglet « Cartes »** : une ligne par carte. Colonnes : `Identifiant`, `Règle` (1 à 7), `Type` (`Équipier` ou `Undercover`), `Métier` (`job`), `Texte de la carte`, `Pourquoi elle enfreint la règle (undercover)`, `Difficulté (undercover)` (`Facile`, `Moyenne`, `Difficile` = `level` `easy`, `medium`, `hard`). Les colonnes `Thème` et `Longueur du texte` sont indicatives (la longueur est une formule) : ne les reportez pas. À droite, les traductions : `Texte EN`, `Pourquoi EN (undercover)`, puis DE, IT et ES.
 - **Onglet « Règles »** : `Règle`, `Thème (dos de carte)`, `Énoncé de la charte`, `Question de débrief`, qui correspondent à `theme`, `summary` et `question` dans `js/cards.js`, puis `Thème EN`, `Énoncé EN`, `Question EN`… pour chaque langue (`rules` dans `js/i18n/cards-<langue>.js`).
 - **Jeu d'origine** (`deck` : `base` ou `ext`) : il n'apparaît ni dans l'application ni dans le classeur. Une carte existante garde le sien ; une nouvelle carte reçoit `deck: "ext"`. Pour valider une carte (`ext` → `base`), l'utilisateur le demande directement : modifiez `js/cards.js`.
-- **Identifiants** : `R<règle>-C<nn>` pour la *n*-ième carte de `civilians`, `R<règle>-U<nn>` pour la *n*-ième de `undercovers` (`cardId` dans `js/cards.js`), **selon l'ordre de `js/cards.js` au moment de l'export**. Dans `js/i18n/cards-<langue>.js`, la clé est précédée de l'édition : `classique:R1-C03`, `po:R2-U01`. Une ligne sans identifiant est une nouvelle carte ; une carte absente du classeur a été supprimée. Les traductions d'une ligne suivent toujours la carte de cette ligne.
+- **Identifiants** : `R<règle>-C<nn>` pour la *n*-ième carte de `civilians`, `R<règle>-U<nn>` pour la *n*-ième de `undercovers` (`cardId` dans `js/cards.js`), **selon l'ordre de `js/cards.js` au moment de l'export**. Dans `js/i18n/cards-<langue>.js`, la clé est précédée de l'édition : `classique:R1-C03`, `po:R2-U01`, `testeur:R3-U02`. Une ligne sans identifiant est une nouvelle carte ; une carte absente du classeur a été supprimée. Les traductions d'une ligne suivent toujours la carte de cette ligne.
 - Le classeur réenregistré par Excel est une archive compressée avec textes partagés : lisez-le avec l'outil dont vous disposez (par exemple `openpyxl` en Python), sans ajouter de dépendance au projet.
 
 ### Procédure
