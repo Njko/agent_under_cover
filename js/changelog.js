@@ -11,73 +11,6 @@
 export const CHANGELOG = [
   {
     date: "2026-12-07",
-    title: "Éditions Testeur, Développeur et Ops traduites",
-    items: [
-      "Les cartes des éditions Testeur, Développeur et Ops existent maintenant en anglais, en allemand, en italien et en espagnol, comme les autres éditions.",
-      "L'export Excel de ces éditions contient leurs traductions en colonnes, pour les faire relire.",
-    ],
-    en: {
-      title: "Tester, Developer and Ops editions translated",
-      items: [
-        "The cards of the Tester, Developer and Ops editions are now available in English, German, Italian and Spanish, like the other editions.",
-        "The Excel export of these editions contains their translations in columns, so they can be reviewed.",
-      ],
-    },
-    de: {
-      title: "Editionen Tester, Entwickler und Ops übersetzt",
-      items: [
-        "Die Karten der Editionen Tester, Entwickler und Ops gibt es jetzt auf Englisch, Deutsch, Italienisch und Spanisch, wie die anderen Editionen.",
-        "Der Excel-Export dieser Editionen enthält ihre Übersetzungen in Spalten, damit sie geprüft werden können.",
-      ],
-    },
-    it: {
-      title: "Edizioni Tester, Sviluppatore e Ops tradotte",
-      items: [
-        "Le carte delle edizioni Tester, Sviluppatore e Ops sono ora disponibili in inglese, tedesco, italiano e spagnolo, come le altre edizioni.",
-        "L'esportazione Excel di queste edizioni contiene le loro traduzioni in colonne, per farle rivedere.",
-      ],
-    },
-    es: {
-      title: "Ediciones Tester, Desarrollador y Ops traducidas",
-      items: [
-        "Las cartas de las ediciones Tester, Desarrollador y Ops ya están disponibles en inglés, alemán, italiano y español, como las demás ediciones.",
-        "La exportación a Excel de estas ediciones contiene sus traducciones en columnas, para que se revisen.",
-      ],
-    },
-  },
-  {
-    date: "2026-12-07",
-    title: "Une couleur par édition spéciale",
-    items: [
-      "Les éditions Product Owner, Testeur, Développeur et Ops ont chacune leur couleur : vert sarcelle, violet, orange cuivré et bordeaux. À la création de la partie, leurs descriptions suivent la même forme.",
-    ],
-    en: {
-      title: "One colour per special edition",
-      items: [
-        "The Product Owner, Tester, Developer and Ops editions each have their own colour: teal, purple, copper orange and burgundy. When creating a game, their descriptions now follow the same pattern.",
-      ],
-    },
-    de: {
-      title: "Eine Farbe pro Sonderedition",
-      items: [
-        "Die Editionen Product Owner, Tester, Entwickler und Ops haben jeweils ihre eigene Farbe: Petrol, Violett, Kupferorange und Bordeaux. Beim Erstellen eines Spiels folgen ihre Beschreibungen nun demselben Muster.",
-      ],
-    },
-    it: {
-      title: "Un colore per ogni edizione speciale",
-      items: [
-        "Le edizioni Product Owner, Tester, Sviluppatore e Ops hanno ciascuna il proprio colore: verde acqua, viola, arancio rame e bordeaux. Alla creazione della partita, le loro descrizioni seguono lo stesso schema.",
-      ],
-    },
-    es: {
-      title: "Un color por edición especial",
-      items: [
-        "Las ediciones Product Owner, Tester, Desarrollador y Ops tienen cada una su color: verde azulado, violeta, naranja cobre y burdeos. Al crear la partida, sus descripciones siguen el mismo formato.",
-      ],
-    },
-  },
-  {
-    date: "2026-12-07",
     title: "Visite guidée pour les animateurs",
     items: [
       "Une nouvelle tuile sur l'accueil lance une partie de démonstration. Un projecteur parcourt la préparation, la manche, la carte d'un joueur, le débrief et les résultats, en expliquant chaque élément. Rien n'est enregistré.",
@@ -111,30 +44,30 @@ export const CHANGELOG = [
     date: "2026-12-07",
     title: "Trois éditions métier : Testeur, Développeur, Ops",
     items: [
-      "À la création de la partie, choisissez une édition de 84 cartes tirées du quotidien de ces métiers (en français, jusqu'à 9 joueurs). Dans l'édition classique, douze cartes sont reformulées pour être plus concrètes.",
+      "À la création de la partie, choisissez une édition de 84 cartes tirées du quotidien de ces métiers, chacune avec sa couleur, disponible dans les 5 langues (jusqu'à 9 joueurs). Dans l'édition classique, douze cartes sont reformulées pour être plus concrètes.",
     ],
     en: {
       title: "Three job editions: Tester, Developer, Ops",
       items: [
-        "When creating the game, choose an edition of 84 cards drawn from the daily work of these jobs (in French, up to 9 players). In the classic edition, twelve cards are reworded to be more concrete.",
+        "When creating the game, choose an edition of 84 cards drawn from the daily work of these jobs, each with its own colour, available in all 5 languages (up to 9 players). In the classic edition, twelve cards are reworded to be more concrete.",
       ],
     },
     de: {
       title: "Drei Berufseditionen: Tester, Entwickler, Ops",
       items: [
-        "Beim Erstellen des Spiels wählen Sie eine Edition mit 84 Karten aus dem Arbeitsalltag dieser Berufe (auf Französisch, bis zu 9 Spieler). In der klassischen Edition sind zwölf Karten konkreter formuliert.",
+        "Beim Erstellen des Spiels wählen Sie eine Edition mit 84 Karten aus dem Arbeitsalltag dieser Berufe, jede in eigener Farbe und in allen 5 Sprachen (bis zu 9 Spieler). In der klassischen Edition sind zwölf Karten konkreter formuliert.",
       ],
     },
     it: {
       title: "Tre edizioni per mestiere: Tester, Sviluppatore, Ops",
       items: [
-        "Alla creazione della partita, scegliete un'edizione di 84 carte tratte dalla quotidianità di questi mestieri (in francese, fino a 9 giocatori). Nell'edizione classica, dodici carte sono riformulate per essere più concrete.",
+        "Alla creazione della partita, scegliete un'edizione di 84 carte tratte dalla quotidianità di questi mestieri, ognuna con il suo colore, disponibile in tutte e 5 le lingue (fino a 9 giocatori). Nell'edizione classica, dodici carte sono riformulate per essere più concrete.",
       ],
     },
     es: {
       title: "Tres ediciones por oficio: Tester, Desarrollador, Ops",
       items: [
-        "Al crear la partida, elige una edición de 84 cartas sacadas del día a día de estos oficios (en francés, hasta 9 jugadores). En la edición clásica, doce cartas se han reformulado para ser más concretas.",
+        "Al crear la partida, elige una edición de 84 cartas sacadas del día a día de estos oficios, cada una con su color, disponible en los 5 idiomas (hasta 9 jugadores). En la edición clásica, doce cartas se han reformulado para ser más concretas.",
       ],
     },
   },
@@ -142,30 +75,30 @@ export const CHANGELOG = [
     date: "2026-12-07",
     title: "Les cartes lues, retournées au vidéoprojecteur",
     items: [
-      "En mode coopératif, le débat montre les cartes de la manche face cachée, dans l'ordre de parole. « Révéler les cartes » les retourne toutes d'un coup. Quand elles dépassent l'écran, on les fait défiler en les glissant à la souris.",
+      "En mode coopératif, le débat montre les cartes de la manche face cachée, dans l'ordre de parole. « Révéler les cartes » les retourne toutes d'un coup.",
     ],
     en: {
       title: "The cards read, turned over on the projector",
       items: [
-        "In cooperative mode, the debate shows the round's cards face down, in speaking order. “Reveal the cards” turns them all over at once. When they don't fit the screen, drag them with the mouse to scroll.",
+        "In cooperative mode, the debate shows the round's cards face down, in speaking order. “Reveal the cards” turns them all over at once.",
       ],
     },
     de: {
       title: "Die gelesenen Karten, am Beamer aufgedeckt",
       items: [
-        "Im kooperativen Modus zeigt die Debatte die Karten der Runde verdeckt, in der Redereihenfolge. „Karten aufdecken“ dreht sie alle auf einmal um. Passen sie nicht auf den Bildschirm, zieht man sie mit der Maus zur Seite.",
+        "Im kooperativen Modus zeigt die Debatte die Karten der Runde verdeckt, in der Redereihenfolge. „Karten aufdecken“ dreht sie alle auf einmal um.",
       ],
     },
     it: {
       title: "Le carte lette, girate al proiettore",
       items: [
-        "In modalità cooperativa, il dibattito mostra le carte della manche coperte, nell'ordine di parola. «Rivela le carte» le gira tutte in una volta. Se non entrano nello schermo, si fanno scorrere trascinandole con il mouse.",
+        "In modalità cooperativa, il dibattito mostra le carte della manche coperte, nell'ordine di parola. «Rivela le carte» le gira tutte in una volta.",
       ],
     },
     es: {
       title: "Las cartas leídas, giradas en el proyector",
       items: [
-        "En modo cooperativo, el debate muestra las cartas de la ronda boca abajo, en el orden de palabra. «Revelar las cartas» las gira todas a la vez. Si no caben en la pantalla, se desplazan arrastrándolas con el ratón.",
+        "En modo cooperativo, el debate muestra las cartas de la ronda boca abajo, en el orden de palabra. «Revelar las cartas» las gira todas a la vez.",
       ],
     },
   },
