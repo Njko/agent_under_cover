@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { EDITIONS, RULES } from "../js/cards.js";
+import { EDITIONS, FRENCH_ONLY_EDITIONS, RULES } from "../js/cards.js";
 import { LANGUAGES, cardText, loadLanguage, pickLanguage, ruleText, t } from "../js/i18n.js";
 import fr from "../js/i18n/fr.js";
 
@@ -57,7 +57,9 @@ for (const code of others) {
       for (const field of ["theme", "summary", "question"]) assert.ok(content.rules[rule.id]?.[field], `${code} : règle ${rule.id}, ${field}`);
     }
     const ids = new Set();
-    for (const { rules } of Object.values(EDITIONS)) {
+    // Les éditions pas encore traduites s'affichent en français : aucune traduction attendue.
+    for (const [edition, { rules }] of Object.entries(EDITIONS)) {
+      if (FRENCH_ONLY_EDITIONS.includes(edition)) continue;
       const texts = new Set();
       for (const rule of rules) {
         for (const card of [...rule.civilians, ...rule.undercovers]) {

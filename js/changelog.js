@@ -11,6 +11,37 @@
 export const CHANGELOG = [
   {
     date: "2026-12-07",
+    title: "Trois éditions métier : Testeur, Développeur, Ops",
+    items: [
+      "À la création de la partie, l'animateur peut choisir une édition Testeur, Développeur ou Ops, préparée pour un atelier : 84 cartes chacune, tirées du quotidien de ces métiers (Harmonia, GitHub Copilot, Secure GPT, Copilot 365). Ces cartes sont à valider en atelier et sont pour l'instant en français uniquement. Elles se jouent jusqu'à 9 joueurs.",
+    ],
+    en: {
+      title: "Three job editions: Tester, Developer, Ops",
+      items: [
+        "When creating a game, the facilitator can pick a Tester, Developer or Ops edition, prepared for a workshop: 84 cards each, drawn from these jobs' daily work (Harmonia, GitHub Copilot, Secure GPT, Copilot 365). The cards are still to be validated in the workshop and are in French only for now. They play with up to 9 players.",
+      ],
+    },
+    de: {
+      title: "Drei Berufseditionen: Tester, Entwickler, Ops",
+      items: [
+        "Beim Anlegen einer Partie kann die Spielleitung eine Edition Tester, Entwickler oder Ops wählen, vorbereitet für einen Workshop: je 84 Karten aus dem Arbeitsalltag dieser Berufe (Harmonia, GitHub Copilot, Secure GPT, Copilot 365). Die Karten müssen im Workshop noch geprüft werden und sind vorerst nur auf Französisch. Sie sind für bis zu 9 Spieler.",
+      ],
+    },
+    it: {
+      title: "Tre edizioni per mestiere: Tester, Sviluppatore, Ops",
+      items: [
+        "Creando una partita, il facilitatore può scegliere un'edizione Tester, Sviluppatore o Ops, preparata per un workshop: 84 carte ciascuna, tratte dal lavoro quotidiano di questi mestieri (Harmonia, GitHub Copilot, Secure GPT, Copilot 365). Le carte sono da convalidare in workshop e per ora sono solo in francese. Si gioca fino a 9 giocatori.",
+      ],
+    },
+    es: {
+      title: "Tres ediciones por oficio: Tester, Desarrollador, Ops",
+      items: [
+        "Al crear una partida, el facilitador puede elegir una edición Tester, Desarrollador u Ops, preparada para un taller: 84 cartas cada una, sacadas del día a día de estos oficios (Harmonia, GitHub Copilot, Secure GPT, Copilot 365). Las cartas están pendientes de validar en el taller y por ahora solo están en francés. Se juega hasta con 9 jugadores.",
+      ],
+    },
+  },
+  {
+    date: "2026-12-07",
     title: "Cartes reformulées",
     items: [
       "Douze cartes de l'édition classique ont été reformulées après relecture : situations plus concrètes (sinistre auto, prime, Copilot 365) et infractions plus claires. Six cartes undercover, désormais plus faciles à repérer, changent de difficulté.",

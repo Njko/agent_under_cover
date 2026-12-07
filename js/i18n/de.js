@@ -47,6 +47,9 @@ export default {
 
   "edition.classique": "Klassisch",
   "edition.po": "Product Owner",
+  "edition.testeur": "Tester",
+  "edition.dev": "Entwickler",
+  "edition.ops": "Ops",
 
   "lowtech.toggleOn": "Low-Tech-Modus aktiv: Tippen, um zur normalen Anzeige zurückzukehren",
   "lowtech.toggleOff": "Low-Tech-Modus aktivieren (weniger Daten, weniger Energie)",
@@ -258,6 +261,9 @@ export default {
   "setup.title": "Neues Spiel",
   "setup.editionHint.classique": "Für ein breites Publikum.",
   "setup.editionHint.po": "Sonderedition: Alle Karten beschreiben Situationen aus dem Alltag eines Product Owners.",
+  "setup.editionHint.testeur": "Berufsedition: Situationen aus dem Alltag eines Testers. Bis zu 9 Spieler; Karten auf Französisch, noch zu prüfen.",
+  "setup.editionHint.dev": "Berufsedition: Situationen aus dem Alltag eines Entwicklers. Bis zu 9 Spieler; Karten auf Französisch, noch zu prüfen.",
+  "setup.editionHint.ops": "Berufsedition: Situationen aus dem Alltag eines Ops-Engineers. Bis zu 9 Spieler; Karten auf Französisch, noch zu prüfen.",
   "setup.mode": "Spielmodus",
   "setup.coop": "<strong>Kooperativ</strong> (empfohlen)",
   "setup.coopHint": "Die App deckt keine Rolle auf. Jeder liest seine Karte laut vor, und das Team ermittelt gemeinsam. Die Spielleitung kann die Karte eines Spielers der ganzen Gruppe zeigen. 3, 2 oder 1 Punkt je nach Anzahl der Abstimmungen.",

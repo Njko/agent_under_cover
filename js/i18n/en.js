@@ -52,6 +52,9 @@ export default {
 
   "edition.classique": "Classic",
   "edition.po": "Product Owner",
+  "edition.testeur": "Tester",
+  "edition.dev": "Developer",
+  "edition.ops": "Ops",
 
   "lowtech.toggleOn": "Low-tech mode on: tap to go back to the normal display",
   "lowtech.toggleOff": "Turn on low-tech mode (less data, less energy)",
@@ -263,6 +266,9 @@ export default {
   "setup.title": "New game",
   "setup.editionHint.classique": "For a wide audience.",
   "setup.editionHint.po": "Special edition: every card describes situations experienced by a Product Owner.",
+  "setup.editionHint.testeur": "Job edition: situations experienced by a tester. Up to 9 players; cards in French, to be validated.",
+  "setup.editionHint.dev": "Job edition: situations experienced by a developer. Up to 9 players; cards in French, to be validated.",
+  "setup.editionHint.ops": "Job edition: situations experienced by an Ops engineer. Up to 9 players; cards in French, to be validated.",
   "setup.mode": "Game mode",
   "setup.coop": "<strong>Cooperative</strong> (recommended)",
   "setup.coopHint": "The app does not reveal any roles. Everyone reads their card aloud and the team investigates together. The facilitator can show a player's card to the whole group. 3, 2 or 1 point depending on the number of votes.",

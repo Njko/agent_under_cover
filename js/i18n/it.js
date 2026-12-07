@@ -47,6 +47,9 @@ export default {
 
   "edition.classique": "Classica",
   "edition.po": "Product Owner",
+  "edition.testeur": "Tester",
+  "edition.dev": "Sviluppatore",
+  "edition.ops": "Ops",
 
   "lowtech.toggleOn": "Modalità low-tech attiva: tocca per tornare alla visualizzazione normale",
   "lowtech.toggleOff": "Attiva la modalità low-tech (meno dati, meno energia)",
@@ -258,6 +261,9 @@ export default {
   "setup.title": "Nuova partita",
   "setup.editionHint.classique": "Per un pubblico ampio.",
   "setup.editionHint.po": "Edizione speciale: tutte le carte descrivono situazioni vissute da un Product Owner.",
+  "setup.editionHint.testeur": "Edizione per mestiere: situazioni vissute da un tester. Fino a 9 giocatori; carte in francese, da convalidare.",
+  "setup.editionHint.dev": "Edizione per mestiere: situazioni vissute da uno sviluppatore. Fino a 9 giocatori; carte in francese, da convalidare.",
+  "setup.editionHint.ops": "Edizione per mestiere: situazioni vissute da un ingegnere Ops. Fino a 9 giocatori; carte in francese, da convalidare.",
   "setup.mode": "Modalità di gioco",
   "setup.coop": "<strong>Cooperativa</strong> (consigliata)",
   "setup.coopHint": "L'app non rivela alcun ruolo. Ognuno legge la propria carta ad alta voce e la squadra indaga insieme. Chi conduce può mostrare la carta di un giocatore a tutto il gruppo. 3, 2 o 1 punto in base al numero di voti.",

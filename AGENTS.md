@@ -25,7 +25,7 @@ npm run k8s:render     # rendu Kustomize des manifestes Kubernetes
 | `js/boot.js` | Script classique chargé dans `<head>` : mode low-tech avant le premier affichage |
 | `js/app.js` | Écrans, routeur (fragment d'URL `#/…`), minuteur, accessibilité |
 | `js/game.js` | Moteur déterministe : code de partie, distribution, conditions de victoire, scores |
-| `js/cards.js` | Textes français (référence) des 7 règles d'or et des cartes de chaque édition (`EDITIONS`) : 146 cartes par édition, 44 du jeu de base (`deck: "base"`, validées) et 102 de l'extension (`deck: "ext"`, à valider) |
+| `js/cards.js` | Textes français (référence) des 7 règles d'or et des cartes de chaque édition (`EDITIONS`) : 146 cartes par édition, 44 du jeu de base (`deck: "base"`, validées) et 102 de l'extension (`deck: "ext"`, à valider) ; les éditions métier `testeur`, `dev` et `ops` ont 84 cartes (8 bonnes pratiques et 4 undercovers par règle), en français seulement (`FRENCH_ONLY_EDITIONS`) |
 | `js/i18n.js`, `js/i18n/` | Langues proposées (`LANGUAGES`) et textes traduits : interface (`<langue>.js`, `fr.js` : référence, fonction `t()`), cartes et règles (`cards-<langue>.js`, par identifiant de carte) |
 | `js/changelog.js` | Notes de version (page « Nouveautés ») |
 | `js/xlsx.js` | Export Excel des cartes (navigateur et scripts), sans dépendance |

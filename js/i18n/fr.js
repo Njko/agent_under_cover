@@ -48,6 +48,9 @@ export default {
 
   "edition.classique": "Classique",
   "edition.po": "Product Owner",
+  "edition.testeur": "Testeur",
+  "edition.dev": "Développeur",
+  "edition.ops": "Ops",
 
   "lowtech.toggleOn": "Mode low-tech activé : toucher pour revenir à l'affichage normal",
   "lowtech.toggleOff": "Activer le mode low-tech (moins de données, moins d'énergie)",
@@ -259,6 +262,9 @@ export default {
   "setup.title": "Nouvelle partie",
   "setup.editionHint.classique": "Pour un public large.",
   "setup.editionHint.po": "Édition spéciale : toutes les cartes décrivent des situations vécues par un Product Owner.",
+  "setup.editionHint.testeur": "Édition métier : situations vécues par un testeur. 9 joueurs au plus, cartes à valider.",
+  "setup.editionHint.dev": "Édition métier : situations vécues par un développeur. 9 joueurs au plus, cartes à valider.",
+  "setup.editionHint.ops": "Édition métier : situations vécues par un ingénieur Ops. 9 joueurs au plus, cartes à valider.",
   "setup.mode": "Mode de jeu",
   "setup.coop": "<strong>Coopératif</strong> (recommandé)",
   "setup.coopHint": "L'application ne révèle aucun rôle. Chacun lit sa carte à voix haute et l'équipe enquête ensemble. L'animateur peut afficher la carte d'un joueur à tout le groupe. 3, 2 ou 1 point selon le nombre de votes.",

@@ -759,6 +759,396 @@ const PO_EXT = {
   },
 };
 
+// Édition Testeur : 8 bonnes pratiques et 4 undercovers par règle, toutes à valider.
+const JOB_TESTEUR = {
+  1: {
+    civilians: [
+      "Avec Harmonia en pilote, le testeur relit les critères de recette proposés pour le parcours 4 Amigos avec le PO, le BA et le développeur.",
+      "Avec Harmonia, le testeur prépare une liste de questions pour le 4 Amigos. Le PO tranche les ambiguïtés métier.",
+      "Le testeur demande à Secure GPT des cas limites de souscription, puis sélectionne ceux qui correspondent aux règles validées.",
+      "Copilot 365 résume les anomalies de recette. Le testeur relit chaque priorité avant partage avec le métier.",
+      "Le testeur confronte les résultats suggérés par Harmonia aux critères d'acceptation approuvés en atelier.",
+      "Avant de fermer une anomalie détectée par IA, le testeur reproduit le défaut et vérifie le correctif.",
+      "Secure GPT suggère une stratégie de test des franchises. Le testeur décide des scénarios à automatiser.",
+      "En recette, le testeur signale qu'une recommandation IA est erronée et documente sa correction.",
+    ],
+    undercovers: [
+      ["Harmonia propose de retirer un test bloquant. L'équipe suit l'avis sans examiner le risque métier.", "La décision ou l'action est reprise sans contrôle humain adapté à ses conséquences.", "easy"],
+      ["Harmonia propose les critères de recette du parcours 4 Amigos. Le testeur les accepte sans les confronter aux règles métier.", "Une proposition de critères n'est pas une validation métier.", "medium"],
+      ["Secure GPT conclut que le parcours de remboursement est conforme. Le testeur ferme la recette sans contrôle.", "La décision ou l'action est reprise sans contrôle humain adapté à ses conséquences.", "medium"],
+      ["Copilot 365 classe une anomalie comme mineure. Le testeur reprend cette priorité sans examiner son impact client.", "La décision ou l'action est reprise sans contrôle humain adapté à ses conséquences.", "hard"],
+    ],
+  },
+  2: {
+    civilians: [
+      "Le testeur confronte les scénarios suggérés par Secure GPT à des cas de sinistre incomplets, atypiques et erronés avant la recette.",
+      "Le testeur vérifie les réponses de Secure GPT avec des exemples de contrats expirés et de dates incohérentes.",
+      "Avant le pilote Harmonia, l'équipe teste les critères produits sur des user stories incomplètes.",
+      "Les scénarios de recette comprennent les refus, les délais dépassés et les pièces manquantes.",
+      "Le testeur conserve un jeu de référence pour détecter les régressions après changement de modèle.",
+      "Une réponse inventée par Secure GPT est consignée comme limite et ne devient pas un résultat attendu.",
+      "Le testeur prévoit une recette manuelle si Harmonia est indisponible pendant l'atelier.",
+      "L'équipe mesure les faux positifs des suggestions IA avant d'en généraliser l'usage.",
+    ],
+    undercovers: [
+      ["La recette du parcours sinistre est validée avec les seuls cas simples générés par Secure GPT. Les exceptions seront testées après livraison.", "La robustesse n'est pas démontrée sur les cas limites.", "easy"],
+      ["Harmonia change de version. Le testeur réutilise les résultats de l'ancienne recette sans nouveau contrôle.", "La qualité et la résistance aux erreurs ne sont pas démontrées avant usage.", "medium"],
+      ["Secure GPT invente une clause de garantie. Le testeur l'intègre aux résultats attendus sans vérifier le contrat.", "La qualité et la résistance aux erreurs ne sont pas démontrées avant usage.", "hard"],
+      ["Les tests IA réussissent sur des dossiers complets. L'équipe écarte les pièces illisibles pour accélérer la validation.", "La qualité et la résistance aux erreurs ne sont pas démontrées avant usage.", "easy"],
+    ],
+  },
+  3: {
+    civilians: [
+      "Pour préparer une recette avec Secure GPT, le testeur utilise des dossiers fictifs et suit le cadre d'usage autorisé.",
+      "Avant d'utiliser Secure GPT en recette, le testeur vérifie quelles catégories de données sont autorisées.",
+      "Le testeur prépare des données synthétiques pour tester un parcours de sinistre sans exposer de dossier client.",
+      "Le périmètre du pilote Harmonia et les responsables de validation sont consignés avant les essais.",
+      "Le testeur signale un nouvel usage de Secure GPT avant de l'étendre à toute la campagne de recette.",
+      "Les exports de résultats IA sont stockés dans un espace de projet avec des accès définis.",
+      "Le testeur demande une revue du cadre d'usage avant d'inclure des données de santé dans un test IA.",
+      "Une évolution du pilote Harmonia est documentée avant son utilisation dans un nouveau parcours.",
+    ],
+    undercovers: [
+      ["Le testeur colle un dossier client réel dans un nouvel assistant IA non approuvé pour fabriquer rapidement des données de recette.", "Les données et le nouvel outil ne sont pas couverts par une validation d'usage.", "easy"],
+      ["Un testeur partage des captures de dossiers clients dans un assistant externe non validé pour obtenir des jeux de test.", "Les données, les accès ou le périmètre d'utilisation sortent du cadre maîtrisé.", "hard"],
+      ["Le pilote Harmonia est étendu à des données de production sans réexaminer son périmètre autorisé.", "Les données, les accès ou le périmètre d'utilisation sortent du cadre maîtrisé.", "easy"],
+      ["Un fichier de recette contenant des identifiants d'assurés est diffusé avec un lien public après analyse IA.", "Les données, les accès ou le périmètre d'utilisation sortent du cadre maîtrisé.", "medium"],
+    ],
+  },
+  4: {
+    civilians: [
+      "Pour vérifier un calcul de franchise, le testeur privilégie des assertions classiques plutôt que solliciter un LLM à chaque exécution.",
+      "Le testeur regroupe ses demandes à Secure GPT en une consigne claire au lieu de relancer chaque cas isolément.",
+      "Un script classique compare les montants de franchise, sans appel à un modèle génératif.",
+      "L'équipe réutilise les scénarios de recette déjà validés au lieu de les régénérer à chaque sprint.",
+      "Les tests IA ne sont relancés que lorsque les règles métier ou le code ont changé.",
+      "Le testeur limite le contexte envoyé à Secure GPT aux informations utiles à la question.",
+      "Pour les contrôles de format de date, le testeur utilise une règle déterministe plutôt qu'un LLM.",
+      "L'équipe supprime les analyses IA redondantes qui n'apportent aucun défaut supplémentaire.",
+    ],
+    undercovers: [
+      ["Chaque matin, Secure GPT régénère tous les cas de test alors que les exigences sont inchangées.", "Des appels IA sont multipliés sans nécessité ni bénéfice identifié.", "easy"],
+      ["Chaque nuit, le testeur fait régénérer par Secure GPT tous les tests inchangés, sans besoin de mise à jour identifié.", "Le volume de générations est inutile au regard du besoin.", "medium"],
+      ["Le testeur soumet dix fois le même jeu de résultats à plusieurs LLM sans critère de comparaison.", "Des appels IA sont multipliés sans nécessité ni bénéfice identifié.", "medium"],
+      ["Un LLM est appelé pour vérifier chaque code postal alors qu'une règle de validation existe déjà.", "Des appels IA sont multipliés sans nécessité ni bénéfice identifié.", "hard"],
+    ],
+  },
+  5: {
+    civilians: [
+      "Le bilan de recette distingue les tests proposés par Harmonia de ceux conçus par l'équipe et indique les scénarios non couverts.",
+      "Le compte rendu de recette précise quels critères ont été suggérés par Harmonia et validés par le métier.",
+      "Le testeur indique les scénarios que Secure GPT n'a pas pu traiter correctement.",
+      "Les anomalies issues d'une suggestion IA conservent un lien vers les preuves de reproduction.",
+      "Le bilan distingue les tests exécutés des tests simplement proposés par l'IA.",
+      "Le testeur indique la version des critères de recette utilisée pour comparer les résultats.",
+      "Copilot 365 prépare une synthèse de recette qui est présentée comme un brouillon relu.",
+      "Une estimation de couverture IA est accompagnée de sa méthode de calcul et de ses limites.",
+    ],
+    undercovers: [
+      ["Le testeur masque les scénarios non couverts et communique uniquement le taux de réussite des tests IA.", "Le lecteur ne peut pas distinguer les faits des hypothèses ou connaître les limites.", "easy"],
+      ["Le bilan annonce une couverture complète sans préciser que Harmonia a proposé les scénarios et que des exceptions restent non testées.", "Le lecteur ne peut pas évaluer les limites de la couverture annoncée.", "hard"],
+      ["Le bilan affiche « aucun risque » parce que Secure GPT n'a signalé aucune anomalie, sans préciser le périmètre testé.", "Le lecteur ne peut pas distinguer les faits des hypothèses ou connaître les limites.", "medium"],
+      ["Les critères proposés par Harmonia sont présentés comme validés par le métier alors que l'atelier n'a pas eu lieu.", "Le lecteur ne peut pas distinguer les faits des hypothèses ou connaître les limites.", "hard"],
+    ],
+  },
+  6: {
+    civilians: [
+      "Les testeurs manuels et automaticiens disposent d'ateliers sur Secure GPT et Harmonia adaptés à leurs pratiques.",
+      "Les testeurs manuels disposent d'exemples Secure GPT sans avoir à écrire de code.",
+      "Un atelier Harmonia est organisé pour les testeurs présents sur plusieurs sites.",
+      "Les supports de formation sont disponibles en version lisible et accessible.",
+      "Les nouveaux testeurs disposent d'un binôme pour leurs premiers cas d'usage IA.",
+      "Les testeurs en horaires décalés ont accès à une session pratique de rattrapage.",
+      "Le pilote Harmonia recueille les retours des testeurs manuels et automaticiens.",
+      "La formation distingue les besoins des testeurs fonctionnels et des spécialistes de l'automatisation.",
+    ],
+    undercovers: [
+      ["Les supports Harmonia sont uniquement projetés en séance, sans version accessible aux absents.", "L'accès effectif à l'apprentissage de l'IA est inégal entre les utilisateurs concernés.", "easy"],
+      ["La formation Harmonia est réservée aux automaticiens. Les testeurs manuels doivent appliquer les scénarios reçus sans atelier.", "L'accès réel à la formation dépend du profil technique.", "medium"],
+      ["L'atelier Secure GPT n'est ouvert qu'aux testeurs qui savent déjà programmer.", "L'accès effectif à l'apprentissage de l'IA est inégal entre les utilisateurs concernés.", "hard"],
+      ["Les testeurs prestataires habilités utilisent Harmonia, mais sont exclus de toute formation prévue pour cet usage.", "L'accès effectif à l'apprentissage de l'IA est inégal entre les utilisateurs concernés.", "medium"],
+    ],
+  },
+  7: {
+    civilians: [
+      "Harmonia aide à préparer le 4 Amigos. Le temps gagné sert à clarifier avec le métier les parcours sensibles des assurés.",
+      "Harmonia prépare les questions de recette pour consacrer davantage de temps aux cas complexes avec le métier.",
+      "Secure GPT aide à reformuler les anomalies afin que les développeurs les reproduisent plus vite.",
+      "Le testeur utilise l'IA pour identifier des parcours d'assurés peu représentés dans la recette.",
+      "L'équipe mesure si les scénarios IA réduisent les incidents visibles par les assurés.",
+      "Copilot 365 résume les retours de recette pour faciliter les décisions de l'atelier.",
+      "Les tests assistés par IA ciblent d'abord les parcours ayant le plus de réclamations clients.",
+      "L'équipe abandonne une génération IA qui n'améliore ni la qualité ni le temps de recette.",
+    ],
+    undercovers: [
+      ["La réussite du pilote Harmonia est mesurée uniquement au nombre de scénarios générés.", "L'usage de l'IA n'est pas relié à une amélioration réelle pour les personnes ou le service.", "easy"],
+      ["L'équipe impose Harmonia à chaque atelier 4 Amigos sans vérifier si les incompréhensions métier ou les défauts de recette diminuent.", "Le bénéfice utilisateur et métier n'est pas évalué.", "hard"],
+      ["L'équipe impose des cas de test IA supplémentaires alors que les défauts critiques ne sont pas corrigés.", "L'usage de l'IA n'est pas relié à une amélioration réelle pour les personnes ou le service.", "medium"],
+      ["Le testeur consacre tout son temps à enrichir les prompts, sans traiter les anomalies qui bloquent les assurés.", "L'usage de l'IA n'est pas relié à une amélioration réelle pour les personnes ou le service.", "hard"],
+    ],
+  },
+};
+
+// Édition Développeur : 8 bonnes pratiques et 4 undercovers par règle, toutes à valider.
+const JOB_DEV = {
+  1: {
+    civilians: [
+      "GitHub Copilot propose un correctif de calcul de franchise. Le développeur relit le diff, vérifie la règle et demande une revue de code.",
+      "Le développeur demande à GitHub Copilot un correctif de calcul, puis vérifie les cas métier avec le BA.",
+      "GitHub Copilot suggère une requête SQL. Le développeur contrôle les filtres avant exécution.",
+      "Le développeur relit le traitement des arrondis proposé par GitHub Copilot avant de le livrer.",
+      "Une suggestion de migration de schéma est revue par un pair et validée selon la procédure prévue.",
+      "Copilot 365 résume une spécification. Le développeur confronte la synthèse au document source.",
+      "Le développeur vérifie le contrat d'API avant d'accepter une méthode générée par GitHub Copilot.",
+      "Une suggestion de gestion d'erreur est rejetée après vérification de son effet sur les assurés.",
+    ],
+    undercovers: [
+      ["GitHub Copilot propose de supprimer un contrôle de franchise. Le développeur accepte sans consulter la règle métier.", "La décision ou l'action est reprise sans contrôle humain adapté à ses conséquences.", "easy"],
+      ["GitHub Copilot corrige le calcul de franchise. Le développeur fusionne le correctif dès que les tests automatiques sont verts.", "Des tests verts ne remplacent pas une revue de la logique métier.", "medium"],
+      ["Une requête générée modifie les données de contrats. Le développeur l'exécute sans vérifier sa portée.", "La décision ou l'action est reprise sans contrôle humain adapté à ses conséquences.", "medium"],
+      ["Le développeur publie une API suggérée par GitHub Copilot sans revue de sécurité ni validation humaine.", "La décision ou l'action est reprise sans contrôle humain adapté à ses conséquences.", "hard"],
+    ],
+  },
+  2: {
+    civilians: [
+      "Le développeur teste le code suggéré par GitHub Copilot sur les erreurs d'API, les champs absents et les cas de reprise.",
+      "Le développeur teste les cas de timeout de l'API sinistres après génération de code par GitHub Copilot.",
+      "Une fonction proposée par l'IA est soumise aux tests de charge avant sa mise en production.",
+      "Le développeur ajoute des tests sur les montants nuls et négatifs au calcul de franchise.",
+      "Une bibliothèque suggérée par GitHub Copilot est examinée pour ses dépendances et vulnérabilités.",
+      "L'équipe conserve un mécanisme de retour arrière pour un composant de code assisté par IA.",
+      "Le développeur teste les messages d'erreur produits lorsque les données de contrat sont incomplètes.",
+      "Après une mise à jour d'outil, l'équipe vérifie que les suggestions ne cassent pas les tests existants.",
+    ],
+    undercovers: [
+      ["Le code généré par GitHub Copilot passe les tests nominaux. Les pannes d'API ne seront testées qu'après mise en production.", "Les modes de défaillance prévisibles ne sont pas couverts.", "easy"],
+      ["Le développeur copie une bibliothèque proposée par GitHub Copilot sans vérifier sa provenance.", "La qualité et la résistance aux erreurs ne sont pas démontrées avant usage.", "medium"],
+      ["Le correctif IA passe un test heureux. Les cas d'erreur sont ignorés malgré un risque identifié.", "La qualité et la résistance aux erreurs ne sont pas démontrées avant usage.", "hard"],
+      ["Un script généré supprime des données temporaires. Aucun essai n'est fait sur un environnement isolé.", "La qualité et la résistance aux erreurs ne sont pas démontrées avant usage.", "easy"],
+    ],
+  },
+  3: {
+    civilians: [
+      "Le développeur utilise GitHub Copilot dans le périmètre autorisé et évite d'exposer secrets et données clients dans ses demandes.",
+      "Le développeur retire les secrets des exemples transmis à GitHub Copilot.",
+      "Les prompts de débogage utilisent des identifiants fictifs plutôt que des références de contrats réelles.",
+      "Avant de partager un extrait de code avec Secure GPT, le développeur vérifie son cadre d'utilisation.",
+      "Une nouvelle extension IA est soumise à validation avant installation dans l'IDE.",
+      "Le dépôt et les permissions sont vérifiés avant d'activer un assistant sur un projet sensible.",
+      "Le développeur documente le nouvel usage IA prévu pour analyser les traces applicatives.",
+      "Un changement de modèle utilisé dans le workflow est évalué avant extension à un autre produit.",
+    ],
+    undercovers: [
+      ["Pour déboguer, le développeur colle une clé API et des logs contenant des données clients dans un assistant IA non référencé.", "Un secret et des données sensibles sont divulgués hors cadre.", "easy"],
+      ["Le développeur installe une extension IA non approuvée qui indexe le dépôt contrats.", "Les données, les accès ou le périmètre d'utilisation sortent du cadre maîtrisé.", "hard"],
+      ["Un jeton de production est copié dans une conversation avec un assistant externe non validé.", "Les données, les accès ou le périmètre d'utilisation sortent du cadre maîtrisé.", "easy"],
+      ["Le développeur étend un assistant autorisé pour la documentation à l'analyse de données clients sans revue du périmètre.", "Les données, les accès ou le périmètre d'utilisation sortent du cadre maîtrisé.", "medium"],
+    ],
+  },
+  4: {
+    civilians: [
+      "Pour renommer des champs, le développeur utilise le refactoring de son IDE plutôt qu'un LLM lorsque le résultat est déterministe.",
+      "Le développeur utilise le renommage de l'IDE plutôt que de demander une génération complète à GitHub Copilot.",
+      "Les tests unitaires inchangés ne sont pas régénérés par IA à chaque commit.",
+      "L'équipe réutilise un exemple de prompt validé pour documenter plusieurs méthodes similaires.",
+      "Un script de recherche local suffit à retrouver les références d'une constante.",
+      "Le développeur demande une explication ciblée à Secure GPT plutôt que d'envoyer un dépôt entier.",
+      "L'équipe compare la valeur des générations de documentation avant d'automatiser leur exécution.",
+      "Une tâche de formatage est confiée au formateur de code existant, pas à un LLM.",
+    ],
+    undercovers: [
+      ["GitHub Copilot est sollicité pour réécrire tout le module à chaque simple changement de nom.", "Des appels IA sont multipliés sans nécessité ni bénéfice identifié.", "easy"],
+      ["Pour chaque renommage de variable, le développeur demande à Secure GPT de réécrire tout le fichier, même si son IDE le fait.", "L'usage du LLM n'apporte pas de valeur proportionnée à la consommation.", "medium"],
+      ["Un pipeline appelle un LLM sur chaque fichier inchangé à chaque livraison.", "Des appels IA sont multipliés sans nécessité ni bénéfice identifié.", "medium"],
+      ["Le développeur génère vingt versions d'un commentaire de code sans besoin de qualité supplémentaire.", "Des appels IA sont multipliés sans nécessité ni bénéfice identifié.", "hard"],
+    ],
+  },
+  5: {
+    civilians: [
+      "La pull request mentionne les changements suggérés par GitHub Copilot, les vérifications réalisées et les limites connues.",
+      "La pull request signale les fonctions assistées par GitHub Copilot et les contrôles effectués.",
+      "Le développeur ajoute une référence à la règle métier pour justifier un calcul suggéré par IA.",
+      "Les limites connues d'une réponse de Secure GPT sont consignées dans le ticket technique.",
+      "L'équipe documente les dépendances retenues après une proposition de GitHub Copilot.",
+      "La documentation distingue les exemples de code générés des comportements réellement testés.",
+      "Le développeur précise les hypothèses utilisées pour faire produire un mapping par IA.",
+      "La revue de code garde une trace des corrections apportées aux suggestions IA.",
+    ],
+    undercovers: [
+      ["Une documentation générée décrit une API non livrée comme si elle était déjà disponible.", "Le lecteur ne peut pas distinguer les faits des hypothèses ou connaître les limites.", "easy"],
+      ["La pull request masque les parties générées par GitHub Copilot et ne documente pas les limites déjà repérées pendant la revue.", "La traçabilité utile à la revue et à la maintenance est perdue.", "hard"],
+      ["Une fonction suggérée par GitHub Copilot est présentée comme éprouvée sans aucun test exécuté.", "Le lecteur ne peut pas distinguer les faits des hypothèses ou connaître les limites.", "medium"],
+      ["Le développeur retire du ticket les hypothèses incertaines de Secure GPT avant de le partager.", "Le lecteur ne peut pas distinguer les faits des hypothèses ou connaître les limites.", "hard"],
+    ],
+  },
+  6: {
+    civilians: [
+      "Les développeurs juniors et seniors accèdent aux ateliers GitHub Copilot et à des exemples adaptés à leurs responsabilités.",
+      "Les juniors disposent d'exercices GitHub Copilot adaptés aux premiers développements.",
+      "Les ateliers GitHub Copilot sont proposés aux développeurs des différentes équipes applicatives.",
+      "Un support écrit accessible complète les démonstrations orales de l'outil.",
+      "Les alternants habilités bénéficient des mêmes consignes d'usage responsable.",
+      "Un mentor accompagne les nouveaux arrivants sur les limites du code généré.",
+      "Les formations couvrent plusieurs langages utilisés par les équipes, pas un seul.",
+      "Les développeurs en télétravail peuvent suivre un atelier pratique à distance.",
+    ],
+    undercovers: [
+      ["La documentation d'atelier n'existe que sous forme de captures illisibles pour certains participants.", "L'accès effectif à l'apprentissage de l'IA est inégal entre les utilisateurs concernés.", "easy"],
+      ["Seuls les tech leads participent aux ateliers GitHub Copilot. Les développeurs juniors doivent copier leurs exemples sans formation.", "Les utilisateurs concernés n'ont pas un accès équitable à la formation.", "medium"],
+      ["Les formations GitHub Copilot sont réservées aux développeurs seniors alors que les juniors l'utilisent aussi.", "L'accès effectif à l'apprentissage de l'IA est inégal entre les utilisateurs concernés.", "hard"],
+      ["Les développeurs d'une application historique sont exclus des ateliers car ils n'utilisent pas le langage de la démo.", "L'accès effectif à l'apprentissage de l'IA est inégal entre les utilisateurs concernés.", "medium"],
+    ],
+  },
+  7: {
+    civilians: [
+      "GitHub Copilot aide à comprendre un module de gestion des contrats. Le temps gagné sert à corriger des anomalies remontées par les utilisateurs.",
+      "GitHub Copilot aide à documenter une API afin de faciliter sa maintenance par l'équipe.",
+      "Le développeur utilise l'IA pour comprendre une anomalie qui empêche la déclaration d'un sinistre.",
+      "Une suggestion IA réduit une étape inutile du parcours de souscription après validation métier.",
+      "L'équipe mesure si le code assisté par IA diminue les incidents remontés par les assurés.",
+      "Copilot 365 prépare une synthèse de retours utilisateurs avant la priorisation technique.",
+      "Le temps gagné grâce à l'IA est consacré à réduire la dette technique du portail contrats.",
+      "L'équipe écarte une fonctionnalité IA qui complique l'expérience sans résoudre de besoin.",
+    ],
+    undercovers: [
+      ["L'équipe ajoute un chatbot IA au portail contrats pour une démonstration, sans besoin utilisateur identifié ni mesure de valeur.", "La fonctionnalité répond à un effet vitrine plutôt qu'à un besoin.", "easy"],
+      ["L'équipe ajoute une animation IA au portail sans vérifier son utilité pour les assurés.", "L'usage de l'IA n'est pas relié à une amélioration réelle pour les personnes ou le service.", "easy"],
+      ["La performance de GitHub Copilot est mesurée uniquement au nombre de lignes générées.", "L'usage de l'IA n'est pas relié à une amélioration réelle pour les personnes ou le service.", "medium"],
+      ["Les développeurs livrent un assistant de diagnostic séduisant mais sans parcours de recours pour l'utilisateur bloqué.", "L'usage de l'IA n'est pas relié à une amélioration réelle pour les personnes ou le service.", "hard"],
+    ],
+  },
+};
+
+// Édition Ops : 8 bonnes pratiques et 4 undercovers par règle, toutes à valider.
+const JOB_OPS = {
+  1: {
+    civilians: [
+      "GitHub Copilot aide l'astreinte à préparer un script de reprise. Un Ops relit le script et autorise son exécution en production.",
+      "GitHub Copilot suggère une commande de diagnostic. L'Ops en vérifie les effets avant exécution.",
+      "Secure GPT propose une piste d'incident. L'astreinte la confronte aux métriques observées.",
+      "Un script d'exploitation proposé par GitHub Copilot est relu par un pair avant déploiement.",
+      "Copilot 365 résume un incident. Le responsable d'astreinte valide les actions retenues.",
+      "L'Ops vérifie la cible d'un script de purge avant de lancer la commande générée.",
+      "Une proposition IA de redémarrage est confrontée à la procédure d'exploitation approuvée.",
+      "L'équipe refuse une action suggérée par l'IA qui risquerait de couper le parcours de déclaration.",
+    ],
+    undercovers: [
+      ["Un script de reprise proposé par GitHub Copilot est lancé en production sans revue de ses commandes par l'astreinte.", "Une action à impact est exécutée sans contrôle adapté.", "easy"],
+      ["Secure GPT recommande de couper une API. L'astreinte applique l'avis sans vérifier le trafic client.", "La décision ou l'action est reprise sans contrôle humain adapté à ses conséquences.", "easy"],
+      ["GitHub Copilot génère une commande de purge. Elle est exécutée en production sans revue.", "La décision ou l'action est reprise sans contrôle humain adapté à ses conséquences.", "medium"],
+      ["Un résumé IA conclut à la fin de l'incident. L'Ops clôt l'alerte sans vérifier les métriques.", "La décision ou l'action est reprise sans contrôle humain adapté à ses conséquences.", "hard"],
+    ],
+  },
+  2: {
+    civilians: [
+      "Les Ops testent le repli manuel avant d'utiliser une aide IA pour analyser les alertes sur les API sinistres.",
+      "Les Ops testent un script de reprise généré sur un environnement de préproduction.",
+      "L'équipe vérifie que les alertes restent visibles si l'assistant IA de synthèse tombe en panne.",
+      "Une procédure manuelle est répétée avant d'intégrer Secure GPT au diagnostic d'incident.",
+      "Les suggestions de GitHub Copilot sont confrontées aux cas de panne réseau et de saturation.",
+      "L'équipe teste le retour arrière d'une automatisation de nettoyage de logs.",
+      "Les Ops vérifient les faux positifs d'une classification IA avant d'ajuster les seuils d'alerte.",
+      "Un exercice d'astreinte simule une mauvaise recommandation IA et vérifie l'escalade.",
+    ],
+    undercovers: [
+      ["Une modification de modèle de tri des alertes est déployée sans vérifier les incidents non détectés.", "La qualité et la résistance aux erreurs ne sont pas démontrées avant usage.", "easy"],
+      ["La procédure de repli de l'assistant d'analyse d'alertes est approuvée, mais son premier essai aura lieu pendant une vraie panne.", "Un plan non éprouvé ne garantit pas la continuité.", "medium"],
+      ["Un script de reprise généré par IA est validé uniquement parce qu'il fonctionne sur une machine de test vide.", "La qualité et la résistance aux erreurs ne sont pas démontrées avant usage.", "medium"],
+      ["L'assistant IA de diagnostic est rendu indispensable sans procédure de secours en cas d'indisponibilité.", "La qualité et la résistance aux erreurs ne sont pas démontrées avant usage.", "hard"],
+    ],
+  },
+  3: {
+    civilians: [
+      "Pour résumer un incident avec Secure GPT, les Ops retirent les données clients des logs et respectent le périmètre autorisé.",
+      "Les Ops masquent les identifiants clients avant de soumettre un extrait de log à Secure GPT.",
+      "Les droits d'accès aux journaux utilisés pour un diagnostic IA sont limités au besoin.",
+      "Le périmètre des données d'exploitation traitées par IA est documenté avant usage.",
+      "Une demande d'extension d'accès de l'assistant IA suit le circuit de validation prévu.",
+      "Les comptes de service associés à une automatisation IA restent nominatifs ou traçables.",
+      "Un nouveau cas d'usage sur les traces de paiement est évalué avant expérimentation.",
+      "Les Ops conservent les comptes rendus d'incident dans l'espace de travail autorisé.",
+    ],
+    undercovers: [
+      ["Les Ops transmettent des logs clients et un jeton d'accès à un outil IA non approuvé pour accélérer le diagnostic.", "Des informations sensibles sont exposées hors du cadre autorisé.", "easy"],
+      ["Pour accélérer une analyse, un Ops colle des logs contenant des identifiants clients dans un chatbot externe.", "Les données, les accès ou le périmètre d'utilisation sortent du cadre maîtrisé.", "hard"],
+      ["Un assistant IA obtient des droits administrateur globaux alors que seule la lecture des logs est nécessaire.", "Les données, les accès ou le périmètre d'utilisation sortent du cadre maîtrisé.", "easy"],
+      ["Une automatisation IA passe du bac à sable à la production sans réexamen des autorisations.", "Les données, les accès ou le périmètre d'utilisation sortent du cadre maîtrisé.", "medium"],
+    ],
+  },
+  4: {
+    civilians: [
+      "Les Ops utilisent un modèle de compte rendu existant pour les alertes simples et réservent l'IA aux incidents complexes.",
+      "Les Ops regroupent les alertes similaires avant de demander une synthèse à Secure GPT.",
+      "Une recherche classique identifie un code d'erreur sans solliciter un LLM.",
+      "L'équipe réutilise un compte rendu d'incident validé au lieu de régénérer un document identique.",
+      "L'IA n'est appelée que pour les incidents dont le diagnostic nécessite une synthèse complexe.",
+      "Les Ops limitent les extraits de logs analysés aux minutes pertinentes de l'incident.",
+      "Un script planifié traite les alertes déterministes sans recours à une IA générative.",
+      "L'équipe arrête la génération automatique de rapports qui ne sont jamais consultés.",
+    ],
+    undercovers: [
+      ["Secure GPT résume toutes les alertes informatives, y compris celles déjà résolues automatiquement.", "Des appels IA sont multipliés sans nécessité ni bénéfice identifié.", "easy"],
+      ["À chaque alerte mineure, Secure GPT génère cinq comptes rendus alors qu'un modèle validé existe déjà.", "Les générations redondantes n'améliorent pas le traitement.", "medium"],
+      ["Un LLM réanalyse chaque minute l'intégralité des logs inchangés.", "Des appels IA sont multipliés sans nécessité ni bénéfice identifié.", "medium"],
+      ["L'équipe génère dix versions du même compte rendu d'incident sans les comparer ni les utiliser.", "Des appels IA sont multipliés sans nécessité ni bénéfice identifié.", "hard"],
+    ],
+  },
+  5: {
+    civilians: [
+      "Le compte rendu Copilot 365 d'un incident indique les sources, les points incertains et la validation de l'astreinte.",
+      "Le rapport Copilot 365 indique l'heure des métriques ayant servi à la synthèse d'incident.",
+      "Un diagnostic assisté par Secure GPT sépare les faits observés des hypothèses.",
+      "Le compte rendu précise quelles actions proposées par IA ont été rejetées par l'astreinte.",
+      "Une alerte de disponibilité indique la source des chiffres et la période analysée.",
+      "L'équipe précise que le diagnostic IA est provisoire tant que la cause racine n'est pas confirmée.",
+      "Le rapport d'incident conserve les liens vers les journaux utilisés pour l'analyse.",
+      "L'Ops explique les limites d'un regroupement d'alertes proposé par IA au comité de suivi.",
+    ],
+    undercovers: [
+      ["Une synthèse IA d'incident masque les hypothèses non vérifiées pour rassurer les utilisateurs.", "Le lecteur ne peut pas distinguer les faits des hypothèses ou connaître les limites.", "easy"],
+      ["Un résumé d'incident rédigé avec Copilot 365 est diffusé comme un diagnostic certain, sans sources ni limites connues.", "L'origine et l'incertitude des conclusions sont invisibles.", "hard"],
+      ["Copilot 365 rédige une cause racine probable. Elle est diffusée comme cause confirmée sans investigation.", "Le lecteur ne peut pas distinguer les faits des hypothèses ou connaître les limites.", "medium"],
+      ["Un rapport IA présente une disponibilité de 100 % en omettant une période sans collecte de métriques.", "Le lecteur ne peut pas distinguer les faits des hypothèses ou connaître les limites.", "hard"],
+    ],
+  },
+  6: {
+    civilians: [
+      "Les équipes Ops de jour et d'astreinte accèdent à des ateliers pratiques GitHub Copilot sur des créneaux compatibles.",
+      "Les équipes d'astreinte de nuit bénéficient d'un atelier GitHub Copilot à un horaire adapté.",
+      "Les Ops débutants disposent d'exemples de prompts de diagnostic compréhensibles.",
+      "Une session Secure GPT est organisée pour les équipes de production et de supervision.",
+      "Les supports de formation sont accessibles à distance et en différé avec exercices.",
+      "Les nouveaux membres de l'astreinte sont accompagnés sur les limites des recommandations IA.",
+      "Les ateliers incluent les prestataires habilités qui utilisent les outils concernés.",
+      "L'équipe propose un parcours avancé sans exclure les Ops qui débutent avec l'IA.",
+    ],
+    undercovers: [
+      ["La formation aux scripts IA suppose une maîtrise de Python sans proposer de niveau débutant.", "L'accès effectif à l'apprentissage de l'IA est inégal entre les utilisateurs concernés.", "easy"],
+      ["La formation GitHub Copilot se tient uniquement pendant les astreintes de nuit. Aucun rattrapage pratique n'est prévu.", "Une partie des équipes ne peut pas accéder à la formation.", "medium"],
+      ["Seule l'équipe d'astreinte de jour reçoit une démonstration pratique de GitHub Copilot.", "L'accès effectif à l'apprentissage de l'IA est inégal entre les utilisateurs concernés.", "hard"],
+      ["Les prestataires d'astreinte habilités utilisent Secure GPT mais n'ont accès à aucun support de formation.", "L'accès effectif à l'apprentissage de l'IA est inégal entre les utilisateurs concernés.", "medium"],
+    ],
+  },
+  7: {
+    civilians: [
+      "Secure GPT aide à synthétiser les incidents récurrents afin que les Ops résolvent plus vite ceux qui touchent les assurés.",
+      "Secure GPT aide à résumer les incidents afin de rendre du temps aux Ops pour résoudre les pannes clients.",
+      "L'équipe mesure si les synthèses IA réduisent le délai de rétablissement du portail sinistres.",
+      "GitHub Copilot aide à fiabiliser un script de surveillance d'une API critique.",
+      "Les Ops utilisent l'IA pour mieux expliquer aux équipes métier l'impact d'une interruption.",
+      "L'équipe abandonne une automatisation IA qui produit plus d'alertes inutiles.",
+      "Copilot 365 prépare un compte rendu compréhensible pour les équipes qui suivent les assurés.",
+      "Le gain de temps du diagnostic IA est consacré aux actions préventives sur les parcours sensibles.",
+    ],
+    undercovers: [
+      ["Le succès du diagnostic IA est mesuré au nombre de rapports produits, sans suivre le rétablissement du service.", "L'usage de l'IA n'est pas relié à une amélioration réelle pour les personnes ou le service.", "easy"],
+      ["L'équipe déploie un score IA sur toutes les alertes sans mesurer si les incidents qui touchent les assurés sont résolus plus vite.", "Le bénéfice opérationnel pour les assurés reste inconnu.", "hard"],
+      ["Une nouvelle interface IA est imposée aux Ops alors qu'elle allonge la résolution des incidents clients.", "L'usage de l'IA n'est pas relié à une amélioration réelle pour les personnes ou le service.", "medium"],
+      ["L'équipe automatise les réponses aux incidents pour réduire les tickets, sans vérifier les interruptions subies par les assurés.", "L'usage de l'IA n'est pas relié à une amélioration réelle pour les personnes ou le service.", "hard"],
+    ],
+  },
+};
+
 // Cartes de l'édition PO au format du jeu : jeu de base (PO ci-dessus, cartes à valider elles aussi)
 // puis extension (PO_EXT). Même nombre de cartes que l'édition générique : 44 + 102.
 const poRule = (r) => ({
@@ -773,12 +1163,27 @@ const poRule = (r) => ({
   ],
 });
 
-// Catalogue des éditions. L'ordre fixe le numéro stocké dans le code de partie (2 bits, 4 éditions
+// Cartes d'une édition métier (Testeur, Développeur, Ops) au format du jeu. Jeu de base : les 4 premières
+// bonnes pratiques et la première undercover (facile) de chaque règle ; extension : le reste. Avec 8 bonnes
+// pratiques par règle, ces éditions se jouent à 9 joueurs au plus. Textes en français seulement pour
+// l'instant (traductions après validation) : les autres langues affichent le français.
+const jobRule = (cards) => (r) => ({
+  ...r,
+  civilians: cards[r.id].civilians.map((text, i) => ({ deck: i < 4 ? "base" : "ext", text })),
+  undercovers: cards[r.id].undercovers.map(([text, why, level], i) => ({ deck: i < 1 ? "base" : "ext", level, text, why })),
+});
+
+// Catalogue des éditions. L'ordre fixe le numéro stocké dans le code de partie (3 bits, 8 éditions
 // au plus) : n'insérez une nouvelle édition qu'à la fin.
 export const EDITIONS = {
   classique: { label: "Classique", rules: RULES },
   po: { label: "Product Owner", rules: RULES.map(poRule) },
+  testeur: { label: "Testeur", rules: RULES.map(jobRule(JOB_TESTEUR)) },
+  dev: { label: "Développeur", rules: RULES.map(jobRule(JOB_DEV)) },
+  ops: { label: "Ops", rules: RULES.map(jobRule(JOB_OPS)) },
 };
+// Éditions dont les cartes ne sont pas encore traduites : les autres langues affichent le français.
+export const FRENCH_ONLY_EDITIONS = ["testeur", "dev", "ops"];
 export const EDITION_IDS = Object.keys(EDITIONS);
 
 /** Identifiant d'une carte dans sa règle : R<règle>-C<n> (équipier) ou R<règle>-U<n> (undercover). */
