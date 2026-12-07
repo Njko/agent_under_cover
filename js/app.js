@@ -798,7 +798,7 @@ function timerHtml(coop, kind = "debate") {
       </p>
       <div class="timer-controls">
         <div class="chips" role="group" aria-label="${t("timer.duration")}">
-          ${cfg.durations.map((d) => `<button type="button" class="chip" data-duration="${d}">${durationLabel(d)}</button>`).join("")}
+          ${cfg.durations.map((d) => `<button type="button" class="chip" data-duration="${d}" data-label="${durationLabel(d)}">${durationLabel(d)}</button>`).join("")}
         </div>
         <button type="button" class="btn btn--small btn--primary" id="timer-toggle" aria-keyshortcuts="Space" title="${t("timer.shortcut")}"></button>
         <button type="button" class="btn btn--small btn--ghost" id="timer-reset">${t("timer.reset")}</button>
@@ -1036,7 +1036,13 @@ function paintTimer() {
   el.classList.toggle("timer--fancy", !isLowTech() && timerStyle() !== "classic");
   paintTimerFace(document.getElementById("timer-face"), left);
   document.getElementById("timer-done-msg").hidden = !done;
-  document.getElementById("timer-toggle").textContent = t(running ? "timer.pause" : done ? "timer.restart" : left < timer.duration * 1000 ? "timer.resume" : `timer.${timer.kind}.start`);
+  // Bouton à largeur fixe : tous ses libellés sont empilés, seul le libellé utile est visible
+  // (les autres, masqués, ne sont pas lus). Le minuteur ne change donc pas de largeur.
+  const toggle = document.getElementById("timer-toggle");
+  const labels = ["timer.pause", "timer.restart", "timer.resume", `timer.${timer.kind}.start`];
+  const on = running ? 0 : done ? 1 : left < timer.duration * 1000 ? 2 : 3;
+  if (!toggle.querySelector(".timer-toggle-labels")) toggle.innerHTML = `<span class="timer-toggle-labels">${labels.map((k) => `<span>${t(k)}</span>`).join("")}</span>`;
+  toggle.querySelectorAll(".timer-toggle-labels > span").forEach((s, i) => s.classList.toggle("is-on", i === on));
   el.querySelectorAll("[data-duration]").forEach((b) => b.setAttribute("aria-pressed", String(Number(b.dataset.duration) === timer.duration)));
 }
 
@@ -1056,7 +1062,7 @@ function mountTimer(key, kind = "debate") {
       store.set(TIMERS[timer.kind].storeKey, timer.duration);
       if (!timer.end) timer.remaining = timer.duration * 1000;
     }
-    if (e.target.id === "timer-toggle") {
+    if (e.target.closest("#timer-toggle")) {
       // Le contexte audio doit être créé lors d'un geste de l'utilisateur.
       try {
         timer.audio ??= new (window.AudioContext || window.webkitAudioContext)();
