@@ -115,7 +115,7 @@ export default {
   "timer.debate.aria": "Timer del dibattito",
   "timer.debate.start": "Avvia il dibattito",
   "timer.debate.done": "Tempo scaduto: si vota!",
-  "timer.debate.doneCoop": "Tempo scaduto: si vota, indicate un sospettato!",
+  "timer.debate.doneCoop": "Tempo scaduto!",
   "timer.debate.announce": "Tempo scaduto: si vota.",
   "timer.debrief.label": "Discussione",
   "timer.debrief.aria": "Timer della discussione",

@@ -120,7 +120,7 @@ export default {
   "timer.debate.aria": "Debate timer",
   "timer.debate.start": "Start the debate",
   "timer.debate.done": "Time's up: time to vote!",
-  "timer.debate.doneCoop": "Time's up: time to vote, name a suspect!",
+  "timer.debate.doneCoop": "Time's up!",
   "timer.debate.announce": "Time's up: time to vote.",
   "timer.debrief.label": "Discussion",
   "timer.debrief.aria": "Discussion timer",

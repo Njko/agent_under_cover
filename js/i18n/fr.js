@@ -116,7 +116,7 @@ export default {
   "timer.debate.aria": "Minuteur du débat",
   "timer.debate.start": "Lancer le débat",
   "timer.debate.done": "Temps écoulé : place au vote !",
-  "timer.debate.doneCoop": "Temps écoulé : place au vote, désignez un suspect !",
+  "timer.debate.doneCoop": "Temps écoulé !",
   "timer.debate.announce": "Temps écoulé : place au vote.",
   "timer.debrief.label": "Discussion",
   "timer.debrief.aria": "Minuteur de la discussion",
