@@ -1007,6 +1007,20 @@ h1:focus, h1:focus-visible, [tabindex="-1"]:focus { outline: none; }
 /* Texte agrandi à 200 % : rien ne doit imposer de défilement horizontal. */
 fieldset { min-width: 0; }
 .hero { overflow: hidden; }
+/* Téléphone et tablette : le bloc .hero s'étend jusqu'aux bords de l'écran, par-dessus la marge de
+   <main> (même valeur, encoches comprises), pour que les cartes extrêmes de l'éventail ne soient pas
+   rognées. Le texte garde sa marge habituelle. Grand écran : l'accueil est en colonnes (plus bas). */
+@media (max-width: 1023px) {
+  .hero {
+    --edge-l: max(16px, env(safe-area-inset-left, 0px)); --edge-r: max(16px, env(safe-area-inset-right, 0px));
+    margin-left: calc(-1 * var(--edge-l)); margin-right: calc(-1 * var(--edge-r));
+    padding-left: var(--edge-l); padding-right: var(--edge-r);
+  }
+}
+/* Écran plus étroit qu'un iPhone 13 mini (375 px) : l'éventail rétrécit avec l'écran pour rester entier. */
+@media (max-width: 374px) {
+  .fan { --w: 19.2vw; --h: 26.67vw; --m: -5.07vw; height: 40vw; }
+}
 .round-switch { flex-wrap: wrap; justify-content: center; }
 .btn, .btn--small { white-space: normal; max-width: 100%; }
 .prose, .share > div, .players li, .recap li > div { overflow-wrap: anywhere; min-width: 0; }
