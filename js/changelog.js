@@ -14,34 +14,39 @@ export const CHANGELOG = [
     title: "Options du minuteur à portée de main",
     items: [
       "Le style du minuteur (classique, à flaps, nixie) et son affichage (minutes et secondes, ou secondes) se règlent désormais depuis l'écran de l'animateur en mode Présentation, dans le menu « Autres actions ». Ils ne sont plus dans le menu des réglages d'affichage.",
-      "Écran de la manche sans mode Présentation : minuteur du débat sans titre et centré, « Révéler et débriefer » et « Terminer la partie maintenant » côte à côte.",
+      "Écran de la manche réorganisé dans l'ordre du déroulé : qui commence, le minuteur (sur ordinateur, toujours visible en haut à droite, au-dessus d'un QR code plus compact), puis les joueurs. Le score passe à côté du titre de la manche, les prénoms s'affichent comme du texte (le crayon les modifie) et « Révéler et débriefer » devient un vrai bouton.",
+      "« Supprimer la partie » ne se trouve plus que sur l'accueil (corbeille à côté de chaque partie).",
     ],
     en: {
       title: "Timer options at hand",
       items: [
         "The timer style (classic, flip clock, nixie) and its display (minutes and seconds, or seconds) are now set from the host screen in Presentation mode, in the “More actions” menu. They are no longer in the display settings menu.",
-        "Round screen without Presentation mode: debate timer without a title and centred, “Reveal and debrief” and “End the game now” side by side.",
+        "Round screen reorganised in the order of play: who starts, the timer (on a computer, always visible at the top right, above a more compact QR code), then the players. The score sits next to the round title, names show as text (the pencil edits them) and “Reveal and debrief” is now a real button.",
+        "“Delete the game” is now only on the home screen (bin next to each game).",
       ],
     },
     de: {
       title: "Timer-Optionen griffbereit",
       items: [
         "Stil des Timers (klassisch, Klappzahlen, Nixie) und Anzeige (Minuten und Sekunden oder Sekunden) werden jetzt auf dem Bildschirm der Spielleitung eingestellt im Präsentationsmodus, im Menü „Weitere Aktionen“. Sie sind nicht mehr im Menü der Anzeigeeinstellungen.",
-        "Rundenbildschirm ohne Präsentationsmodus: Debatten-Timer ohne Titel und zentriert, die beiden Aktionen zum Aufdecken und Beenden nebeneinander.",
+        "Rundenbildschirm in der Reihenfolge des Ablaufs: wer beginnt, der Timer (am Computer immer oben rechts sichtbar, über einem kompakteren QR-Code), dann die Spieler. Der Punktestand steht neben dem Rundentitel, die Namen erscheinen als Text (der Stift bearbeitet sie) und das Aufdecken ist jetzt eine richtige Schaltfläche.",
+        "Das Löschen einer Partie ist nur noch auf der Startseite möglich (Papierkorb neben jeder Partie).",
       ],
     },
     it: {
       title: "Opzioni del timer a portata di mano",
       items: [
         "Lo stile del timer (classico, a palette, nixie) e la sua visualizzazione (minuti e secondi, o secondi) si regolano ora dalla schermata dell'animatore in modalità Presentazione, nel menu «Altre azioni». Non sono più nel menu delle impostazioni di visualizzazione.",
-        "Schermata della manche senza modalità Presentazione: timer del dibattito senza titolo e centrato, le azioni per rivelare e per terminare la partita affiancate.",
+        "Schermata della manche riordinata secondo lo svolgimento: chi inizia, il timer (al computer sempre visibile in alto a destra, sopra un codice QR più compatto), poi i giocatori. Il punteggio è accanto al titolo della manche, i nomi appaiono come testo (la matita li modifica) e il pulsante per rivelare è ora un vero pulsante.",
+        "L'eliminazione di una partita è ora solo nella home (cestino accanto a ogni partita).",
       ],
     },
     es: {
       title: "Opciones del temporizador a mano",
       items: [
         "El estilo del temporizador (clásico, de paletas, nixie) y su visualización (minutos y segundos, o segundos) se ajustan ahora desde la pantalla del animador en modo Presentación, en el menú «Otras acciones». Ya no están en el menú de ajustes de visualización.",
-        "Pantalla de la ronda sin modo Presentación: temporizador del debate sin título y centrado, las acciones para revelar y para terminar la partida una al lado de la otra.",
+        "Pantalla de la ronda reordenada según el desarrollo: quién empieza, el temporizador (en el ordenador, siempre visible arriba a la derecha, sobre un código QR más compacto) y luego los jugadores. La puntuación está junto al título de la ronda, los nombres aparecen como texto (el lápiz los edita) y el botón para revelar es ahora un botón de verdad.",
+        "Borrar una partida solo es posible desde la pantalla de inicio (papelera junto a cada partida).",
       ],
     },
   },

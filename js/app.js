@@ -79,6 +79,15 @@ function teamScoreHtml(game, results, big = false) {
     </div>`;
 }
 
+// Score en pastille, à côté du titre de la manche (écran de la manche sans mode Présentation).
+function scorePillHtml(game, results) {
+  const score = teamScore(game, results, game.rounds);
+  const value = game.mode === "coop"
+    ? t("score.points", { points: score.points, max: score.max })
+    : t("score.camps", { civilians: score.civilians, undercover: score.undercover });
+  return `<p class="score-pill"><span>${t(game.mode === "coop" ? "score.team" : "score.roundsWon")}</span> <span class="team-score-value">${value}</span></p>`;
+}
+
 // Issue de la manche selon le mode : en coopératif, gagnée dès que l'équipe a trouvé tous les undercovers.
 function roundOutcome(game, deal, designated) {
   if (game.mode === "coop") return coopFound(deal, designated) ? "found" : null;
@@ -792,7 +801,7 @@ function timerHtml(coop, kind = "debate") {
           ${cfg.durations.map((d) => `<button type="button" class="chip" data-duration="${d}">${durationLabel(d)}</button>`).join("")}
         </div>
         <button type="button" class="btn btn--small btn--primary" id="timer-toggle" aria-keyshortcuts="Space" title="${t("timer.shortcut")}"></button>
-        <button type="button" class="btn btn--small" id="timer-reset">${t("timer.reset")}</button>
+        <button type="button" class="btn btn--small btn--ghost" id="timer-reset">${t("timer.reset")}</button>
       </div>
     </section>`;
 }
@@ -1983,27 +1992,22 @@ function viewHost(code) {
   const url = joinUrl(code, 0, state.names, game.players);
   // Vidéoprojecteur : la manche se déroule en phases, une information à la fois (voir viewHostStage).
   if (isStage()) return viewHostStage(code, game, state, deal, result, url);
-  const summary = [
-    ...(game.edition === "classique" ? [] : [t("host.edition", { name: esc(t(`edition.${game.edition}`)) })]),
-    t(coop ? "host.modeCoop" : "host.modeCompet"),
-    t("host.players", { n: game.players }),
-    t("host.undercovers", { n: game.undercovers }) + (game.undercovers > 1 && game.ucCards === "distinct" && game.deck === "ext" ? ` ${t("host.ucDistinct")}` : ""),
-    t("setup.roundCount", { n: game.rounds }),
-    game.rules.length === RULES.length ? t("host.allRules") : t("host.someRules", { n: game.rules.length, list: game.rules.join(", ") }),
-  ]
-    .map((item) => `<span class="summary-item">${item}</span>`)
-    .join(" · ");
+  // Grand écran : le minuteur, utile à chaque instant, reste visible dans la colonne de droite, au-dessus
+  // du QR code ; sur téléphone, il suit « qui commence ». L'écran est redessiné au passage des 1024 px.
+  const wide = matchMedia("(min-width: 1024px)").matches;
+  const timer = result ? "" : timerHtml(coop);
+  const pencil = `<svg class="player-name-edit" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M4 20h4L19 9l-4-4L4 16v4Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>`;
 
   app.innerHTML = `
     <section class="host">
       <aside class="host-side" aria-label="${t("host.joinAria")}">
-      <div class="share">
+      ${wide ? timer : ""}
+      <div class="share share--compact">
         ${qrSlot(url, t("host.qr"))}
         <div>
           ${gameTitle(code) ? `<p class="game-title">${esc(gameTitle(code))}</p>` : ""}
           <p class="label">${t("host.code")}</p>
           <p class="code">${esc(prettyCode(code))}</p>
-          <p class="small">${summary}</p>
           <button class="btn btn--small" id="copy">${t("host.copy")}</button>
           <button class="btn btn--small" id="seat-qrs">${t("host.seatQrs")}</button>
         </div>
@@ -2014,7 +2018,10 @@ function viewHost(code) {
       <div class="round-bar">
         ${backImg(deal.rule, "back back--round", { lazy: false, small: true })}
         <div>
-          <h1>${t("round.title", { round: state.round, rounds: game.rounds })}</h1>
+          <div class="round-title">
+            <h1>${t("round.title", { round: state.round, rounds: game.rounds })}</h1>
+            ${scorePillHtml(game, state.results)}
+          </div>
           ${ruleTag(deal.rule)}
           ${
             // Même encadré à chaque manche : la manche à afficher sur les téléphones.
@@ -2023,12 +2030,6 @@ function viewHost(code) {
               : `<p class="round-reminder"><span class="emoji" aria-hidden="true">📱 </span>${t(state.round > 1 ? "host.reminder" : "host.showRound", { round: state.round })}</p>`
           }
         </div>
-      </div>
-
-      <div class="host-live">
-      ${teamScoreHtml(game, state.results)}
-
-      ${result ? "" : timerHtml(coop)}
       </div>
 
       ${
@@ -2040,7 +2041,12 @@ function viewHost(code) {
             </div>`
       }
 
-      ${coop && !result ? `<p class="show-all"><button class="btn btn--small" id="show-all">${t("host.showAll")}</button></p>` : ""}
+      ${wide ? "" : timer}
+
+      <div class="players-head">
+        <h2>${t("host.playersTitle")}</h2>
+        ${coop && !result ? `<button class="btn btn--small" id="show-all">${t("host.showAll")}</button>` : ""}
+      </div>
       <ul class="players">
         ${deal.roles
           .map((r) => {
@@ -2051,7 +2057,7 @@ function viewHost(code) {
             return `
             <li class="${out && !coop ? "out" : ""} ${justRevealed?.code === code && justRevealed.seat === r.seat ? "row-just" : ""}">
               <span class="seat">${r.seat}</span>
-              <input class="name" id="host-name-${r.seat}" data-seat="${r.seat}" maxlength="${MAX_NAME_LENGTH}" value="${esc(state.names[r.seat] || "")}" placeholder="${t("player.n", { n: r.seat })}" aria-label="${t("player.nameLabel", { n: r.seat })}">
+              <button type="button" class="player-name" data-edit-names><span class="player-name-text">${esc(playerName(state, r.seat))}</span>${pencil}<span class="visually-hidden"> – ${t("stage.names")}</span></button>
               ${
                 revealed
                   ? `<span class="role role--${r.role}">${t(`role.${r.role}`)}${status}</span>`
@@ -2065,23 +2071,19 @@ function viewHost(code) {
           .join("")}
       </ul>
 
-      <div class="actions">
-        ${result ? `<button class="btn btn--primary" id="debrief">${t("host.debrief")}</button>` : ""}
-        ${/* Option « Distribuer sur ce téléphone » masquée : sans objet quand l'animateur projette son écran. La route #/pass reste en place. */ ""}
-        ${!result ? `<button class="btn btn--ghost" id="debrief">${t("host.reveal")}</button>` : ""}
+      <div class="actions actions--host">
+        ${result ? `<button class="btn btn--primary" id="debrief">${t("host.debrief")}</button>` : `<button class="btn" id="debrief">${t("host.reveal")}</button>`}
         ${
           // Pas de « Manche suivante » ici : on y passe par le débrief. À la dernière manche,
           // « Voir les résultats » reste en dernier : à droite, ou en bas sur téléphone.
-          lastRound ? `<a class="btn" href="#/end/${code}" id="finish">${t("host.results")}</a>` : `<button class="btn btn--ghost" id="end-now">${t("host.endNow")}</button>`
+          lastRound ? `<a class="btn" href="#/end/${code}" id="finish">${t("host.results")}</a>` : ""
         }
       </div>
-      <div class="danger-zone">
-        <p class="small">${t("host.forgetHint")}</p>
-        <button class="btn btn--small btn--danger" id="forget">${t("host.forget")}</button>
-      </div>
+      ${lastRound ? "" : `<div class="host-foot"><button class="btn btn--small" id="end-now">${t("host.endNow")}</button></div>`}
       </div>
     </section>`;
 
+  app.querySelectorAll("[data-edit-names]").forEach((btn) => btn.addEventListener("click", () => editNames(code, game)));
   bindHost(code, game, deal, result, url);
 }
 
@@ -2107,16 +2109,7 @@ function bindHost(code, game, deal, result, url) {
   justRevealed = null;
   animateScore(code);
 
-  // Un prénom modifié ici est intégré au QR code : les joueurs qui le scannent ensuite le verront.
-  app.querySelectorAll("input.name").forEach((input) =>
-    input.addEventListener("change", () => {
-      const s = hostState(code);
-      s.names[input.dataset.seat] = cleanName(input.value);
-      saveHostState(code, s);
-      app.querySelector(".share .qr").dataset.qr = joinUrl(code, 0, s.names, game.players);
-      hydrateQr(app);
-    })
-  );
+
 
   // Coopératif seulement : la carte lue à voix haute est affichée à tout le groupe (vidéoprojecteur),
   // sans mention du rôle. En compétitif, on décrit sa carte sans la lire : l'afficher trahirait le bluff.
@@ -2179,7 +2172,6 @@ function bindHost(code, game, deal, result, url) {
       endGame
     )
   );
-  document.getElementById("forget")?.addEventListener("click", () => confirmForget(code, "game"));
 }
 
 // --- Vidéoprojecteur : écrans en phases -------------------------------------------------------
@@ -2421,7 +2413,6 @@ function viewHostStage(code, game, state, deal, result, url) {
           <button class="btn btn--small" id="copy">${t("host.copy")}</button>
           ${!result ? `<button class="btn btn--small" id="debrief">${t("host.reveal")}</button>` : ""}
           ${lastRound ? `<a class="btn btn--small" href="#/end/${code}" id="finish">${t("host.results")}</a>` : `<button class="btn btn--small" id="end-now">${t("host.endNow")}</button>`}
-          <button class="btn btn--small btn--danger" id="forget">${t("host.forget")}</button>
           ${timerOptionsHtml()}`,
       })}
     </section>`;
@@ -2591,8 +2582,7 @@ function viewEndStage(code, game, state, results, shareUrl) {
                   target="_blank" rel="noopener noreferrer">${t("end.declareOpen")}</a>`
               : ""
           }
-          <a class="btn btn--small" href="#/">${t("common.backHome")}</a>
-          <button class="btn btn--small btn--danger" id="forget">${t("host.forget")}</button>`,
+          <a class="btn btn--small" href="#/">${t("common.backHome")}</a>`,
       })}
     </section>`;
   bindStageNav(ctl);
@@ -2915,10 +2905,6 @@ function viewEnd(code) {
         <a class="btn btn--primary" href="#/host">${t("setup.title")}</a>
         <a class="btn" href="#/">${t("common.backHome")}</a>
       </div>
-      <div class="danger-zone">
-        <p class="small">${t("host.forgetHint")}</p>
-        <button class="btn btn--small btn--danger" id="forget">${t("host.forget")}</button>
-      </div>
     </section>`;
   document.getElementById("copy-results").addEventListener("click", async (e) => {
     try {
@@ -2933,7 +2919,6 @@ function viewEnd(code) {
       document.getElementById("share-url").select();
     }
   });
-  document.getElementById("forget").onclick = () => confirmForget(code, "game");
   animateFinalScore();
 }
 
@@ -2958,11 +2943,7 @@ function viewResults(code, token, round) {
         <a class="btn btn--primary" href="#/">${t("common.home")}</a>
         <a class="btn" href="#/cards">${t("results.allCards")}</a>
       </div>
-      <div class="actions actions--secondary">
-        <button class="btn btn--ghost btn--ghost-danger" id="forget">${t("common.forgetHere")}</button>
-      </div>
     </section>`;
-  document.getElementById("forget").onclick = () => confirmForget(game.code, "game");
   animateFinalScore();
 }
 
@@ -3174,11 +3155,7 @@ function viewOver(code, seat) {
         <a class="btn btn--primary" href="#/play/${game.code}/${seat}">${t("over.cards")}</a>
         <a class="btn" href="#/">${t("common.home")}</a>
       </div>
-      <div class="actions actions--secondary">
-        <button class="btn btn--ghost btn--ghost-danger" id="forget">${t("common.forgetHere")}</button>
-      </div>
     </section>`;
-  document.getElementById("forget").onclick = () => confirmForget(game.code, "game");
 }
 
 function viewPass(code) {
@@ -3463,7 +3440,9 @@ app.addEventListener("click", (e) => {
 });
 // Passage du seuil des 1024 px en mode Présentation : l'écran de la manche passe en phases (ou en sort).
 matchMedia("(min-width: 1024px)").addEventListener("change", () => {
-  if (isPresenting() && ["host", "debrief", "end"].includes(app.dataset.view) && modal.hidden) render();
+  // L'écran de la manche place aussi son minuteur selon la largeur (colonne de droite ou sous « qui commence »).
+  if (!modal.hidden) return;
+  if (app.dataset.view === "host" || (isPresenting() && ["debrief", "end"].includes(app.dataset.view))) render();
 });
 // La taille appliquée dépend de la hauteur de l'écran (plafond) : le menu la suit.
 window.addEventListener("resize", () => {

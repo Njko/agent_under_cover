@@ -121,7 +121,7 @@ Tout est stocké dans le `localStorage` du navigateur, sur l'appareil, et n'en s
 
 Le service worker garde aussi une copie des fichiers de l'application (Cache Storage) pour fonctionner hors ligne.
 
-Ces données s'effacent depuis l'application (icône corbeille sur l'accueil, « Supprimer la partie », « Effacer toutes les parties de ce téléphone ») ou en effaçant les données du site dans le navigateur.
+Ces données s'effacent depuis l'application (icône corbeille à côté de chaque partie sur l'accueil, « Effacer toutes les parties de ce téléphone ») ou en effaçant les données du site dans le navigateur.
 
 ## Les requêtes réseau, une par une
 

@@ -9,7 +9,6 @@ export default {
   "common.continue": "Continue",
   "common.copied": "Link copied",
   "common.home": "Home",
-  "common.forgetHere": "Delete the game from this device",
 
   "result.found": {
     one: "Found on the {ord}st vote · +{pts}",
@@ -408,6 +407,7 @@ export default {
   "host.showCardAria": "Show player {n}'s card",
   "host.showCardTitle": "Show the card to the whole group",
   "host.showAll": "Show all cards",
+  "host.playersTitle": "Players",
   "host.allCardsTitle": "All the cards of round {round}",
   "host.allCardsHint": "Roles stay secret and the round goes on.",
   "host.designate": "Accuse",
@@ -416,8 +416,6 @@ export default {
   "host.results": "See the results",
   "host.reveal": "Reveal and debrief",
   "host.endNow": "End the game now",
-  "host.forgetHint": "Erases the game from this device (names, scores, rounds). You will be asked to confirm.",
-  "host.forget": "Delete the game",
   "host.copiedAnnounce": "Game link copied.",
   "host.shareTitle": "Link to share",
   "host.shareAria": "Game link",

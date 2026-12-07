@@ -158,7 +158,7 @@ legend { font-weight: 600; padding: 0 6px; }
 .uc-cards legend { padding: 0; font-weight: 600; font-size: 0.95rem; }
 .hint:empty { display: none; }
 input[type="radio"], input[type="checkbox"] { width: 22px; height: 22px; accent-color: var(--primary); }
-input[type="number"], input.code-input, input.name {
+input[type="number"], input.code-input {
   font: inherit; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); color: var(--text);
 }
 .code-input { font-size: 1.6rem; letter-spacing: 0.2em; text-transform: uppercase; text-align: center; font-family: ui-monospace, Menlo, monospace; }
@@ -456,23 +456,42 @@ input:disabled + small, label:has(input:disabled) { opacity: 0.6; }
 .qr { width: 150px; background: #fff; border-radius: 8px; }
 .qr svg { width: 100%; height: auto; display: block; }
 .qr--big { width: min(280px, 75vw); margin: 12px auto; }
+/* Écran de la manche : QR et code en bloc compact (le QR ne sert qu'à l'arrivée des joueurs). */
+.share--compact { flex-wrap: nowrap; align-items: center; gap: 14px; }
+.share--compact .qr { flex: 0 0 110px; width: 110px; }
+.share--compact > div { min-width: 0; }
+.share--compact .code { font-size: 1.4rem; }
+.share--compact .btn { display: flex; width: fit-content; }
 .code { font-family: ui-monospace, Menlo, monospace; font-size: 2rem; font-weight: 800; letter-spacing: 0.12em; margin: 0; }
 .round-bar { margin-top: 16px; }
 .round-bar p { margin: 0; color: var(--muted); }
 .round-bar .round-theme { color: var(--text); }
 .round-bar .round-reminder { margin-top: 6px; padding: 6px 10px; color: var(--text); background: var(--press-bg); border-left: 3px solid var(--primary); border-radius: 6px; }
 [data-lowtech] .round-bar .round-reminder { background: transparent; border-left-color: var(--text); border-radius: 0; }
-.starter { font-size: 1.05rem; background: var(--surface); border: 1px solid var(--border); padding: 10px 14px; border-radius: 12px; }
+/* Titre de la manche et score en pastille, sur la même ligne. */
+.round-title { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
+.round-title h1 { margin: 0; }
+.round-bar .score-pill { margin: 0; padding: 2px 12px; border-radius: 999px; background: var(--press-bg); color: var(--text); font-size: 0.95rem; }
+.score-pill .team-score-value { font-size: inherit; }
+.starter { margin-top: 14px; font-size: 1.05rem; background: var(--surface); border: 1px solid var(--border); padding: 10px 14px; border-radius: 12px; }
 .starter p { margin: 0; }
 .starter p + p { margin-top: 6px; }
 
+.players-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; margin: 20px 0 8px; }
+.players-head h2 { margin: 0; font-size: 1.2rem; }
+.players-head + .players { margin-top: 8px; }
+/* Prénom affiché comme du texte ; le toucher ouvre « Modifier les prénoms ». */
+.player-name { flex: 1 1 0; min-width: 0; min-height: 44px; display: flex; align-items: center; gap: 8px; padding: 0 8px; border: 0; border-radius: 8px; background: none; color: var(--text); font: inherit; font-weight: 600; text-align: left; cursor: pointer; overflow-wrap: break-word; }
+.player-name:hover { background: var(--press-bg); }
+.player-name-edit { flex: none; color: var(--muted); }
+.player-name-text { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* Très petits écrans : le prénom garde la place (le crayon disparaît, le prénom reste modifiable). */
+@media (max-width: 360px) { .player-name { padding: 0 4px; } .player-name-edit { display: none; } }
+.players li.out .player-name-text { text-decoration: line-through; }
 .players { list-style: none; padding: 0; margin: 16px 0; display: flex; flex-direction: column; gap: 8px; }
 .players li { display: flex; align-items: center; gap: 10px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 8px 10px; }
 .players li.out { border-style: dashed; }
-.players li.out .name { text-decoration: line-through; }
 .seat { width: max(32px, 2em); height: max(32px, 2em); border-radius: 50%; background: var(--primary); color: var(--primary-text); display: flex; align-items: center; justify-content: center; font-weight: 700; flex: none; }
-.players .name { flex: 1; min-width: 0; min-height: 44px; padding: 6px 8px; border-color: transparent; }
-.players .name:focus { border-color: var(--border); }
 .score { font-size: 0.85rem; color: var(--muted); white-space: nowrap; }
 .role { font-weight: 700; font-size: 0.85rem; padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
 .role--civilian { background: var(--win-bg); color: var(--win); }
@@ -643,7 +662,6 @@ input:disabled + small, label:has(input:disabled) { opacity: 0.6; }
 .modal-box:has(.all-cards) { max-width: 1100px; }
 .all-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); gap: 12px; margin: 12px 0 16px; }
 .modal-box .all-cards .card { margin: 0; }
-.show-all { margin: 16px 0 0; }
 
 /* --- Visite guidée (mode démo, js/demo.js) ---------------------------------------------------
    Un projecteur : la découpe (.tour-hole) assombrit tout l'écran sauf l'élément décrit, la bulle
@@ -768,9 +786,10 @@ body.has-update-banner main, body.has-update-banner .weight { padding-bottom: ca
 .link-btn { font: inherit; font-size: 0.85rem; color: var(--muted); background: none; border: none; text-decoration: underline; cursor: pointer; padding: 8px; }
 
 /* Actions secondaires (terminer, supprimer) */
-.actions--secondary { margin-top: -8px; }
-.actions--secondary .btn { flex: 1 1 160px; font-weight: 500; }
-.btn--ghost-danger { color: var(--danger); }
+.actions--host { justify-content: center; }
+.actions--host .btn { flex: 0 1 auto; min-width: min(100%, 260px); }
+/* Bas de l'écran de la manche : arrêter la partie, à l'écart des actions de la manche. */
+.host-foot { margin-top: 24px; padding-top: 16px; border-top: 1px dashed var(--border); }
 .of { font-weight: 400; color: var(--muted); font-size: 0.75em; }
 .center-text { text-align: center; }
 
@@ -1009,6 +1028,7 @@ body { overflow-wrap: anywhere; hyphens: auto; }
 .card-note { margin: 0 18px 12px; padding: 8px 10px; font-size: 0.9rem; border-left: 3px solid var(--rule); background: rgba(19, 33, 60, 0.05); }
 .card--undercover .card-note { border-left-color: var(--danger); }
 [data-lowtech] .team-score { border-color: var(--text); background: transparent; }
+[data-lowtech] .round-bar .score-pill { background: transparent; border: 1px solid var(--text); }
 [data-lowtech] .card-note { background: transparent; border-left-color: var(--text); }
 
 /* --- Retour visuel au toucher et au clic ----------------------------------------------------
@@ -1113,7 +1133,7 @@ a.chip { display: inline-flex; align-items: center; text-decoration: none; }
    colonnes avec action collante (création), comparaison côte à côte (débrief), héros + liste
    (fin de partie), largeur de lecture limitée (pages de texte), typographie fluide (projection).
    ============================================================================================= */
-.host-side, .host-main, .host-live, .debrief-uc, .debrief-civ, .debrief-talk, .results-rounds { display: contents; }
+.host-side, .host-main, .debrief-uc, .debrief-civ, .debrief-talk, .results-rounds { display: contents; }
 
 @media (min-width: 1024px) {
   body { font-size: 17px; }
@@ -1160,9 +1180,8 @@ a.chip { display: inline-flex; align-items: center; text-decoration: none; }
   }
   #app[data-view="host"] .host-main { display: block; grid-column: 1; grid-row: 1; }
   #app[data-view="host"] .host-side { display: block; grid-column: 2; grid-row: 1; position: sticky; top: calc(var(--topbar-h, 64px) + 16px); }
-  #app[data-view="host"] .host-side .share { flex-direction: column; align-items: stretch; text-align: center; gap: 12px; }
-  #app[data-view="host"] .host-side .qr { width: 100%; max-width: 300px; margin: 0 auto; }
-  #app[data-view="host"] .host-side .code { font-size: 2.3rem; }
+  #app[data-view="host"] .host-side .timer { margin: 0 0 16px; }
+  #app[data-view="host"] .host-side .share .qr { flex-basis: 120px; width: 120px; }
   #app[data-view="host"] .round-bar { margin-top: 0; gap: 24px; }
   #app[data-view="host"] .round-bar .back--round { width: 132px; }
   #app[data-view="host"] .round-bar h1 { font-size: clamp(2.2rem, 3vw, 3rem); margin-top: 0; }
@@ -1189,7 +1208,7 @@ a.chip { display: inline-flex; align-items: center; text-decoration: none; }
   /* --- Fin de partie et résultats : score en grand à gauche, manches à droite -------------- */
   #app:is([data-view="end"], [data-view="results"]) .end {
     display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); column-gap: 40px; align-items: start;
-    grid-template-areas: "label label" "title title" "score rounds" "share rounds" "declare rounds" "actions actions" "secondary secondary";
+    grid-template-areas: "label label" "title title" "score rounds" "share rounds" "declare rounds" "actions actions";
   }
   #app:is([data-view="end"], [data-view="results"]) .end > .label { grid-area: label; }
   #app:is([data-view="end"], [data-view="results"]) .end > h1 { grid-area: title; font-size: clamp(2.2rem, 3vw, 3rem); }
@@ -1201,9 +1220,7 @@ a.chip { display: inline-flex; align-items: center; text-decoration: none; }
   /* QR code des résultats assez grand pour être scanné depuis la salle, sur l'écran projeté. */
   #app:is([data-view="end"], [data-view="results"]) .share--results .qr { width: min(260px, 100%); margin: 0 auto; }
   #app[data-view="end"] .share--declare { grid-area: declare; }
-  #app:is([data-view="end"], [data-view="results"]) .end > .actions:not(.actions--secondary) { grid-area: actions; }
-  #app:is([data-view="end"], [data-view="results"]) .end > :is(.actions--secondary, .danger-zone) { grid-area: secondary; }
-  #app:is([data-view="end"], [data-view="results"]) .end > .actions--secondary { margin-top: 0; }
+  #app:is([data-view="end"], [data-view="results"]) .end > .actions { grid-area: actions; }
 
   /* --- Catalogue des cartes : plus de cartes par ligne ------------------------------------- */
   #app[data-view="cards"] .grid { grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
@@ -1256,11 +1273,6 @@ a.chip { display: inline-flex; align-items: center; text-decoration: none; }
   :root[data-present] #app[data-view="host"] .round-theme { font-size: 1.05rem; margin: 0.15rem 0; }
   :root[data-present] #app[data-view="host"] .round-bar p:not(.round-theme) { font-size: 0.85rem; }
   :root[data-present] #app[data-view="host"] .round-bar .round-reminder { margin-top: 0.2rem; padding: 0.15rem 0.4rem; }
-  :root[data-present] #app[data-view="host"] .host-live {
-    display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.5rem; margin: 0.5rem 0; align-items: stretch;
-  }
-  :root[data-present] #app[data-view="host"] .host-live > :only-child { grid-column: 1 / -1; }
-  :root[data-present] #app[data-view="host"] .host-live .team-score { margin: 0; flex-direction: column; align-items: flex-start; justify-content: center; padding: 0.4rem 0.6rem; }
   :root[data-present] #app[data-view="host"] .timer { margin: 0; padding: 0.4rem 0.6rem; gap: 0.3rem; }
   :root[data-present] #app[data-view="host"] .timer-main { justify-content: flex-start; gap: 0.6rem; }
   :root[data-present] #app[data-view="host"] .timer-face { font-size: 2.6rem; }
@@ -1269,7 +1281,6 @@ a.chip { display: inline-flex; align-items: center; text-decoration: none; }
   :root[data-present] .timer-controls .btn { flex: 1 1 auto; white-space: nowrap; }
   :root[data-present] #app[data-view="host"] .starter { font-size: 0.85rem; padding: 0.3rem 0.6rem; }
   :root[data-present] #app[data-view="host"] .starter p + p { margin-top: 0.1rem; }
-  :root[data-present] #app[data-view="host"] .show-all { margin: 0.4rem 0 0; }
   /* Deux colonnes de joueurs : le prénom tient à côté des boutons « œil » et « Désigner ». */
   :root[data-present] #app[data-view="host"] .players { grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); gap: 0.3rem 0.5rem; margin: 0.4rem 0; }
   :root[data-present] #app[data-view="host"] .players li { padding: 0.1rem 0.3rem; gap: 0.3rem; }
@@ -1658,8 +1669,6 @@ section > .chips { flex-wrap: wrap; margin: 8px 0 16px; }
 .reassure { font-size: 0.95rem; color: var(--muted); border-top: 1px solid var(--border); padding-top: 10px; }
 
 /* Suppression de la partie, séparée des autres actions */
-.danger-zone { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin-top: 24px; padding-top: 16px; border-top: 1px dashed var(--border); }
-.danger-zone p { margin: 0; flex: 1 1 240px; }
 [data-lowtech] .timer-done-msg { background: var(--text); color: var(--bg); border-radius: 0; }
 [data-lowtech] .timer--done { border-style: double; border-width: 4px; background: transparent; }
 @media (min-width: 1024px) {
