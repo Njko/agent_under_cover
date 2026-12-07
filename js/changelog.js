@@ -11,6 +11,42 @@
 export const CHANGELOG = [
   {
     date: "2026-12-07",
+    title: "Les cartes lues, retournées au vidéoprojecteur",
+    items: [
+      "Au vidéoprojecteur, en mode coopératif, la phase « Débat » montre les cartes de la manche face cachée, côte à côte, dans l'ordre de parole. « Révéler les cartes » les retourne en une seconde, et chaque carte a son bouton « Désigner » en dessous. Avec beaucoup de joueurs, les cartes défilent en panorama.",
+      "Sur l'écran habituel, « Afficher les cartes lues » se trouve sous « qui commence » et montre les cartes dans l'ordre de parole. L'œil à côté de chaque joueur disparaît.",
+    ],
+    en: {
+      title: "The cards read, turned over on the projector",
+      items: [
+        "On the projector, in cooperative mode, the “Debate” step shows the round's cards face down, side by side, in speaking order. “Reveal the cards” turns them over in one second, and each card has its “Accuse” button underneath. With many players, the cards scroll as a panorama.",
+        "On the usual screen, “Show the cards read” sits under “who starts” and shows the cards in speaking order. The eye next to each player is gone.",
+      ],
+    },
+    de: {
+      title: "Die gelesenen Karten, am Beamer aufgedeckt",
+      items: [
+        "Am Beamer zeigt der Schritt „Debatte“ im kooperativen Modus die Karten der Runde verdeckt nebeneinander, in der Redereihenfolge. „Karten aufdecken“ dreht sie in einer Sekunde um, und unter jeder Karte steht ihre Schaltfläche zum Benennen. Bei vielen Spielern laufen die Karten als Panorama.",
+        "Auf dem üblichen Bildschirm steht „Gelesene Karten anzeigen“ unter „wer beginnt“ und zeigt die Karten in der Redereihenfolge. Das Auge neben jedem Spieler entfällt.",
+      ],
+    },
+    it: {
+      title: "Le carte lette, girate al proiettore",
+      items: [
+        "Al proiettore, in modalità cooperativa, la fase «Dibattito» mostra le carte della manche coperte, una accanto all'altra, nell'ordine di parola. «Rivela le carte» le gira in un secondo e ogni carta ha il suo pulsante per indicarla sotto. Con molti giocatori, le carte scorrono in panoramica.",
+        "Nella schermata abituale, «Mostra le carte lette» si trova sotto «chi inizia» e mostra le carte nell'ordine di parola. L'occhio accanto a ogni giocatore scompare.",
+      ],
+    },
+    es: {
+      title: "Las cartas leídas, giradas en el proyector",
+      items: [
+        "En el proyector, en modo cooperativo, la fase «Debate» muestra las cartas de la ronda boca abajo, una al lado de otra, en el orden de palabra. «Revelar las cartas» les da la vuelta en un segundo, y cada carta tiene su botón para señalarla debajo. Con muchos jugadores, las cartas se desplazan en panorámica.",
+        "En la pantalla habitual, «Mostrar las cartas leídas» está bajo «quién empieza» y muestra las cartas en el orden de palabra. El ojo junto a cada jugador desaparece.",
+      ],
+    },
+  },
+  {
+    date: "2026-12-07",
     title: "Options du minuteur à portée de main",
     items: [
       "Le style du minuteur (classique, à flaps, nixie) et son affichage (minutes et secondes, ou secondes) se règlent désormais depuis l'écran de l'animateur en mode Présentation, dans le menu « Autres actions ». Ils ne sont plus dans le menu des réglages d'affichage.",

@@ -476,6 +476,8 @@ input:disabled + small, label:has(input:disabled) { opacity: 0.6; }
 .starter { margin-top: 14px; font-size: 1.05rem; background: var(--surface); border: 1px solid var(--border); padding: 10px 14px; border-radius: 12px; }
 .starter p { margin: 0; }
 .starter p + p { margin-top: 6px; }
+.starter .starter-cards { margin-top: 12px; display: flex; justify-content: center; }
+.starter-cards .btn { min-width: min(100%, 300px); }
 
 .players-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; margin: 20px 0 8px; }
 .players-head h2 { margin: 0; font-size: 1.2rem; }
@@ -1410,6 +1412,36 @@ a.chip { display: inline-flex; align-items: center; text-decoration: none; }
   :root[data-present] #app[data-stage] .stage-debate .timer-controls :is(.btn, .chip) { font-size: 0.75rem; }
   :root[data-present] #app[data-stage] .stage-debate .timer-controls .btn { flex: 0 1 auto; }
   :root[data-present] .stage-out { font-size: 1.05rem; color: var(--muted); }
+  /* Débat en coopératif : minuteur compact en haut, puis les cartes lues côte à côte (readCardsHtml).
+     Les cartes prennent toute la hauteur restante ; --card-h et --card-w viennent de fitReadCards(). */
+  :root[data-present] .stage-body:has(> .stage-debate--cards) { place-items: stretch; grid-template-columns: minmax(0, 1fr); overflow: hidden; padding: 0.2rem 0; }
+  :root[data-present] .stage-body > .stage-debate--cards { width: 100%; min-height: 0; gap: 0.4rem; }
+  :root[data-present] .stage-debate-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.4rem 1rem; }
+  :root[data-present] #app[data-stage] .stage-debate--cards .timer { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: center; width: auto; padding: 0.3rem 0.8rem; gap: 0.3rem 0.8rem; }
+  :root[data-present] #app[data-stage] .stage-debate--cards .timer-face { font-size: 2.2rem; }
+  :root[data-present] #app[data-stage] .stage-debate--cards .timer-done-msg { font-size: 0.9rem; padding: 0.15rem 0.5rem; }
+  :root[data-present] .stage-debate--cards .stage-out { margin: 0; font-size: 0.85rem; }
+  :root[data-present] .read-cards {
+    flex: 1; align-self: stretch; min-width: 0; min-height: 0; display: flex; justify-content: center; gap: 0.8rem; margin: 0; padding: 0.2rem; list-style: none;
+    overflow: hidden; text-align: left;
+  }
+  :root[data-present] .read-cards.is-panorama { justify-content: flex-start; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; }
+  :root[data-present] .read-cards.is-panorama:focus-visible { outline: 3px solid var(--focus); outline-offset: -3px; border-radius: var(--radius); }
+  :root[data-present] .read-card { flex: 0 0 var(--card-w, 10rem); display: flex; flex-direction: column; align-items: center; gap: 0.3rem; scroll-snap-align: start; }
+  :root[data-present] .flip { width: var(--card-w, 10rem); height: var(--card-h, 14rem); perspective: 1200px; }
+  :root[data-present] .flip-inner { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; }
+  :root[data-present] .read-card.is-flipped .flip-inner { transform: rotateY(180deg); }
+  :root[data-present] .flip-face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+  :root[data-present] .flip-front { transform: rotateY(180deg); }
+  :root[data-present] .flip-back > .back { width: 100%; height: 100%; margin: 0; object-fit: cover; }
+  :root[data-present] .flip-back img { width: 100%; height: 100%; object-fit: cover; border-radius: 0.5rem; }
+  :root[data-present] #app[data-stage] .flip-front .card { height: 100%; margin: 0; min-height: 0; display: flex; flex-direction: column; overflow: hidden; }
+  :root[data-present] #app[data-stage] .flip-front .card-head { padding: 0; min-height: 0.35rem; }
+  :root[data-present] #app[data-stage] .flip-front .card-head > * { display: none; }
+  :root[data-present] #app[data-stage] .flip-front .card-text { flex: 1; margin: 0; padding: 0.5rem 0.6rem; line-height: 1.3; }
+  :root[data-present] #app[data-stage] .flip-front .card-label { font-size: 0.8rem; font-weight: 700; margin: 0 0.6rem 0.4rem; padding-top: 0.2rem; }
+  :root[data-present] .read-card-foot { min-height: 44px; display: flex; align-items: center; }
+  :root[data-present] .read-cards:not(.is-revealed) .read-card-foot { visibility: hidden; }
 
   /* Vote et Résultat : les joueurs en grandes tuiles (jusqu'à 5 par ligne). */
   :root[data-present] .stage-vote, :root[data-present] .stage-result { text-align: center; }
@@ -1431,7 +1463,6 @@ a.chip { display: inline-flex; align-items: center; text-decoration: none; }
   :root[data-present] .stage-players--roles .stage-player--out { border-style: solid; color: var(--text); }
   :root[data-present] .stage-status { font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; }
   :root[data-present] .stage-player .role { font-size: 0.8rem; }
-  :root[data-present] .stage-eye { position: absolute; top: 0.25rem; right: 0.25rem; min-height: 44px; }
   :root[data-present] .stage-banner { margin: 0 auto; font-size: 2.2rem; line-height: 1.2; padding: 0.8rem 1.4rem; width: fit-content; max-width: 100%; }
   :root[data-present] .stage-result .stage-players { margin-top: 1rem; gap: 0.5rem; }
   :root[data-present] .stage-result .stage-player--out { min-height: 0; padding: 0.4rem 0.6rem; gap: 0.2rem; font-size: 1.15rem; }
@@ -1699,6 +1730,9 @@ section > .chips { flex-wrap: wrap; margin: 8px 0 16px; }
   /* Vidéoprojecteur : même fondu à chaque changement de phase de la manche. */
   :root:not([data-lowtech]) #app[data-stage] .stage-body > * { animation: rise-in 0.22s ease-out; }
   :root:not([data-lowtech]) .stage-cards--panorama { scroll-behavior: smooth; }
+  /* Retournement des cartes lues (revealReadCards : départs échelonnés, 1 s en tout). */
+  :root:not([data-lowtech]) .flip-inner { transition: transform 0.4s ease-in-out; }
+  :root:not([data-lowtech]) .read-cards.is-panorama { scroll-behavior: smooth; }
 
   /* Carte secrète : vrai retournement. La face reste visible pendant le retour (visibility retardée). */
   :root:not([data-lowtech]) .secret { perspective: 1200px; }

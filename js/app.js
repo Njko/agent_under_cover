@@ -2038,6 +2038,7 @@ function viewHost(code) {
           : `<div class="starter">
               <p><span class="emoji" aria-hidden="true">🎙️ </span>${t(coop ? "host.starterCoop" : "host.starterCompet", { name: esc(playerName(state, deal.starter)) })}</p>
               <p class="small">${t(coop ? "host.afterCoop" : "host.afterCompet")}</p>
+              ${coop ? `<p class="starter-cards"><button class="btn" id="show-all">${t("host.showRead")}</button></p>` : ""}
             </div>`
       }
 
@@ -2045,7 +2046,6 @@ function viewHost(code) {
 
       <div class="players-head">
         <h2>${t("host.playersTitle")}</h2>
-        ${coop && !result ? `<button class="btn btn--small" id="show-all">${t("host.showAll")}</button>` : ""}
       </div>
       <ul class="players">
         ${deal.roles
@@ -2062,8 +2062,7 @@ function viewHost(code) {
                 revealed
                   ? `<span class="role role--${r.role}">${t(`role.${r.role}`)}${status}</span>`
                   : coop
-                    ? `<button class="btn btn--small btn--icon" data-show-card="${r.seat}" aria-label="${t("host.showCardAria", { n: r.seat })}" title="${t("host.showCardTitle")}"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M1.5 12S5.5 4.5 12 4.5 22.5 12 22.5 12 18.5 19.5 12 19.5 1.5 12 1.5 12Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="12" r="3.5" fill="currentColor"/></svg></button>
-                      <button class="btn btn--small" data-eliminate="${r.seat}">${t("host.designate")}</button>`
+                    ? `<button class="btn btn--small" data-eliminate="${r.seat}">${t("host.designate")}</button>`
                     : `<button class="btn btn--small btn--danger" data-eliminate="${r.seat}">${t("host.eliminate")}</button>`
               }
             </li>`;
@@ -2111,29 +2110,15 @@ function bindHost(code, game, deal, result, url) {
 
 
 
-  // Coopératif seulement : la carte lue à voix haute est affichée à tout le groupe (vidéoprojecteur),
-  // sans mention du rôle. En compétitif, on décrit sa carte sans la lire : l'afficher trahirait le bluff.
-  app.querySelectorAll("[data-show-card]").forEach((btn) =>
-    btn.addEventListener("click", () => {
-      const seat = Number(btn.dataset.showCard);
-      const { id: ruleId } = deal.rule;
-      const [theme, summary] = [ruleText(deal.rule, "theme"), ruleText(deal.rule, "summary")];
-      openModal(`
-        <h2>${t("host.cardOf", { name: esc(playerName(hostState(code), seat)) })}</h2>
-        ${cardHtml({ ruleId, text: cardText(deal.roles[seat - 1].card), theme, summary })}
-        <button class="btn btn--primary" data-close>${t("common.close")}</button>`);
-    })
-  );
-
-  // Coopératif : toutes les cartes de la manche d'un coup, pour comparer avant de désigner. Comme pour
-  // une carte seule, sans rôle, et la manche continue.
+  // Coopératif : les cartes lues à voix haute, toutes d'un coup et dans l'ordre de parole, pour comparer
+  // avant de désigner. Sans rôle, et la manche continue. En compétitif, les afficher trahirait le bluff.
   document.getElementById("show-all")?.addEventListener("click", () => {
     const s = hostState(code);
     openModal(`
       <h2>${t("host.allCardsTitle", { round: s.round })}</h2>
       <p class="small">${t("host.allCardsHint")}</p>
       <div class="all-cards">
-        ${deal.roles.map((r) => cardHtml({ ruleId: deal.rule.id, text: cardText(r.card), label: playerName(s, r.seat) })).join("")}
+        ${speakingOrder(deal).map((seat) => cardHtml({ ruleId: deal.rule.id, text: cardText(deal.roles[seat - 1].card), label: playerName(s, seat) })).join("")}
       </div>
       <button class="btn btn--primary" data-close>${t("common.close")}</button>`);
   });
@@ -2275,7 +2260,7 @@ document.addEventListener("keydown", (e) => {
   if (!document.getElementById("settings-menu").hidden) return;
   if (e.target.closest?.("input, textarea, select, [contenteditable]")) return;
   // Panorama de cartes sélectionné : les flèches le font défiler ; Page précédente / suivante changent d'étape.
-  if (e.target.closest?.(".stage-cards--panorama") && e.key.startsWith("Arrow")) return;
+  if (e.target.closest?.(".stage-cards--panorama, .read-cards.is-panorama") && e.key.startsWith("Arrow")) return;
   const direction = { ArrowRight: 1, PageDown: 1, ArrowLeft: -1, PageUp: -1 }[e.key];
   if (!direction) return;
   e.preventDefault();
@@ -2360,7 +2345,10 @@ function viewHostStage(code, game, state, deal, result, url) {
           <p class="stage-lead">${t(coop ? "stage.talkCoop" : "stage.talkCompet")}</p>
         </div>
       </div>`,
-    debate: () => `
+    debate: () =>
+      coop
+        ? readCardsHtml(state, deal, outNames)
+        : `
       <div class="stage-debate">
         <h2 class="visually-hidden">${t("stage.phase.debate")}</h2>
         ${timerHtml(coop)}
@@ -2406,7 +2394,6 @@ function viewHostStage(code, game, state, deal, result, url) {
 
       ${stageNavHtml(ctl, {
         more: `
-          ${coop && !result ? `<button class="btn btn--small" id="show-all">${t("host.showAll")}</button>` : ""}
           <button class="btn btn--small" id="stage-guide">${t("stage.guide")}</button>
           <button class="btn btn--small" id="stage-names">${t("stage.names")}</button>
           <button class="btn btn--small" id="seat-qrs">${t("host.seatQrs")}</button>
@@ -2420,8 +2407,10 @@ function viewHostStage(code, game, state, deal, result, url) {
   app.querySelectorAll(".stage-players").forEach((ul) => stageCols(ul, deal.roles.length));
   document.getElementById("stage-names").addEventListener("click", () => editNames(code, game));
   document.getElementById("stage-guide").addEventListener("click", () => showGuideQr(code, game));
+  document.getElementById("reveal-cards")?.addEventListener("click", () => revealReadCards(code));
   bindStageNav(ctl);
   bindHost(code, game, deal, result, url);
+  fitReadCards(); // après le minuteur, dont le cadran fixe la hauteur de l'en-tête
 }
 
 // QR du guide, distinct de celui des joueurs : l'animateur le scanne avec son téléphone.
@@ -2588,6 +2577,137 @@ function viewEndStage(code, game, state, results, shareUrl) {
   bindStageNav(ctl);
 }
 
+// Ordre de parole : le joueur qui commence, puis les places suivantes (retour à la place 1 après la dernière).
+function speakingOrder(deal) {
+  const n = deal.roles.length;
+  return Array.from({ length: n }, (_, i) => ((deal.starter - 1 + i) % n) + 1);
+}
+
+// Vidéoprojecteur, mode coopératif, phase « Débat » : les cartes lues, face cachée côte à côte dans l'ordre
+// de parole, sous un minuteur compact. « Révéler les cartes » les retourne une à une (1 s en tout, voir
+// revealReadCards) ; chaque carte a son bouton « Désigner » en dessous. Si elles ne tiennent pas sur la
+// largeur de l'écran, elles défilent en panorama ; sinon, aucun défilement (fitReadCards).
+function readCardsHtml(state, deal, outNames) {
+  const revealed = state.readRevealed === state.round;
+  const rule = deal.rule;
+  const cards = speakingOrder(deal)
+    .map((seat) => {
+      const r = deal.roles[seat - 1];
+      const name = esc(playerName(state, seat));
+      const out = state.eliminated.includes(seat);
+      return `
+        <li class="read-card ${revealed ? "is-flipped" : ""}">
+          <div class="flip"><div class="flip-inner">
+            <div class="flip-face flip-back" ${revealed ? 'aria-hidden="true"' : ""}>${backImg(rule, "back", { lazy: false })}</div>
+            <div class="flip-face flip-front" ${revealed ? "" : 'aria-hidden="true"'}>${cardHtml({ ruleId: rule.id, text: cardText(r.card), label: playerName(state, seat) })}</div>
+          </div></div>
+          <div class="read-card-foot">
+            ${
+              out
+                ? `<span class="stage-status">${t(r.role === "undercover" ? "host.unmasked" : "host.cleared")}</span>`
+                : `<button class="btn btn--small" data-eliminate="${seat}" aria-label="${t("stage.designateAria", { name })}">${t("host.designate")}</button>`
+            }
+          </div>
+        </li>`;
+    })
+    .join("");
+  return `
+    <div class="stage-debate stage-debate--cards">
+      <h2 class="visually-hidden">${t("stage.phase.debate")}</h2>
+      <div class="stage-debate-top">
+        ${timerHtml(true)}
+        ${revealed ? "" : `<button class="btn btn--primary" id="reveal-cards">${t("stage.revealCards")}</button>`}
+      </div>
+      ${outNames ? `<p class="stage-out">${t("stage.cleared", { names: outNames })}</p>` : ""}
+      <ul class="read-cards ${revealed ? "is-revealed" : ""}" aria-label="${t("stage.readCards")}">${cards}</ul>
+    </div>`;
+}
+
+// Taille des cartes : toute la hauteur disponible, aux proportions du dos de carte. Panorama seulement
+// si elles dépassent la largeur ; le texte de chaque carte se réduit pour tenir dans la carte.
+function fitReadCards() {
+  const list = app.querySelector(".read-cards");
+  if (!list) return;
+  const items = [...list.children];
+  const foot = items[0]?.querySelector(".read-card-foot");
+  const gap = parseFloat(getComputedStyle(list).columnGap) || 0;
+  const pad = parseFloat(getComputedStyle(list).paddingTop) + parseFloat(getComputedStyle(list).paddingBottom);
+  // Hauteur disponible ; si les cartes ne tiennent pas sur la largeur, elles rétrécissent jusqu'à 70 %
+  // de cette hauteur, puis passent en panorama.
+  const maxH = Math.max(120, list.clientHeight - pad - (foot?.offsetHeight || 0) - gap / 2);
+  const fitW = (list.clientWidth - pad - (items.length - 1) * gap) / items.length;
+  const fitH = (fitW * 893) / 640;
+  const h = fitH >= 0.7 * maxH ? Math.min(maxH, fitH) : maxH;
+  const w = (h * 640) / 893;
+  list.style.setProperty("--card-h", `${h}px`);
+  list.style.setProperty("--card-w", `${w}px`);
+  const overflows = items.length * w + (items.length - 1) * gap > list.clientWidth + 1;
+  list.classList.toggle("is-panorama", overflows);
+  if (overflows) {
+    list.tabIndex = 0;
+    list.setAttribute("role", "region");
+  } else {
+    list.removeAttribute("tabindex");
+    list.removeAttribute("role");
+    list.scrollLeft = 0;
+  }
+  // Texte des cartes : une même taille pour toutes, de 1 rem jusqu'à 0,45 rem, tant qu'une carte déborde.
+  const cards = [...list.querySelectorAll(".flip-front .card")];
+  let size = 1;
+  const apply = () => cards.forEach((card) => (card.querySelector(".card-text").style.fontSize = `${size}rem`));
+  apply();
+  while (size > 0.45 && cards.some((card) => card.scrollHeight > card.clientHeight + 1)) {
+    size -= 0.05;
+    apply();
+  }
+  if (!list.dataset.bound) {
+    list.dataset.bound = "1";
+    list.addEventListener(
+      "wheel",
+      (e) => {
+        if (!list.classList.contains("is-panorama") || Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
+        e.preventDefault();
+        list.scrollLeft += e.deltaY;
+      },
+      { passive: false }
+    );
+    list.addEventListener("keydown", (e) => {
+      if (!list.classList.contains("is-panorama") || !["Home", "End"].includes(e.key)) return;
+      e.preventDefault();
+      list.scrollLeft = e.key === "Home" ? 0 : list.scrollWidth;
+    });
+  }
+}
+window.addEventListener("resize", () => {
+  if (app.querySelector(".read-cards")) fitReadCards();
+});
+
+// Retournement des cartes, l'une après l'autre : 1 s pour l'ensemble, quel que soit le nombre de cartes
+// (0,4 s par carte, départs répartis sur le reste). Sans animation en low-tech ou si l'animation est réduite.
+const FLIP_TOTAL = 1000;
+const FLIP_ONE = 400;
+function revealReadCards(code) {
+  const s = hostState(code);
+  s.readRevealed = s.round;
+  saveHostState(code, s);
+  const list = app.querySelector(".read-cards");
+  const items = [...list.children];
+  const step = items.length > 1 ? (FLIP_TOTAL - FLIP_ONE) / (items.length - 1) : 0;
+  const flip = (item) => {
+    item.classList.add("is-flipped");
+    item.querySelector(".flip-back").setAttribute("aria-hidden", "true");
+    item.querySelector(".flip-front").removeAttribute("aria-hidden");
+  };
+  if (motionAllowed()) items.forEach((item, i) => setTimeout(() => flip(item), i * step));
+  else items.forEach(flip);
+  list.classList.add("is-revealed");
+  const btn = document.getElementById("reveal-cards");
+  // Le focus passe au minuteur : c'est la suite logique (lancer le débat).
+  document.getElementById("timer-toggle")?.focus();
+  btn?.remove();
+  announce(t("stage.cardsRevealed"));
+}
+
 // Joueur de la phase « Vote » (bouton : désigner ou éliminer) ou de la phase « Résultat » (rôle révélé).
 function stagePlayer(state, r, coop, revealed) {
   const out = state.eliminated.includes(r.seat);
@@ -2600,7 +2720,6 @@ function stagePlayer(state, r, coop, revealed) {
   }
   return `<li class="stage-player">
       <button class="stage-player-btn" data-eliminate="${r.seat}" aria-label="${t(coop ? "stage.designateAria" : "stage.eliminateAria", { name })}">${seat}<span class="stage-player-name">${name}</span></button>
-      ${coop ? `<button class="btn btn--small btn--icon stage-eye" data-show-card="${r.seat}" aria-label="${t("host.showCardAria", { n: r.seat })}" title="${t("host.showCardTitle")}"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M1.5 12S5.5 4.5 12 4.5 22.5 12 22.5 12 18.5 19.5 12 19.5 1.5 12 1.5 12Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="12" r="3.5" fill="currentColor"/></svg></button>` : ""}
     </li>`;
 }
 
