@@ -2268,8 +2268,7 @@ document.addEventListener("keydown", (e) => {
 });
 
 // Panorama à la souris : on attrape les cartes et on les fait glisser, comme au doigt sur un écran
-// tactile (le toucher garde le défilement natif). Sans sélection de texte ; l'aimantation des cartes
-// (scroll-snap) est suspendue pendant le glissement et reprend au lâcher. Actif seulement si la classe
+// tactile (le toucher garde le défilement natif), sans sélection de texte ni délai. Actif seulement si la classe
 // « active » est sur la liste (panorama qui déborde).
 function dragScroll(list, active) {
   let start = null;
@@ -2331,7 +2330,7 @@ function fitStageCards() {
     list.addEventListener("keydown", (e) => {
       if (!list.classList.contains("stage-cards--panorama") || !["Home", "End"].includes(e.key)) return;
       e.preventDefault();
-      list.scrollLeft = e.key === "Home" ? 0 : list.scrollWidth;
+      list.scrollTo({ left: e.key === "Home" ? 0 : list.scrollWidth, behavior: motionAllowed() ? "smooth" : "auto" });
     });
   }
 }
@@ -2699,7 +2698,7 @@ function fitReadCards() {
     list.addEventListener("keydown", (e) => {
       if (!list.classList.contains("is-panorama") || !["Home", "End"].includes(e.key)) return;
       e.preventDefault();
-      list.scrollLeft = e.key === "Home" ? 0 : list.scrollWidth;
+      list.scrollTo({ left: e.key === "Home" ? 0 : list.scrollWidth, behavior: motionAllowed() ? "smooth" : "auto" });
     });
   }
 }
