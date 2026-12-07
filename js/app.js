@@ -853,9 +853,11 @@ function syncTimerFormat() {
 }
 
 // Nombre de chiffres du cadran en secondes seules : celui de la durée choisie (« 120 » : trois
-// chiffres, « 60 » : deux), pour que le cadran garde la même largeur pendant le décompte.
-function secondsWidth() {
-  return Math.max(2, String(timer.duration).length);
+// chiffres, « 60 » : deux), pour que le cadran garde la même largeur pendant le décompte. Si l'on
+// choisit une durée plus courte pendant le décompte (2 min puis 60 s), le temps restant affiché
+// compte aussi : le cadran garde ses trois tubes jusqu'à la remise à zéro.
+function secondsWidth(ms) {
+  return Math.max(2, String(timer.duration).length, String(Math.ceil(ms / 1000)).length);
 }
 
 // Chiffres affichés par les cadrans à flaps et nixie : minutes et secondes sur deux chiffres
@@ -884,13 +886,13 @@ function nixieTubeHtml(d) {
 
 // Disposition du cadran : style, affichage et, en secondes seules, nombre de chiffres. Le cadran est
 // redessiné quand elle change (réglage, ou durée qui passe de 90 à 120 secondes).
-function timerLayout(style) {
+function timerLayout(style, ms) {
   if (style === "classic") return style;
-  return timerFormat() === "sec" ? `${style}-sec${secondsWidth()}` : style;
+  return timerFormat() === "sec" ? `${style}-sec${secondsWidth(ms)}` : style;
 }
 
 function buildTimerFace(face, style, ms) {
-  face.dataset.style = timerLayout(style);
+  face.dataset.style = timerLayout(style, ms);
   if (style === "classic") {
     face.textContent = formatSeconds(ms);
     return;
@@ -898,7 +900,7 @@ function buildTimerFace(face, style, ms) {
   let dial;
   if (timerFormat() === "sec") {
     // Une seule plaquette, élargie au nombre de chiffres ; en nixie, les tubes en trop restent éteints.
-    const width = secondsWidth();
+    const width = secondsWidth(ms);
     const [sec] = clockDigits(ms);
     dial =
       style === "flip"
@@ -941,7 +943,7 @@ function updateFlipCard(card, v) {
 
 function paintTimerFace(face, ms) {
   const style = isLowTech() ? "classic" : timerStyle();
-  if (face.dataset.style !== timerLayout(style)) buildTimerFace(face, style, ms);
+  if (face.dataset.style !== timerLayout(style, ms)) buildTimerFace(face, style, ms);
   if (style === "classic") {
     face.textContent = formatSeconds(ms);
     return;
@@ -952,7 +954,7 @@ function paintTimerFace(face, ms) {
     face.querySelectorAll(".flip-card").forEach((card, i) => updateFlipCard(card, digits[i]));
     return;
   }
-  const tubes = timerFormat() === "sec" ? digits[0].padStart(secondsWidth(), " ") : digits.join("");
+  const tubes = timerFormat() === "sec" ? digits[0].padStart(secondsWidth(ms), " ") : digits.join("");
   [...tubes].forEach((d, i) => {
     const tube = face.querySelectorAll(".nixie-tube")[i];
     const digit = tube.querySelector(".nixie-digit");
