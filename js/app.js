@@ -67,25 +67,25 @@ function teamScoreHtml(game, results, big = false) {
     const verdict = !score.max ? "" : t(ratio >= 0.8 ? "score.excellent" : ratio >= 0.5 ? "score.good" : "score.tough");
     return `
       <div class="team-score ${big ? "team-score--big" : ""}">
-        <p class="label">${t("score.team")}</p>
+        <p class="${big ? "label" : "visually-hidden"}">${t("score.team")}</p>
         <p class="team-score-value">${t("score.points", { points: score.points, max: score.max })}</p>
         ${big && verdict ? `<p>${verdict}</p>` : ""}
       </div>`;
   }
   return `
     <div class="team-score ${big ? "team-score--big" : ""}">
-      <p class="label">${t("score.roundsWon")}</p>
+      <p class="${big ? "label" : "visually-hidden"}">${t("score.roundsWon")}</p>
       <p class="team-score-value">${t("score.camps", { civilians: score.civilians, undercover: score.undercover })}</p>
     </div>`;
 }
 
-// Score en pastille, à côté du titre de la manche (écran de la manche sans mode Présentation).
+// Score en pastille, sans titre (lu par les lecteurs d'écran), à côté du titre de la manche (écran de la manche sans mode Présentation).
 function scorePillHtml(game, results) {
   const score = teamScore(game, results, game.rounds);
   const value = game.mode === "coop"
     ? t("score.points", { points: score.points, max: score.max })
     : t("score.camps", { civilians: score.civilians, undercover: score.undercover });
-  return `<p class="score-pill"><span>${t(game.mode === "coop" ? "score.team" : "score.roundsWon")}</span> <span class="team-score-value">${value}</span></p>`;
+  return `<p class="score-pill"><span class="visually-hidden">${t(game.mode === "coop" ? "score.team" : "score.roundsWon")} : </span><span class="team-score-value">${value}</span></p>`;
 }
 
 // Issue de la manche selon le mode : en coopératif, gagnée dès que l'équipe a trouvé tous les undercovers.
