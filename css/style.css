@@ -1558,6 +1558,13 @@ a.chip { display: inline-flex; align-items: center; text-decoration: none; }
   :root[data-present] .stage-dot:hover:not(:disabled) { background: var(--press-bg); color: var(--text); }
   :root[data-present] .stage-dot[aria-current] { background: var(--primary); color: var(--primary-text); }
   :root[data-present] .stage-dot:disabled { opacity: 0.45; cursor: default; }
+  /* Glissement de la pastille (slideStagePill) : pendant 800 ms, l'étape en cours n'a pas de fond ;
+     c'est la copie découpée qui fait la pastille et l'amène de l'ancienne étape à la nouvelle. */
+  :root[data-present] .stage-nav { position: relative; }
+  :root[data-present] .stage-nav.is-sliding .stage-steps:not(.stage-steps--pill) .stage-dot[aria-current] { background: transparent; color: var(--muted); }
+  :root[data-present] .stage-steps--pill { position: absolute; margin: 0; background: var(--primary); pointer-events: none; }
+  :root[data-present] .stage-steps--pill .stage-dot { color: var(--primary-text); background: transparent; }
+  :root[data-present] .stage-steps--pill .stage-dot:disabled { opacity: 1; }
   :root[data-present] .stage-dot-n {
     display: flex; align-items: center; justify-content: center; width: 1.3rem; height: 1.3rem; border-radius: 50%;
     border: 1px solid currentColor; font-size: 0.7rem;
