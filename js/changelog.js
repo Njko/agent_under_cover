@@ -11,6 +11,37 @@
 export const CHANGELOG = [
   {
     date: "2026-12-07",
+    title: "Une couleur par édition spéciale",
+    items: [
+      "Les éditions Product Owner, Testeur, Développeur et Ops ont chacune leur couleur : vert sarcelle, violet, orange cuivré et bordeaux. À la création de la partie, leurs descriptions suivent la même forme.",
+    ],
+    en: {
+      title: "One colour per special edition",
+      items: [
+        "The Product Owner, Tester, Developer and Ops editions each have their own colour: teal, purple, copper orange and burgundy. When creating a game, their descriptions now follow the same pattern.",
+      ],
+    },
+    de: {
+      title: "Eine Farbe pro Sonderedition",
+      items: [
+        "Die Editionen Product Owner, Tester, Entwickler und Ops haben jeweils ihre eigene Farbe: Petrol, Violett, Kupferorange und Bordeaux. Beim Erstellen eines Spiels folgen ihre Beschreibungen nun demselben Muster.",
+      ],
+    },
+    it: {
+      title: "Un colore per ogni edizione speciale",
+      items: [
+        "Le edizioni Product Owner, Tester, Sviluppatore e Ops hanno ciascuna il proprio colore: verde acqua, viola, arancio rame e bordeaux. Alla creazione della partita, le loro descrizioni seguono lo stesso schema.",
+      ],
+    },
+    es: {
+      title: "Un color por edición especial",
+      items: [
+        "Las ediciones Product Owner, Tester, Desarrollador y Ops tienen cada una su color: verde azulado, violeta, naranja cobre y burdeos. Al crear la partida, sus descripciones siguen el mismo formato.",
+      ],
+    },
+  },
+  {
+    date: "2026-12-07",
     title: "Visite guidée pour les animateurs",
     items: [
       "Une nouvelle tuile sur l'accueil lance une partie de démonstration. Un projecteur parcourt la préparation, la manche, la carte d'un joueur, le débrief et les résultats, en expliquant chaque élément. Rien n'est enregistré.",

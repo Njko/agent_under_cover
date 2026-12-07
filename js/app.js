@@ -3419,6 +3419,8 @@ function startDemo() {
 
 // Édition spéciale : `data-edition` sur <html> change le thème (voir css/style.css) et le badge de
 // la barre du haut. L'édition d'une partie vient de son code ; hors partie, c'est l'édition générique.
+// Couleur de la barre de chaque édition spéciale (même valeur que --bar dans css/style.css).
+const EDITION_THEME_COLORS = { po: "#0b5f55", testeur: "#5b21b6", dev: "#9a3412", ops: "#831843" };
 function applyEdition(id) {
   const special = id && id !== "classique";
   if (special) document.documentElement.dataset.edition = id;
@@ -3426,7 +3428,7 @@ function applyEdition(id) {
   const badge = document.getElementById("edition-badge");
   badge.hidden = !special;
   badge.textContent = special ? t(`edition.${id}`) : "";
-  document.querySelector('meta[name="theme-color"]').content = special ? "#0b5f55" : "#00008f";
+  document.querySelector('meta[name="theme-color"]').content = (special && EDITION_THEME_COLORS[id]) || "#00008f";
 }
 
 function editionOf(route, code) {
