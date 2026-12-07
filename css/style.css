@@ -355,7 +355,7 @@ input:disabled + small, label:has(input:disabled) { opacity: 0.6; }
 }
 @keyframes timer-alert { 50% { transform: scale(1.03); box-shadow: 0 0 0 8px var(--danger-bg); } }
 
-/* --- Styles du minuteur (menu « Réglages d'affichage ») -------------------------------------
+/* --- Styles du minuteur (options du minuteur) -------------------------------------
    Cadrans « à flaps » (réveil des années 80) et « nixie » : des objets sombres et lumineux,
    identiques en thème clair et sombre. Toutes les tailles sont en em, relatives à .timer-face :
    le cadran suit donc les tailles du grand écran et du mode Présentation. Jamais en low-tech
@@ -364,6 +364,13 @@ input:disabled + small, label:has(input:disabled) { opacity: 0.6; }
 .menu-choice-options { flex-wrap: wrap; }
 .menu-choice-options .chip { flex: 1 1 auto; }
 .menu-choice-note { font-weight: 400; color: var(--muted); max-width: 16rem; }
+/* Options du minuteur repliées sous le cadran (écrans habituels). */
+.timer-more { margin-top: 8px; text-align: left; }
+.timer-more summary { min-height: 44px; display: inline-flex; align-items: center; font-weight: 600; cursor: pointer; color: var(--muted); }
+.timer-more .menu-choice { padding: 4px 0 8px; }
+/* Dans le menu « Autres actions » du vidéoprojecteur : séparées des actions par un filet. */
+.stage-more-menu .timer-options { border-top: 1px solid var(--border); margin-top: 0.2rem; padding-top: 0.2rem; }
+.stage-more-menu .menu-choice { padding: 0.3rem 0.4rem; font-size: 0.85rem; }
 .timer--fancy .timer-face { line-height: 0; }
 .timer-dial { display: inline-block; font-size: 0.9em; line-height: 1; vertical-align: middle; }
 

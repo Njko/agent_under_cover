@@ -11,6 +11,37 @@
 export const CHANGELOG = [
   {
     date: "2026-12-07",
+    title: "Options du minuteur à portée de main",
+    items: [
+      "Le style du minuteur (classique, à flaps, nixie) et son affichage (minutes et secondes, ou secondes) se règlent désormais depuis l'écran de l'animateur : dans le menu « Autres actions » au vidéoprojecteur, ou sous le minuteur (« Options du minuteur »). Ils ne sont plus dans le menu des réglages d'affichage.",
+    ],
+    en: {
+      title: "Timer options at hand",
+      items: [
+        "The timer style (classic, flip clock, nixie) and its display (minutes and seconds, or seconds) are now set from the host screen: in the “More actions” menu on the projector, or under the timer (“Timer options”). They are no longer in the display settings menu.",
+      ],
+    },
+    de: {
+      title: "Timer-Optionen griffbereit",
+      items: [
+        "Stil des Timers (klassisch, Klappzahlen, Nixie) und Anzeige (Minuten und Sekunden oder Sekunden) werden jetzt auf dem Bildschirm der Spielleitung eingestellt: im Menü „Weitere Aktionen“ am Beamer oder unter dem Timer („Timer-Optionen“). Sie sind nicht mehr im Menü der Anzeigeeinstellungen.",
+      ],
+    },
+    it: {
+      title: "Opzioni del timer a portata di mano",
+      items: [
+        "Lo stile del timer (classico, a palette, nixie) e la sua visualizzazione (minuti e secondi, o secondi) si regolano ora dalla schermata dell'animatore: nel menu «Altre azioni» al proiettore, o sotto il timer («Opzioni del timer»). Non sono più nel menu delle impostazioni di visualizzazione.",
+      ],
+    },
+    es: {
+      title: "Opciones del temporizador a mano",
+      items: [
+        "El estilo del temporizador (clásico, de paletas, nixie) y su visualización (minutos y segundos, o segundos) se ajustan ahora desde la pantalla del animador: en el menú «Otras acciones» del proyector, o bajo el temporizador («Opciones del temporizador»). Ya no están en el menú de ajustes de visualización.",
+      ],
+    },
+  },
+  {
+    date: "2026-12-07",
     title: "Préparation plus courte sur téléphone",
     items: [
       "Sur téléphone, le choix des règles d'or tient en une ligne (« 7 règles d'or choisies · Ordre aléatoire ») : touchez « Personnaliser » pour le modifier. Le bouton « Créer la partie » arrive bien plus vite.",

@@ -753,6 +753,29 @@ function durationLabel(seconds) {
   return seconds < 120 ? t("unit.seconds", { n: seconds }) : t("unit.minutes", { n: seconds / 60 });
 }
 
+// Options du minuteur : style du cadran et affichage en minutes et secondes ou en secondes seules.
+// Au vidéoprojecteur, elles sont dans le menu « Autres actions » ; ailleurs, repliées sous le cadran.
+function timerOptionsHtml() {
+  const [style, format] = [timerStyle(), timerFormat()];
+  const chip = (attr, value, current, label) => `<button type="button" class="chip" ${attr}="${value}" aria-pressed="${value === current}">${label}</button>`;
+  return `
+    <div class="timer-options">
+      <div class="menu-choice" role="group" aria-label="${t("timerStyle.label")}">
+        <span class="switch-label" aria-hidden="true">${t("timerStyle.label")}</span>
+        <div class="chips menu-choice-options">
+          ${TIMER_STYLES.map((s) => chip("data-timer-style", s, style, t(`timerStyle.${s}`))).join("")}
+        </div>
+        <small class="menu-choice-note timer-style-note" ${isLowTech() ? "" : "hidden"}>${t("timerStyle.lowtech")}</small>
+      </div>
+      <div class="menu-choice" role="group" aria-label="${t("timerFormat.label")}">
+        <span class="switch-label" aria-hidden="true">${t("timerFormat.label")}</span>
+        <div class="chips menu-choice-options">
+          ${TIMER_FORMATS.map((f) => chip("data-timer-format", f, format, t(`timerFormat.${f}`))).join("")}
+        </div>
+      </div>
+    </div>`;
+}
+
 function timerHtml(coop, kind = "debate") {
   const cfg = TIMERS[kind];
   return `
@@ -771,10 +794,11 @@ function timerHtml(coop, kind = "debate") {
         <button type="button" class="btn btn--small btn--primary" id="timer-toggle" aria-keyshortcuts="Space" title="${t("timer.shortcut")}"></button>
         <button type="button" class="btn btn--small" id="timer-reset">${t("timer.reset")}</button>
       </div>
+      ${isStage() ? "" : `<details class="timer-more"><summary>${t("timer.options")}</summary>${timerOptionsHtml()}</details>`}
     </section>`;
 }
 
-// --- Style du minuteur (menu « Réglages d'affichage ») ---------------------------------------
+// --- Style du minuteur (options du minuteur) ---------------------------------------
 // Trois cadrans au choix, mémorisés sur l'appareil : classique (texte), horloge à flaps façon réveil
 // des années 80 et tubes nixie. Le mode low-tech garde toujours le cadran classique (ni dessin ni
 // animation). Le texte lisible par les lecteurs d'écran reste celui du cadran classique (formatSeconds).
@@ -795,10 +819,10 @@ function setTimerStyle(style) {
 function syncTimerStyle() {
   const style = timerStyle();
   document.querySelectorAll("[data-timer-style]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.timerStyle === style)));
-  document.getElementById("timer-style-note").hidden = !isLowTech();
+  document.querySelectorAll(".timer-style-note").forEach((n) => (n.hidden = !isLowTech()));
 }
 
-// --- Affichage du minuteur (menu « Réglages d'affichage ») ------------------------------------
+// --- Affichage du minuteur (options du minuteur) ------------------------------------
 // Minutes et secondes (« 1:30 ») ou secondes seules (« 90 »), mémorisé sur l'appareil. Vaut pour
 // tous les cadrans, low-tech compris, et pour le texte lu par les lecteurs d'écran.
 const TIMER_FORMATS = ["minsec", "sec"];
@@ -2399,7 +2423,8 @@ function viewHostStage(code, game, state, deal, result, url) {
           <button class="btn btn--small" id="copy">${t("host.copy")}</button>
           ${!result ? `<button class="btn btn--small" id="debrief">${t("host.reveal")}</button>` : ""}
           ${lastRound ? `<a class="btn btn--small" href="#/end/${code}" id="finish">${t("host.results")}</a>` : `<button class="btn btn--small" id="end-now">${t("host.endNow")}</button>`}
-          <button class="btn btn--small btn--danger" id="forget">${t("host.forget")}</button>`,
+          <button class="btn btn--small btn--danger" id="forget">${t("host.forget")}</button>
+          ${timerOptionsHtml()}`,
       })}
     </section>`;
 
@@ -2515,7 +2540,7 @@ function viewDebriefStage(code, game, deal, shown, { label, holders, distributed
         <p class="round-theme round-theme--${rule.id}"><span>${t("rule.n", { id: rule.id })}</span> ${esc(ruleText(rule, "theme"))}</p>
       </header>
       <div class="stage-body">${body}</div>
-      ${stageNavHtml(ctl, { main: action })}
+      ${stageNavHtml(ctl, { main: action, more: timerOptionsHtml() })}
     </section>`;
 
   stageCols(app.querySelector(".stage-civ .stage-cards"), distributed.length, 3);
@@ -3394,14 +3419,7 @@ function localizeShell() {
   document.querySelector(".brand").setAttribute("aria-label", t("common.home"));
   document.querySelector(".brand small").textContent = t("app.tagline");
   document.getElementById("present-label").textContent = t("present.label");
-  document.getElementById("timer-style-label").textContent = t("timerStyle.label");
-  document.querySelectorAll("[data-timer-style]").forEach((b) => (b.textContent = t(`timerStyle.${b.dataset.timerStyle}`)));
-  document.getElementById("timer-style-note").textContent = t("timerStyle.lowtech");
-  document.getElementById("timer-format-label").textContent = t("timerFormat.label");
-  document.querySelectorAll("[data-timer-format]").forEach((b) => (b.textContent = t(`timerFormat.${b.dataset.timerFormat}`)));
   syncPresent();
-  syncTimerStyle();
-  syncTimerFormat();
 }
 
 await loadLanguage(pickLanguage(store.get("lang", null), store.get("linkLang", null), navigator.languages || [navigator.language]));
@@ -3409,8 +3427,7 @@ document.documentElement.lang = lang;
 localizeShell();
 document.getElementById("mode-toggle")?.addEventListener("click", () => setLowTech(!isLowTech()));
 
-// Menu « Réglages d'affichage » (bouton burger en haut à gauche) : low-tech, mode Présentation,
-// style du minuteur. Il se referme par le bouton, Échap, un clic ailleurs, la sortie du focus ou un
+// Menu « Réglages d'affichage » (bouton burger en haut à gauche) : low-tech et mode Présentation. Il se referme par le bouton, Échap, un clic ailleurs, la sortie du focus ou un
 // changement d'écran ; ses réglages s'appliquent sans le fermer.
 // Hauteur réelle de la barre du haut (collante) : décalage des éléments collants et des ancres.
 new ResizeObserver(([entry]) => {
@@ -3439,7 +3456,8 @@ document.querySelector(".topbar-start").addEventListener("focusout", (e) => {
 });
 window.addEventListener("hashchange", () => setMenu(false));
 document.getElementById("present-toggle").addEventListener("click", () => setPresenting(!isPresenting()));
-settingsMenu.addEventListener("click", (e) => {
+// Options du minuteur : menu « Autres actions » du vidéoprojecteur, ou « Options du minuteur » sous le cadran.
+app.addEventListener("click", (e) => {
   const style = e.target.closest("[data-timer-style]");
   if (style) setTimerStyle(style.dataset.timerStyle);
   const format = e.target.closest("[data-timer-format]");
