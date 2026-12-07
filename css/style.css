@@ -640,6 +640,37 @@ input:disabled + small, label:has(input:disabled) { opacity: 0.6; }
 .modal-box .all-cards .card { margin: 0; }
 .show-all { margin: 16px 0 0; }
 
+/* --- Visite guidée (mode démo, js/demo.js) ---------------------------------------------------
+   Un projecteur : la découpe (.tour-hole) assombrit tout l'écran sauf l'élément décrit, la bulle
+   (.tour-pop) l'explique. Le voile (.tour) reçoit les clics : la page derrière ne réagit pas. */
+.tour { position: fixed; inset: 0; z-index: 20; }
+.tour--plain { background: rgba(10, 18, 38, 0.62); }
+.tour-hole {
+  position: fixed; border-radius: var(--radius); pointer-events: none;
+  box-shadow: 0 0 0 200vmax rgba(10, 18, 38, 0.62); outline: 3px solid var(--accent); outline-offset: 0;
+}
+.tour-hole[hidden] { display: none; }
+.tour-pop {
+  position: fixed; width: min(26rem, calc(100vw - 24px)); max-height: calc(100vh - 24px); max-height: calc(100dvh - 24px); overflow: auto;
+  background: var(--surface); color: var(--text); border-radius: var(--radius); padding: 16px 18px 8px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+.tour-pop h2 { margin: 0.1em 0 0.4em; }
+.tour-pop h2:focus { outline: none; }
+.tour-count { margin: 0; }
+.tour-text { margin: 0 0 12px; }
+.tour-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
+.tour-actions .btn { flex: 1 1 auto; }
+.tour-actions [data-tour="prev"] { flex: 0 1 auto; }
+.tour-quit { margin: 4px 0 0; text-align: center; }
+.tour-quit[hidden] { display: none; }
+.tour-quit .link-btn { min-height: 44px; }
+.tiles .tile--demo { border: 2px solid var(--accent); }
+.tiles .tile--demo:is(:hover, :focus-visible) { border-color: var(--primary); }
+[data-lowtech] .tour-hole { outline: 3px dashed var(--text); border-radius: 0; }
+[data-lowtech] .tour-pop { border: 2px solid var(--text); border-radius: 0; box-shadow: none; }
+[data-lowtech] .tiles .tile--demo { border: 4px double var(--text); }
+
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --bg: #0d1424;

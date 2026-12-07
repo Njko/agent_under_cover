@@ -11,6 +11,37 @@
 export const CHANGELOG = [
   {
     date: "2026-12-07",
+    title: "Visite guidée pour les animateurs",
+    items: [
+      "Nouvelle tuile « Visite guidée » sur l'accueil : un projecteur parcourt l'application sur une partie de démonstration (préparation, manche, carte d'un joueur, débrief, résultats) et explique chaque élément. Rien n'est envoyé ni enregistré, et la partie de démonstration est effacée à la fin.",
+    ],
+    en: {
+      title: "Guided tour for hosts",
+      items: [
+        "New “Guided tour” tile on the home screen: a spotlight walks through the app on a demo game (setup, round, a player's card, debrief, results) and explains each element. Nothing is sent or saved, and the demo game is deleted at the end.",
+      ],
+    },
+    de: {
+      title: "Geführte Tour für die Spielleitung",
+      items: [
+        "Neue Kachel „Geführte Tour“ auf der Startseite: Ein Spotlight führt an einer Demo-Partie durch die App (Vorbereitung, Runde, Karte eines Spielers, Nachbesprechung, Ergebnisse) und erklärt jedes Element. Nichts wird gesendet oder gespeichert, und die Demo-Partie wird am Ende gelöscht.",
+      ],
+    },
+    it: {
+      title: "Visita guidata per gli animatori",
+      items: [
+        "Nuovo riquadro «Visita guidata» nella home: un riflettore percorre l'app su una partita dimostrativa (preparazione, manche, carta di un giocatore, debriefing, risultati) e spiega ogni elemento. Nulla viene inviato né salvato, e la partita dimostrativa viene cancellata alla fine.",
+      ],
+    },
+    es: {
+      title: "Visita guiada para animadores",
+      items: [
+        "Nuevo recuadro «Visita guiada» en la pantalla de inicio: un foco recorre la aplicación con una partida de demostración (preparación, ronda, carta de un jugador, debriefing, resultados) y explica cada elemento. No se envía ni se guarda nada, y la partida de demostración se borra al final.",
+      ],
+    },
+  },
+  {
+    date: "2026-12-07",
     title: "Trois éditions métier : Testeur, Développeur, Ops",
     items: [
       "À la création de la partie, l'animateur peut choisir une édition Testeur, Développeur ou Ops, préparée pour un atelier : 84 cartes chacune, tirées du quotidien de ces métiers (Harmonia, GitHub Copilot, Secure GPT, Copilot 365). Ces cartes sont à valider en atelier et sont pour l'instant en français uniquement. Elles se jouent jusqu'à 9 joueurs.",

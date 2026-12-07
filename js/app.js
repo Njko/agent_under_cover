@@ -1,6 +1,7 @@
 import { EDITION_IDS, RULES, rulesOf } from "./cards.js";
 import { CHANGELOG, LATEST_CHANGE } from "./changelog.js";
 import { DECLARATION_FORM_URL, declarationUrl } from "./declaration.js";
+import { createTour } from "./demo.js";
 import { ICONS } from "./icons.js";
 import { LANGUAGES, cardText, cardTranslations, formatDate, formatDecimal, lang, loadLanguage, pickLanguage, ruleText, t, typo } from "./i18n.js";
 import fr from "./i18n/fr.js";
@@ -1070,13 +1071,13 @@ function savedGamesHtml() {
   const keys = store.keys();
   const hosted = keys
     .map((k) => k.match(/^host:(\w+)$/)?.[1])
-    .filter((code) => code && decodeCode(code))
+    .filter((code) => code && code !== DEMO_CODE && decodeCode(code))
     .map((code) => ({ code, state: hostState(code) }))
     .sort((a, b) => (b.state.updated || 0) - (a.state.updated || 0));
   const last = store.get("lastPlayer", null);
   const joined = keys
     .map((k) => k.match(/^player:(\w+):(\d+)$/))
-    .filter((m) => m && decodeCode(m[1]))
+    .filter((m) => m && m[1] !== DEMO_CODE && decodeCode(m[1]))
     .map(([, code, seat]) => ({ code, seat: Number(seat) }))
     .sort((a, b) => (b.code === last?.code && b.seat === last?.seat) - (a.code === last?.code && a.seat === last?.seat));
   const item = (href, title, fallback, role, detail, code, label, forgetKey) => `
@@ -1141,6 +1142,10 @@ function viewHome() {
     ${savedGamesHtml()}
 
     <nav class="tiles" aria-label="${t("home.discover")}">
+      <a class="tile tile--demo" href="#/demo">
+        <span class="tile-icon" aria-hidden="true">🧭</span>
+        <span><strong>${t("demo.tile")}</strong><small>${t("demo.tileHint")}</small></span>
+      </a>
       <a class="tile" href="#/rules">
         <span class="tile-icon" aria-hidden="true">📖</span>
         <span><strong>${t("help.title")}</strong><small>${t("home.rulesTile")}</small></span>
@@ -2118,7 +2123,8 @@ const STAGE_END = ["score", "rounds", "share"];
 let stage = null;
 
 function isStage() {
-  return isPresenting() && matchMedia("(min-width: 1024px)").matches;
+  // Visite guidée : les écrans habituels, que la visite décrit, même en mode Présentation.
+  return !tour.active() && isPresenting() && matchMedia("(min-width: 1024px)").matches;
 }
 
 function stagePhase(state, result) {
@@ -3160,6 +3166,66 @@ function announceView() {
   firstRender = false;
 }
 
+// --- Visite guidée (mode démo) -----------------------------------------------------------------
+// Pour l'animateur qui n'a jamais joué : un projecteur parcourt l'accueil, la création d'une partie,
+// la manche, la carte d'un joueur, le débrief et la fin de partie, sur une partie de démonstration.
+// Rien n'est envoyé (la création n'est pas validée : pas de déclaration de l'atelier) et la partie de
+// démonstration, cachée de la liste de l'accueil, est effacée de l'appareil à la fin de la visite.
+const DEMO_SETTINGS = {
+  players: 5, undercovers: 1, rules: RULES.map((r) => r.id), ordered: false, rounds: 3,
+  mode: "coop", deck: "ext", edition: "classique", ucCards: "same",
+};
+const DEMO_CODE = newCode(DEMO_SETTINGS, () => 0.4242);
+const DEMO_NAMES = { 1: "Alex", 2: "Sam", 3: "Lou", 4: "Max", 5: "Noa" };
+const tour = createTour({ t, go });
+
+// Partie de démonstration : « play », la première manche en cours ; « end », la partie terminée.
+function demoState(phase) {
+  const base = { round: 1, eliminated: [], names: { ...DEMO_NAMES }, scores: {}, finished: null, results: {} };
+  saveHostState(DEMO_CODE, phase === "end" ? { ...base, round: 3, finished: "found", results: { 1: "3", 2: "2", 3: "3" }, ended: true } : base);
+  store.set(`names:${DEMO_CODE}`, DEMO_NAMES);
+  store.set(`title:${DEMO_CODE}`, t("demo.gameTitle"));
+}
+
+function startDemo() {
+  const host = `#/host/${DEMO_CODE}`;
+  const play = () => demoState("play");
+  const steps = [
+    { route: "#/", key: "welcome" },
+    { route: "#/", target: ".actions .btn--primary", key: "create" },
+    { route: "#/", target: '.actions a[href="#/join"]', key: "join" },
+    { route: "#/", target: '.tiles a[href="#/rules"]', key: "rules" },
+    { route: "#/", target: '.tiles a[href="#/cards"]', key: "cards" },
+    { route: "#/host", target: ".fs-setup", key: "setup" },
+    { route: "#/host", target: ".fs-players", key: "players" },
+    { route: "#/host", target: ".fs-rounds", key: "rounds" },
+    { route: "#/host", target: ".fs-rules", key: "pickRules" },
+    ...(DECLARATION_FORM_URL && !isStandalone() ? [{ route: "#/host", target: ".declare-pick", key: "declare" }] : []),
+    { route: "#/host", target: '#setup button[type="submit"]', key: "submit" },
+    { route: host, target: ".share", key: "share", before: play },
+    { route: host, target: ".round-bar", key: "round", before: play },
+    { route: host, target: ".starter", key: "starter", before: play },
+    { route: host, target: "#timer", key: "timer", before: play },
+    { route: host, target: ".players", key: "designate", before: play },
+    { route: host, target: "#debrief", key: "reveal", before: play },
+    { route: host, target: "#menu-toggle", key: "present", noScroll: true, before: play },
+    { route: `#/play/${DEMO_CODE}/2`, target: "#secret", key: "player", before: play },
+    { route: `#/debrief/${DEMO_CODE}`, target: ".debrief-uc", key: "debriefUc", before: play },
+    { route: `#/debrief/${DEMO_CODE}`, target: ".debrief-talk", key: "debriefTalk", before: play },
+    { route: `#/end/${DEMO_CODE}`, target: ".end .team-score", key: "end", before: () => demoState("end") },
+    { route: "#/", target: ".actions .btn--primary", key: "finish", cta: { label: () => t("demo.ctaCreate"), run: () => go("#/host") } },
+  ];
+  // La carte d'un joueur (viewPlay) retient la dernière partie rejointe : on rétablit la vraie à la fin.
+  const lastPlayer = store.get("lastPlayer", null);
+  play();
+  tour.start(steps, {
+    onExit: () => {
+      forgetGame(DEMO_CODE);
+      if (lastPlayer) store.set("lastPlayer", lastPlayer);
+    },
+  });
+}
+
 // Édition spéciale : `data-edition` sur <html> change le thème (voir css/style.css) et le badge de
 // la barre du haut. L'édition d'une partie vient de son code ; hors partie, c'est l'édition générique.
 function applyEdition(id) {
@@ -3235,6 +3301,12 @@ function render() {
       break;
     case "nouveautes":
       viewChangelog();
+      break;
+    case "demo":
+      // Lien de la visite guidée (tuile de l'accueil) : la visite part de l'accueil.
+      history.replaceState(null, "", "#/");
+      viewHome();
+      setTimeout(startDemo);
       break;
     default:
       viewHome();
