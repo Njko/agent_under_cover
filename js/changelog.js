@@ -11,6 +11,52 @@
 export const CHANGELOG = [
   {
     date: "2026-12-07",
+    title: "Préparation plus courte sur téléphone",
+    items: [
+      "Sur téléphone, le choix des règles d'or tient en une ligne (« 7 règles d'or choisies · Ordre aléatoire ») : touchez « Personnaliser » pour le modifier. Le bouton « Créer la partie » arrive bien plus vite.",
+      "La case « Déclarer l'atelier en créant la partie » n'est plus cochée d'office : aucun onglet ne s'ouvre par surprise. La déclaration reste proposée en fin de partie.",
+      "Pendant qu'un minuteur tourne, l'écran de l'animateur ne se met plus en veille : le signal de fin sonne à l'heure. Il redevient normal dès que le minuteur s'arrête ; les téléphones des joueurs ne sont pas concernés.",
+      "Votre carte se retourne face cachée quand vous verrouillez le téléphone ou changez d'application.",
+    ],
+    en: {
+      title: "Shorter setup on phones",
+      items: [
+        "On phones, the choice of golden rules fits on one line (“7 golden rules selected · Random order”): tap “Customise” to change it. The “Create the game” button comes much sooner.",
+        "The “Log this workshop when creating the game” box is no longer ticked by default: no tab opens by surprise. Logging is still offered at the end of the game.",
+        "While a timer is running, the facilitator's screen no longer goes to sleep, so the end signal rings on time. It goes back to normal as soon as the timer stops; players' phones are not affected.",
+        "Your card turns face down when you lock your phone or switch apps.",
+      ],
+    },
+    de: {
+      title: "Kürzere Vorbereitung auf dem Handy",
+      items: [
+        "Auf dem Handy passt die Auswahl der goldenen Regeln in eine Zeile („7 goldene Regeln ausgewählt · Zufällige Reihenfolge“): Tippen Sie auf „Anpassen“, um sie zu ändern. Die Schaltfläche „Spiel erstellen“ kommt viel früher.",
+        "Das Kästchen zur Meldung des Workshops ist nicht mehr standardmäßig angekreuzt: Es öffnet sich kein Tab mehr überraschend. Die Meldung wird weiterhin am Spielende angeboten.",
+        "Solange ein Timer läuft, geht der Bildschirm der Spielleitung nicht in den Ruhezustand, damit das Endsignal pünktlich ertönt. Sobald der Timer stoppt, gilt wieder das normale Verhalten; die Handys der Spielenden sind nicht betroffen.",
+        "Ihre Karte dreht sich verdeckt um, wenn Sie das Handy sperren oder die App wechseln.",
+      ],
+    },
+    es: {
+      title: "Preparación más corta en el móvil",
+      items: [
+        "En el móvil, la elección de las reglas de oro cabe en una línea («7 reglas de oro elegidas · Orden aleatorio»): toque «Personalizar» para cambiarla. El botón «Crear la partida» aparece mucho antes.",
+        "La casilla «Registrar el taller al crear la partida» ya no está marcada por defecto: ya no se abre ninguna pestaña por sorpresa. El registro se sigue ofreciendo al final de la partida.",
+        "Mientras un temporizador está en marcha, la pantalla del animador ya no se apaga, para que la señal final suene a tiempo. Vuelve a lo normal en cuanto el temporizador se detiene; los móviles de los jugadores no se ven afectados.",
+        "Su carta se pone boca abajo cuando bloquea el móvil o cambia de aplicación.",
+      ],
+    },
+    it: {
+      title: "Preparazione più breve sullo smartphone",
+      items: [
+        "Sullo smartphone, la scelta delle regole d'oro sta in una riga («7 regole d'oro scelte · Ordine casuale»): tocca «Personalizza» per modificarla. Il pulsante «Crea la partita» arriva molto prima.",
+        "La casella per dichiarare il workshop non è più spuntata di default: nessuna scheda si apre a sorpresa. La dichiarazione resta proposta a fine partita.",
+        "Mentre un timer è in corso, lo schermo del facilitatore non va più in standby, così il segnale di fine suona in tempo. Torna normale appena il timer si ferma; gli smartphone dei giocatori non sono coinvolti.",
+        "La tua carta si gira a faccia in giù quando blocchi lo smartphone o cambi app.",
+      ],
+    },
+  },
+  {
+    date: "2026-12-07",
     title: "Visite guidée pour les animateurs",
     items: [
       "Nouvelle tuile « Visite guidée » sur l'accueil : un projecteur parcourt l'application sur une partie de démonstration (préparation, manche, carte d'un joueur, débrief, résultats) et explique chaque élément. Rien n'est envoyé ni enregistré, et la partie de démonstration est effacée à la fin.",

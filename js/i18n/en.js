@@ -346,6 +346,7 @@ export default {
   "setup.rules": "Golden rules played",
   "setup.rulesAll": "All",
   "setup.rulesNone": "None",
+  "setup.rulesCustomize": "Customise",
   "setup.random": "Random order",
   "setup.ordered": "In rule order (one rule per round)",
   "setup.undercovers": "Undercovers",

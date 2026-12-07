@@ -635,6 +635,13 @@ const TAP_MAX_MOVE = 10; // px
 const TAP_MAX_MS = 700;
 const SWIPE_MIN = 40; // px
 // Le bouton « Afficher ma carte » fait de même au clavier et pour les lecteurs d'écran.
+// Carte retournée face cachée dès que la page est masquée (verrouillage, autre application) : au
+// retour, elle n'est pas visible par-dessus l'épaule.
+let hideSecret = null;
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "hidden") hideSecret?.();
+});
+
 function bindSecret() {
   const secret = document.getElementById("secret");
   const toggle = document.getElementById("secret-toggle");
@@ -665,6 +672,7 @@ function bindSecret() {
     secret.style.setProperty("--flip", swipe && dx > 0 ? -1 : 1);
     set(!revealed);
   });
+  hideSecret = () => document.getElementById("secret") === secret && revealed && set(false);
   secret.addEventListener("pointercancel", () => (start = null));
   secret.addEventListener("contextmenu", (e) => e.preventDefault());
   toggle.addEventListener("click", () => {
@@ -945,13 +953,46 @@ function beep() {
   navigator.vibrate?.([300, 150, 300]);
 }
 
+// Écran allumé, seulement pendant qu'un minuteur tourne sur l'écran affiché (animateur) : sans cela, un
+// téléphone qui se met en veille au bout de 30 s coupe le signal de fin. Libéré dès que le minuteur
+// s'arrête, est mis en pause ou quitte l'écran ; les téléphones des joueurs, sans minuteur, n'en
+// demandent jamais. Le navigateur le libère aussi de lui-même quand la page est masquée.
+const wakeLock = { sentinel: null, pending: false };
+
+function syncWakeLock(want) {
+  if (!("wakeLock" in navigator)) return;
+  if (want && !wakeLock.sentinel && !wakeLock.pending && document.visibilityState === "visible") {
+    wakeLock.pending = true;
+    navigator.wakeLock
+      .request("screen")
+      .then((sentinel) => {
+        wakeLock.sentinel = sentinel;
+        sentinel.addEventListener("release", () => {
+          if (wakeLock.sentinel === sentinel) wakeLock.sentinel = null;
+        });
+        // Le minuteur a pu s'arrêter pendant la demande.
+        if (!(timer.end && document.getElementById("timer"))) syncWakeLock(false);
+      })
+      .catch(() => {
+        /* refusé (batterie faible, navigateur) : le minuteur marche quand même */
+      })
+      .finally(() => (wakeLock.pending = false));
+  } else if (!want && wakeLock.sentinel) {
+    const sentinel = wakeLock.sentinel;
+    wakeLock.sentinel = null;
+    sentinel.release().catch(() => {});
+  }
+}
+
 function paintTimer() {
   const el = document.getElementById("timer");
+  syncWakeLock(Boolean(el && timer.end));
   if (!el) return;
   const left = timerRemaining();
   if (timer.end && left === 0) {
     timer.end = null;
     timer.remaining = 0;
+    syncWakeLock(false);
     beep();
     announce(t(`timer.${timer.kind}.announce`));
   }
@@ -1719,8 +1760,14 @@ function viewHostSetup() {
           <p class="hint">${t("setup.roundsHint")}</p>
         </fieldset>
 
-        <fieldset class="fs-rules">
+        <fieldset class="fs-rules fs-rules--collapsed">
           <legend>${t("setup.rules")}</legend>
+          ${/* Petits écrans : choix replié en une ligne de résumé, déplié à la demande. */ ""}
+          <div class="rules-summary">
+            <p id="rules-summary-text"></p>
+            <button type="button" class="btn btn--small" id="rules-customize" aria-expanded="false" aria-controls="rules-detail">${t("setup.rulesCustomize")}</button>
+          </div>
+          <div class="rules-detail" id="rules-detail">
           <div class="rule-picks">
             ${RULES.map(
               (r) => `
@@ -1737,6 +1784,7 @@ function viewHostSetup() {
           </div>
           <label class="radio"><input type="radio" name="ordered" value="0" ${!prefs.ordered ? "checked" : ""}> <span>${t("setup.random")}</span></label>
           <label class="radio"><input type="radio" name="ordered" value="1" ${prefs.ordered ? "checked" : ""}> <span>${t("setup.ordered")}</span></label>
+          </div>
           <p class="rules-hint" id="rules-hint" aria-live="polite"></p>
         </fieldset>
 
@@ -1751,7 +1799,7 @@ function viewHostSetup() {
           // partie sans retour visible. Le lien est alors proposé sur l'écran de fin (viewEnd).
           DECLARATION_FORM_URL && !isStandalone()
             ? `<div class="declare-pick">
-                <label class="check"><input type="checkbox" name="declare" checked aria-describedby="declare-hint"> <span>${t("setup.declare")}</span></label>
+                <label class="check"><input type="checkbox" name="declare" aria-describedby="declare-hint"> <span>${t("setup.declare")}</span></label>
                 <p class="hint" id="declare-hint">${t("setup.declareHint")}</p>
               </div>`
             : ""
@@ -1813,6 +1861,7 @@ function viewHostSetup() {
     const rules = form.querySelectorAll('input[name="rules"]:checked').length;
     const rounds = Number(form.elements.rounds.value) || 0;
     const ordered = form.elements.ordered.value === "1";
+    document.getElementById("rules-summary-text").textContent = `${t("setup.chosenRules", { n: rules })} · ${t(ordered ? "setup.ordered" : "setup.random")}`;
     hint.textContent =
       !rules || !rounds
         ? ""
@@ -1845,6 +1894,12 @@ function viewHostSetup() {
   };
   form.addEventListener("change", syncUcCards);
   syncUcCards();
+
+  document.getElementById("rules-customize").addEventListener("click", (e) => {
+    form.querySelector(".fs-rules").classList.remove("fs-rules--collapsed");
+    e.currentTarget.setAttribute("aria-expanded", "true");
+    form.querySelector('input[name="rules"]').focus();
+  });
 
   form.elements.edition.forEach((r) => r.addEventListener("change", () => applyEdition(form.elements.edition.value)));
   form.elements.players.addEventListener("input", syncUcCards);
@@ -3249,6 +3304,7 @@ function render() {
   const viewName = location.hash.replace(/^#\/?/, "").split(/[/~-]/)[0] || "home";
   app.dataset.view = viewName === "host" && !location.hash.split("/")[2] ? "setup" : viewName;
   clearInterval(timer.interval);
+  syncWakeLock(false); // repris par mountTimer si le nouvel écran a un minuteur qui tourne
   delete app.dataset.stage; // posé par les écrans en phases du vidéoprojecteur
   stage = null;
   const hash = location.hash.replace(/^#/, "");

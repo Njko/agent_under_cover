@@ -1771,3 +1771,14 @@ section > .chips { flex-wrap: wrap; margin: 8px 0 16px; }
 @keyframes flip-in { from { transform: rotateX(90deg); } to { transform: rotateX(0deg); } }
 @keyframes nixie-lit { from { opacity: 0.25; } 40% { opacity: 1; } 60% { opacity: 0.7; } to { opacity: 1; } }
 @keyframes nixie-blink { 50% { opacity: 0.25; } }
+
+/* Création de partie sur petit écran : le choix des règles d'or tient en une ligne (« 7 règles d'or
+   choisies · Ordre aléatoire ») et se déplie avec « Personnaliser ». Les grands écrans gardent tout. */
+.rules-summary { display: none; }
+@media (max-width: 1023px) {
+  .fs-rules--collapsed .rules-summary { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; }
+  .fs-rules--collapsed .rules-summary p { margin: 0; flex: 1 1 160px; }
+  .fs-rules--collapsed .rules-detail { display: none; }
+  /* Rappel déjà donné en fin de partie : inutile ici sur un téléphone. */
+  #app[data-view="setup"] .fs-rounds .hint:not(#rounds-duration) { display: none; }
+}

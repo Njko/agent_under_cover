@@ -342,6 +342,7 @@ export default {
   "setup.rules": "Règles d'or jouées",
   "setup.rulesAll": "Toutes",
   "setup.rulesNone": "Aucune",
+  "setup.rulesCustomize": "Personnaliser",
   "setup.random": "Ordre aléatoire",
   "setup.ordered": "Dans l'ordre des règles (une règle par manche)",
   "setup.undercovers": "Undercovers",

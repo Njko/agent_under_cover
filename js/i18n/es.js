@@ -341,6 +341,7 @@ export default {
   "setup.rules": "Reglas de oro jugadas",
   "setup.rulesAll": "Todas",
   "setup.rulesNone": "Ninguna",
+  "setup.rulesCustomize": "Personalizar",
   "setup.random": "Orden aleatorio",
   "setup.ordered": "En el orden de las reglas (una regla por ronda)",
   "setup.undercovers": "Undercovers",

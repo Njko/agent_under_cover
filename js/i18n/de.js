@@ -341,6 +341,7 @@ export default {
   "setup.rules": "Gespielte goldene Regeln",
   "setup.rulesAll": "Alle",
   "setup.rulesNone": "Keine",
+  "setup.rulesCustomize": "Anpassen",
   "setup.random": "Zufällige Reihenfolge",
   "setup.ordered": "In der Reihenfolge der Regeln (eine Regel pro Runde)",
   "setup.undercovers": "Undercover",
