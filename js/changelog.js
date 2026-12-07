@@ -11,155 +11,32 @@
 export const CHANGELOG = [
   {
     date: "2026-12-07",
-    title: "Les cartes lues, retournées au vidéoprojecteur",
-    items: [
-      "Au vidéoprojecteur, en mode coopératif, la phase « Débat » montre les cartes de la manche face cachée, côte à côte, dans l'ordre de parole. « Révéler les cartes » les retourne en une seconde ; une carte désignée porte la mention « Disculpé ». Avec beaucoup de joueurs, les cartes défilent en panorama.",
-      "Sur l'écran habituel, « Afficher les cartes lues » se trouve sous « qui commence » et montre les cartes dans l'ordre de parole. L'œil à côté de chaque joueur disparaît.",
-    ],
-    en: {
-      title: "The cards read, turned over on the projector",
-      items: [
-        "On the projector, in cooperative mode, the “Debate” step shows the round's cards face down, side by side, in speaking order. “Reveal the cards” turns them over in one second; an accused card is marked “Cleared”. With many players, the cards scroll as a panorama.",
-        "On the usual screen, “Show the cards read” sits under “who starts” and shows the cards in speaking order. The eye next to each player is gone.",
-      ],
-    },
-    de: {
-      title: "Die gelesenen Karten, am Beamer aufgedeckt",
-      items: [
-        "Am Beamer zeigt der Schritt „Debatte“ im kooperativen Modus die Karten der Runde verdeckt nebeneinander, in der Redereihenfolge. „Karten aufdecken“ dreht sie in einer Sekunde um; eine benannte Karte wird als entlastet markiert. Bei vielen Spielern laufen die Karten als Panorama.",
-        "Auf dem üblichen Bildschirm steht „Gelesene Karten anzeigen“ unter „wer beginnt“ und zeigt die Karten in der Redereihenfolge. Das Auge neben jedem Spieler entfällt.",
-      ],
-    },
-    it: {
-      title: "Le carte lette, girate al proiettore",
-      items: [
-        "Al proiettore, in modalità cooperativa, la fase «Dibattito» mostra le carte della manche coperte, una accanto all'altra, nell'ordine di parola. «Rivela le carte» le gira in un secondo; una carta indicata viene segnata come scagionata. Con molti giocatori, le carte scorrono in panoramica.",
-        "Nella schermata abituale, «Mostra le carte lette» si trova sotto «chi inizia» e mostra le carte nell'ordine di parola. L'occhio accanto a ogni giocatore scompare.",
-      ],
-    },
-    es: {
-      title: "Las cartas leídas, giradas en el proyector",
-      items: [
-        "En el proyector, en modo cooperativo, la fase «Debate» muestra las cartas de la ronda boca abajo, una al lado de otra, en el orden de palabra. «Revelar las cartas» les da la vuelta en un segundo; una carta señalada queda marcada como exculpada. Con muchos jugadores, las cartas se desplazan en panorámica.",
-        "En la pantalla habitual, «Mostrar las cartas leídas» está bajo «quién empieza» y muestra las cartas en el orden de palabra. El ojo junto a cada jugador desaparece.",
-      ],
-    },
-  },
-  {
-    date: "2026-12-07",
-    title: "Options du minuteur à portée de main",
-    items: [
-      "Le style du minuteur (classique, à flaps, nixie) et son affichage (minutes et secondes, ou secondes) se règlent désormais depuis l'écran de l'animateur en mode Présentation, dans le menu « Autres actions ». Ils ne sont plus dans le menu des réglages d'affichage.",
-      "Écran de la manche réorganisé dans l'ordre du déroulé : qui commence, le minuteur (sur ordinateur, toujours visible en haut à droite, au-dessus d'un QR code plus compact), puis les joueurs. Le score passe à côté du titre de la manche, sans son titre « Score de l'équipe », les prénoms s'affichent comme du texte (le crayon les modifie) et « Révéler et débriefer » devient un vrai bouton.",
-      "« Supprimer la partie » ne se trouve plus que sur l'accueil (corbeille à côté de chaque partie).",
-    ],
-    en: {
-      title: "Timer options at hand",
-      items: [
-        "The timer style (classic, flip clock, nixie) and its display (minutes and seconds, or seconds) are now set from the host screen in Presentation mode, in the “More actions” menu. They are no longer in the display settings menu.",
-        "Round screen reorganised in the order of play: who starts, the timer (on a computer, always visible at the top right, above a more compact QR code), then the players. The score sits next to the round title, without its “Team score” heading, names show as text (the pencil edits them) and “Reveal and debrief” is now a real button.",
-        "“Delete the game” is now only on the home screen (bin next to each game).",
-      ],
-    },
-    de: {
-      title: "Timer-Optionen griffbereit",
-      items: [
-        "Stil des Timers (klassisch, Klappzahlen, Nixie) und Anzeige (Minuten und Sekunden oder Sekunden) werden jetzt auf dem Bildschirm der Spielleitung eingestellt im Präsentationsmodus, im Menü „Weitere Aktionen“. Sie sind nicht mehr im Menü der Anzeigeeinstellungen.",
-        "Rundenbildschirm in der Reihenfolge des Ablaufs: wer beginnt, der Timer (am Computer immer oben rechts sichtbar, über einem kompakteren QR-Code), dann die Spieler. Der Punktestand steht ohne Überschrift neben dem Rundentitel, die Namen erscheinen als Text (der Stift bearbeitet sie) und das Aufdecken ist jetzt eine richtige Schaltfläche.",
-        "Das Löschen einer Partie ist nur noch auf der Startseite möglich (Papierkorb neben jeder Partie).",
-      ],
-    },
-    it: {
-      title: "Opzioni del timer a portata di mano",
-      items: [
-        "Lo stile del timer (classico, a palette, nixie) e la sua visualizzazione (minuti e secondi, o secondi) si regolano ora dalla schermata dell'animatore in modalità Presentazione, nel menu «Altre azioni». Non sono più nel menu delle impostazioni di visualizzazione.",
-        "Schermata della manche riordinata secondo lo svolgimento: chi inizia, il timer (al computer sempre visibile in alto a destra, sopra un codice QR più compatto), poi i giocatori. Il punteggio è accanto al titolo della manche, senza intestazione, i nomi appaiono come testo (la matita li modifica) e il pulsante per rivelare è ora un vero pulsante.",
-        "L'eliminazione di una partita è ora solo nella home (cestino accanto a ogni partita).",
-      ],
-    },
-    es: {
-      title: "Opciones del temporizador a mano",
-      items: [
-        "El estilo del temporizador (clásico, de paletas, nixie) y su visualización (minutos y segundos, o segundos) se ajustan ahora desde la pantalla del animador en modo Presentación, en el menú «Otras acciones». Ya no están en el menú de ajustes de visualización.",
-        "Pantalla de la ronda reordenada según el desarrollo: quién empieza, el temporizador (en el ordenador, siempre visible arriba a la derecha, sobre un código QR más compacto) y luego los jugadores. La puntuación está junto al título de la ronda, sin encabezado, los nombres aparecen como texto (el lápiz los edita) y el botón para revelar es ahora un botón de verdad.",
-        "Borrar una partida solo es posible desde la pantalla de inicio (papelera junto a cada partida).",
-      ],
-    },
-  },
-  {
-    date: "2026-12-07",
-    title: "Préparation plus courte sur téléphone",
-    items: [
-      "Sur téléphone, le choix des règles d'or tient en une ligne (« 7 règles d'or choisies · Ordre aléatoire ») : touchez « Personnaliser » pour le modifier. Le bouton « Créer la partie » arrive bien plus vite.",
-      "La case « Déclarer l'atelier en créant la partie » n'est plus cochée d'office : aucun onglet ne s'ouvre par surprise. La déclaration reste proposée en fin de partie.",
-      "Pendant qu'un minuteur tourne, l'écran de l'animateur ne se met plus en veille : le signal de fin sonne à l'heure. Il redevient normal dès que le minuteur s'arrête ; les téléphones des joueurs ne sont pas concernés.",
-      "Votre carte se retourne face cachée quand vous verrouillez le téléphone ou changez d'application.",
-    ],
-    en: {
-      title: "Shorter setup on phones",
-      items: [
-        "On phones, the choice of golden rules fits on one line (“7 golden rules selected · Random order”): tap “Customise” to change it. The “Create the game” button comes much sooner.",
-        "The “Log this workshop when creating the game” box is no longer ticked by default: no tab opens by surprise. Logging is still offered at the end of the game.",
-        "While a timer is running, the facilitator's screen no longer goes to sleep, so the end signal rings on time. It goes back to normal as soon as the timer stops; players' phones are not affected.",
-        "Your card turns face down when you lock your phone or switch apps.",
-      ],
-    },
-    de: {
-      title: "Kürzere Vorbereitung auf dem Handy",
-      items: [
-        "Auf dem Handy passt die Auswahl der goldenen Regeln in eine Zeile („7 goldene Regeln ausgewählt · Zufällige Reihenfolge“): Tippen Sie auf „Anpassen“, um sie zu ändern. Die Schaltfläche „Spiel erstellen“ kommt viel früher.",
-        "Das Kästchen zur Meldung des Workshops ist nicht mehr standardmäßig angekreuzt: Es öffnet sich kein Tab mehr überraschend. Die Meldung wird weiterhin am Spielende angeboten.",
-        "Solange ein Timer läuft, geht der Bildschirm der Spielleitung nicht in den Ruhezustand, damit das Endsignal pünktlich ertönt. Sobald der Timer stoppt, gilt wieder das normale Verhalten; die Handys der Spielenden sind nicht betroffen.",
-        "Ihre Karte dreht sich verdeckt um, wenn Sie das Handy sperren oder die App wechseln.",
-      ],
-    },
-    es: {
-      title: "Preparación más corta en el móvil",
-      items: [
-        "En el móvil, la elección de las reglas de oro cabe en una línea («7 reglas de oro elegidas · Orden aleatorio»): toque «Personalizar» para cambiarla. El botón «Crear la partida» aparece mucho antes.",
-        "La casilla «Registrar el taller al crear la partida» ya no está marcada por defecto: ya no se abre ninguna pestaña por sorpresa. El registro se sigue ofreciendo al final de la partida.",
-        "Mientras un temporizador está en marcha, la pantalla del animador ya no se apaga, para que la señal final suene a tiempo. Vuelve a lo normal en cuanto el temporizador se detiene; los móviles de los jugadores no se ven afectados.",
-        "Su carta se pone boca abajo cuando bloquea el móvil o cambia de aplicación.",
-      ],
-    },
-    it: {
-      title: "Preparazione più breve sullo smartphone",
-      items: [
-        "Sullo smartphone, la scelta delle regole d'oro sta in una riga («7 regole d'oro scelte · Ordine casuale»): tocca «Personalizza» per modificarla. Il pulsante «Crea la partita» arriva molto prima.",
-        "La casella per dichiarare il workshop non è più spuntata di default: nessuna scheda si apre a sorpresa. La dichiarazione resta proposta a fine partita.",
-        "Mentre un timer è in corso, lo schermo del facilitatore non va più in standby, così il segnale di fine suona in tempo. Torna normale appena il timer si ferma; gli smartphone dei giocatori non sono coinvolti.",
-        "La tua carta si gira a faccia in giù quando blocchi lo smartphone o cambi app.",
-      ],
-    },
-  },
-  {
-    date: "2026-12-07",
     title: "Visite guidée pour les animateurs",
     items: [
-      "Nouvelle tuile « Visite guidée » sur l'accueil : un projecteur parcourt l'application sur une partie de démonstration (préparation, manche, carte d'un joueur, débrief, résultats) et explique chaque élément. Rien n'est envoyé ni enregistré, et la partie de démonstration est effacée à la fin.",
+      "Une nouvelle tuile sur l'accueil lance une partie de démonstration. Un projecteur parcourt la préparation, la manche, la carte d'un joueur, le débrief et les résultats, en expliquant chaque élément. Rien n'est enregistré.",
     ],
     en: {
       title: "Guided tour for hosts",
       items: [
-        "New “Guided tour” tile on the home screen: a spotlight walks through the app on a demo game (setup, round, a player's card, debrief, results) and explains each element. Nothing is sent or saved, and the demo game is deleted at the end.",
+        "A new tile on the home screen starts a demo game. A spotlight walks through the setup, the round, a player's card, the debrief and the results, explaining each element. Nothing is saved.",
       ],
     },
     de: {
       title: "Geführte Tour für die Spielleitung",
       items: [
-        "Neue Kachel „Geführte Tour“ auf der Startseite: Ein Spotlight führt an einer Demo-Partie durch die App (Vorbereitung, Runde, Karte eines Spielers, Nachbesprechung, Ergebnisse) und erklärt jedes Element. Nichts wird gesendet oder gespeichert, und die Demo-Partie wird am Ende gelöscht.",
+        "Eine neue Kachel auf der Startseite startet ein Demospiel. Ein Scheinwerfer führt durch die Vorbereitung, die Runde, die Karte eines Spielers, die Nachbesprechung und die Ergebnisse und erklärt jedes Element. Nichts wird gespeichert.",
       ],
     },
     it: {
       title: "Visita guidata per gli animatori",
       items: [
-        "Nuovo riquadro «Visita guidata» nella home: un riflettore percorre l'app su una partita dimostrativa (preparazione, manche, carta di un giocatore, debriefing, risultati) e spiega ogni elemento. Nulla viene inviato né salvato, e la partita dimostrativa viene cancellata alla fine.",
+        "Un nuovo riquadro nella home avvia una partita dimostrativa. Un riflettore percorre la preparazione, la manche, la carta di un giocatore, il debriefing e i risultati, spiegando ogni elemento. Nulla viene salvato.",
       ],
     },
     es: {
       title: "Visita guiada para animadores",
       items: [
-        "Nuevo recuadro «Visita guiada» en la pantalla de inicio: un foco recorre la aplicación con una partida de demostración (preparación, ronda, carta de un jugador, debriefing, resultados) y explica cada elemento. No se envía ni se guarda nada, y la partida de demostración se borra al final.",
+        "Un nuevo recuadro en la pantalla de inicio lanza una partida de demostración. Un foco recorre la preparación, la ronda, la carta de un jugador, el debriefing y los resultados, explicando cada elemento. No se guarda nada.",
       ],
     },
   },
@@ -167,133 +44,123 @@ export const CHANGELOG = [
     date: "2026-12-07",
     title: "Trois éditions métier : Testeur, Développeur, Ops",
     items: [
-      "À la création de la partie, l'animateur peut choisir une édition Testeur, Développeur ou Ops, préparée pour un atelier : 84 cartes chacune, tirées du quotidien de ces métiers (Harmonia, GitHub Copilot, Secure GPT, Copilot 365). Ces cartes sont à valider en atelier et sont pour l'instant en français uniquement. Elles se jouent jusqu'à 9 joueurs.",
+      "À la création de la partie, choisissez une édition de 84 cartes tirées du quotidien de ces métiers (en français, jusqu'à 9 joueurs). Dans l'édition classique, douze cartes sont reformulées pour être plus concrètes.",
     ],
     en: {
       title: "Three job editions: Tester, Developer, Ops",
       items: [
-        "When creating a game, the facilitator can pick a Tester, Developer or Ops edition, prepared for a workshop: 84 cards each, drawn from these jobs' daily work (Harmonia, GitHub Copilot, Secure GPT, Copilot 365). The cards are still to be validated in the workshop and are in French only for now. They play with up to 9 players.",
+        "When creating the game, choose an edition of 84 cards drawn from the daily work of these jobs (in French, up to 9 players). In the classic edition, twelve cards are reworded to be more concrete.",
       ],
     },
     de: {
       title: "Drei Berufseditionen: Tester, Entwickler, Ops",
       items: [
-        "Beim Anlegen einer Partie kann die Spielleitung eine Edition Tester, Entwickler oder Ops wählen, vorbereitet für einen Workshop: je 84 Karten aus dem Arbeitsalltag dieser Berufe (Harmonia, GitHub Copilot, Secure GPT, Copilot 365). Die Karten müssen im Workshop noch geprüft werden und sind vorerst nur auf Französisch. Sie sind für bis zu 9 Spieler.",
+        "Beim Erstellen des Spiels wählen Sie eine Edition mit 84 Karten aus dem Arbeitsalltag dieser Berufe (auf Französisch, bis zu 9 Spieler). In der klassischen Edition sind zwölf Karten konkreter formuliert.",
       ],
     },
     it: {
       title: "Tre edizioni per mestiere: Tester, Sviluppatore, Ops",
       items: [
-        "Creando una partita, il facilitatore può scegliere un'edizione Tester, Sviluppatore o Ops, preparata per un workshop: 84 carte ciascuna, tratte dal lavoro quotidiano di questi mestieri (Harmonia, GitHub Copilot, Secure GPT, Copilot 365). Le carte sono da convalidare in workshop e per ora sono solo in francese. Si gioca fino a 9 giocatori.",
+        "Alla creazione della partita, scegliete un'edizione di 84 carte tratte dalla quotidianità di questi mestieri (in francese, fino a 9 giocatori). Nell'edizione classica, dodici carte sono riformulate per essere più concrete.",
       ],
     },
     es: {
       title: "Tres ediciones por oficio: Tester, Desarrollador, Ops",
       items: [
-        "Al crear una partida, el facilitador puede elegir una edición Tester, Desarrollador u Ops, preparada para un taller: 84 cartas cada una, sacadas del día a día de estos oficios (Harmonia, GitHub Copilot, Secure GPT, Copilot 365). Las cartas están pendientes de validar en el taller y por ahora solo están en francés. Se juega hasta con 9 jugadores.",
+        "Al crear la partida, elige una edición de 84 cartas sacadas del día a día de estos oficios (en francés, hasta 9 jugadores). En la edición clásica, doce cartas se han reformulado para ser más concretas.",
       ],
     },
   },
   {
     date: "2026-12-07",
-    title: "Cartes reformulées",
+    title: "Les cartes lues, retournées au vidéoprojecteur",
     items: [
-      "Douze cartes de l'édition classique ont été reformulées après relecture : situations plus concrètes (sinistre auto, prime, Copilot 365) et infractions plus claires. Six cartes undercover, désormais plus faciles à repérer, changent de difficulté.",
+      "En mode coopératif, le débat montre les cartes de la manche face cachée, dans l'ordre de parole. « Révéler les cartes » les retourne toutes d'un coup.",
     ],
     en: {
-      title: "Reworded cards",
+      title: "The cards read, turned over on the projector",
       items: [
-        "Twelve cards in the classic edition were reworded after review: more concrete situations (car claims, premiums, Copilot 365) and clearer breaches. Six undercover cards, now easier to spot, change difficulty level.",
+        "In cooperative mode, the debate shows the round's cards face down, in speaking order. “Reveal the cards” turns them all over at once.",
       ],
     },
     de: {
-      title: "Überarbeitete Karten",
+      title: "Die gelesenen Karten, am Beamer aufgedeckt",
       items: [
-        "Zwölf Karten der klassischen Edition wurden nach einer Durchsicht neu formuliert: konkretere Situationen (Kfz-Schaden, Prämie, Copilot 365) und klarere Verstöße. Sechs Undercover-Karten sind jetzt leichter zu erkennen und wechseln den Schwierigkeitsgrad.",
+        "Im kooperativen Modus zeigt die Debatte die Karten der Runde verdeckt, in der Redereihenfolge. „Karten aufdecken“ dreht sie alle auf einmal um.",
       ],
     },
     it: {
-      title: "Carte riformulate",
+      title: "Le carte lette, girate al proiettore",
       items: [
-        "Dodici carte dell'edizione classica sono state riformulate dopo una revisione: situazioni più concrete (sinistro auto, premio, Copilot 365) e infrazioni più chiare. Sei carte undercover, ora più facili da individuare, cambiano livello di difficoltà.",
+        "In modalità cooperativa, il dibattito mostra le carte della manche coperte, nell'ordine di parola. «Rivela le carte» le gira tutte in una volta.",
       ],
     },
     es: {
-      title: "Cartas reformuladas",
+      title: "Las cartas leídas, giradas en el proyector",
       items: [
-        "Doce cartas de la edición clásica se han reformulado tras una revisión: situaciones más concretas (siniestro de coche, prima, Copilot 365) e infracciones más claras. Seis cartas undercover, ahora más fáciles de detectar, cambian de nivel de dificultad.",
+        "En modo cooperativo, el debate muestra las cartas de la ronda boca abajo, en el orden de palabra. «Revelar las cartas» las gira todas a la vez.",
       ],
     },
   },
   {
     date: "2026-12-07",
-    title: "Minuteur : en secondes si vous préférez",
+    title: "Écran de la manche réorganisé",
     items: [
-      "Dans le menu « Réglages d'affichage », l'animateur choisit l'affichage du minuteur : minutes et secondes (1:30) ou secondes seules (90). Le choix est mémorisé sur l'appareil et vaut pour tous les styles de minuteur, low-tech compris.",
+      "Tout suit l'ordre du déroulé (qui commence, minuteur, joueurs), et sur ordinateur le minuteur reste visible en haut à droite. Sur téléphone, la préparation de la partie est plus courte.",
     ],
     en: {
-      title: "Timer: in seconds if you prefer",
+      title: "Round screen reorganised",
       items: [
-        "In the “Display settings” menu, the facilitator picks how the timer is shown: minutes and seconds (1:30) or seconds only (90). The choice is saved on the device and applies to every timer style, low-tech included.",
+        "Everything follows the order of play (who starts, timer, players), and on a computer the timer stays visible at the top right. On phones, setting up the game is shorter.",
       ],
     },
     de: {
-      title: "Timer: auf Wunsch in Sekunden",
+      title: "Rundenbildschirm neu geordnet",
       items: [
-        "Im Menü „Anzeigeeinstellungen“ wählt die Spielleitung die Timer-Anzeige: Minuten und Sekunden (1:30) oder nur Sekunden (90). Die Wahl wird auf dem Gerät gespeichert und gilt für alle Timer-Stile, auch im Low-Tech-Modus.",
+        "Alles folgt dem Ablauf (wer beginnt, Timer, Spieler), und am Computer bleibt der Timer oben rechts sichtbar. Auf dem Handy ist die Vorbereitung des Spiels kürzer.",
       ],
     },
     it: {
-      title: "Timer: in secondi, se preferite",
+      title: "Schermata della manche riorganizzata",
       items: [
-        "Nel menu «Impostazioni di visualizzazione», il facilitatore sceglie come mostrare il timer: minuti e secondi (1:30) o solo secondi (90). La scelta è salvata sul dispositivo e vale per tutti gli stili del timer, low-tech compresa.",
+        "Tutto segue l'ordine di gioco (chi inizia, timer, giocatori) e sul computer il timer resta visibile in alto a destra. Sullo smartphone, la preparazione della partita è più breve.",
       ],
     },
     es: {
-      title: "Temporizador: en segundos si lo prefieres",
+      title: "Pantalla de la ronda reorganizada",
       items: [
-        "En el menú «Ajustes de visualización», el facilitador elige cómo se muestra el temporizador: minutos y segundos (1:30) o solo segundos (90). La elección se guarda en el dispositivo y vale para todos los estilos del temporizador, incluido el modo low-tech.",
+        "Todo sigue el orden del juego (quién empieza, temporizador, jugadores) y en el ordenador el temporizador queda visible arriba a la derecha. En el móvil, la preparación de la partida es más corta.",
       ],
     },
   },
   {
     date: "2026-12-06",
-    title: "Minuteur : trois styles au choix",
+    title: "Un minuteur à votre goût",
     items: [
-      "Dans le menu « Réglages d'affichage », l'animateur choisit le style du minuteur : classique, horloge à flaps façon réveil des années 80, ou tubes nixie à la lueur orangée. Le choix est mémorisé sur l'appareil et vaut pour le débat comme pour le débrief, au téléphone comme au vidéoprojecteur.",
-      "Le mode low-tech garde toujours le minuteur classique.",
-      "La barre de progression sous le minuteur disparaît : le cadran suffit.",
+      "Trois styles (classique, horloge à flaps, tubes nixie), en minutes et secondes ou en secondes seules. Ils se règlent dans « Autres actions » du mode Présentation. L'écran ne se met plus en veille pendant que le minuteur tourne.",
     ],
     en: {
-      title: "Timer: three styles to choose from",
+      title: "A timer to your taste",
       items: [
-        "In the “Display settings” menu, the facilitator picks the timer style: classic, an 80s-style flip clock, or glowing orange nixie tubes. The choice is saved on the device and applies to both the debate and the debrief, on a phone or on a projector.",
-        "Low-tech mode always keeps the classic timer.",
-        "The progress bar under the timer is gone: the dial is enough.",
+        "Three styles (classic, flip clock, nixie tubes), in minutes and seconds or in seconds only. Set them in “More actions” in Presentation mode. The screen no longer goes to sleep while the timer runs.",
       ],
     },
     de: {
-      title: "Timer: drei Stile zur Auswahl",
+      title: "Ein Timer nach Ihrem Geschmack",
       items: [
-        "Im Menü „Anzeigeeinstellungen“ wählt die Spielleitung den Stil des Timers: klassisch, Klappzahlenuhr wie ein Wecker aus den 80ern oder orange leuchtende Nixie-Röhren. Die Wahl wird auf dem Gerät gespeichert und gilt für Debatte und Nachbesprechung, am Handy wie am Beamer.",
-        "Der Low-Tech-Modus behält immer den klassischen Timer.",
-        "Der Fortschrittsbalken unter dem Timer entfällt: die Anzeige genügt.",
+        "Drei Stile (klassisch, Klappzahlenuhr, Nixie-Röhren), in Minuten und Sekunden oder nur in Sekunden. Sie werden im Präsentationsmodus unter „Weitere Aktionen“ eingestellt. Der Bildschirm geht nicht mehr in den Ruhezustand, solange der Timer läuft.",
       ],
     },
     it: {
-      title: "Timer: tre stili a scelta",
+      title: "Un timer a vostro gusto",
       items: [
-        "Nel menu «Impostazioni di visualizzazione», il facilitatore sceglie lo stile del timer: classico, orologio a palette come una sveglia degli anni '80, o tubi nixie dal bagliore arancione. La scelta è salvata sul dispositivo e vale per il dibattito e il debriefing, sul telefono come al proiettore.",
-        "La modalità low-tech mantiene sempre il timer classico.",
-        "La barra di avanzamento sotto il timer scompare: basta il quadrante.",
+        "Tre stili (classico, orologio a palette, tubi nixie), in minuti e secondi o solo in secondi. Si impostano in «Altre azioni» in modalità Presentazione. Lo schermo non va più in standby mentre il timer scorre.",
       ],
     },
     es: {
-      title: "Temporizador: tres estilos a elegir",
+      title: "Un temporizador a tu gusto",
       items: [
-        "En el menú «Ajustes de visualización», el facilitador elige el estilo del temporizador: clásico, reloj de paletas como un despertador de los años 80, o tubos nixie de brillo anaranjado. La elección se guarda en el dispositivo y vale para el debate y el debriefing, en el teléfono o en el proyector.",
-        "El modo low-tech mantiene siempre el temporizador clásico.",
-        "La barra de progreso bajo el temporizador desaparece: basta con la esfera.",
+        "Tres estilos (clásico, reloj de paletas, tubos nixie), en minutos y segundos o solo en segundos. Se ajustan en «Otras acciones» del modo Presentación. La pantalla ya no entra en reposo mientras corre el temporizador.",
       ],
     },
   },
@@ -301,162 +168,35 @@ export const CHANGELOG = [
     date: "2026-12-05",
     title: "Vidéoprojecteur : la partie étape par étape",
     items: [
-      "En mode Présentation, l'écran de la manche n'affiche plus qu'une étape à la fois, en très grand : Rejoindre (QR code), Tour de parole, Débat (minuteur), Vote, Résultat. Les flèches du clavier ou d'une télécommande de présentation passent d'une étape à l'autre ; un suspect disculpé ramène au débat, minuteur remis à zéro.",
-      "Le débrief suit le même principe : la carte undercover, pourquoi elle enfreint la règle, les cartes des équipiers, puis les questions avec le minuteur. La fin de partie aussi : le score, les manches, puis le QR code des résultats.",
-      "Les commandes rares (QR par joueur, modifier les prénoms, copier le lien, terminer la partie…) sont rangées dans « Autres actions ». Sur téléphone, l'écran ne change pas.",
-      "Si les cartes des équipiers ne tiennent pas à l'écran, elles s'alignent côte à côte en panorama : on les fait défiler horizontalement avec la molette, avec les flèches une fois le panorama sélectionné, ou avec Début et Fin.",
-      "Guide de l'animateur : dans « Autres actions », un QR code à scanner avec votre téléphone affiche le déroulé de chaque manche (règle d'or, qui commence, étapes, question de débrief, raccourcis du vidéoprojecteur), sans aucun rôle.",
-      "Le mode Présentation agrandit toujours les textes à 200 % : le réglage « Taille du texte » disparaît du menu.",
-      "Le bouton « Manche suivante » quitte l'écran de la manche : on passe à la manche suivante depuis le débrief, après avoir révélé les rôles.",
+      "En mode Présentation, la manche s'affiche une étape à la fois, en très grand (Rejoindre, Tour de parole, Débat, Vote, Résultat), puis le débrief et la fin de partie aussi. On passe d'une étape à l'autre avec les flèches ou une télécommande, et la barre d'espace lance le minuteur.",
+      "Le Guide de l'animateur (QR code dans « Autres actions ») affiche le déroulé de chaque manche sur votre téléphone.",
     ],
     en: {
       title: "Projector: the game step by step",
       items: [
-        "In Presentation mode, the round screen now shows a single step at a time, very large: Join (QR code), Speaking turn, Debate (timer), Vote, Result. The keyboard arrows or a presentation remote move between steps; a cleared suspect brings you back to the debate, with the timer reset.",
-        "The debrief works the same way: the undercover card, why it breaks the rule, the teammates' cards, then the questions with the timer. So does the end of the game: the score, the rounds, then the results QR code.",
-        "Less frequent controls (QR per player, edit names, copy the link, end the game…) are in “More actions”. On phones, the screen is unchanged.",
-        "If the teammates' cards don't fit on screen, they line up side by side as a panorama: scroll horizontally with the mouse wheel, with the arrow keys once the panorama is selected, or with Home and End.",
-        "Facilitator's guide: in “More actions”, a QR code to scan with your phone shows the outline of each round (golden rule, who starts, steps, debrief question, projector shortcuts), with no roles shown.",
-        "Presentation mode always enlarges text to 200%: the “Text size” setting is gone from the menu.",
-        "The “Next round” button leaves the round screen: you move on to the next round from the debrief, once the roles are revealed.",
+        "In Presentation mode, the round is shown one step at a time, very large (Join, Speaking turn, Debate, Vote, Result), and so are the debrief and the end of the game. Move between steps with the arrow keys or a presentation remote; the space bar starts the timer.",
+        "The Facilitator's guide (QR code in “More actions”) shows the flow of each round on your phone.",
       ],
     },
     de: {
       title: "Beamer: das Spiel Schritt für Schritt",
       items: [
-        "Im Präsentationsmodus zeigt der Rundenbildschirm nur noch einen Schritt auf einmal, sehr groß: Beitreten (QR-Code), Redezug, Debatte (Timer), Abstimmung, Ergebnis. Die Pfeiltasten oder eine Präsentationsfernbedienung wechseln zwischen den Schritten; ein entlasteter Verdächtiger führt zurück zur Debatte, mit zurückgesetztem Timer.",
-        "Die Nachbesprechung funktioniert genauso: die Undercover-Karte, warum sie gegen die Regel verstößt, die Karten der Teammitglieder, dann die Fragen mit dem Timer. Ebenso das Spielende: Punktestand, Runden, dann der QR-Code der Ergebnisse.",
-        "Seltene Befehle (QR pro Spieler, Namen ändern, Link kopieren, Spiel beenden…) stehen unter „Weitere Aktionen“. Auf dem Handy bleibt der Bildschirm unverändert.",
-        "Passen die Karten der Teammitglieder nicht auf den Bildschirm, stehen sie nebeneinander als Panorama: waagerecht blättern mit dem Mausrad, mit den Pfeiltasten, sobald das Panorama ausgewählt ist, oder mit Pos1 und Ende.",
-        "Leitfaden für die Spielleitung: Unter „Weitere Aktionen“ zeigt ein QR-Code auf Ihrem Handy den Ablauf jeder Runde (goldene Regel, wer beginnt, Schritte, Besprechungsfrage, Tastenkürzel am Beamer), ohne Rollen.",
-        "Der Präsentationsmodus vergrößert Texte immer auf 200 %: Die Einstellung „Textgröße“ verschwindet aus dem Menü.",
-        "Die Schaltfläche „Nächste Runde“ verschwindet vom Rundenbildschirm: Zur nächsten Runde geht es über die Nachbesprechung, nachdem die Rollen aufgedeckt sind.",
+        "Im Präsentationsmodus wird die Runde Schritt für Schritt und sehr groß angezeigt (Beitreten, Redezug, Debatte, Abstimmung, Ergebnis), ebenso die Nachbesprechung und das Spielende. Mit den Pfeiltasten oder einer Präsentationsfernbedienung geht es von Schritt zu Schritt; die Leertaste startet den Timer.",
+        "Der Leitfaden für die Spielleitung (QR-Code unter „Weitere Aktionen“) zeigt den Ablauf jeder Runde auf Ihrem Handy.",
       ],
     },
     it: {
       title: "Videoproiettore: la partita passo dopo passo",
       items: [
-        "In modalità Presentazione, la schermata della manche mostra una sola fase alla volta, molto grande: Partecipa (codice QR), Giro di parola, Dibattito (timer), Voto, Risultato. Le frecce della tastiera o di un telecomando per presentazioni passano da una fase all'altra; un sospettato scagionato riporta al dibattito, con il timer azzerato.",
-        "Il debriefing segue lo stesso principio: la carta undercover, perché viola la regola, le carte dei compagni, poi le domande con il timer. Così anche la fine della partita: il punteggio, le manche, poi il codice QR dei risultati.",
-        "I comandi meno frequenti (QR per giocatore, modifica i nomi, copia il link, termina la partita…) sono in «Altre azioni». Sul telefono la schermata non cambia.",
-        "Se le carte dei compagni non entrano nello schermo, si allineano fianco a fianco in panorama: si scorrono in orizzontale con la rotellina, con le frecce una volta selezionato il panorama, oppure con Inizio e Fine.",
-        "Guida dell'animatore: in «Altre azioni», un codice QR da scansionare con il telefono mostra lo svolgimento di ogni manche (regola d'oro, chi inizia, fasi, domanda di debriefing, scorciatoie del videoproiettore), senza alcun ruolo.",
-        "La modalità presentazione ingrandisce sempre i testi al 200%: l'impostazione «Dimensione del testo» scompare dal menu.",
-        "Il pulsante «Manche successiva» lascia la schermata della manche: si passa alla manche successiva dal debriefing, dopo aver rivelato i ruoli.",
+        "In modalità Presentazione, la manche si mostra un passo alla volta, in grande (Partecipa, Giro di parola, Dibattito, Voto, Risultato), e così anche il debriefing e la fine della partita. Si passa da un passo all'altro con le frecce o un telecomando di presentazione; la barra spaziatrice avvia il timer.",
+        "La Guida dell'animatore (QR code in «Altre azioni») mostra lo svolgimento di ogni manche sul vostro telefono.",
       ],
     },
     es: {
       title: "Proyector: la partida paso a paso",
       items: [
-        "En el modo Presentación, la pantalla de la ronda muestra una sola etapa a la vez, muy grande: Unirse (código QR), Turno de palabra, Debate (temporizador), Votación, Resultado. Las flechas del teclado o de un mando de presentación pasan de una etapa a otra; un sospechoso exculpado devuelve al debate, con el temporizador a cero.",
-        "El debate final sigue el mismo principio: la carta undercover, por qué incumple la regla, las cartas de los compañeros y luego las preguntas con el temporizador. Igual que el final de la partida: la puntuación, las rondas y luego el código QR de los resultados.",
-        "Los mandos menos frecuentes (QR por jugador, editar los nombres, copiar el enlace, terminar la partida…) están en «Otras acciones». En el teléfono, la pantalla no cambia.",
-        "Si las cartas de los compañeros no caben en la pantalla, se alinean una junto a otra en panorama: se desplazan en horizontal con la rueda del ratón, con las flechas una vez seleccionado el panorama, o con Inicio y Fin.",
-        "Guía del animador: en «Otras acciones», un código QR para escanear con tu teléfono muestra el desarrollo de cada ronda (regla de oro, quién empieza, etapas, pregunta de debate, atajos del proyector), sin ningún rol.",
-        "El modo presentación amplía siempre los textos al 200 %: el ajuste «Tamaño del texto» desaparece del menú.",
-        "El botón «Siguiente ronda» deja la pantalla de la ronda: se pasa a la siguiente ronda desde el debate final, tras revelar los roles.",
-      ],
-    },
-  },
-  {
-    date: "2026-12-05",
-    title: "Animation plus claire, au vidéoprojecteur comme sur téléphone",
-    items: [
-      "Nouvelle manche : un seul encadré, identique à chaque manche, indique la manche à afficher sur les téléphones ; la fenêtre qui répétait cette consigne a disparu. Le nom de la règle d'or s'affiche dans la couleur du texte principal.",
-      "La barre d'espace lance ou met en pause le minuteur, pratique avec une télécommande de présentation.",
-      "« QR par joueur » : le bouton « Joueur précédent » porte son nom.",
-      "Fin de partie : une manche arrêtée en cours est marquée « Interrompue », et la suppression de la partie est rangée à l'écart. À l'accueil, les parties terminées sont listées à part et ouvrent leurs résultats.",
-      "Mode Présentation : le message « Temps écoulé » s'affiche à côté du minuteur sans repousser les joueurs, les QR codes et les icônes suivent la taille du texte, le formulaire de création est mieux réparti et les marges protègent les bords de l'image.",
-      "Low-tech : plus d'emoji en couleur, et l'état « Activé » ou « Désactivé » est écrit à côté de chaque interrupteur du menu.",
-    ],
-    en: {
-      title: "Clearer facilitation, on the projector and on phones",
-      items: [
-        "New round: a single box, the same every round, shows which round phones should display; the window that repeated this instruction is gone. The golden rule's name is shown in the main text colour.",
-        "The space bar starts or pauses the timer, handy with a presentation remote.",
-        "“QR per player”: the “Previous player” button now shows its name.",
-        "End of game: a round stopped midway is marked “Interrupted”, and deleting the game is set apart. On the home screen, finished games are listed separately and open their results.",
-        "Presentation mode: the “Time's up” message appears next to the timer without pushing the players down, QR codes and icons follow the text size, the setup form is better balanced and margins protect the edges of the picture.",
-        "Low-tech: no more colour emoji, and “On” or “Off” is written next to each switch in the menu.",
-      ],
-    },
-    de: {
-      title: "Klarere Spielleitung, am Beamer wie auf dem Handy",
-      items: [
-        "Neue Runde: Ein einziger Kasten, in jeder Runde gleich, zeigt, welche Runde die Handys anzeigen sollen; das Fenster, das diesen Hinweis wiederholte, entfällt. Der Name der goldenen Regel erscheint in der Hauptfarbe des Textes.",
-        "Die Leertaste startet oder pausiert den Timer, praktisch mit einer Präsentationsfernbedienung.",
-        "„QR pro Spieler“: Die Schaltfläche „Vorheriger Spieler“ trägt ihren Namen.",
-        "Spielende: Eine mittendrin beendete Runde ist als „Abgebrochen“ markiert, und das Löschen des Spiels steht abseits. Auf der Startseite stehen beendete Spiele in einer eigenen Liste und öffnen ihre Ergebnisse.",
-        "Präsentationsmodus: Die Meldung „Zeit abgelaufen“ erscheint neben dem Timer, ohne die Spieler nach unten zu schieben, QR-Codes und Symbole wachsen mit dem Text, das Formular zum Erstellen ist besser aufgeteilt und Ränder schützen die Bildkanten.",
-        "Low-Tech: keine farbigen Emojis mehr, und „An“ oder „Aus“ steht neben jedem Schalter im Menü.",
-      ],
-    },
-    it: {
-      title: "Conduzione più chiara, al videoproiettore come sul telefono",
-      items: [
-        "Nuova manche: un solo riquadro, uguale a ogni manche, indica la manche da mostrare sui telefoni; la finestra che ripeteva questa indicazione è sparita. Il nome della regola d'oro è nel colore del testo principale.",
-        "La barra spaziatrice avvia o mette in pausa il timer, comodo con un telecomando per presentazioni.",
-        "«QR per giocatore»: il pulsante «Giocatore precedente» riporta il suo nome.",
-        "Fine partita: una manche fermata a metà è indicata come «Interrotta», e l'eliminazione della partita è messa in disparte. Nella home, le partite terminate sono elencate a parte e aprono i loro risultati.",
-        "Modalità Presentazione: il messaggio «Tempo scaduto» compare accanto al timer senza spingere giù i giocatori, codici QR e icone seguono la dimensione del testo, il modulo di creazione è meglio distribuito e i margini proteggono i bordi dell'immagine.",
-        "Low-tech: niente più emoji a colori, e «Attiva» o «Disattiva» è scritto accanto a ogni interruttore del menu.",
-      ],
-    },
-    es: {
-      title: "Una animación más clara, en el proyector y en el teléfono",
-      items: [
-        "Nueva ronda: un único recuadro, igual en cada ronda, indica la ronda que deben mostrar los teléfonos; la ventana que repetía esta indicación ha desaparecido. El nombre de la regla de oro aparece en el color del texto principal.",
-        "La barra espaciadora inicia o pausa el temporizador, práctico con un mando de presentación.",
-        "«QR por jugador»: el botón «Jugador anterior» lleva su nombre.",
-        "Fin de la partida: una ronda detenida a medias se marca como «Interrumpida», y eliminar la partida queda aparte. En el inicio, las partidas terminadas aparecen en su propia lista y abren sus resultados.",
-        "Modo Presentación: el mensaje «Se acabó el tiempo» aparece junto al temporizador sin desplazar a los jugadores, los códigos QR y los iconos siguen el tamaño del texto, el formulario de creación está mejor repartido y los márgenes protegen los bordes de la imagen.",
-        "Low-tech: ya no hay emojis en color, y «Activado» o «Desactivado» aparece junto a cada interruptor del menú.",
-      ],
-    },
-  },
-  {
-    date: "2026-12-05",
-    title: "Mode Présentation : tout tient sur l'écran",
-    items: [
-      "Sur l'écran de la manche, le minuteur, les joueurs et leurs boutons « Désigner » tiennent sur l'écran, même avec le texte à 200 %.",
-      "Le verdict s'affiche dès l'ouverture de la fenêtre, sans avoir à remonter, et « Afficher toutes les cartes » montre les cartes sur une seule ligne.",
-      "Au débrief, la carte undercover et son explication apparaissent sans défiler ; les questions et le minuteur suivent juste en dessous.",
-      "Sur un petit vidéoprojecteur, la taille du texte s'adapte à la hauteur de l'écran : le menu d'affichage indique la taille maximale utilisable.",
-    ],
-    en: {
-      title: "Presentation mode: everything fits on screen",
-      items: [
-        "On the round screen, the timer, the players and their “Accuse” buttons fit on screen, even with text at 200%.",
-        "The verdict shows as soon as the window opens, without scrolling back up, and “Show all cards” displays the cards on a single row.",
-        "In the debrief, the undercover card and its explanation appear without scrolling; the questions and the timer follow just below.",
-        "On a small projector, the text size adapts to the screen height: the display menu shows the largest size available.",
-      ],
-    },
-    de: {
-      title: "Präsentationsmodus: alles passt auf den Bildschirm",
-      items: [
-        "Auf dem Rundenbildschirm passen der Timer, die Spieler und ihre Schaltflächen „Benennen“ auf den Bildschirm, auch mit Text in 200 %.",
-        "Das Urteil ist sofort beim Öffnen des Fensters sichtbar, ohne nach oben zu scrollen, und „Alle Karten anzeigen“ zeigt die Karten in einer einzigen Reihe.",
-        "In der Nachbesprechung erscheinen die Undercover-Karte und ihre Erklärung ohne Scrollen; die Fragen und der Timer folgen direkt darunter.",
-        "Auf einem kleinen Beamer passt sich die Textgröße der Bildschirmhöhe an: Das Anzeigemenü nennt die größte nutzbare Größe.",
-      ],
-    },
-    it: {
-      title: "Modalità Presentazione: tutto entra nello schermo",
-      items: [
-        "Nella schermata del turno, il timer, i giocatori e i loro pulsanti «Indica» entrano nello schermo, anche con il testo al 200%.",
-        "Il verdetto è visibile appena si apre la finestra, senza dover risalire, e «Mostra tutte le carte» presenta le carte su una sola riga.",
-        "Nel debriefing, la carta undercover e la sua spiegazione appaiono senza scorrere; le domande e il timer seguono subito sotto.",
-        "Su un piccolo videoproiettore, la dimensione del testo si adatta all'altezza dello schermo: il menu di visualizzazione indica la dimensione massima utilizzabile.",
-      ],
-    },
-    es: {
-      title: "Modo Presentación: todo cabe en la pantalla",
-      items: [
-        "En la pantalla de la ronda, el temporizador, los jugadores y sus botones «Señalar» caben en la pantalla, incluso con el texto al 200 %.",
-        "El veredicto se ve en cuanto se abre la ventana, sin tener que subir, y «Mostrar todas las cartas» presenta las cartas en una sola fila.",
-        "En el debriefing, la carta undercover y su explicación aparecen sin desplazarse; las preguntas y el temporizador siguen justo debajo.",
-        "En un proyector pequeño, el tamaño del texto se adapta a la altura de la pantalla: el menú de visualización indica el tamaño máximo utilizable.",
+        "En modo Presentación, la ronda se muestra paso a paso, en grande (Unirse, Turno de palabra, Debate, Votación, Resultado), y también el debriefing y el final de la partida. Se pasa de un paso a otro con las flechas o un mando de presentación; la barra espaciadora inicia el temporizador.",
+        "La Guía del animador (código QR en «Otras acciones») muestra el desarrollo de cada ronda en tu teléfono.",
       ],
     },
   },
