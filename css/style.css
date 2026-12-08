@@ -1839,7 +1839,7 @@ a.chip { display: inline-flex; align-items: center; text-decoration: none; }
     font: inherit; font-weight: 600; background: transparent; cursor: pointer;
   }
   :root[data-present] .stage-dot-n {
-    position: relative; z-index: 1; display: block; width: 0.55rem; height: 0.55rem; border-radius: 50%; font-size: 0; background: var(--step-faint);
+    position: relative; display: block; width: 0.55rem; height: 0.55rem; border-radius: 50%; font-size: 0; background: var(--step-faint);
     box-shadow: 0 0 0 0.25rem var(--bg); transition: background-color 0.2s, scale 0.2s;
   }
   /* Noms des étapes : toujours affichés, en gris clair ; l'étape en cours ressort en couleur du texte. */
@@ -1847,7 +1847,8 @@ a.chip { display: inline-flex; align-items: center; text-decoration: none; }
     --step-faint: color-mix(in srgb, var(--muted) 50%, var(--bg));
     color: var(--step-faint); transition: color 0.35s ease;
   }
-  :root[data-present] .stage-dot-label { padding: 0 0.3rem 0 0.4rem; background: var(--bg); }
+  /* Au-dessus du point qui glisse : il passe sous les noms plutôt que de les masquer. */
+  :root[data-present] .stage-dot-label { position: relative; z-index: 1; padding: 0 0.3rem 0 0.4rem; background: var(--bg); }
   :root[data-present] :is(.stage-dot[aria-current], .stage-dot.was-current) { color: var(--text); }
   :root[data-present] .stage-dot[aria-current] .stage-dot-n { background: var(--primary); scale: 1.45; }
   :root[data-present] .stage-dot.not-yet { color: var(--step-faint); }
