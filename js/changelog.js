@@ -13,7 +13,7 @@ export const CHANGELOG = [
     date: "2026-12-08",
     title: "Vidéoprojecteur : la manche sur une table de jeu",
     items: [
-      "La barre des étapes se fait discrète : un fil de points où seule l'étape en cours a son nom, et des flèches estompées. Tout réapparaît quand la souris s'en approche. Les passages d'une étape à l'autre sont aussi plus doux : la table reste en place.",
+      "La barre des étapes se fait discrète : un fil de points aux noms en gris clair, où l'étape en cours ressort, et des flèches estompées qui réapparaissent quand la souris s'en approche. Les passages d'une étape à l'autre sont aussi plus doux : la table reste en place.",
       "Sur le téléphone de chaque joueur : son rang dans l'ordre de parole, et un carnet « Mes soupçons » (Fiable, ? ou Louche pour chaque autre joueur) qui reste sur son téléphone.",
       "Dès « Rejoindre », la manche se joue autour d'une table : les joueurs y sont assis, le QR code est posé au centre, puis au tour de parole chacun a sa carte face cachée devant lui et la place de celui qui commence s'allume.",
       "En mode coopératif, la phase Débat montre une table aux couleurs de la règle d'or : chaque joueur y est assis dans l'ordre de parole, sa carte posée devant lui. « Révéler les cartes » les fait glisser au milieu de la table, puis les retourne.",
@@ -22,7 +22,7 @@ export const CHANGELOG = [
     en: {
       title: "Projector: the round on a game table",
       items: [
-        "The step bar steps back: a thread of dots where only the current step shows its name, and faded arrows. Everything comes back when the mouse gets close. Moving from one step to the next is smoother too: the table stays in place.",
+        "The step bar steps back: a thread of dots with light grey names where the current step stands out, and faded arrows that come back when the mouse gets close. Moving from one step to the next is smoother too: the table stays in place.",
         "On each player's phone: their place in the speaking order, and a “My suspicions” notebook (Trusted, ? or Shady for each other player) that stays on their phone.",
         "From “Join” onwards, the round is played around a table: the players sit there, the QR code lies in the middle, then during the reading turn each player has their card face down in front of them and the first speaker's seat lights up.",
         "In cooperative mode, the Debate phase shows a table in the colours of the golden rule: each player sits there in speaking order, with their card in front of them. “Reveal the cards” slides them to the middle of the table, then turns them over.",
@@ -32,7 +32,7 @@ export const CHANGELOG = [
     de: {
       title: "Beamer: die Runde an einem Spieltisch",
       items: [
-        "Die Schrittleiste nimmt sich zurück: eine Linie aus Punkten, bei der nur der aktuelle Schritt seinen Namen zeigt, und verblasste Pfeile. Alles erscheint wieder, wenn die Maus in die Nähe kommt. Auch die Übergänge zwischen den Schritten sind sanfter: Der Tisch bleibt an seinem Platz.",
+        "Die Schrittleiste nimmt sich zurück: eine Linie aus Punkten mit hellgrauen Namen, bei der der aktuelle Schritt hervortritt, und verblasste Pfeile, die wieder erscheinen, wenn die Maus in die Nähe kommt. Auch die Übergänge zwischen den Schritten sind sanfter: Der Tisch bleibt an seinem Platz.",
         "Auf dem Handy jeder Person: ihre Position in der Redereihenfolge und ein Notizbuch „Mein Verdacht“ (Glaubwürdig, ? oder Verdächtig für jede andere Person), das auf dem Handy bleibt.",
         "Ab „Beitreten“ wird die Runde an einem Tisch gespielt: Die Personen sitzen dort, der QR-Code liegt in der Mitte, dann hat beim Vorlesen jede ihre Karte verdeckt vor sich, und der Platz der Person, die beginnt, leuchtet auf.",
         "Im kooperativen Modus zeigt die Phase Debatte einen Tisch in den Farben der goldenen Regel: Jede Person sitzt dort in der Redereihenfolge, ihre Karte vor sich. „Karten aufdecken“ schiebt sie in die Tischmitte und dreht sie dann um.",
@@ -42,7 +42,7 @@ export const CHANGELOG = [
     it: {
       title: "Videoproiettore: la manche su un tavolo da gioco",
       items: [
-        "La barra delle fasi si fa discreta: un filo di punti in cui solo la fase in corso mostra il suo nome, e frecce attenuate. Tutto ricompare quando il mouse si avvicina. Anche i passaggi da una fase all'altra sono più morbidi: il tavolo resta al suo posto.",
+        "La barra delle fasi si fa discreta: un filo di punti con i nomi in grigio chiaro, dove la fase in corso risalta, e frecce attenuate che ricompaiono quando il mouse si avvicina. Anche i passaggi da una fase all'altra sono più morbidi: il tavolo resta al suo posto.",
         "Sul telefono di ogni giocatore: la sua posizione nell'ordine di parola e un taccuino «I miei sospetti» (Affidabile, ? o Sospetto per ogni altro giocatore) che resta sul suo telefono.",
         "Da «Unisciti», la manche si gioca attorno a un tavolo: i giocatori vi sono seduti, il QR code è al centro, poi durante il giro di parola ognuno ha la sua carta coperta davanti e il posto di chi inizia si illumina.",
         "In modalità cooperativa, la fase Dibattito mostra un tavolo nei colori della regola d'oro: ogni giocatore vi siede nell'ordine di parola, con la sua carta davanti. «Rivela le carte» le fa scivolare al centro del tavolo, poi le gira.",
@@ -52,7 +52,7 @@ export const CHANGELOG = [
     es: {
       title: "Videoproyector: la ronda en una mesa de juego",
       items: [
-        "La barra de etapas se vuelve discreta: un hilo de puntos donde solo la etapa actual muestra su nombre, y flechas atenuadas. Todo reaparece cuando el ratón se acerca. Los pasos de una etapa a otra también son más suaves: la mesa se queda en su sitio.",
+        "La barra de etapas se vuelve discreta: un hilo de puntos con los nombres en gris claro, donde la etapa actual destaca, y flechas atenuadas que reaparecen cuando el ratón se acerca. Los pasos de una etapa a otra también son más suaves: la mesa se queda en su sitio.",
         "En el teléfono de cada jugador: su posición en el orden de palabra y un cuaderno «Mis sospechas» (Fiable, ? o Sospechoso para cada otro jugador) que se queda en su teléfono.",
         "Desde «Unirse», la ronda se juega alrededor de una mesa: los jugadores están sentados, el código QR está en el centro, y en el turno de palabra cada uno tiene su carta boca abajo delante y el sitio de quien empieza se ilumina.",
         "En modo cooperativo, la fase Debate muestra una mesa con los colores de la regla de oro: cada jugador se sienta en el orden de palabra, con su carta delante. «Revelar las cartas» las desliza al centro de la mesa y luego les da la vuelta.",

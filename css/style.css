@@ -1818,9 +1818,9 @@ a.chip { display: inline-flex; align-items: center; text-decoration: none; }
   :root[data-present] .stage-cta { margin-top: 1.2rem; font-size: 1.2rem; padding: 0.5rem 1.6rem; }
 
   /* Barre du bas : étapes de la manche et commandes de l'animateur. Discrète, pour que la salle
-     regarde la table et pas une suite de diapos : les étapes sont un fil de points où seule l'étape
-     en cours garde son nom, les flèches sont estompées. Tout réapparaît quand la souris approche
-     de la barre ou au clavier ; sur écran tactile (pas de survol), les flèches restent visibles. */
+     regarde la table et pas une suite de diapos : les étapes sont un fil de points aux noms en gris
+     clair (l'étape en cours ressort), les flèches sont estompées et réapparaissent quand la souris
+     approche ou au clavier ; sur écran tactile (pas de survol), elles restent visibles. */
   :root[data-present] .stage-nav {
     display: flex; align-items: center; gap: 0.4rem; padding-top: 0.4rem; font-size: var(--fs-xs);
   }
@@ -1836,35 +1836,34 @@ a.chip { display: inline-flex; align-items: center; text-decoration: none; }
   :root[data-present] :is(.stage-dot, .stage-end .btn, .stage-end summary) { white-space: nowrap; }
   :root[data-present] .stage-dot {
     display: flex; align-items: center; gap: 0; min-height: 44px; padding: 0; border: 0;
-    font: inherit; font-weight: 600; color: var(--muted); background: transparent; cursor: pointer;
+    font: inherit; font-weight: 600; background: transparent; cursor: pointer;
   }
   :root[data-present] .stage-dot-n {
-    position: relative; z-index: 1; display: block; width: 0.55rem; height: 0.55rem; border-radius: 50%; font-size: 0; background: var(--border);
+    position: relative; z-index: 1; display: block; width: 0.55rem; height: 0.55rem; border-radius: 50%; font-size: 0; background: var(--step-faint);
     box-shadow: 0 0 0 0.25rem var(--bg); transition: background-color 0.2s, scale 0.2s;
   }
-  /* Nom de l'étape : toujours à sa place (la barre ne change jamais de largeur, les flèches ne bougent
-     pas sous la souris), simplement invisible au repos : le fil passe alors dessous. */
-  :root[data-present] .stage-dot-label {
-    padding: 0 0.3rem 0 0.4rem; opacity: 0; background: transparent; transition: opacity 0.35s ease, background-color 0.35s ease;
+  /* Noms des étapes : toujours affichés, en gris clair ; l'étape en cours ressort en couleur du texte. */
+  :root[data-present] .stage-dot {
+    --step-faint: color-mix(in srgb, var(--muted) 50%, var(--bg));
+    color: var(--step-faint); transition: color 0.35s ease;
   }
-  :root[data-present] .stage-dot[aria-current] { color: var(--text); }
+  :root[data-present] .stage-dot-label { padding: 0 0.3rem 0 0.4rem; background: var(--bg); }
+  :root[data-present] :is(.stage-dot[aria-current], .stage-dot.was-current) { color: var(--text); }
   :root[data-present] .stage-dot[aria-current] .stage-dot-n { background: var(--primary); scale: 1.45; }
-  :root[data-present] :is(.stage-dot[aria-current], .stage-dot.was-current, .stage-nav:is(:hover, :focus-within) .stage-dot) .stage-dot-label {
-    opacity: 1; background: var(--bg);
-  }
-  :root[data-present] .stage-dot.not-yet:not(.stage-nav:is(:hover, :focus-within) *) .stage-dot-label { opacity: 0; background: transparent; }
+  :root[data-present] .stage-dot.not-yet { color: var(--step-faint); }
   /* Positions de départ du changement d'étape (glideStageDot) : sans transition. */
-  :root[data-present] :is(.stage-dot.was-current, .stage-dot.not-yet) .stage-dot-label { transition: none; }
+  :root[data-present] :is(.stage-dot.was-current, .stage-dot.not-yet) { transition: none; }
   :root[data-present] .stage-nav .stage-dot:hover:not(:disabled) { color: var(--text); }
   :root[data-present] .stage-dot:hover:not(:disabled) .stage-dot-n { background: var(--primary); }
-  :root[data-present] .stage-dot:disabled { opacity: 0.45; cursor: default; }
+  /* Étape pas encore accessible : encore plus pâle (une couleur, pas une opacité, pour que le fil ne
+     transparaisse pas à travers le nom). */
+  :root[data-present] .stage-dot:disabled { --step-faint: color-mix(in srgb, var(--muted) 25%, var(--bg)); cursor: default; }
   /* Petit écran ou langue aux mots longs (fitStageNav) : seule l'étape en cours a son nom, même au survol. */
   :root[data-present] .stage-nav.is-compact .stage-dot:not([aria-current]) .stage-dot-label { display: none; }
   @media (hover: hover) {
-    :root[data-present] :is(.stage-step, .stage-steps) { transition: opacity 0.3s; }
+    :root[data-present] .stage-step { transition: opacity 0.3s; }
     :root[data-present] .stage-nav:not(:hover, :focus-within) .stage-step { opacity: 0.25; }
-    :root[data-present] .stage-nav:not(:hover, :focus-within) .stage-steps { opacity: 0.6; }
-  }
+    }
   :root[data-present] .stage-end { display: flex; align-items: center; gap: 0.4rem; margin-left: auto; }
   :root[data-present] .stage-more { position: relative; }
   :root[data-present] .stage-more summary { list-style: none; }
