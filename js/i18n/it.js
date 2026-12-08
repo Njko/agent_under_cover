@@ -22,6 +22,7 @@ export default {
   "score.good": "Buona indagine collettiva.",
   "score.tough": "L'undercover vi ha dato del filo da torcere.",
   "score.team": "Punteggio della squadra",
+  "score.noRounds": "Nessuna manche giocata finora",
   "score.points": "<strong>{points}</strong> / {max} punti",
   "score.roundsWon": "Manche vinte",
   "score.camps": "Compagni <strong>{civilians}</strong> – <strong>{undercover}</strong> Undercover",

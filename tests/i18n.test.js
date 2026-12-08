@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { EDITIONS, RULES } from "../js/cards.js";
-import { LANGUAGES, cardText, loadLanguage, pickLanguage, ruleText, t } from "../js/i18n.js";
+import { LANGUAGES, cardText, formatDate, loadLanguage, pickLanguage, ruleText, t, typo } from "../js/i18n.js";
 import fr from "../js/i18n/fr.js";
 
 const others = Object.keys(LANGUAGES).filter((code) => code !== "fr");
@@ -14,8 +14,8 @@ test("t() remplace les paramètres et choisit le pluriel", async () => {
   assert.equal(t("cards.civilianCount", { n: 1 }), "1 bonne pratique");
   assert.equal(t("cards.civilianCount", { n: 0 }), "0 bonne pratique");
   assert.equal(t("cards.civilianCount", { n: 14 }), "14 bonnes pratiques");
-  assert.equal(t("result.found", { ord: 1, pts: 3 }), "Trouvé au 1er vote · +3");
-  assert.equal(t("result.found", { ord: 2, pts: 2 }), "Trouvé au 2e vote · +2");
+  assert.equal(t("result.found", { ord: 1, pts: 3 }), "Trouvé au 1<sup>er</sup> vote · +3");
+  assert.equal(t("result.found", { ord: 2, pts: 2 }), "Trouvé au 2<sup>e</sup> vote · +2");
   assert.equal(t("clé.inconnue"), "clé.inconnue");
 });
 
@@ -82,6 +82,15 @@ test("cardText et ruleText suivent la langue chargée, le français sinon", asyn
   assert.notEqual(ruleText(RULES[0], "theme"), RULES[0].theme);
   assert.equal(t("result.found", { ord: 3, pts: 1 }), "Found on the 3rd vote · +1");
   await loadLanguage("fr");
-  assert.equal(cardText(card), card.text);
-  assert.equal(ruleText(RULES[0], "summary"), RULES[0].summary);
+  // En français, le texte d'origine avec la typographie (apostrophe ’, espaces insécables).
+  assert.equal(cardText(card), typo(card.text));
+  assert.equal(ruleText(RULES[0], "summary"), "L\u2019IA reste sous contrôle humain à chaque étape de son utilisation.");
+});
+
+test("typo : apostrophe typographique entre deux lettres, et « 1er » du mois en français", async () => {
+  await loadLanguage("fr");
+  assert.equal(typo("L'IA d'aujourd'hui"), "L’IA d’aujourd’hui");
+  assert.equal(typo('<a href="x">l\'équipe</a>'), '<a href="x">l’équipe</a>');
+  assert.equal(formatDate("2026-12-01"), "1<sup>er</sup> décembre 2026");
+  assert.equal(formatDate("2026-12-07"), "7 décembre 2026");
 });

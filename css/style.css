@@ -54,6 +54,10 @@ body {
 }
 
 a { color: var(--primary); }
+/* Exposants (« 1er », « 2e ») : sans décaler la hauteur de ligne. */
+sup { font-size: 0.7em; line-height: 0; }
+/* Fin de partie sans manche jouée : une phrase à la place du score. */
+.team-score-empty { margin: 0.4em 0; font-size: 1.15rem; font-weight: 600; }
 
 h1 { font-size: 1.6rem; line-height: 1.2; margin: 0.4em 0; }
 h2 { font-size: 1.15rem; margin: 1.4em 0 0.5em; }
@@ -315,6 +319,10 @@ input[type="number"], input.code-input {
 .name-list li { display: flex; align-items: center; gap: 8px; counter-increment: seat; }
 /* Pastilles numérotées : diamètre proportionnel au chiffre (em), jamais sous la taille mobile (px). */
 .name-list li::before { content: counter(seat); flex: none; width: max(26px, 2em); height: max(26px, 2em); border-radius: 50%; background: var(--primary); color: var(--primary-text); font-size: 0.8rem; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+/* Nom de la partie (préparation) : même champ que les prénoms, sur toute la largeur. */
+.fs-title { display: block; }
+.fs-title input { display: block; box-sizing: border-box; width: 100%; margin: 6px 0; font: inherit; font-weight: 400; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); color: var(--text); }
+.fs-title .hint { display: block; font-weight: 400; }
 .name-input { flex: 1; min-width: 0; font: inherit; padding: 8px 10px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); color: var(--text); }
 .rule-picks { display: flex; flex-direction: column; gap: 6px; }
 .form label.check.rule-pick { align-items: center; padding: 6px 10px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); }
@@ -1032,7 +1040,7 @@ fieldset { min-width: 0; }
 .prose, .share > div, .players li, .recap li > div { overflow-wrap: anywhere; min-width: 0; }
 .players li { flex-wrap: wrap; }
 .code { overflow-wrap: anywhere; }
-body { overflow-wrap: anywhere; hyphens: auto; }
+body { overflow-wrap: anywhere; }
 .timer-main, .form label.radio, .form label.check { flex-wrap: wrap; }
 .tile > span, .timer-main > * { min-width: 0; }
 @media (max-width: 359px) { [data-lowtech] .brand span { letter-spacing: 0; font-size: 0.95rem; } }
@@ -1341,6 +1349,8 @@ a.chip { display: inline-flex; align-items: center; text-decoration: none; }
   :root[data-present] #app[data-view="host"] .players { grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); gap: 0.3rem 0.5rem; margin: 0.4rem 0; }
   :root[data-present] #app[data-view="host"] .players li { padding: 0.1rem 0.3rem; gap: 0.3rem; }
   :root[data-present] #app[data-view="host"] .host-main > .actions { margin-top: 0.4rem; }
+  /* Accueil : « Créer » et « Rejoindre » l'un sous l'autre, chacun sur une ligne. */
+  :root[data-present] #app[data-view="home"] > .actions .btn { flex-basis: 100%; }
   /* QR code sur toute la largeur de la colonne, pour être scanné depuis la salle. */
   :root[data-present] #app[data-view="host"] .host-side .qr { max-width: none; }
   :root[data-present] #app[data-view="host"] .host-side .share .btn { width: 100%; margin: 0.3rem 0 0; }
@@ -1550,7 +1560,12 @@ a.chip { display: inline-flex; align-items: center; text-decoration: none; }
   }
   :root[data-present] .stage-nav .btn--small { font-size: 0.75rem; min-height: 44px; }
   :root[data-present] .stage-step { min-width: 2.6rem; }
-  :root[data-present] .stage-steps { list-style: none; display: flex; flex-wrap: wrap; gap: 0.2rem; margin: 0; padding: 0; }
+  :root[data-present] .stage-steps { list-style: none; display: flex; flex-wrap: nowrap; gap: 0.1rem; margin: 0; padding: 0; }
+  /* Barre sur une seule ligne : aucun libellé (étape, bouton) ne passe sur deux lignes. */
+  :root[data-present] :is(.stage-dot, .stage-end .btn, .stage-end summary) { white-space: nowrap; }
+  :root[data-present] .stage-nav.is-compact .stage-dot:not([aria-current]) .stage-dot-label {
+    position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+  }
   :root[data-present] .stage-dot {
     display: flex; align-items: center; gap: 0.35rem; min-height: 44px; padding: 0.15rem 0.6rem; border: 0; border-radius: 999px;
     font: inherit; font-weight: 600; color: var(--muted); background: transparent; cursor: pointer;

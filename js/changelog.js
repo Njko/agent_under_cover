@@ -10,6 +10,37 @@
 
 export const CHANGELOG = [
   {
+    date: "2026-12-08",
+    title: "Finitions de l'affichage",
+    items: [
+      "Les mots ne sont plus coupés par un tiret en fin de ligne, apostrophes et « 1er » à la française, champ du nom de la partie au même style que les autres, et au vidéoprojecteur des boutons et des étapes qui tiennent sur une ligne.",
+    ],
+    en: {
+      title: "Display polish",
+      items: [
+        "Words are no longer split with a hyphen at the end of a line, typographic apostrophes, a game name field styled like the others, and on the projector, buttons and steps that fit on one line.",
+      ],
+    },
+    de: {
+      title: "Feinschliff der Anzeige",
+      items: [
+        "Wörter werden am Zeilenende nicht mehr mit Bindestrich getrennt, typografische Apostrophe, das Feld für den Spielnamen im gleichen Stil wie die anderen, und am Beamer passen Schaltflächen und Schritte in eine Zeile.",
+      ],
+    },
+    it: {
+      title: "Rifiniture della visualizzazione",
+      items: [
+        "Le parole non vengono più spezzate con un trattino a fine riga, apostrofi tipografici, il campo del nome della partita nello stesso stile degli altri e, al videoproiettore, pulsanti e passaggi su una sola riga.",
+      ],
+    },
+    es: {
+      title: "Retoques de la visualización",
+      items: [
+        "Las palabras ya no se cortan con un guion al final de la línea, apóstrofos tipográficos, el campo del nombre de la partida con el mismo estilo que los demás y, en el proyector, botones y pasos que caben en una línea.",
+      ],
+    },
+  },
+  {
     date: "2026-12-07",
     title: "Visite guidée pour les animateurs",
     items: [

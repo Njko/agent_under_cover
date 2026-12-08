@@ -68,7 +68,7 @@ function teamScoreHtml(game, results, big = false) {
     return `
       <div class="team-score ${big ? "team-score--big" : ""}">
         <p class="${big ? "label" : "visually-hidden"}">${t("score.team")}</p>
-        <p class="team-score-value">${t("score.points", { points: score.points, max: score.max })}</p>
+        ${big && !score.max ? `<p class="team-score-empty">${t("score.noRounds")}</p>` : `<p class="team-score-value">${t("score.points", { points: score.points, max: score.max })}</p>`}
         ${big && verdict ? `<p>${verdict}</p>` : ""}
       </div>`;
   }
@@ -2233,8 +2233,8 @@ function stageNavHtml(ctl, { main = "", more = "" } = {}) {
       <ol class="stage-steps">
         ${ctl.phases
           .map(
-            (p, n) => `<li><button class="stage-dot" data-phase="${p}" ${p === ctl.phase ? 'aria-current="step"' : ""} ${ctl.locked(p) ? "disabled" : ""}>
-              <span class="stage-dot-n" aria-hidden="true">${n + 1}</span> ${ctl.label(p)}</button></li>`
+            (p, n) => `<li><button class="stage-dot" data-phase="${p}" title="${ctl.label(p)}" ${p === ctl.phase ? 'aria-current="step"' : ""} ${ctl.locked(p) ? "disabled" : ""}>
+              <span class="stage-dot-n" aria-hidden="true">${n + 1}</span> <span class="stage-dot-label">${ctl.label(p)}</span></button></li>`
           )
           .join("")}
       </ol>
@@ -2293,8 +2293,20 @@ function slideStagePill(ctl) {
   overlay.animate([{ clipPath: clip(from) }, { clipPath: clip(to) }], { duration: PILL_SLIDE_MS, easing: "cubic-bezier(0.65, 0, 0.35, 1)" }).finished.then(done, done);
 }
 
+// Barre du bas sur une seule ligne : si elle déborde (petit écran, langue aux mots longs), seules
+// l'étape en cours garde son libellé ; les autres n'affichent que leur numéro (libellé en infobulle
+// et pour les lecteurs d'écran).
+function fitStageNav() {
+  const nav = app.querySelector(".stage-nav");
+  if (!nav) return;
+  nav.classList.remove("is-compact");
+  nav.classList.toggle("is-compact", nav.scrollWidth > nav.clientWidth + 1);
+}
+addEventListener("resize", fitStageNav);
+
 function bindStageNav(ctl) {
   stage = ctl;
+  fitStageNav();
   slideStagePill(ctl);
   app.querySelectorAll("[data-phase]").forEach((btn) => btn.addEventListener("click", () => ctl.go(btn.dataset.phase)));
   document.getElementById("stage-prev").addEventListener("click", () => stepStage(-1));

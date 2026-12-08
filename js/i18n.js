@@ -62,10 +62,12 @@ export function t(key, params = {}) {
 
 /**
  * Typographie française : espace insécable avant « : ; ! ? » et à l'intérieur des guillemets, pour
- * qu'une ponctuation ne se retrouve jamais seule en début de ligne. Sans effet dans les autres langues.
+ * qu'une ponctuation ne se retrouve jamais seule en début de ligne. Apostrophe typographique dans toutes les langues.
  */
 export function typo(text) {
-  return lang === "fr" ? text.replace(/ ([:;!?»])/g, "\u00a0$1").replace(/« /g, "«\u00a0") : text;
+  // Apostrophe typographique (’) entre deux lettres, dans toutes les langues : « l’IA », « it’s ».
+  const curly = text.replace(/(?<=\p{L})'(?=\p{L})/gu, "\u2019");
+  return lang === "fr" ? curly.replace(/ ([:;!?»])/g, "\u00a0$1").replace(/« /g, "«\u00a0") : curly;
 }
 
 /** Textes traduits des cartes et des règles dans toutes les langues autres que le français (export Excel). */
@@ -87,7 +89,9 @@ export function ruleText(rule, field) {
 
 /** Date AAAA-MM-JJ en toutes lettres (« 23 novembre 2026 »). */
 export function formatDate(iso) {
-  return new Date(`${iso}T12:00:00`).toLocaleDateString(lang, { day: "numeric", month: "long", year: "numeric" });
+  const text = new Date(`${iso}T12:00:00`).toLocaleDateString(lang, { day: "numeric", month: "long", year: "numeric" });
+  // Le premier du mois s'écrit « 1er » en français (« 1er décembre 2026 »).
+  return lang === "fr" ? text.replace(/^1 /, "1<sup>er</sup>\u00a0") : text;
 }
 
 /** Nombre décimal à un chiffre après la virgule (« 12,5 »). */

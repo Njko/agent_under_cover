@@ -27,6 +27,7 @@ export default {
   "score.good": "Good collective investigation.",
   "score.tough": "The undercover gave you a hard time.",
   "score.team": "Team score",
+  "score.noRounds": "No round played yet",
   "score.points": "<strong>{points}</strong> / {max} points",
   "score.roundsWon": "Rounds won",
   "score.camps": "Teammates <strong>{civilians}</strong> – <strong>{undercover}</strong> Undercover",
