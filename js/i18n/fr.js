@@ -320,7 +320,7 @@ export default {
   "setup.editionHint.testeur": "Édition spéciale : situations vécues par un testeur. 9 joueurs au plus.",
   "setup.editionHint.dev": "Édition spéciale : situations vécues par un développeur. 9 joueurs au plus.",
   "setup.editionHint.ops": "Édition spéciale : situations vécues par un ingénieur Ops. 9 joueurs au plus.",
-  "setup.editionOne": "Une édition",
+  "setup.editionOne": "Par édition",
   "setup.editionMix": "Mégamix",
   "setup.editionHint.melange": "Chaque manche mêle des cartes de plusieurs éditions cochées ; la règle jouée est la même pour tous. Jusqu'à 10 joueurs avec l'extension.",
   "setup.editionCount": "{n} éditions cochées sur {total}",
