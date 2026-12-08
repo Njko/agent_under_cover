@@ -11,6 +11,37 @@
 export const CHANGELOG = [
   {
     date: "2026-12-08",
+    title: "Qui fait quoi sur les cartes",
+    items: [
+      "Sur les cartes, les personnes et les IA qui agissent sont en gras : les personnes soulignées d'un trait, l'IA en pointillés. Le menu ☰ permet de garder le gras seul, ou de tout désactiver.",
+    ],
+    en: {
+      title: "Who does what on the cards",
+      items: [
+        "On the cards, the people and the AI taking action are in bold: people underlined with a solid line, AI with a dotted line. The ☰ menu lets you keep bold only, or turn it all off.",
+      ],
+    },
+    de: {
+      title: "Wer macht was auf den Karten",
+      items: [
+        "Auf den Karten sind die handelnden Personen und KI fett: Personen durchgehend unterstrichen, KI gepunktet. Im Menü ☰ lässt sich nur der Fettdruck behalten oder alles ausschalten.",
+      ],
+    },
+    it: {
+      title: "Chi fa cosa sulle carte",
+      items: [
+        "Sulle carte, le persone e le IA che agiscono sono in grassetto: le persone sottolineate con una linea continua, l'IA a puntini. Il menu ☰ permette di tenere solo il grassetto o di disattivare tutto.",
+      ],
+    },
+    es: {
+      title: "Quién hace qué en las cartas",
+      items: [
+        "En las cartas, las personas y las IA que actúan aparecen en negrita: las personas subrayadas con una línea continua y la IA con puntos. El menú ☰ permite dejar solo la negrita o desactivarlo todo.",
+      ],
+    },
+  },
+  {
+    date: "2026-12-08",
     title: "Fin de manche et fin de partie",
     items: [
       "Arrêter la partie pendant une manche ne fait plus baisser le score : la manche interrompue est hors score.",

@@ -27,6 +27,7 @@ npm run k8s:render     # rendu Kustomize des manifestes Kubernetes
 | `js/demo.js` | Visite guidée (mode démo) : projecteur et bulle d'explication ; les étapes et la partie de démonstration sont dans `js/app.js` (`startDemo`, route `#/demo`) |
 | `js/game.js` | Moteur déterministe : code de partie, distribution, conditions de victoire, scores |
 | `js/cards.js` | Textes français (référence) des 7 règles d'or et des cartes de chaque édition (`EDITIONS`) : `classique` et `po` ont 146 cartes, 44 du jeu de base (`deck: "base"`, validées) et 102 de l'extension (`deck: "ext"`, à valider) ; les éditions métier `testeur`, `dev` et `ops` ont 84 cartes (8 bonnes pratiques et 4 undercovers par règle) |
+| `js/sujets.js` | Vocabulaire « qui fait quoi », par langue : mots qui désignent une personne ou une IA dans le texte des cartes, balisés par `markSubjects()` et mis en forme selon le réglage du menu ☰ (`data-who` sur `<html>`). Un nouveau métier ou outil dans les cartes s'y ajoute, dans chaque langue |
 | `js/i18n.js`, `js/i18n/` | Langues proposées (`LANGUAGES`) et textes traduits : interface (`<langue>.js`, `fr.js` : référence, fonction `t()`), cartes et règles de toutes les éditions (`cards-<langue>.js`, par identifiant de carte) |
 | `js/changelog.js` | Notes de version (page « Nouveautés ») |
 | `js/xlsx.js` | Export Excel des cartes (navigateur et scripts), sans dépendance |
@@ -39,7 +40,7 @@ npm run k8s:render     # rendu Kustomize des manifestes Kubernetes
 | `sw.js` | Service worker (hors ligne), `VERSION` du cache |
 | `manifest.webmanifest`, `icons/`, `img/pwa/` | Application installable (PWA) : manifeste, icônes PNG (générées par `scripts/icones.py`), captures d'écran en français (`scripts/captures.mjs`). La tuile « Installer l'application » et le bandeau de mise à jour sont dans `js/app.js` |
 | `vendor/qrcode.min.js` | Bibliothèque QR, hébergée localement |
-| `tests/` | Tests `node --test` : moteur de jeu (`game`), traductions complètes dans toutes les langues (`i18n`), export Excel et cohérence des cartes (`cartes`), pages d'entrée des liens (`liens`), manifeste de l'application installable (`pwa`), lien de déclaration (`declaration`) |
+| `tests/` | Tests `node --test` : moteur de jeu (`game`), traductions complètes dans toutes les langues (`i18n`), export Excel et cohérence des cartes (`cartes`), pages d'entrée des liens (`liens`), manifeste de l'application installable (`pwa`), lien de déclaration (`declaration`), vocabulaire « qui fait quoi » (`sujets`) |
 | `doc/` | Documentation technique et d'exploitation |
 | `docs/superpowers/` | Spécifications et plans de travail écrits avec les skills Superpowers (voir « Skills utiles ») |
 | `Dockerfile`, `deploy/` | Image nginx et manifestes Kubernetes |
