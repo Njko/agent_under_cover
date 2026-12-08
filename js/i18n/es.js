@@ -363,6 +363,7 @@ export default {
   "setup.submit": "Generar la partida",
   "setup.declare": "Registrar el taller al crear la partida",
   "setup.declareHint": "El formulario de tu organización se abre en una nueva pestaña para contar los participantes por dirección. No se envía ningún nombre.",
+  "setup.declareHintApp": "El formulario de tu organización se abre en tu navegador para contar los participantes por dirección. No se envía ningún nombre. También se ofrece en la pantalla final.",
   "setup.namesReused": "Nombres recuperados: {names}.",
   "setup.rulesFewer": "{rules} para {rounds}: {played}, {how}. {skipped}",
   "setup.chosenRules": { one: "{n} regla de oro elegida", other: "{n} reglas de oro elegidas" },

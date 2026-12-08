@@ -364,6 +364,7 @@ export default {
   "setup.submit": "Générer la partie",
   "setup.declare": "Déclarer l'atelier en créant la partie",
   "setup.declareHint": "Le formulaire de votre organisation s'ouvre dans un nouvel onglet pour compter les participants par direction. Aucun prénom n'est transmis.",
+  "setup.declareHintApp": "Le formulaire de votre organisation s'ouvre dans votre navigateur pour compter les participants par direction. Aucun prénom n'est transmis. Il reste proposé sur l'écran de fin.",
   "setup.namesReused": "Prénoms repris : {names}.",
   "setup.rulesFewer": "{rules} pour {rounds} : {played}, {how}. {skipped}",
   "setup.chosenRules": { one: "{n} règle d'or choisie", other: "{n} règles d'or choisies" },

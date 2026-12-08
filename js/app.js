@@ -1889,12 +1889,13 @@ function viewHostSetup() {
              de l'écran sur grand écran et en mode Présentation (elle se perdait sous le formulaire). */ ""}
         <div class="setup-foot">
           ${
-            // Application installée : pas d'onglets ; sur iPhone, le formulaire ouvert ici recouvrirait la
-            // partie sans retour visible. Le lien est alors proposé sur l'écran de fin (viewEnd).
-            DECLARATION_FORM_URL && !isStandalone()
+            // Toujours proposée, application installée comprise (exigence : la déclaration ne doit jamais
+            // disparaître). Installée, le formulaire s'ouvre dans le navigateur de l'appareil ; le lien
+            // reste aussi sur l'écran de fin (needsDeclareLink), au cas où il aurait été refermé.
+            DECLARATION_FORM_URL
               ? `<div class="declare-pick">
                   <label class="check"><input type="checkbox" name="declare" aria-describedby="declare-hint" ${store.get("declare", false) ? "checked" : ""}> <span>${t("setup.declare")}</span></label>
-                  <p class="hint" id="declare-hint">${t("setup.declareHint")}</p>
+                  <p class="hint" id="declare-hint">${t(isStandalone() ? "setup.declareHintApp" : "setup.declareHint")}</p>
                 </div>`
               : ""
           }
@@ -3586,7 +3587,7 @@ function startDemo() {
     { route: "#/host", target: ".fs-players", key: "players" },
     { route: "#/host", target: ".fs-rounds", key: "rounds" },
     { route: "#/host", target: ".fs-rules", key: "pickRules" },
-    ...(DECLARATION_FORM_URL && !isStandalone() ? [{ route: "#/host", target: ".declare-pick", key: "declare" }] : []),
+    ...(DECLARATION_FORM_URL ? [{ route: "#/host", target: ".declare-pick", key: "declare" }] : []),
     { route: "#/host", target: '#setup button[type="submit"]', key: "submit" },
     { route: host, target: ".share", key: "share", before: play },
     { route: host, target: ".round-bar", key: "round", before: play },

@@ -11,6 +11,15 @@
 export const CHANGELOG = [
   {
     date: "2026-12-08",
+    title: "Déclaration de l'atelier dans l'application installée",
+    items: ["La case « Déclarer l'atelier » est de retour à la création de partie dans l'application installée : le formulaire s'ouvre dans votre navigateur, et reste proposé sur l'écran de fin."],
+    en: { title: "Workshop declaration in the installed app", items: ["The “Log this workshop” box is back when creating a game in the installed app: the form opens in your browser, and is still offered on the end screen."] },
+    de: { title: "Workshop-Meldung in der installierten App", items: ["Das Kästchen „Workshop beim Erstellen des Spiels melden“ ist beim Erstellen eines Spiels in der installierten App zurück: Das Formular öffnet sich in Ihrem Browser und wird weiterhin auf dem Abschlussbildschirm angeboten."] },
+    it: { title: "Dichiarazione del workshop nell'app installata", items: ["La casella «Registra il workshop» torna nella creazione della partita nell'app installata: il modulo si apre nel browser e resta proposto nella schermata finale."] },
+    es: { title: "Declaración del taller en la aplicación instalada", items: ["La casilla «Registrar el taller» vuelve a la creación de partida en la aplicación instalada: el formulario se abre en tu navegador y sigue ofreciéndose en la pantalla final."] },
+  },
+  {
+    date: "2026-12-08",
     title: "Mode Mélange et code de partie en 3 groupes",
     items: [
       "Nouveau mode Mélange : cochez plusieurs éditions, chaque manche mêle leurs cartes, et une pastille indique l'édition de chaque carte.",

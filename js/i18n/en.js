@@ -368,6 +368,7 @@ export default {
   "setup.submit": "Create the game",
   "setup.declare": "Log this workshop when creating the game",
   "setup.declareHint": "Your organisation's form opens in a new tab to count participants by department. No first names are sent.",
+  "setup.declareHintApp": "Your organisation's form opens in your browser to count participants by department. No first names are sent. It is offered again on the end screen.",
   "setup.namesReused": "Names reused: {names}.",
   "setup.rulesFewer": "{rules} for {rounds}: {played}, {how}. {skipped}",
   "setup.chosenRules": { one: "{n} golden rule selected", other: "{n} golden rules selected" },

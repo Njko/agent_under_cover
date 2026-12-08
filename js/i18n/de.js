@@ -363,6 +363,7 @@ export default {
   "setup.submit": "Spiel erstellen",
   "setup.declare": "Workshop beim Erstellen des Spiels melden",
   "setup.declareHint": "Das Formular Ihrer Organisation öffnet sich in einem neuen Tab, um die Teilnehmenden pro Abteilung zu zählen. Es werden keine Vornamen übermittelt.",
+  "setup.declareHintApp": "Das Formular Ihrer Organisation öffnet sich in Ihrem Browser, um die Teilnehmenden pro Abteilung zu zählen. Es werden keine Vornamen übermittelt. Es wird auch auf dem Abschlussbildschirm angeboten.",
   "setup.namesReused": "Namen übernommen: {names}.",
   "setup.rulesFewer": "{rules} für {rounds}: {played}, {how}. {skipped}",
   "setup.chosenRules": { one: "{n} goldene Regel ausgewählt", other: "{n} goldene Regeln ausgewählt" },
