@@ -2389,8 +2389,69 @@ function saveStagePhase(code, key, value, label) {
   if (JSON.stringify(s[key]) === JSON.stringify(value)) return;
   s[key] = value;
   saveHostState(code, s);
+  const before = morphSnapshot();
   render();
+  morphFrom(before);
   announce(t("stage.announce", { name: label }));
+}
+
+// Passage d'une phase à l'autre au vidéoprojecteur : ce qui existe des deux côtés se déplace au lieu
+// de disparaître et réapparaître. La table garde sa place et change de hauteur en douceur ; la règle
+// d'or et son résumé (au centre de la table au Tour de parole, dans l'en-tête ensuite) glissent
+// d'un endroit à l'autre (data-morph). Sans animation en low-tech ou si l'appareil en demande moins.
+const MORPH_MS = 600;
+function morphSnapshot() {
+  if (!app.dataset.stage || !motionAllowed()) return null;
+  const rect = (el) => el && el.getBoundingClientRect();
+  const parts = {};
+  app.querySelectorAll("[data-morph]").forEach((el) => (parts[el.dataset.morph] = { box: rect(el), color: getComputedStyle(el).color, font: parseFloat(getComputedStyle(el).fontSize) }));
+  return { table: rect(app.querySelector(".play-table")), parts };
+}
+function morphFrom(before) {
+  if (!before || !app.dataset.stage) return;
+  const timing = { duration: MORPH_MS, easing: "cubic-bezier(0.3, 0, 0.2, 1)" };
+  const table = app.querySelector(".play-table");
+  if (before.table && table) {
+    const now = table.getBoundingClientRect();
+    const dy = before.table.top - now.top;
+    if (Math.abs(dy) > 1 || Math.abs(before.table.height - now.height) > 1)
+      table.animate(
+        [
+          { transform: `translateY(${dy}px)`, height: `${before.table.height}px`, flex: "none" },
+          { transform: "none", height: `${now.height}px`, flex: "none" },
+        ],
+        timing
+      );
+  }
+  let moved = false;
+  app.querySelectorAll("[data-morph]").forEach((el) => {
+    const from = before.parts[el.dataset.morph];
+    if (!from) return;
+    const to = el.getBoundingClientRect();
+    const dx = from.box.left - to.left, dy = from.box.top - to.top;
+    const k = from.font / (parseFloat(getComputedStyle(el).fontSize) || from.font); // même taille de texte qu'avant
+    if (Math.abs(dx) < 1 && Math.abs(dy) < 1) return;
+    // Au-dessus de la table pendant le trajet, puis retour au style de la feuille de styles.
+    Object.assign(el.style, { transformOrigin: "0 0", position: "relative", zIndex: "7" });
+    const color = getComputedStyle(el).color;
+    const done = () => Object.assign(el.style, { transformOrigin: "", position: "", zIndex: "" });
+    el.animate(
+      [
+        { transform: `translate(${dx}px, ${dy}px) scale(${k})`, color: from.color },
+        { transform: "none", color },
+      ],
+      timing
+    ).finished.then(done, done);
+    moved = true;
+  });
+  // Ce qui apparaît (minuteur, consigne) attend que la règle ait quitté la table.
+  // Au retour vers le Tour de parole, la règle redescend au centre de la table : le reste du centre
+  // (carte, joueur qui commence) apparaît autour d'elle.
+  if (!moved) return;
+  app.querySelectorAll(".play-center").forEach((el) => (el.style.animation = "none"));
+  app
+    .querySelectorAll(".play :is(.play-top, .stage-debate-top, .play-reveal, .play-center > :not(div), .play-center > div > :not([data-morph]))")
+    .forEach((el) => el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: MORPH_MS * 0.7, fill: "backwards" }));
 }
 
 // Étape précédente ou suivante (flèches, Page précédente / suivante des télécommandes de présentation).
@@ -2651,8 +2712,8 @@ function viewHostStage(code, game, state, deal, result, url) {
           <div class="play-center stage-talk">
             ${backImg(rule, "back stage-back", { lazy: false })}
             <div>
-              <p class="round-theme round-theme--${rule.id} stage-rule"><span>${t("rule.n", { id: rule.id })}</span> ${esc(ruleText(rule, "theme"))}</p>
-              <p class="stage-summary">${esc(ruleText(rule, "summary"))}</p>
+              <p class="round-theme round-theme--${rule.id} stage-rule" data-morph="rule"><span>${t("rule.n", { id: rule.id })}</span> ${esc(ruleText(rule, "theme"))}</p>
+              <p class="stage-summary" data-morph="summary">${esc(ruleText(rule, "summary"))}</p>
               <h2 class="stage-title stage-starter"><span class="emoji">${uiIcon("mic")} </span>${t("stage.starts", { name: esc(playerName(state, deal.starter)) })}</h2>
               <p class="stage-lead">${t(coop ? "stage.talkCoop" : "stage.talkCompet")}</p>
             </div>
@@ -2709,9 +2770,9 @@ function viewHostStage(code, game, state, deal, result, url) {
     <section class="stage stage--${phase}">
       <header class="stage-head">
         <h1>${t("round.title", { round: state.round, rounds: game.rounds })}</h1>
-        ${["join", "talk"].includes(phase) ? "" : `<p class="round-theme round-theme--${rule.id}"><span>${t("rule.n", { id: rule.id })}</span> ${esc(ruleText(rule, "theme"))}</p>`}
+        ${["join", "talk"].includes(phase) ? "" : `<p class="round-theme round-theme--${rule.id}" data-morph="rule"><span>${t("rule.n", { id: rule.id })}</span> ${esc(ruleText(rule, "theme"))}</p>`}
         ${coop ? scoreTrackHtml(game, state, phase === "result") : teamScoreHtml(game, state.results)}
-        ${["join", "talk"].includes(phase) ? "" : `<p class="stage-head-summary">${esc(ruleText(rule, "summary"))}</p>`}
+        ${["join", "talk"].includes(phase) ? "" : `<p class="stage-head-summary" data-morph="summary">${esc(ruleText(rule, "summary"))}</p>`}
       </header>
 
       <div class="stage-body">${body}</div>
