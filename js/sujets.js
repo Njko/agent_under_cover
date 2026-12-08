@@ -1,7 +1,7 @@
 // « Qui fait quoi » : repère, dans le texte d'une carte, les mots qui désignent un acteur humain
-// (personne, équipe, métier) ou une IA (outil, modèle, assistant). Le réglage d'affichage du menu ☰
-// les met en gras, et souligne au choix les personnes d'un trait et l'IA en pointillés (css/style.css,
-// classes .who--humain et .who--ia).
+// (personne, équipe, métier) ou une IA (outil, modèle, assistant). Ils sont toujours affichés en gras,
+// les personnes soulignées d'un trait et l'IA en pointillés (css/style.css, classes .sujet--humain et
+// .sujet--ia).
 //
 // Le vocabulaire est tenu ici, à part des cartes : une carte ajoutée ou reformulée n'a rien à déclarer.
 // Si un nouveau métier ou un nouvel outil apparaît dans les cartes, ajoutez-le à la liste de chaque
@@ -151,14 +151,13 @@ export function findSubjects(text, lang) {
 
 /**
  * Texte d'une carte en HTML : esc() échappe chaque morceau, et chaque acteur repéré est entouré de
- * <span class="who who--ia|who--humain">. Le balisage est toujours présent ; le réglage d'affichage
- * (attribut data-who de <html>) décide de sa mise en forme.
+ * <span class="sujet sujet--ia|sujet--humain"> (mise en forme dans css/style.css).
  */
 export function markSubjects(text, lang, esc) {
   let html = "";
   let last = 0;
   for (const { kind, start, end } of findSubjects(text, lang)) {
-    html += esc(text.slice(last, start)) + `<span class="who who--${kind}">${esc(text.slice(start, end))}</span>`;
+    html += esc(text.slice(last, start)) + `<span class="sujet sujet--${kind}">${esc(text.slice(start, end))}</span>`;
     last = end;
   }
   return html + esc(text.slice(last));

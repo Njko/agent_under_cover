@@ -561,36 +561,6 @@ function syncPresent() {
   document.getElementById("present-state").textContent = t(on ? "menu.on" : "menu.off");
 }
 
-// --- Qui fait quoi (texte des cartes) -------------------------------------------------------------
-// Les acteurs des cartes (personnes et IA, vocabulaire de js/sujets.js) sont toujours balisés ; l'attribut
-// data-who de <html> décide de leur mise en forme : « souligne » (par défaut : gras, personnes soulignées
-// d'un trait, IA en pointillés), « gras » (gras seul) ou absent (texte simple). Posé dès js/boot.js,
-// mémorisé sur l'appareil ; il change sans redessiner l'écran.
-function whoMode() {
-  return document.documentElement.getAttribute("data-who") || "non";
-}
-
-function setWho(mode) {
-  if (mode === "non") document.documentElement.removeAttribute("data-who");
-  else document.documentElement.setAttribute("data-who", mode);
-  store.set("who", mode);
-  syncWho();
-}
-
-function syncWho() {
-  const mode = whoMode();
-  const toggle = document.getElementById("who-toggle");
-  toggle.setAttribute("aria-checked", String(mode !== "non"));
-  toggle.title = t("who.title");
-  document.getElementById("who-state").textContent = t(mode !== "non" ? "menu.on" : "menu.off");
-  // Le soulignement n'a de sens qu'avec le gras : son interrupteur disparaît sinon.
-  const line = document.getElementById("who-line-toggle");
-  line.hidden = mode === "non";
-  line.setAttribute("aria-checked", String(mode === "souligne"));
-  line.title = t("who.lineTitle");
-  document.getElementById("who-line-state").textContent = t(mode === "souligne" ? "menu.on" : "menu.off");
-}
-
 function syncModeToggle() {
   const btn = document.getElementById("mode-toggle");
   if (!btn) return;
@@ -3712,14 +3682,7 @@ function localizeShell() {
   document.querySelector(".brand").setAttribute("aria-label", t("common.home"));
   document.querySelector(".brand small").textContent = t("app.tagline");
   document.getElementById("present-label").textContent = t("present.label");
-  document.getElementById("who-label").textContent = t("who.label");
-  // Libellé qui montre lui-même les deux soulignements : « personnes » d'un trait, « IA » en pointillés.
-  document.getElementById("who-line-label").innerHTML = t("who.line", {
-    people: `<span class="who who--humain">${t("who.people")}</span>`,
-    ai: `<span class="who who--ia">${t("who.ai")}</span>`,
-  });
   syncPresent();
-  syncWho();
 }
 
 await loadLanguage(pickLanguage(store.get("lang", null), store.get("linkLang", null), navigator.languages || [navigator.language]));
@@ -3756,8 +3719,6 @@ document.querySelector(".topbar-start").addEventListener("focusout", (e) => {
 });
 window.addEventListener("hashchange", () => setMenu(false));
 document.getElementById("present-toggle").addEventListener("click", () => setPresenting(!isPresenting()));
-document.getElementById("who-toggle").addEventListener("click", () => setWho(whoMode() === "non" ? "souligne" : "non"));
-document.getElementById("who-line-toggle").addEventListener("click", () => setWho(whoMode() === "souligne" ? "gras" : "souligne"));
 // Options du minuteur : menu « Autres actions » du vidéoprojecteur.
 app.addEventListener("click", (e) => {
   const style = e.target.closest("[data-timer-style]");

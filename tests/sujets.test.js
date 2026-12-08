@@ -41,7 +41,7 @@ test("les mots qui ne désignent pas un acteur restent simples", () => {
 test("le texte est échappé, les acteurs balisés", () => {
   assert.equal(
     markSubjects("L’équipe compare <script> & l’IA.", "fr", esc),
-    '<span class="who who--humain">L’équipe</span> compare &lt;script&gt; &amp; <span class="who who--ia">l’IA</span>.'
+    '<span class="sujet sujet--humain">L’équipe</span> compare &lt;script&gt; &amp; <span class="sujet sujet--ia">l’IA</span>.'
   );
   assert.equal(markSubjects("Texte <b>", "xx", esc), "Texte &lt;b&gt;", "langue sans vocabulaire : texte simple");
 });

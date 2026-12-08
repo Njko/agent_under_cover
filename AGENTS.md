@@ -27,7 +27,7 @@ npm run k8s:render     # rendu Kustomize des manifestes Kubernetes
 | `js/demo.js` | Visite guidée (mode démo) : projecteur et bulle d'explication ; les étapes et la partie de démonstration sont dans `js/app.js` (`startDemo`, route `#/demo`) |
 | `js/game.js` | Moteur déterministe : code de partie, distribution, conditions de victoire, scores |
 | `js/cards.js` | Textes français (référence) des 7 règles d'or et des cartes de chaque édition (`EDITIONS`) : `classique` et `po` ont 146 cartes, 44 du jeu de base (`deck: "base"`, validées) et 102 de l'extension (`deck: "ext"`, à valider) ; les éditions métier `testeur`, `dev` et `ops` ont 84 cartes (8 bonnes pratiques et 4 undercovers par règle) |
-| `js/sujets.js` | Vocabulaire « qui fait quoi », par langue : mots qui désignent une personne ou une IA dans le texte des cartes, balisés par `markSubjects()` et mis en forme selon le réglage du menu ☰ (`data-who` sur `<html>`). Un nouveau métier ou outil dans les cartes s'y ajoute, dans chaque langue |
+| `js/sujets.js` | Vocabulaire « qui fait quoi », par langue : mots qui désignent une personne ou une IA dans le texte des cartes, balisés par `markSubjects()` et toujours affichés en gras, personnes soulignées d'un trait, IA en pointillés (classes `.sujet--humain`, `.sujet--ia`). Un nouveau métier ou outil dans les cartes s'y ajoute, dans chaque langue |
 | `js/i18n.js`, `js/i18n/` | Langues proposées (`LANGUAGES`) et textes traduits : interface (`<langue>.js`, `fr.js` : référence, fonction `t()`), cartes et règles de toutes les éditions (`cards-<langue>.js`, par identifiant de carte) |
 | `js/changelog.js` | Notes de version (page « Nouveautés ») |
 | `js/xlsx.js` | Export Excel des cartes (navigateur et scripts), sans dépendance |

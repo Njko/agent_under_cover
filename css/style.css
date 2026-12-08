@@ -1985,12 +1985,7 @@ section > .chips { flex-wrap: wrap; margin: 8px 0 16px; }
 }
 
 /* --- Qui fait quoi : acteurs des cartes (js/sujets.js) -------------------------------------------
-   Balisés dans tous les cas ; data-who sur <html> (menu ☰, js/boot.js) décide de la mise en forme :
-   « souligne » (par défaut) gras + personnes soulignées d'un trait + IA en pointillés, « gras » gras seul. */
-:root[data-who] .who { font-weight: 700; }
-:root[data-who="souligne"] .who { text-decoration-line: underline; text-decoration-thickness: 0.08em; text-underline-offset: 0.2em; text-decoration-skip-ink: auto; }
-:root[data-who="souligne"] .who--ia { text-decoration-style: dotted; text-decoration-thickness: 0.14em; }
-/* Libellé de l'interrupteur « Souligner » : il montre les deux soulignements, même quand le réglage est éteint. */
-.who-line-toggle .who { font-weight: inherit; text-decoration-line: underline; text-decoration-thickness: 0.08em; text-underline-offset: 0.2em; }
-.who-line-toggle .who--ia { text-decoration-style: dotted; text-decoration-thickness: 0.14em; }
+   Toujours affichés : en gras, personnes soulignées d'un trait, IA en pointillés. */
+.sujet { font-weight: 700; text-decoration-line: underline; text-decoration-thickness: 0.08em; text-underline-offset: 0.2em; text-decoration-skip-ink: auto; }
+.sujet--ia { text-decoration-style: dotted; text-decoration-thickness: 0.14em; }
 .mode-toggle[hidden] { display: none; }
