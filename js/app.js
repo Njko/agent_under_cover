@@ -2502,18 +2502,39 @@ function stageNavHtml(ctl, { main = "", more = "" } = {}) {
 function fitStageNav() {
   const nav = app.querySelector(".stage-nav");
   if (!nav) return;
-  // Mesure avec tous les noms d'étapes affichés, comme au survol.
   nav.classList.remove("is-compact");
-  nav.classList.add("is-measuring");
-  const overflows = nav.scrollWidth > nav.clientWidth + 1;
-  nav.classList.remove("is-measuring");
-  nav.classList.toggle("is-compact", overflows);
+  nav.classList.toggle("is-compact", nav.scrollWidth > nav.clientWidth + 1);
 }
 addEventListener("resize", fitStageNav);
+
+// Changement d'étape sur le même écran : le gros point glisse le long du fil de l'ancienne étape à la
+// nouvelle, pendant que le nom de l'ancienne s'efface et que celui de la nouvelle apparaît.
+// Sans animation en low-tech ou si l'appareil demande moins d'animations.
+let lastStageStep = null; // { screen, phase } : dernière étape affichée
+function glideStageDot(ctl) {
+  const prev = lastStageStep;
+  lastStageStep = { screen: location.hash, phase: ctl.phase };
+  if (!prev || prev.screen !== location.hash || prev.phase === ctl.phase || !motionAllowed()) return;
+  const from = app.querySelector(`.stage-dot[data-phase="${prev.phase}"]`);
+  const to = app.querySelector(".stage-dot[aria-current]");
+  if (!from || !to) return;
+  // Point de départ : la barre telle qu'elle était (ancien nom visible, nouveau caché), sans transition.
+  from.classList.add("was-current");
+  to.classList.add("not-yet");
+  const dot = to.querySelector(".stage-dot-n");
+  const x = (el) => { const r = el.getBoundingClientRect(); return r.left + r.width / 2; };
+  const dx = x(from.querySelector(".stage-dot-n")) - x(dot);
+  requestAnimationFrame(() => {
+    from.classList.remove("was-current");
+    to.classList.remove("not-yet");
+    dot.animate([{ transform: `translateX(${dx}px)`, scale: 1 }, { transform: "none" }], { duration: 450, easing: "cubic-bezier(0.3, 0, 0.2, 1)" });
+  });
+}
 
 function bindStageNav(ctl) {
   stage = ctl;
   fitStageNav();
+  glideStageDot(ctl);
   app.querySelectorAll("[data-phase]").forEach((btn) => btn.addEventListener("click", () => ctl.go(btn.dataset.phase)));
   document.getElementById("stage-prev").addEventListener("click", () => stepStage(-1));
   document.getElementById("stage-next").addEventListener("click", () => stepStage(1));
