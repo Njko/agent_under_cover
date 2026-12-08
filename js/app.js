@@ -8,6 +8,8 @@ import { LANGUAGES, cardText, cardTranslations, formatDate, formatDecimal, lang,
 import fr from "./i18n/fr.js";
 import {
   CODE_LENGTH,
+  MIX,
+  cardEdition,
   MAX_ROUNDS,
   MIN_PLAYERS,
   MAX_PLAYERS,
@@ -286,8 +288,9 @@ function hydrateQr(root = document) {
     .catch(() => slots.forEach((el) => (el.textContent = t("qr.unavailable"))));
 }
 
+// Code affiché en groupes de 4 caractères, plus faciles à lire et à retenir : « ABCD EFGH 2345 ».
 function prettyCode(code) {
-  return `${code.slice(0, 4)} ${code.slice(4)}`;
+  return code.match(/.{1,4}/g).join(" ");
 }
 
 function go(hash) {
@@ -476,6 +479,14 @@ function bindForgetButtons() {
   );
 }
 
+// Mode Mélange : pastille de l'édition d'origine sous le texte de la carte (aide à situer le vocabulaire).
+function editionTag(card) {
+  const id = cardEdition(card);
+  if (document.documentElement.dataset.edition !== MIX || !EDITION_IDS.includes(id)) return "";
+  const name = esc(t(`edition.${id}`));
+  return `<p class="card-edition" data-card-edition="${id}"><span class="visually-hidden">${t("card.edition", { name })}</span><span aria-hidden="true">${name}</span></p>`;
+}
+
 function cardHtml({ ruleId, text, kind = "civilian", label, theme, summary, note, card }) {
   // card : objet carte de js/cards.js. Le jeu d'origine de la carte (base ou ext) n'est pas affiché.
   // L'en-tête nomme la règle d'or (numéro et titre), sur toutes les cartes.
@@ -488,6 +499,7 @@ function cardHtml({ ruleId, text, kind = "civilian", label, theme, summary, note
       </header>
       ${summary ? `<p class="card-summary">${esc(summary)}</p>` : ""}
       <p class="card-text">${markSubjects(text ?? cardText(card), lang, esc)}</p>
+      ${editionTag(card)}
       ${note ? `<p class="card-note">${note}</p>` : ""}
       ${kind === "undercover" ? `<footer class="card-foot">${t("card.undercover")}</footer>` : ""}
       ${label ? `<footer class="card-label">${esc(label)}</footer>` : ""}
@@ -696,10 +708,10 @@ function bindSecret() {
 function playerCardHtml(game, deal, me) {
   const { id: ruleId } = deal.rule;
   const [theme, summary] = [ruleText(deal.rule, "theme"), ruleText(deal.rule, "summary")];
-  if (game.mode === "coop") return cardHtml({ ruleId, text: cardText(me.card), theme, summary });
+  if (game.mode === "coop") return cardHtml({ ruleId, text: cardText(me.card), theme, summary, card: me.card });
   return me.role === "undercover"
-    ? cardHtml({ ruleId, text: cardText(me.card), theme, summary, kind: "undercover", note: t("play.noteUndercover") })
-    : cardHtml({ ruleId, text: cardText(me.card), theme, summary, note: t("play.noteCivilian") });
+    ? cardHtml({ ruleId, text: cardText(me.card), theme, summary, kind: "undercover", note: t("play.noteUndercover"), card: me.card })
+    : cardHtml({ ruleId, text: cardText(me.card), theme, summary, note: t("play.noteCivilian"), card: me.card });
 }
 
 // Indication visible sous la carte, même face cachée : elle ne doit pas dépendre du rôle.
@@ -1282,6 +1294,7 @@ const UI_ICONS = {
   tap: '<path d="M9.5 12V5a1.5 1.5 0 0 1 3 0v6"/><path d="M12.5 10.5a1.5 1.5 0 0 1 3 0v1a1.5 1.5 0 0 1 3 0v4a6 6 0 0 1-6 6h-.6a6 6 0 0 1-4.9-2.6L4.3 15.5a1.5 1.5 0 0 1 2.4-1.8l2.8 2.8"/>',
   globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.4 2.5 3.6 5.5 3.6 9s-1.2 6.5-3.6 9c-2.4-2.5-3.6-5.5-3.6-9S9.6 5.5 12 3z"/>',
   trophy: '<path d="M8 3.5h8V9a4 4 0 0 1-8 0z"/><path d="M8 5.5H5a3 3 0 0 0 3 4.5M16 5.5h3a3 3 0 0 1-3 4.5M12 13v4M8.5 20.5h7M10 17h4v3.5h-4z"/>',
+  shuffle: '<path d="M3 7h3.5c3 0 4.5 1.5 6 5s3 5 6 5H21M3 17h3.5c1.6 0 2.7-.4 3.6-1.3M13.9 8.3C14.8 7.4 15.9 7 17.5 7H21"/><path d="m18 4 3 3-3 3M18 14l3 3-3 3"/>',
   mask: '<path d="M2.5 11c1.2-3.5 5.5-4.5 9.5-2.3 4-2.2 8.3-1.2 9.5 2.3.3 3.6-3.4 6-6.6 3.8-1.6-1.1-4.2-1.1-5.8 0-3.2 2.2-6.9-.2-6.6-3.8z"/><path d="M6.5 11.5h2.5M15 11.5h2.5"/>',
 };
 const uiIcon = (name, cls = "ui-icon") =>
@@ -1741,7 +1754,10 @@ function viewHostSetup() {
     names: {},
     ...store.get("hostPrefs", {}),
   };
-  if (!EDITION_IDS.includes(prefs.edition)) prefs.edition = "classique";
+  if (prefs.edition !== MIX && !EDITION_IDS.includes(prefs.edition)) prefs.edition = "classique";
+  // Mode Mélange : éditions cochées (toutes par défaut) ; « Une édition » retrouve la dernière choisie.
+  const mixPicked = (prefs.editions || EDITION_IDS).filter((id) => EDITION_IDS.includes(id));
+  const single = prefs.edition === MIX ? (EDITION_IDS.includes(prefs.single) ? prefs.single : "classique") : prefs.edition;
   // Réglages enregistrés avec une ancienne limite (jusqu'à 18 joueurs) : ramenés à la limite actuelle.
   prefs.players = Math.min(MAX_PLAYERS, Math.max(MIN_PLAYERS, Number(prefs.players) || MIN_PLAYERS));
   // Les prénoms de la partie précédente ne sont pas repris d'office : une nouvelle équipe
@@ -1770,13 +1786,29 @@ function viewHostSetup() {
             .join("")}
         </fieldset>
 
-        <fieldset class="fs-edition">
+        <fieldset class="fs-edition" data-mix="${prefs.edition === MIX}">
           <legend>${t("setup.edition")}</legend>
-          ${EDITION_IDS.map(
-            (id) => `
-          <label class="radio mode-pick"><input type="radio" name="edition" value="${id}" ${prefs.edition === id ? "checked" : ""}>
-            <span><strong>${esc(t(`edition.${id}`))}</strong><br><small>${t(`setup.editionHint.${id}`)}</small></span></label>`
-          ).join("")}
+          <div class="edition-switch">
+            <label><input type="radio" name="editionMode" value="one" ${prefs.edition !== MIX ? "checked" : ""}><span>${t("setup.editionOne")}</span></label>
+            <label><input type="radio" name="editionMode" value="mix" ${prefs.edition === MIX ? "checked" : ""}><span>${uiIcon("shuffle")}${t("setup.editionMix")}</span></label>
+          </div>
+          <p class="edition-count"><span id="edition-count" aria-live="polite"></span>
+            <button type="button" class="link-btn" id="edition-toggle-all"></button></p>
+          <div class="edition-grid edition-grid--one" role="radiogroup" aria-label="${t("setup.editionOne")}">
+            ${EDITION_IDS.map(
+              (id) => `
+            <label class="edition-tile" data-tile-edition="${id}"><input type="radio" name="edition" value="${id}" ${single === id ? "checked" : ""}>
+              <span class="edition-dot" aria-hidden="true"></span><span>${esc(t(`edition.${id}`))}</span></label>`
+            ).join("")}
+          </div>
+          <div class="edition-grid edition-grid--mix" role="group" aria-label="${t("setup.editionMix")}">
+            ${EDITION_IDS.map(
+              (id) => `
+            <label class="edition-tile" data-tile-edition="${id}"><input type="checkbox" name="editions" value="${id}" ${mixPicked.includes(id) ? "checked" : ""}>
+              <span class="edition-dot" aria-hidden="true"></span><span>${esc(t(`edition.${id}`))}</span></label>`
+            ).join("")}
+          </div>
+          <p class="hint" id="edition-hint"></p>
         </fieldset>
 
         <fieldset class="fs-mode">
@@ -1961,7 +1993,28 @@ function viewHostSetup() {
     form.querySelector('input[name="rules"]').focus();
   });
 
-  form.elements.edition.forEach((r) => r.addEventListener("change", () => applyEdition(form.elements.edition.value)));
+  // Édition : une seule (boutons radio) ou Mélange (cases à cocher, au moins 2).
+  const editionField = form.querySelector(".fs-edition");
+  const isMix = () => form.elements.editionMode.value === "mix";
+  const mixEditions = () => [...form.querySelectorAll('input[name="editions"]:checked')].map((c) => c.value);
+  const chosenEdition = () => (isMix() ? MIX : form.elements.edition.value);
+  const syncEdition = () => {
+    const mix = isMix();
+    editionField.dataset.mix = mix;
+    const picked = mixEditions().length;
+    document.getElementById("edition-count").textContent = t("setup.editionCount", { n: picked, total: EDITION_IDS.length });
+    const toggle = document.getElementById("edition-toggle-all");
+    toggle.textContent = picked === EDITION_IDS.length ? t("setup.editionNone") : t("setup.editionAll");
+    document.getElementById("edition-hint").textContent = t(`setup.editionHint.${chosenEdition()}`);
+    applyEdition(chosenEdition());
+  };
+  document.getElementById("edition-toggle-all").addEventListener("click", () => {
+    const all = mixEditions().length !== EDITION_IDS.length;
+    form.querySelectorAll('input[name="editions"]').forEach((c) => (c.checked = all));
+    syncEdition();
+  });
+  editionField.addEventListener("change", syncEdition);
+  syncEdition();
   form.elements.players.addEventListener("input", syncUcCards);
   form.addEventListener("input", syncRulesHint);
   form.addEventListener("change", syncRulesHint);
@@ -1980,7 +2033,8 @@ function viewHostSetup() {
       mode: simple() ? "coop" : form.elements.mode.value,
       // Jeu de base et extension, toujours : le choix du jeu de cartes a été retiré.
       deck: "ext",
-      edition: form.elements.edition.value,
+      edition: chosenEdition(),
+      ...(isMix() ? { editions: mixEditions() } : {}),
       // Deux undercovers ont toujours chacun leur carte (l'extension, obligatoire à 7 joueurs, en a 4 par règle).
       ucCards: undercovers === 2 ? "distinct" : "same",
     };
@@ -1994,7 +2048,7 @@ function viewHostSetup() {
       if (cleanName(typedNames[seat])) names[seat] = cleanName(typedNames[seat]);
     }
     // Les choix avancés sont mémorisés tels quels, même si la préparation simplifiée les a ignorés.
-    store.set("hostPrefs", { ...settings, mode: form.elements.mode.value, undercovers: Number(form.elements.undercovers.value), setup: form.elements.setup.value, names: typedNames });
+    store.set("hostPrefs", { ...settings, editions: mixEditions(), single: form.elements.edition.value, mode: form.elements.mode.value, undercovers: Number(form.elements.undercovers.value), setup: form.elements.setup.value, names: typedNames });
     const code = newCode(settings, () => crypto.getRandomValues(new Uint32Array(1))[0] / 2 ** 32);
     const title = cleanTitle(form.elements.title.value);
     if (title) store.set(`title:${code}`, title);
@@ -2153,7 +2207,7 @@ function bindHost(code, game, deal, result, url) {
       <h2>${t("host.allCardsTitle", { round: s.round })}</h2>
       <p class="small">${t("host.allCardsHint")}</p>
       <div class="all-cards">
-        ${speakingOrder(deal).map((seat) => cardHtml({ ruleId: deal.rule.id, text: cardText(deal.roles[seat - 1].card), label: playerName(s, seat) })).join("")}
+        ${speakingOrder(deal).map((seat) => cardHtml({ ruleId: deal.rule.id, card: deal.roles[seat - 1].card, label: playerName(s, seat) })).join("")}
       </div>
       <button class="btn btn--primary" data-close>${t("common.close")}</button>`);
   });
@@ -2728,7 +2782,7 @@ function readCardsHtml(state, deal, outNames) {
         <li class="read-card ${revealed ? "is-flipped" : ""}">
           <div class="flip"><div class="flip-inner">
             <div class="flip-face flip-back" ${revealed ? 'aria-hidden="true"' : ""}>${backImg(rule, "back", { lazy: false })}</div>
-            <div class="flip-face flip-front" ${revealed ? "" : 'aria-hidden="true"'}>${cardHtml({ ruleId: rule.id, text: cardText(r.card), label: playerName(state, seat) })}</div>
+            <div class="flip-face flip-front" ${revealed ? "" : 'aria-hidden="true"'}>${cardHtml({ ruleId: rule.id, card: r.card, label: playerName(state, seat) })}</div>
           </div></div>
           ${out ? `<p class="read-card-foot"><span class="stage-status">${t(r.role === "undercover" ? "host.unmasked" : "host.cleared")}</span></p>` : ""}
         </li>`;
@@ -3320,7 +3374,7 @@ function viewJoin(prefill, seatPrefill, namesToken) {
       <h1>${t("join.title")}</h1>
       <form id="join" class="form">
         <label>${t("host.code")}
-          <input id="join-code" name="code" class="code-input" autocomplete="off" autocapitalize="characters" maxlength="${CODE_LENGTH + 1}" placeholder="ABCD 12345" value="${esc(game ? prettyCode(game.code) : prefill || "")}">
+          <input id="join-code" name="code" class="code-input" autocomplete="off" autocapitalize="characters" maxlength="${CODE_LENGTH + 2}" placeholder="ABCD EFGH 2345" value="${esc(game ? prettyCode(game.code) : prefill || "")}">
         </label>
         <div id="seats"></div>
         <p class="error" id="join-error" role="alert"></p>
@@ -3568,6 +3622,7 @@ function applyEdition(id) {
   const badge = document.getElementById("edition-badge");
   badge.hidden = !special;
   badge.textContent = special ? t(`edition.${id}`) : "";
+  badge.classList.toggle("edition-badge--mix", id === MIX);
   document.querySelector('meta[name="theme-color"]').content = (special && EDITION_THEME_COLORS[id]) || "#00008f";
 }
 

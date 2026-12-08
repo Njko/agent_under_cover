@@ -11,6 +11,47 @@
 export const CHANGELOG = [
   {
     date: "2026-12-08",
+    title: "Mode Mélange et code de partie en 3 groupes",
+    items: [
+      "Nouveau mode Mélange : cochez plusieurs éditions, chaque manche mêle leurs cartes, et une pastille indique l'édition de chaque carte.",
+      "Choix de l'édition plus compact, en tuiles.",
+      "Le code de partie passe à 12 caractères, affichés en 3 groupes de 4, plus faciles à lire et à retenir. Les parties créées avant cette mise à jour sont à recréer.",
+    ],
+    en: {
+      title: "Mix mode and a game code in 3 groups",
+      items: [
+        "New Mix mode: tick several editions, each round mixes their cards, and a badge shows each card's edition.",
+        "More compact edition picker, with tiles.",
+        "The game code now has 12 characters, shown in 3 groups of 4, easier to read and remember. Games created before this update must be created again.",
+      ],
+    },
+    de: {
+      title: "Mischmodus und Spielcode in 3 Gruppen",
+      items: [
+        "Neuer Mischmodus: Kreuzen Sie mehrere Editionen an, jede Runde mischt ihre Karten, und ein Etikett zeigt die Edition jeder Karte.",
+        "Kompaktere Auswahl der Edition, in Kacheln.",
+        "Der Spielcode hat jetzt 12 Zeichen in 3 Vierergruppen, leichter zu lesen und zu merken. Vor diesem Update erstellte Spiele müssen neu erstellt werden.",
+      ],
+    },
+    it: {
+      title: "Modalità Mix e codice di gioco in 3 gruppi",
+      items: [
+        "Nuova modalità Mix: spunta più edizioni, ogni manche ne mescola le carte e un'etichetta indica l'edizione di ogni carta.",
+        "Scelta dell'edizione più compatta, a riquadri.",
+        "Il codice di gioco passa a 12 caratteri, mostrati in 3 gruppi di 4, più facili da leggere e ricordare. Le partite create prima di questo aggiornamento vanno ricreate.",
+      ],
+    },
+    es: {
+      title: "Modo Mezcla y código de partida en 3 grupos",
+      items: [
+        "Nuevo modo Mezcla: marca varias ediciones, cada ronda mezcla sus cartas y una etiqueta indica la edición de cada carta.",
+        "Elección de la edición más compacta, en mosaicos.",
+        "El código de partida pasa a 12 caracteres, en 3 grupos de 4, más fáciles de leer y recordar. Las partidas creadas antes de esta actualización deben crearse de nuevo.",
+      ],
+    },
+  },
+  {
+    date: "2026-12-08",
     title: "Déclaration de l'atelier toujours en vue",
     items: [
       "Sur grand écran et en mode Présentation, la case « Déclarer l'atelier » reste visible en bas de l'écran, à côté du bouton de création, et se souvient du dernier choix.",

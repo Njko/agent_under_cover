@@ -9,7 +9,7 @@ import { EDITION_IDS, RULES, rulesOf } from "./cards.js";
 import { t } from "./i18n.js";
 
 const ALPHABET = "23456789ABCDEFGHJKLMNPQRSTUVWXYZ"; // 32 symboles, sans 0/O/1/I
-export const CODE_LENGTH = 9; // 9 × 5 bits = 45 bits
+export const CODE_LENGTH = 12; // 12 × 5 bits = 60 bits, affichés en 3 groupes de 4
 export const MAX_ROUNDS = 16;
 export const MIN_PLAYERS = 3;
 export const MAX_PLAYERS = 10;
@@ -55,9 +55,14 @@ function shuffle(array, rand) {
 }
 
 // --- Code de partie -----------------------------------------------------------------------
-// Bits : graine (16) | édition (3) | jeu de cartes (1) | cartes undercover (1) | mode (1) | joueurs-3 (4)
-//        | undercovers-1 (1) | règles jouées (7) | ordre des règles (1) | manches-1 (4) | contrôle (6)
-// Les valeurs dépassent 32 bits : on calcule avec des multiplications plutôt qu'avec << et |.
+// Bits : graine (16) | éditions (16) | jeu de cartes (1) | cartes undercover (1) | mode (1) | joueurs-3 (4)
+//        | undercovers-1 (1) | règles jouées (7) | ordre des règles (1) | manches-1 (4) | contrôle (8)
+// Éditions : un bit par édition de EDITION_IDS (16 au plus). Un seul bit : partie d'une seule édition ;
+// plusieurs : mode Mélange (edition = MIX), dont le paquet mêle les cartes des éditions cochées.
+// Les valeurs dépassent 53 bits : on calcule en BigInt.
+
+// Identifiant de l'édition d'une partie en mode Mélange.
+export const MIX = "melange";
 
 export const MODES = ["coop", "compet"]; // coopératif (par défaut) ou compétitif
 // Jeu de cartes : "base" (cartes validées) ou "ext" (jeu de base + extension à valider).
@@ -68,7 +73,7 @@ export const UC_CARDS = ["same", "distinct"];
 
 const FIELDS = [
   ["seed", 16],
-  ["edition", 3],
+  ["editions", 16],
   ["deck", 1],
   ["ucCards", 1],
   ["mode", 1],
@@ -78,14 +83,45 @@ const FIELDS = [
   ["ordered", 1],
   ["rounds", 4],
 ];
-const CHECK_BITS = 6;
+const CHECK_BITS = 8;
 
 function checksum(payload) {
   // Le sel change avec le format du code : les codes de l'ancien format sont refusés.
-  return hash32(payload % 2 ** 32, Math.floor(payload / 2 ** 32), 0xc0de10) % 2 ** CHECK_BITS;
+  return hash32(Number(payload % 2n ** 32n), Number(payload >> 32n), 0xc0de12) % 2 ** CHECK_BITS;
 }
 
-export function validateSettings({ players, undercovers, rules = [1], rounds = 1, mode = "coop", deck = "base", edition = "classique" }) {
+/** Éditions dont les cartes composent le paquet : celle de la partie, ou les éditions cochées du Mélange. */
+export function editionsOf({ edition = "classique", editions } = {}) {
+  return edition === MIX ? EDITION_IDS.filter((id) => editions?.includes(id)) : [edition];
+}
+
+/**
+ * Règles du paquet de la partie. En mode Mélange, chaque règle réunit les cartes de toutes les éditions
+ * cochées (l'énoncé et la question de débrief sont communs à toutes les éditions).
+ */
+const mixedRules = new Map();
+export function gameRules(settings) {
+  const editions = editionsOf(settings);
+  if (editions.length === 1) return rulesOf(editions[0]);
+  const key = editions.join("+");
+  if (!mixedRules.has(key)) mixedRules.set(key, mixRules(editions));
+  return mixedRules.get(key);
+}
+
+function mixRules(editions) {
+  return RULES.map((rule) => {
+    const parts = editions.map((id) => rulesOf(id).find((r) => r.id === rule.id));
+    return { ...rule, civilians: parts.flatMap((r) => r.civilians), undercovers: parts.flatMap((r) => r.undercovers), parts };
+  });
+}
+
+/** Édition d'origine d'une carte, d'après son identifiant (« ops:R1-C03 » → « ops »). */
+export const cardEdition = (card) => card?.id?.split(":")[0];
+
+export function validateSettings({ players, undercovers, rules = [1], rounds = 1, mode = "coop", deck = "base", edition = "classique", editions }) {
+  if (edition === MIX ? editionsOf({ edition, editions }).length < 2 : !EDITION_IDS.includes(edition)) {
+    return t("error.mixEditions");
+  }
   if (!Number.isInteger(players) || players < MIN_PLAYERS || players > MAX_PLAYERS) {
     return t("error.players", { min: MIN_PLAYERS, max: MAX_PLAYERS });
   }
@@ -107,7 +143,7 @@ export function validateSettings({ players, undercovers, rules = [1], rounds = 1
   if (deck === "base" && players > MAX_BASE_PLAYERS) {
     return t("error.baseDeck", { n: MAX_BASE_PLAYERS });
   }
-  const shortage = deckShortage({ players, undercovers, rules, deck, edition });
+  const shortage = deckShortage({ players, undercovers, rules, deck, edition, editions });
   if (shortage) return shortage;
   if (!Number.isInteger(rounds) || rounds < 1 || rounds > MAX_ROUNDS) {
     return t("error.rounds", { max: MAX_ROUNDS });
@@ -119,23 +155,23 @@ export function validateSettings({ players, undercovers, rules = [1], rounds = 1
  * Deux joueurs ne doivent jamais recevoir la même carte : chaque règle jouée doit avoir au moins une
  * bonne pratique par équipier. Renvoie le message à afficher, ou null s'il y a assez de cartes.
  */
-export function deckShortage({ players, undercovers, rules, deck = "base", edition = "classique" }) {
+export function deckShortage({ players, undercovers, rules, deck = "base", edition = "classique", editions }) {
   const civilians = players - undercovers;
-  for (const rule of rulesOf(edition).filter((r) => rules.includes(r.id))) {
+  for (const rule of gameRules({ edition, editions }).filter((r) => rules.includes(r.id))) {
     const available = rulePool(rule, deck).civilians.length;
     if (available < civilians) return t("error.shortage", { id: rule.id, available, civilians });
   }
   return null;
 }
 
-export function encodeCode({ seed, players, undercovers, rules, ordered = false, rounds = 7, mode = "coop", deck = "base", ucCards = "same", edition = "classique" }) {
-  if (!EDITION_IDS.includes(edition)) throw new Error("Édition inconnue.");
+export function encodeCode({ seed, players, undercovers, rules, ordered = false, rounds = 7, mode = "coop", deck = "base", ucCards = "same", edition = "classique", editions }) {
+  if (edition !== MIX && !EDITION_IDS.includes(edition)) throw new Error("Édition inconnue.");
   rules = rules ?? RULES.map((r) => r.id);
-  const error = validateSettings({ players, undercovers, rules, rounds, mode, deck, edition });
+  const error = validateSettings({ players, undercovers, rules, rounds, mode, deck, edition, editions });
   if (error) throw new Error(error);
   const values = {
     seed: seed % 2 ** 16,
-    edition: EDITION_IDS.indexOf(edition),
+    editions: editionsOf({ edition, editions }).reduce((mask, id) => mask | (1 << EDITION_IDS.indexOf(id)), 0),
     deck: Math.max(0, DECK_CHOICES.indexOf(deck)),
     ucCards: Math.max(0, UC_CARDS.indexOf(ucCards)),
     mode: Math.max(0, MODES.indexOf(mode)),
@@ -145,12 +181,12 @@ export function encodeCode({ seed, players, undercovers, rules, ordered = false,
     ordered: ordered ? 1 : 0,
     rounds: rounds - 1,
   };
-  const payload = FIELDS.reduce((acc, [name, bits]) => acc * 2 ** bits + values[name], 0);
-  let value = payload * 2 ** CHECK_BITS + checksum(payload);
+  const payload = FIELDS.reduce((acc, [name, bits]) => (acc << BigInt(bits)) | BigInt(values[name]), 0n);
+  let value = (payload << BigInt(CHECK_BITS)) | BigInt(checksum(payload));
   let code = "";
   for (let i = 0; i < CODE_LENGTH; i++) {
-    code = ALPHABET[value % 32] + code;
-    value = Math.floor(value / 32);
+    code = ALPHABET[Number(value % 32n)] + code;
+    value /= 32n;
   }
   return code;
 }
@@ -164,19 +200,21 @@ export function normalizeCode(raw) {
 export function decodeCode(raw) {
   const code = normalizeCode(raw);
   if (code.length !== CODE_LENGTH) return null;
-  let value = 0;
+  let value = 0n;
   for (const ch of code) {
     const idx = ALPHABET.indexOf(ch);
     if (idx < 0) return null;
-    value = value * 32 + idx;
+    value = value * 32n + BigInt(idx);
   }
-  let payload = Math.floor(value / 2 ** CHECK_BITS);
-  if (checksum(payload) !== value % 2 ** CHECK_BITS) return null;
+  let payload = value >> BigInt(CHECK_BITS);
+  if (checksum(payload) !== Number(value % 2n ** BigInt(CHECK_BITS))) return null;
   const v = {};
   for (const [name, bits] of [...FIELDS].reverse()) {
-    v[name] = payload % 2 ** bits;
-    payload = Math.floor(payload / 2 ** bits);
+    v[name] = Number(payload % 2n ** BigInt(bits));
+    payload >>= BigInt(bits);
   }
+  const editions = EDITION_IDS.filter((_, i) => v.editions & (1 << i));
+  if (!editions.length || v.editions >= 2 ** EDITION_IDS.length) return null;
   const settings = {
     seed: v.seed,
     players: v.players + MIN_PLAYERS,
@@ -187,9 +225,10 @@ export function decodeCode(raw) {
     mode: MODES[v.mode],
     deck: DECK_CHOICES[v.deck],
     ucCards: UC_CARDS[v.ucCards],
-    edition: EDITION_IDS[v.edition],
+    edition: editions.length > 1 ? MIX : editions[0],
+    ...(editions.length > 1 ? { editions } : {}),
   };
-  if (!settings.edition || validateSettings(settings)) return null;
+  if (validateSettings(settings)) return null;
   return { code, ...settings };
 }
 
@@ -202,7 +241,7 @@ export function newCode(settings, random = Math.random) {
 
 export function ruleForRound(game, round) {
   // Les règles choisies sont toutes jouées une fois (dans l'ordre ou au hasard) avant de recommencer.
-  const rules = rulesOf(game.edition).filter((r) => game.rules.includes(r.id));
+  const rules = gameRules(game).filter((r) => game.rules.includes(r.id));
   if (game.ordered) return rules[(round - 1) % rules.length];
   const cycle = Math.floor((round - 1) / rules.length);
   const order = shuffle(rules, mulberry32(hash32(game.seed, cycle, 0x52554c45)));
@@ -235,6 +274,48 @@ function freshFirst(cards, usage, rand) {
   return shuffle(cards, rand).sort((a, b) => (usage.get(a.id) || 0) - (usage.get(b.id) || 0));
 }
 
+function singleEditionCards(game, pool, usage, rand) {
+  // Une carte undercover par undercover si demandé et si la règle en a assez, sinon la même pour tous.
+  const ucDeck = freshFirst(pool.undercovers, usage, rand);
+  const ucCount = game.ucCards === "distinct" ? Math.min(game.undercovers, ucDeck.length) : 1;
+  return { undercoverCards: ucDeck.slice(0, ucCount), civilianCards: freshFirst(pool.civilians, usage, rand) };
+}
+
+/**
+ * Mode Mélange : à chaque manche, quelques éditions parmi les éditions cochées (les moins jouées d'abord).
+ * Chacune figure sur au moins deux cartes d'équipiers : l'undercover ne se trahit pas par un vocabulaire
+ * que personne d'autre n'a. Avec peu d'équipiers, la manche peut ne mêler qu'une ou deux éditions.
+ */
+function mixedCards(game, rule, usage, rand) {
+  const civilians = game.players - game.undercovers;
+  const pools = rule.parts.map((part) => ({ edition: cardEdition(part.civilians[0]), ...rulePool(part, game.deck) }));
+  const ordered = freshFirst(pools.map((p) => ({ ...p, id: `edition:${p.edition}` })), usage, rand);
+  const count = Math.max(1, Math.min(ordered.length, Math.floor(civilians / 2)));
+  // Éditions de la manche : les premières, complétées tant qu'elles n'ont pas assez de bonnes pratiques.
+  const chosen = ordered.slice(0, count);
+  for (const p of ordered.slice(count)) {
+    if (chosen.reduce((n, c) => n + c.civilians.length, 0) >= civilians) break;
+    chosen.push(p);
+  }
+  // Répartition des équipiers : 2 par édition, puis le reste tour à tour, sans dépasser le paquet de chacune.
+  const share = chosen.map((p) => Math.min(2, p.civilians.length));
+  let left = civilians - share.reduce((a, b) => a + b, 0);
+  for (let i = 0; left > 0; i = (i + 1) % chosen.length) {
+    if (share[i] < chosen[i].civilians.length) {
+      share[i]++;
+      left--;
+    }
+  }
+  const civilianCards = shuffle(
+    chosen.flatMap((p, i) => freshFirst(p.civilians, usage, rand).slice(0, share[i])),
+    rand
+  );
+  // Undercover : une des éditions de la manche qui a au moins deux équipiers.
+  const eligible = chosen.filter((p, i) => share[i] >= 2 && p.undercovers.length);
+  const ucPool = eligible[Math.floor(rand() * eligible.length)] ?? chosen[0];
+  return { undercoverCards: singleEditionCards(game, ucPool, usage, rand).undercoverCards, civilianCards };
+}
+
 function dealOne(game, round, ucCounts, starterCounts, usage) {
   const { seed, players, undercovers } = game;
   const rand = mulberry32(hash32(seed, round, 0x6465616c));
@@ -255,12 +336,10 @@ function dealOne(game, round, ucCounts, starterCounts, usage) {
     impostors.push(seat);
   }
   seats = [...impostors, ...seats.filter((s) => !impostors.includes(s))];
-  const pool = rulePool(rule, game.deck);
-  // Une carte undercover par undercover si demandé et si la règle en a assez, sinon la même pour tous.
-  const ucDeck = freshFirst(pool.undercovers, usage, rand);
-  const ucCount = game.ucCards === "distinct" ? Math.min(undercovers, ucDeck.length) : 1;
-  const undercoverCards = ucDeck.slice(0, ucCount);
-  const civilianCards = freshFirst(pool.civilians, usage, rand);
+  const { undercoverCards, civilianCards } = rule.parts
+    ? mixedCards(game, rule, usage, rand)
+    : singleEditionCards(game, rulePool(rule, game.deck), usage, rand);
+  const ucCount = undercoverCards.length;
 
   const roles = new Array(players + 1);
   let civilianIndex = 0;
@@ -301,6 +380,9 @@ export function dealRound(game, round) {
     deal = dealOne(game, r, ucCounts, starterCounts, usage);
     for (const role of deal.roles) if (role.role === "undercover") ucCounts[role.seat]++;
     for (const id of new Set(deal.roles.map((role) => role.card.id))) usage.set(id, (usage.get(id) || 0) + 1);
+    for (const edition of new Set(deal.roles.map((role) => cardEdition(role.card)))) {
+      usage.set(`edition:${edition}`, (usage.get(`edition:${edition}`) || 0) + 1);
+    }
     starterCounts[deal.starter]++;
   }
   return deal;

@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { EDITIONS, RULES } from "../js/cards.js";
-import { MAX_BASE_PLAYERS, MAX_PLAYERS, MIN_PLAYERS_TWO_UNDERCOVERS, MIN_COMPET_PLAYERS, validateSettings, coopFound, rulePool, coopPoints, decodeCode, dealRound, encodeCode, newCode, outcome, roundPoints, ruleForRound, wrongGuesses } from "../js/game.js";
+import { EDITIONS, EDITION_IDS, RULES } from "../js/cards.js";
+import { MIX, cardEdition, editionsOf, MAX_BASE_PLAYERS, MAX_PLAYERS, MIN_PLAYERS_TWO_UNDERCOVERS, MIN_COMPET_PLAYERS, validateSettings, coopFound, rulePool, coopPoints, decodeCode, dealRound, encodeCode, newCode, outcome, roundPoints, ruleForRound, wrongGuesses } from "../js/game.js";
 
 const base = { seed: 4242, players: 5, undercovers: 1 };
 
@@ -53,7 +53,7 @@ test("le code encode et décode les paramètres", () => {
           const deck = rounds === 5 || validateSettings({ players, undercovers, rules, deck: "base" }) ? "ext" : "base";
           const ucCards = rounds === 16 ? "distinct" : "same";
           const code = encodeCode({ seed, players, undercovers, rules, ordered: true, rounds, mode, deck, ucCards });
-          assert.match(code, /^[2-9A-HJ-NP-Z]{9}$/);
+          assert.match(code, /^[2-9A-HJ-NP-Z]{12}$/);
           assert.deepEqual(decodeCode(code), { code, seed, players, undercovers, rules, ordered: true, rounds, mode, deck, ucCards, edition: "classique" });
         }
         if (validateSettings({ players, undercovers, rules: RULES.map((r) => r.id) })) continue;
@@ -121,7 +121,8 @@ test("avec l'extension, une règle qui revient change de carte undercover", () =
 test("les codes de l'ancien format sont refusés", () => {
   // Codes valides avant l'ajout du choix du jeu de cartes (graine sur 16 bits).
   let accepted = 0;
-  for (const old of ["224SJA37"]) if (decodeCode(old)) accepted++;
+  // 22P539YAG : code à 9 caractères, valide avant le passage à 12 caractères (mode Mélange).
+  for (const old of ["224SJA37", "22P539YAG"]) if (decodeCode(old)) accepted++;
   assert.equal(accepted, 0);
 });
 
@@ -310,6 +311,43 @@ test("6 cartes undercover par règle (4 dans les éditions métier), chacune ave
       assert.equal(rule.undercovers.length, ["classique", "po"].includes(edition) ? 6 : 4, `${edition}, règle ${rule.id}`);
       assert.equal(levels(rule.undercovers).reduce((a, b) => a + b), rule.undercovers.length, `${edition}, règle ${rule.id} : difficulté connue`);
       assert.deepEqual(levels(rulePool(rule, "base").undercovers), [1, 0, 0], `${edition}, règle ${rule.id} : jeu de base`);
+    }
+  }
+});
+
+test("mode Mélange : le code retient les éditions cochées", () => {
+  const editions = ["po", "dev", "ops"];
+  const game = decodeCode(encodeCode({ ...base, edition: MIX, editions: ["ops", "po", "dev"] }));
+  assert.equal(game.edition, MIX);
+  assert.deepEqual(game.editions, editions);
+  assert.deepEqual(editionsOf(game), editions);
+  // Une seule édition cochée : ce n'est pas un mélange.
+  assert.throws(() => encodeCode({ ...base, edition: MIX, editions: ["po"] }));
+  assert.equal(decodeCode(encodeCode({ ...base, edition: "dev" })).editions, undefined);
+});
+
+test("mode Mélange : chaque édition d'une manche figure sur au moins deux cartes d'équipiers", () => {
+  const all = EDITION_IDS;
+  for (const players of [4, 5, 6, 8, 10]) {
+    for (const undercovers of players >= 7 ? [1, 2] : [1]) {
+      for (const seed of [1, 99, 4242]) {
+        const game = decodeCode(encodeCode({ ...base, seed, players, undercovers, deck: "ext", rounds: 16, edition: MIX, editions: all, ucCards: "distinct" }));
+        const seen = new Set();
+        for (let round = 1; round <= 16; round++) {
+          const deal = dealRound(game, round);
+          const civilians = deal.roles.filter((r) => r.role === "civilian");
+          assert.equal(new Set(civilians.map((r) => r.card.id)).size, civilians.length, "jamais deux fois la même carte");
+          const count = {};
+          for (const r of civilians) count[cardEdition(r.card)] = (count[cardEdition(r.card)] || 0) + 1;
+          for (const u of deal.undercovers) assert.ok(count[cardEdition(u)] >= 2, `undercover ${u.id} : son édition est sur 2 cartes d'équipiers`);
+          if (civilians.length >= 2) for (const n of Object.values(count)) assert.ok(n >= 2, "chaque édition sur au moins 2 cartes");
+          for (const r of deal.roles) {
+            assert.ok(r.card.id.endsWith(`:R${deal.rule.id}-${r.role === "undercover" ? "U" : "C"}${r.card.id.slice(-2)}`));
+            seen.add(cardEdition(r.card));
+          }
+        }
+        assert.ok(seen.size >= Math.min(all.length, 3), `${players} joueurs : le mélange varie d'une manche à l'autre`);
+      }
     }
   }
 });
