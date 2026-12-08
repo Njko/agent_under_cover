@@ -870,7 +870,8 @@ function clockDigits(ms) {
 }
 
 // Horloge à flaps : une plaquette par paire de chiffres (minutes, secondes), comme sur les réveils
-// des années 80. Chaque plaquette a une moitié haute et une moitié basse ; au changement, le volet
+// des années 80 ; en secondes seules, une plaquette par chiffre (« 1 », « 2 », « 0 »), comme sur les
+// compteurs à palettes. Chaque plaquette a une moitié haute et une moitié basse ; au changement, le volet
 // haut de l'ancienne valeur bascule vers le bas et découvre la nouvelle.
 function flipCardHtml(v) {
   return `<span class="flip-card" data-v="${v}">
@@ -900,13 +901,12 @@ function buildTimerFace(face, style, ms) {
   }
   let dial;
   if (timerFormat() === "sec") {
-    // Une seule plaquette, élargie au nombre de chiffres ; en nixie, les tubes en trop restent éteints.
-    const width = secondsWidth();
-    const [sec] = clockDigits(ms);
+    // Une plaquette ou un tube par chiffre ; les chiffres en trop (« 60 ») restent vides ou éteints.
+    const chars = [...clockDigits(ms)[0].padStart(secondsWidth(), " ")];
     dial =
       style === "flip"
-        ? `<span class="flip-clock flip-clock--w${width}">${flipCardHtml(sec)}</span>`
-        : `<span class="nixie">${[...sec.padStart(width, " ")].map(nixieTubeHtml).join("")}</span>`;
+        ? `<span class="flip-clock flip-clock--digits">${chars.map(flipCardHtml).join("")}</span>`
+        : `<span class="nixie">${chars.map(nixieTubeHtml).join("")}</span>`;
   } else {
     const [min, sec] = clockDigits(ms);
     dial =
@@ -951,11 +951,12 @@ function paintTimerFace(face, ms) {
   }
   face.querySelector(".timer-text").textContent = formatSeconds(ms);
   const digits = clockDigits(ms);
+  const chars = timerFormat() === "sec" ? [...digits[0].padStart(secondsWidth(), " ")] : null;
   if (style === "flip") {
-    face.querySelectorAll(".flip-card").forEach((card, i) => updateFlipCard(card, digits[i]));
+    face.querySelectorAll(".flip-card").forEach((card, i) => updateFlipCard(card, chars ? chars[i] : digits[i]));
     return;
   }
-  const tubes = timerFormat() === "sec" ? digits[0].padStart(secondsWidth(), " ") : digits.join("");
+  const tubes = chars ? chars.join("") : digits.join("");
   [...tubes].forEach((d, i) => {
     const tube = face.querySelectorAll(".nixie-tube")[i];
     const digit = tube.querySelector(".nixie-digit");
