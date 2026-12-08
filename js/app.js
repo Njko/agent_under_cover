@@ -482,7 +482,6 @@ function cardHtml({ ruleId, text, kind = "civilian", label, theme, summary, note
     <article class="card card--rule${ruleId} ${kind === "undercover" ? "card--undercover" : ""}" data-deck="${card?.deck || ""}">
       <header class="card-head">
         <p class="card-rule"><span class="card-rule-num">${t("card.rule", { id: ruleId })}</span><span class="visually-hidden"> : </span><span class="card-rule-title">${esc(ruleTheme)}</span></p>
-        <i></i>
       </header>
       ${summary ? `<p class="card-summary">${esc(summary)}</p>` : ""}
       <p class="card-text">${esc(text ?? cardText(card))}</p>
@@ -499,7 +498,7 @@ function languagePicker() {
   const options = Object.entries(LANGUAGES)
     .map(([code, name]) => `<option value="${code}" lang="${code}" ${code === lang ? "selected" : ""}>${name}</option>`)
     .join("");
-  return `<p class="lang-pick"><label for="lang-select"><span aria-hidden="true">🌐 </span>${t("lang.label")}</label><select id="lang-select">${options}</select></p>`;
+  return `<p class="lang-pick"><label for="lang-select">${uiIcon("globe")} ${t("lang.label")}</label><select id="lang-select">${options}</select></p>`;
 }
 
 function bindLanguagePicker() {
@@ -633,7 +632,7 @@ function secretHtml(rule, front) {
       <div class="secret-content" id="secret-content" tabindex="-1" aria-label="${t("secret.label")}">${front}</div>
     </div>
     <button type="button" class="btn secret-toggle" id="secret-toggle" aria-pressed="false" aria-controls="secret-content">${t("secret.show")}</button>
-    <p class="secret-hint"><span aria-hidden="true">👆 </span>${t("secret.hint")}</p>`;
+    <p class="secret-hint"><span class="emoji">${uiIcon("tap")} </span>${t("secret.hint")}</p>`;
 }
 
 // Carte secrète : une touche, un clic ou un glissement horizontal la retourne, un second geste la cache.
@@ -1235,31 +1234,31 @@ function viewHome() {
 
     <nav class="tiles" aria-label="${t("home.discover")}">
       <a class="tile tile--demo" href="#/demo">
-        <span class="tile-icon" aria-hidden="true">🧭</span>
+        ${tileIcon("compass", "demo")}
         <span><strong>${t("demo.tile")}</strong><small>${t("demo.tileHint")}</small></span>
       </a>
       <a class="tile" href="#/rules">
-        <span class="tile-icon" aria-hidden="true">📖</span>
+        ${tileIcon("book", "rules")}
         <span><strong>${t("help.title")}</strong><small>${t("home.rulesTile")}</small></span>
       </a>
       <a class="tile" href="#/cards">
-        <span class="tile-icon" aria-hidden="true">🃏</span>
+        ${tileIcon("cards", "cards")}
         <span><strong>${t("cards.title")}</strong><small>${t("home.cardsTile", { n: countCards("ext") })}</small></span>
       </a>
       <a class="tile" href="#/nouveautes">
-        <span class="tile-icon" aria-hidden="true">🆕</span>
+        ${tileIcon("sparkle", "news")}
         <span><strong>${t("news.title")}${
           store.get("seenChangelog", "") < LATEST_CHANGE ? ` <span class="badge-new">${t("news.badge")}</span>` : ""
         }</strong><small>${t("home.newsTile", { date: formatDate(LATEST_CHANGE) })}</small></span>
       </a>
       <button type="button" class="tile tile--button" id="install-tile" ${canInstall() ? "" : "hidden"}>
-        <span class="tile-icon" aria-hidden="true">📲</span>
+        ${tileIcon("install", "install")}
         <span><strong>${t("install.title")}</strong><small>${t("install.tile")}</small></span>
       </button>
       ${
         isLowTech()
           ? `<a class="tile" href="#/lowtech">
-              <span class="tile-icon" aria-hidden="true">🌱</span>
+              ${tileIcon("leaf", "lowtech")}
               <span><strong>${t("lowtech.title")}</strong><small>${t("home.lowtechTile")}</small></span>
             </a>`
           : ""
@@ -1285,6 +1284,27 @@ function viewHome() {
   bindFan();
   bindLanguagePicker();
 }
+
+// Pictogrammes de l'interface (trait de 2, 24 × 24, couleur du texte) : remplacent les emojis, dont
+// l'aspect change d'un appareil à l'autre. Décoratifs (aria-hidden) et masqués en low-tech.
+const UI_ICONS = {
+  compass: '<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2.2 4.8-4.8 2.2 2.2-4.8z"/>',
+  book: '<path d="M3 5.5c3-1.6 6-1.6 9 0v14c-3-1.6-6-1.6-9 0z"/><path d="M21 5.5c-3-1.6-6-1.6-9 0v14c3-1.6 6-1.6 9 0z"/>',
+  cards: '<rect x="3.5" y="7" width="10.5" height="14" rx="2"/><path d="M9 4.2 10.4 3.6a2 2 0 0 1 1.6 0l7.6 3.2a2 2 0 0 1 1 2.6L17 18"/>',
+  sparkle: '<path d="M11 3.5 12.9 9 18.5 11 12.9 13 11 18.5 9.1 13 3.5 11 9.1 9z"/><path d="M18.5 15.5l.8 1.9 1.9.8-1.9.8-.8 1.9-.8-1.9-1.9-.8 1.9-.8z"/>',
+  install: '<rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3M10.5 18.5h3"/>',
+  leaf: '<path d="M5 19C5 10 11 5 20 5c0 9-5 14.5-14 14.5"/><path d="M5 19c3-4 6-6.5 9.5-8.5"/>',
+  mic: '<rect x="9" y="2.5" width="6" height="11.5" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/>',
+  phone: '<rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M11 18h2"/>',
+  tap: '<path d="M9.5 12V5a1.5 1.5 0 0 1 3 0v6"/><path d="M12.5 10.5a1.5 1.5 0 0 1 3 0v1a1.5 1.5 0 0 1 3 0v4a6 6 0 0 1-6 6h-.6a6 6 0 0 1-4.9-2.6L4.3 15.5a1.5 1.5 0 0 1 2.4-1.8l2.8 2.8"/>',
+  globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.4 2.5 3.6 5.5 3.6 9s-1.2 6.5-3.6 9c-2.4-2.5-3.6-5.5-3.6-9S9.6 5.5 12 3z"/>',
+  trophy: '<path d="M8 3.5h8V9a4 4 0 0 1-8 0z"/><path d="M8 5.5H5a3 3 0 0 0 3 4.5M16 5.5h3a3 3 0 0 1-3 4.5M12 13v4M8.5 20.5h7M10 17h4v3.5h-4z"/>',
+  mask: '<path d="M2.5 11c1.2-3.5 5.5-4.5 9.5-2.3 4-2.2 8.3-1.2 9.5 2.3.3 3.6-3.4 6-6.6 3.8-1.6-1.1-4.2-1.1-5.8 0-3.2 2.2-6.9-.2-6.6-3.8z"/><path d="M6.5 11.5h2.5M15 11.5h2.5"/>',
+};
+const uiIcon = (name, cls = "ui-icon") =>
+  `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${UI_ICONS[name]}</svg>`;
+// Pictogramme d'une tuile de l'accueil : trait blanc sur une pastille de couleur.
+const tileIcon = (name, color) => `<span class="tile-icon tile-icon--${color}" aria-hidden="true">${uiIcon(name)}</span>`;
 
 const TRASH_ICON = `<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M10 11v6M14 11v6M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg>`;
 
@@ -1622,6 +1642,9 @@ function viewCards(edition) {
     t.setAttribute("aria-expanded", String(open));
     panel.hidden = !open;
   };
+  // Bandeau des éditions qui défile sur téléphone : l'édition affichée reste visible.
+  const current = app.querySelector('.catalog > .chips [aria-current="true"]');
+  if (current) current.parentElement.scrollLeft = current.offsetLeft - current.parentElement.offsetLeft - 16;
   const toggleAll = document.getElementById("toggle-all");
   const syncToggleAll = () => {
     toggleAll.textContent = t(toggles.every(isOpen) ? "cards.collapseAll" : "cards.expandAll");
@@ -2046,7 +2069,7 @@ function viewHost(code) {
             // Même encadré à chaque manche : la manche à afficher sur les téléphones.
             result
               ? `<p>${t("host.showRound", { round: state.round })}</p>`
-              : `<p class="round-reminder"><span class="emoji" aria-hidden="true">📱 </span>${t(state.round > 1 ? "host.reminder" : "host.showRound", { round: state.round })}</p>`
+              : `<p class="round-reminder"><span class="emoji">${uiIcon("phone")} </span>${t(state.round > 1 ? "host.reminder" : "host.showRound", { round: state.round })}</p>`
           }
         </div>
       </div>
@@ -2055,7 +2078,7 @@ function viewHost(code) {
         result
           ? resultBanner(result, "div", state.results[state.round])
           : `<div class="starter">
-              <p><span class="emoji" aria-hidden="true">🎙️ </span>${t(coop ? "host.starterCoop" : "host.starterCompet", { name: esc(playerName(state, deal.starter)) })}</p>
+              <p><span class="emoji">${uiIcon("mic")} </span>${t(coop ? "host.starterCoop" : "host.starterCompet", { name: esc(playerName(state, deal.starter)) })}</p>
               <p class="small">${t(coop ? "host.afterCoop" : "host.afterCompet")}</p>
               ${coop ? `<p class="starter-cards"><button class="btn" id="show-all">${t("host.showRead")}</button></p>` : ""}
             </div>`
@@ -2441,7 +2464,7 @@ function viewHostStage(code, game, state, deal, result, url) {
         <div>
           <p class="round-theme round-theme--${rule.id} stage-rule"><span>${t("rule.n", { id: rule.id })}</span> ${esc(ruleText(rule, "theme"))}</p>
           <p class="stage-summary">${esc(ruleText(rule, "summary"))}</p>
-          <h2 class="stage-title stage-starter"><span class="emoji" aria-hidden="true">🎙️ </span>${t("stage.starts", { name: esc(playerName(state, deal.starter)) })}</h2>
+          <h2 class="stage-title stage-starter"><span class="emoji">${uiIcon("mic")} </span>${t("stage.starts", { name: esc(playerName(state, deal.starter)) })}</h2>
           <p class="stage-lead">${t(coop ? "stage.talkCoop" : "stage.talkCompet")}</p>
         </div>
       </div>`,
@@ -2845,13 +2868,13 @@ function resultBanner(result, tag = "p", code = "") {
   const pts = Number(code);
   const [icon, text] =
     result === "found"
-      ? ["🎉", t("banner.found", { n: pts })]
+      ? ["trophy", t("banner.found", { n: pts })]
       : result === "civilians"
-      ? ["🎉", t("banner.civilians")]
+      ? ["trophy", t("banner.civilians")]
       : result === "impostors"
-        ? ["🕵️", t("banner.impostors")]
+        ? ["mask", t("banner.impostors")]
         : ["", t("banner.revealed")];
-  return `<${tag} class="banner banner--${result === "civilians" || result === "found" ? "win" : "lose"}">${icon ? `<span class="emoji" aria-hidden="true">${icon} </span>` : ""}${text}</${tag}>`;
+  return `<${tag} class="banner banner--${result === "civilians" || result === "found" ? "win" : "lose"}">${icon ? `<span class="emoji">${uiIcon(icon)} </span>` : ""}${text}</${tag}>`;
 }
 
 // Compétitif : le joueur éliminé quitte la manche. Coopératif : l'équipe désigne un suspect ;
