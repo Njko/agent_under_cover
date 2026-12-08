@@ -506,7 +506,7 @@ export default {
   "banner.revealed": "Roles revealed.",
 
   "elim.designateTitle": "Accuse {name}?",
-  "elim.designateText": "The team thinks {name} has the card that breaks the golden rule. Their role will be revealed.",
+  "elim.designateText": "Their role will be revealed.",
   "elim.eliminateTitle": "Eliminate {name}?",
   "elim.eliminateText": "Their role will be revealed to the whole group.",
   "elim.oneLeft": "Well spotted! There is one undercover left to find.",

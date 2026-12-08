@@ -502,7 +502,7 @@ export default {
   "banner.revealed": "Rôles révélés.",
 
   "elim.designateTitle": "Désigner {name} ?",
-  "elim.designateText": "L'équipe pense que {name} a la carte qui enfreint la règle d'or. Son rôle sera révélé.",
+  "elim.designateText": "Son rôle sera révélé.",
   "elim.eliminateTitle": "Éliminer {name} ?",
   "elim.eliminateText": "Son rôle sera révélé à tout le groupe.",
   "elim.oneLeft": "Bien vu ! Il reste un undercover à trouver.",

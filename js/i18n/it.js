@@ -501,7 +501,7 @@ export default {
   "banner.revealed": "Ruoli svelati.",
 
   "elim.designateTitle": "Indicare {name}?",
-  "elim.designateText": "La squadra pensa che {name} abbia la carta che viola la regola d'oro. Il suo ruolo sarà svelato.",
+  "elim.designateText": "Il suo ruolo sarà svelato.",
   "elim.eliminateTitle": "Eliminare {name}?",
   "elim.eliminateText": "Il suo ruolo sarà svelato a tutto il gruppo.",
   "elim.oneLeft": "Ben visto! Resta un undercover da trovare.",

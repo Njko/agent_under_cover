@@ -501,7 +501,7 @@ export default {
   "banner.revealed": "Rollen aufgedeckt.",
 
   "elim.designateTitle": "{name} benennen?",
-  "elim.designateText": "Das Team glaubt, dass {name} die Karte hat, die gegen die goldene Regel verstößt. Die Rolle wird aufgedeckt.",
+  "elim.designateText": "Die Rolle wird aufgedeckt.",
   "elim.eliminateTitle": "{name} ausschalten?",
   "elim.eliminateText": "Die Rolle wird der ganzen Gruppe aufgedeckt.",
   "elim.oneLeft": "Gut erkannt! Ein Undercover ist noch zu finden.",
