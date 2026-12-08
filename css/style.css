@@ -1717,7 +1717,7 @@ a.chip { display: inline-flex; align-items: center; text-decoration: none; }
   :root[data-present] .score-track-round { display: flex; gap: 0.12rem; padding: 0.12rem 0.15rem; border: 1px solid var(--border); border-radius: 0.4rem; }
   :root[data-present] .score-track-round.is-current { border-color: var(--primary); box-shadow: 0 0 0 1px var(--primary); }
   :root[data-present] .score-track-round.is-skipped { opacity: 0.45; }
-  :root[data-present] .score-pip { width: 0.45rem; height: 0.45rem; border-radius: 50%; background: var(--border); }
+  :root[data-present] .score-pip { width: 0.6rem; height: 0.6rem; border-radius: 50%; background: var(--border); }
   :root[data-present] .score-pip.is-on { background: var(--win); }
   :root[data-present][data-lowtech] .score-track-round { border-color: var(--text); border-radius: 0; }
   :root[data-present][data-lowtech] .score-pip { background: transparent; border: 1px solid var(--text); }

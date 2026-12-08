@@ -88,8 +88,7 @@ function teamScoreHtml(game, results, big = false) {
 // Vidéoprojecteur, coopératif : le score en piste, comme sur un plateau de jeu. Une case par point
 // possible, groupées par manche (3 par manche) ; la manche en cours est entourée. À l'étape
 // « Résultat », les points qui viennent d'être gagnés s'allument l'un après l'autre (is-new).
-// Le total reste écrit à côté (sans le mot « points », la piste le dit) ; les lecteurs d'écran lisent
-// la phrase complète.
+// Pas de total chiffré à l'écran (la piste le montre) ; les lecteurs d'écran lisent le total.
 function scoreTrackHtml(game, state, fresh = false) {
   const rounds = Array.from({ length: game.rounds }, (_, i) => {
     const r = i + 1;
@@ -106,7 +105,6 @@ function scoreTrackHtml(game, state, fresh = false) {
     <div class="team-score score-track">
       <p class="visually-hidden">${t("score.team")} : ${t("score.points", { points: score.points, max: score.max })}</p>
       <ol class="score-track-rounds" aria-hidden="true">${rounds}</ol>
-      <p class="team-score-value" aria-hidden="true"><strong>${score.points}</strong> / ${score.max}</p>
     </div>`;
 }
 
