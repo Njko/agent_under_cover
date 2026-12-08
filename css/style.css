@@ -157,6 +157,14 @@ main { max-width: 760px; margin: 0 auto; padding-block: 16px 48px; padding-left:
 .small { font-size: var(--fs-s); color: var(--muted); }
 .hint { font-size: var(--fs-m); color: var(--muted); }
 .error { color: var(--danger); min-height: 1.5em; }
+/* Erreur de création de partie : encart en tête de la rubrique à corriger, rubrique soulignée en rouge. */
+#setup-error:empty { display: none; }
+#setup-error {
+  margin: 0; padding: 8px 12px; min-height: 0; font-weight: 600;
+  background: var(--danger-bg); color: var(--danger); border-left: 4px solid var(--danger); border-radius: var(--radius-s);
+}
+fieldset.fs--invalid { border-color: var(--danger); box-shadow: 0 0 0 1px var(--danger); }
+#setup fieldset { scroll-margin-top: 96px; }
 
 /* Formulaires */
 .form { display: flex; flex-direction: column; gap: 18px; }

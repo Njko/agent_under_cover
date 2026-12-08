@@ -2023,10 +2023,53 @@ function viewHostSetup() {
   syncRulesHint();
   renderNames();
 
-  form.addEventListener("submit", (e) => {
-    e.preventDefault();
+  // Erreur de création : l'encart se place en tête de la rubrique à corriger (éditions du Mégamix,
+  // règles d'or…), amenée à l'écran, au lieu de rester sous le formulaire, hors de vue.
+  const errorEl = document.getElementById("setup-error");
+  const errorFields = [
+    ["error.mixEditions", ".fs-edition"],
+    ["error.noRule", ".fs-rules"],
+    ["error.rounds", ".fs-rounds"],
+    ["error.compet", ".fs-mode"],
+    ["error.twoUndercovers", ".fs-undercovers"],
+    ["error.undercovers", ".fs-undercovers"],
+  ];
+  const clearSetupError = () => {
+    errorEl.textContent = "";
+    form.querySelector(".fs--invalid")?.classList.remove("fs--invalid");
+    form.querySelector(".setup-foot").before(errorEl);
+  };
+  const showSetupError = (error) => {
+    clearSetupError();
+    const match = errorFields.find(([key]) => t(key, { max: MAX_ROUNDS, n: key === "error.compet" ? MIN_COMPET_PLAYERS : MIN_PLAYERS_TWO_UNDERCOVERS }) === error);
+    const field = form.querySelector(match ? match[1] : ".fs-players");
+    if (field && !field.hidden) {
+      field.classList.add("fs--invalid");
+      field.classList.remove("fs-rules--collapsed");
+      field.querySelector("legend").after(errorEl);
+    }
+    errorEl.textContent = error;
+    const target = field && !field.hidden ? field : errorEl;
+    const { top, bottom } = target.getBoundingClientRect();
+    const foot = form.querySelector(".setup-foot").getBoundingClientRect();
+    // Déjà entièrement visible (au-dessus du pied collant) : on ne fait pas défiler.
+    if (top < 0 || errorEl.getBoundingClientRect().bottom > Math.min(innerHeight, foot.top)) {
+      target.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    }
+  };
+  // Dès que les réglages redeviennent valides, l'encart disparaît ; sinon son message suit la correction.
+  const recheckSetupError = () => {
+    if (!errorEl.textContent) return;
+    const error = validateSettings(currentSettings());
+    if (!error) clearSetupError();
+    else if (error !== errorEl.textContent) showSetupError(error);
+  };
+  form.addEventListener("change", recheckSetupError);
+  form.addEventListener("click", (e) => e.target.closest("[data-rules], #edition-toggle-all, [data-step]") && recheckSetupError());
+
+  const currentSettings = () => {
     const undercovers = chosenUndercovers();
-    const settings = {
+    return {
       players: Number(form.elements.players.value),
       undercovers,
       rules: [...form.querySelectorAll('input[name="rules"]:checked')].map((c) => Number(c.value)),
@@ -2040,9 +2083,14 @@ function viewHostSetup() {
       // Deux undercovers ont toujours chacun leur carte (l'extension, obligatoire à 7 joueurs, en a 4 par règle).
       ucCards: undercovers === 2 ? "distinct" : "same",
     };
+  };
+
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const settings = currentSettings();
     const error = validateSettings(settings);
     if (error) {
-      document.getElementById("setup-error").textContent = error;
+      showSetupError(error);
       return;
     }
     const names = {};
