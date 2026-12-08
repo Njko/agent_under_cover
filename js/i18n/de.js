@@ -446,7 +446,6 @@ export default {
   "stage.eliminated": "Bereits ausgeschieden: {names}",
   "stage.voteCoop": "Wer hat die Undercover-Karte?",
   "stage.voteCompet": "Wen ausschalten?",
-  "stage.voteHintCoop": "Die Spielleitung tippt auf die Karte der vom Team benannten verdächtigen Person.",
   "stage.voteHintCompet": "Die Spielleitung tippt auf den Namen des Spielers mit den meisten Stimmen.",
   "stage.designateAria": "{name} benennen",
   "stage.eliminateAria": "{name} ausschalten",

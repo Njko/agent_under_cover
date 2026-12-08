@@ -446,7 +446,6 @@ export default {
   "stage.eliminated": "Ya eliminados: {names}",
   "stage.voteCoop": "¿Quién tiene la carta undercover?",
   "stage.voteCompet": "¿A quién eliminar?",
-  "stage.voteHintCoop": "El animador toca la carta del sospechoso señalado por el equipo.",
   "stage.voteHintCompet": "El animador toca el nombre del jugador con más votos.",
   "stage.designateAria": "Señalar a {name}",
   "stage.eliminateAria": "Eliminar a {name}",

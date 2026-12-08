@@ -1688,7 +1688,6 @@ a.chip { display: inline-flex; align-items: center; text-decoration: none; }
   /* Vote et Résultat (coopératif) sur la même table : titre ou verdict au-dessus, cartes au milieu. */
   :root[data-present] .play-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.2rem 1.2rem; text-align: center; }
   :root[data-present] .play-title { margin: 0; font-size: 1.6rem; line-height: 1.15; }
-  :root[data-present] .play-hint { flex-basis: 100%; font-size: var(--fs-m); color: var(--muted); }
   :root[data-present] .play-top .stage-banner { margin: 0; font-size: 1.4rem; padding: 0.4rem 1rem; }
   :root[data-present] .play-top .btn { white-space: nowrap; }
   :root[data-present] .read-card { position: relative; }

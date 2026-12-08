@@ -2657,7 +2657,7 @@ function viewHostStage(code, game, state, deal, result, url) {
         : `
       <div class="stage-vote">
         <h2 class="stage-title">${t(coop ? "stage.voteCoop" : "stage.voteCompet")}</h2>
-        <p class="stage-lead">${t(coop ? "stage.voteHintCoop" : "stage.voteHintCompet")}</p>
+        <p class="stage-lead">${t("stage.voteHintCompet")}</p>
         <ul class="stage-players">
           ${deal.roles.map((r) => stagePlayer(state, r, coop, false)).join("")}
         </ul>
@@ -2956,7 +2956,6 @@ function readCardsHtml(state, deal, { phase = "debate", result = null } = {}) {
       <div class="stage-debate-top">${timerHtml(true)}</div>`,
     vote: () => `<div class="play-top">
         <h2 class="play-title">${t("stage.voteCoop")}</h2>
-        <p class="play-hint">${t("stage.voteHintCoop")}</p>
       </div>`,
     result: () => `<div class="play-top">
         ${resultBanner(result, "h2", state.results[state.round]).replace('class="banner', 'class="stage-banner banner')}

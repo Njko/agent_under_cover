@@ -451,7 +451,6 @@ export default {
   "stage.eliminated": "Already eliminated: {names}",
   "stage.voteCoop": "Who has the undercover card?",
   "stage.voteCompet": "Who should be eliminated?",
-  "stage.voteHintCoop": "The facilitator taps the card of the suspect chosen by the team.",
   "stage.voteHintCompet": "The facilitator taps the name of the player with the most votes.",
   "stage.designateAria": "Accuse {name}",
   "stage.eliminateAria": "Eliminate {name}",
