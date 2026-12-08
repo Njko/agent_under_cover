@@ -2496,60 +2496,24 @@ function stageNavHtml(ctl, { main = "", more = "" } = {}) {
     </nav>`;
 }
 
-// Pastille de l'étape en cours : quand on change d'étape sur le même écran, elle glisse de l'ancienne
-// étape à la nouvelle (800 ms). Une copie des étapes, en texte clair sur fond foncé, est découpée
-// à la forme de la pastille (clip-path) : le texte change de couleur pile au passage de la pastille.
-// Sans animation en low-tech ou si l'appareil demande moins d'animations.
-const PILL_SLIDE_MS = 800;
-let lastStageStep = null; // { screen, phase } : dernière étape affichée
-
-function slideStagePill(ctl) {
-  const screen = location.hash;
-  const prev = lastStageStep;
-  lastStageStep = { screen, phase: ctl.phase };
-  if (!prev || prev.screen !== screen || prev.phase === ctl.phase || !motionAllowed()) return;
-  const steps = app.querySelector(".stage-steps");
-  const from = steps?.querySelector(`.stage-dot[data-phase="${prev.phase}"]`);
-  const to = steps?.querySelector(".stage-dot[aria-current]");
-  if (!from || !to) return;
-  const base = steps.getBoundingClientRect();
-  const clip = (el) => {
-    const r = el.getBoundingClientRect();
-    const [top, left] = [r.top - base.top, r.left - base.left];
-    return `inset(${top}px ${base.width - left - r.width}px ${base.height - top - r.height}px ${left}px round ${r.height / 2}px)`;
-  };
-  const overlay = steps.cloneNode(true);
-  overlay.classList.add("stage-steps--pill");
-  overlay.setAttribute("aria-hidden", "true");
-  overlay.inert = true;
-  overlay.querySelectorAll("[id]").forEach((el) => el.removeAttribute("id"));
-  steps.parentElement.classList.add("is-sliding");
-  steps.after(overlay);
-  overlay.style.left = `${steps.offsetLeft}px`;
-  overlay.style.top = `${steps.offsetTop}px`;
-  overlay.style.width = `${base.width}px`;
-  const done = () => {
-    overlay.remove();
-    steps.parentElement?.classList.remove("is-sliding");
-  };
-  overlay.animate([{ clipPath: clip(from) }, { clipPath: clip(to) }], { duration: PILL_SLIDE_MS, easing: "cubic-bezier(0.65, 0, 0.35, 1)" }).finished.then(done, done);
-}
-
 // Barre du bas sur une seule ligne : si elle déborde (petit écran, langue aux mots longs), seules
-// l'étape en cours garde son libellé ; les autres n'affichent que leur numéro (libellé en infobulle
+// l'étape en cours garde son libellé ; les autres n'affichent que leur point (libellé en infobulle
 // et pour les lecteurs d'écran).
 function fitStageNav() {
   const nav = app.querySelector(".stage-nav");
   if (!nav) return;
+  // Mesure avec tous les noms d'étapes affichés, comme au survol.
   nav.classList.remove("is-compact");
-  nav.classList.toggle("is-compact", nav.scrollWidth > nav.clientWidth + 1);
+  nav.classList.add("is-measuring");
+  const overflows = nav.scrollWidth > nav.clientWidth + 1;
+  nav.classList.remove("is-measuring");
+  nav.classList.toggle("is-compact", overflows);
 }
 addEventListener("resize", fitStageNav);
 
 function bindStageNav(ctl) {
   stage = ctl;
   fitStageNav();
-  slideStagePill(ctl);
   app.querySelectorAll("[data-phase]").forEach((btn) => btn.addEventListener("click", () => ctl.go(btn.dataset.phase)));
   document.getElementById("stage-prev").addEventListener("click", () => stepStage(-1));
   document.getElementById("stage-next").addEventListener("click", () => stepStage(1));

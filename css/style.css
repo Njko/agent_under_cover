@@ -1817,35 +1817,44 @@ a.chip { display: inline-flex; align-items: center; text-decoration: none; }
   :root[data-present] .stage-result .stage-player-name { flex-basis: 100%; }
   :root[data-present] .stage-cta { margin-top: 1.2rem; font-size: 1.2rem; padding: 0.5rem 1.6rem; }
 
-  /* Barre du bas : étapes de la manche et commandes de l'animateur. */
+  /* Barre du bas : étapes de la manche et commandes de l'animateur. Discrète, pour que la salle
+     regarde la table et pas une suite de diapos : les étapes sont un fil de points où seule l'étape
+     en cours garde son nom, les flèches sont estompées. Tout réapparaît quand la souris approche
+     de la barre ou au clavier ; sur écran tactile (pas de survol), les flèches restent visibles. */
   :root[data-present] .stage-nav {
-    display: flex; align-items: center; gap: 0.4rem; padding-top: 0.4rem; border-top: 1px solid var(--border); font-size: var(--fs-xs);
+    display: flex; align-items: center; gap: 0.4rem; padding-top: 0.4rem; font-size: var(--fs-xs);
   }
   :root[data-present] .stage-nav .btn--small { font-size: var(--fs-xs); min-height: 44px; }
-  :root[data-present] .stage-step { min-width: 2.6rem; }
-  :root[data-present] .stage-steps { list-style: none; display: flex; flex-wrap: nowrap; gap: 0.1rem; margin: 0; padding: 0; }
+  :root[data-present] .stage-step { min-width: 2.6rem; border-color: transparent; background: transparent; box-shadow: none; }
+  :root[data-present] .stage-steps {
+    position: relative; list-style: none; display: flex; flex-wrap: nowrap; align-items: center; gap: 1.4rem; margin: 0 0.4rem; padding: 0;
+  }
+  /* Le fil qui relie les étapes. */
+  :root[data-present] .stage-steps::before { content: ""; position: absolute; left: 0.4rem; right: 0.4rem; top: 50%; height: 1px; background: var(--border); }
+  :root[data-present] .stage-steps li { position: relative; }
   /* Barre sur une seule ligne : aucun libellé (étape, bouton) ne passe sur deux lignes. */
   :root[data-present] :is(.stage-dot, .stage-end .btn, .stage-end summary) { white-space: nowrap; }
-  :root[data-present] .stage-nav.is-compact .stage-dot:not([aria-current]) .stage-dot-label {
-    position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
-  }
   :root[data-present] .stage-dot {
-    display: flex; align-items: center; gap: 0.35rem; min-height: 44px; padding: 0.15rem 0.6rem; border: 0; border-radius: 999px;
+    display: flex; align-items: center; gap: 0.4rem; min-height: 44px; padding: 0; border: 0;
     font: inherit; font-weight: 600; color: var(--muted); background: transparent; cursor: pointer;
   }
-  :root[data-present] .stage-dot:hover:not(:disabled) { background: var(--press-bg); color: var(--text); }
-  :root[data-present] .stage-dot[aria-current] { background: var(--primary); color: var(--primary-text); }
-  :root[data-present] .stage-dot:disabled { opacity: 0.45; cursor: default; }
-  /* Glissement de la pastille (slideStagePill) : pendant 800 ms, l'étape en cours n'a pas de fond ;
-     c'est la copie découpée qui fait la pastille et l'amène de l'ancienne étape à la nouvelle. */
-  :root[data-present] .stage-nav { position: relative; }
-  :root[data-present] .stage-nav.is-sliding .stage-steps:not(.stage-steps--pill) .stage-dot[aria-current] { background: transparent; color: var(--muted); }
-  :root[data-present] .stage-steps--pill { position: absolute; margin: 0; background: var(--primary); pointer-events: none; }
-  :root[data-present] .stage-steps--pill .stage-dot { color: var(--primary-text); background: transparent; }
-  :root[data-present] .stage-steps--pill .stage-dot:disabled { opacity: 1; }
   :root[data-present] .stage-dot-n {
-    display: flex; align-items: center; justify-content: center; width: 1.3rem; height: 1.3rem; border-radius: 50%;
-    border: 1px solid currentColor; font-size: var(--fs-xs);
+    display: block; width: 0.55rem; height: 0.55rem; border-radius: 50%; font-size: 0; background: var(--border);
+    box-shadow: 0 0 0 0.25rem var(--bg); transition: background-color 0.2s, scale 0.2s;
+  }
+  :root[data-present] .stage-dot-label { display: none; padding-right: 0.3rem; background: var(--bg); }
+  :root[data-present] .stage-dot[aria-current] { color: var(--text); }
+  :root[data-present] .stage-dot[aria-current] .stage-dot-n { background: var(--primary); scale: 1.45; }
+  :root[data-present] :is(.stage-dot[aria-current], .stage-nav:is(:hover, :focus-within, .is-measuring) .stage-dot) .stage-dot-label { display: inline; }
+  :root[data-present] .stage-nav .stage-dot:hover:not(:disabled) { color: var(--text); }
+  :root[data-present] .stage-dot:hover:not(:disabled) .stage-dot-n { background: var(--primary); }
+  :root[data-present] .stage-dot:disabled { opacity: 0.45; cursor: default; }
+  /* Petit écran ou langue aux mots longs (fitStageNav) : même au survol, seule l'étape en cours a son nom. */
+  :root[data-present] .stage-nav.is-compact .stage-dot:not([aria-current]) .stage-dot-label { display: none; }
+  @media (hover: hover) {
+    :root[data-present] :is(.stage-step, .stage-steps) { transition: opacity 0.3s; }
+    :root[data-present] .stage-nav:not(:hover, :focus-within) .stage-step { opacity: 0.25; }
+    :root[data-present] .stage-nav:not(:hover, :focus-within) .stage-steps { opacity: 0.6; }
   }
   :root[data-present] .stage-end { display: flex; align-items: center; gap: 0.4rem; margin-left: auto; }
   :root[data-present] .stage-more { position: relative; }
@@ -1947,7 +1956,8 @@ a.chip { display: inline-flex; align-items: center; text-decoration: none; }
   :root[data-present]:has(#app[data-stage]) .modal-box .card-text { font-size: 1.3rem; }
 
   /* Low-tech : pas d'ombre ni de fond coloré pour l'étape en cours, un trait suffit. */
-  :root[data-present][data-lowtech] .stage-dot[aria-current] { background: none; color: var(--text); text-decoration: underline; text-underline-offset: 0.25em; text-decoration-thickness: 2px; }
+  :root[data-present][data-lowtech] .stage-steps::before { display: none; }
+  :root[data-present][data-lowtech] .stage-dot[aria-current] .stage-dot-label { text-decoration: underline; text-underline-offset: 0.25em; text-decoration-thickness: 2px; }
   :root[data-present][data-lowtech] .stage-more-menu { box-shadow: none; }
 }
 /* Écran Full HD : la taille habituelle y est de 18 px. */
