@@ -2008,7 +2008,7 @@ function viewHostSetup() {
     const toggle = document.getElementById("edition-toggle-all");
     toggle.textContent = picked === EDITION_IDS.length ? t("setup.editionNone") : t("setup.editionAll");
     document.getElementById("edition-hint").textContent = t(`setup.editionHint.${chosenEdition()}`);
-    applyEdition(chosenEdition());
+    applyEdition(chosenEdition(), mixEditions());
   };
   document.getElementById("edition-toggle-all").addEventListener("click", () => {
     const all = mixEditions().length !== EDITION_IDS.length;
@@ -3616,8 +3616,12 @@ function startDemo() {
 // Édition spéciale : `data-edition` sur <html> change le thème (voir css/style.css) et le badge de
 // la barre du haut. L'édition d'une partie vient de son code ; hors partie, c'est l'édition générique.
 // Couleur de la barre de chaque édition spéciale (même valeur que --bar dans css/style.css).
-const EDITION_THEME_COLORS = { po: "#0b5f55", testeur: "#5b21b6", dev: "#9a3412", ops: "#831843" };
-function applyEdition(id) {
+const EDITION_THEME_COLORS = { classique: "#00008f", po: "#0b5f55", testeur: "#5b21b6", dev: "#9a3412", ops: "#831843" };
+// Mode Mélange : la barre du haut combine les couleurs des éditions cochées, en dégradé.
+function applyEdition(id, editions = []) {
+  const colors = editions.map((e) => EDITION_THEME_COLORS[e]).filter(Boolean);
+  if (id === MIX && colors.length > 1) document.documentElement.style.setProperty("--mix-bar", `linear-gradient(90deg, ${colors.join(", ")})`);
+  else document.documentElement.style.removeProperty("--mix-bar");
   const special = id && id !== "classique";
   if (special) document.documentElement.dataset.edition = id;
   else delete document.documentElement.dataset.edition;
@@ -3625,13 +3629,18 @@ function applyEdition(id) {
   badge.hidden = !special;
   badge.textContent = special ? t(`edition.${id}`) : "";
   badge.classList.toggle("edition-badge--mix", id === MIX);
-  document.querySelector('meta[name="theme-color"]').content = (special && EDITION_THEME_COLORS[id]) || "#00008f";
+  document.querySelector('meta[name="theme-color"]').content = (special && (EDITION_THEME_COLORS[id] || colors[0])) || "#00008f";
 }
 
+/** Édition à afficher et, en mode Mélange, éditions cochées : [édition, éditions]. */
 function editionOf(route, code) {
-  if (route === "host" && !code) return store.get("hostPrefs", {}).edition;
+  if (route === "host" && !code) {
+    const prefs = store.get("hostPrefs", {});
+    return [prefs.edition, prefs.editions];
+  }
   const inGame = ["host", "debrief", "end", "results", "join", "play", "over", "pass", "guide"].includes(route);
-  return inGame ? decodeCode(code)?.edition : null;
+  const game = inGame ? decodeCode(code) : null;
+  return [game?.edition, game?.editions];
 }
 
 function render() {
@@ -3650,7 +3659,7 @@ function render() {
     : results
       ? ["", "results", results[1], results[2], results[3]]
       : hash.split("/");
-  applyEdition(editionOf(route, a));
+  applyEdition(...editionOf(route, a));
   switch (route) {
     case "host":
       a ? viewHost(a) : viewHostSetup();
