@@ -364,8 +364,8 @@ input:disabled + small, label:has(input:disabled) { opacity: 0.6; }
 .timer-face { margin: 0; font-size: 2.6rem; font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1; color: var(--text); }
 .timer-controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .timer-controls .btn { flex: 1 1 120px; }
-/* Minuteur du débat, sans titre : cadran et commandes centrés. */
-.timer--debate .timer-main, .timer--debate .timer-controls { justify-content: center; }
+/* Minuteurs sans titre (débat, discussion du débrief) : cadran et commandes centrés. */
+.timer .timer-main, .timer .timer-controls { justify-content: center; }
 .chips { display: flex; gap: 6px; }
 .chip { font: inherit; font-size: var(--fs-s); min-height: 44px; min-width: 44px; padding: 6px 10px; border-radius: 999px; border: 1px solid var(--border); background: var(--bg); color: var(--text); cursor: pointer; font-variant-numeric: tabular-nums; }
 /* Durées du minuteur : chaque pastille garde la largeur de son libellé en gras, sélectionnée ou non. */

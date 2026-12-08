@@ -118,7 +118,6 @@ export default {
   "timer.debate.done": "Tempo scaduto!",
   "timer.debate.doneCoop": "Tempo scaduto!",
   "timer.debate.announce": "Tempo scaduto: si vota.",
-  "timer.debrief.label": "Discussione",
   "timer.debrief.aria": "Timer della discussione",
   "timer.debrief.start": "Avvia la discussione",
   "timer.debrief.done": "Tempo scaduto: concludete la discussione prima di proseguire.",

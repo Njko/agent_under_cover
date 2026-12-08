@@ -118,7 +118,6 @@ export default {
   "timer.debate.done": "Zeit abgelaufen!",
   "timer.debate.doneCoop": "Zeit abgelaufen!",
   "timer.debate.announce": "Zeit abgelaufen: Jetzt wird abgestimmt.",
-  "timer.debrief.label": "Diskussion",
   "timer.debrief.aria": "Timer der Diskussion",
   "timer.debrief.start": "Diskussion starten",
   "timer.debrief.done": "Zeit abgelaufen: Schließen Sie die Diskussion ab, bevor es weitergeht.",

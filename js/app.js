@@ -736,10 +736,11 @@ function playedRounds(state) {
 // L'état repose sur une heure de fin : il survit aux rafraîchissements de l'écran animateur.
 
 // Deux minuteurs : le débat avant le vote (écran de la manche) et la discussion du débrief.
-// Textes : clés timer.<minuteur>.label, .aria, .start, .done (.doneCoop pour le débat coopératif), .announce.
+// Textes : clés timer.<minuteur>.aria, .start, .done (.doneCoop pour le débat coopératif), .announce.
+// La discussion du débrief dure toujours 5 minutes : une seule durée, donc ni choix ni mémorisation.
 const TIMERS = {
   debate: { durations: [30, 60, 90, 120], storeKey: "timerDuration", fallback: 60 },
-  debrief: { durations: [180, 300, 600], storeKey: "debriefDuration", fallback: 300 },
+  debrief: { durations: [300], fallback: 300 },
 };
 const timer = { key: null, kind: "debate", duration: 60, end: null, remaining: 0, interval: null, audio: null };
 
@@ -792,16 +793,15 @@ function timerHtml(coop, kind = "debate") {
   return `
     <section class="timer timer--${kind}" id="timer" aria-label="${t(`timer.${kind}.aria`)}">
       <div class="timer-main">
-        ${kind === "debate" ? "" : `<p class="label">${t(`timer.${kind}.label`)}</p>`}
         <p class="timer-face" id="timer-face" role="timer" aria-live="off"></p>
       </div>
       <p class="timer-done-msg" id="timer-done-msg" hidden>
         <span class="emoji" aria-hidden="true">⏰ </span>${t(`timer.${kind}.${kind === "debate" && coop ? "doneCoop" : "done"}`)}
       </p>
       <div class="timer-controls">
-        <div class="chips" role="group" aria-label="${t("timer.duration")}">
+        ${cfg.durations.length < 2 ? "" : `<div class="chips" role="group" aria-label="${t("timer.duration")}">
           ${cfg.durations.map((d) => `<button type="button" class="chip" data-duration="${d}" data-label="${durationLabel(d)}">${durationLabel(d)}</button>`).join("")}
-        </div>
+        </div>`}
         <button type="button" class="btn btn--small btn--primary" id="timer-toggle" aria-keyshortcuts="Space" title="${t("timer.shortcut")}"></button>
         <button type="button" class="btn btn--small btn--ghost" id="timer-reset">${t("timer.reset")}</button>
       </div>
@@ -1052,7 +1052,7 @@ function mountTimer(key, kind = "debate") {
   if (timer.key !== key) {
     const cfg = TIMERS[kind];
     timer.kind = kind;
-    timer.duration = store.get(cfg.storeKey, cfg.fallback);
+    timer.duration = cfg.storeKey ? store.get(cfg.storeKey, cfg.fallback) : cfg.fallback;
     if (!cfg.durations.includes(timer.duration)) timer.duration = cfg.fallback;
     resetTimer(key);
   }
