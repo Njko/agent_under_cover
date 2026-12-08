@@ -1840,20 +1840,20 @@ a.chip { display: inline-flex; align-items: center; text-decoration: none; }
   }
   :root[data-present] .stage-dot-n {
     position: relative; display: block; width: 0.55rem; height: 0.55rem; border-radius: 50%; font-size: 0; background: var(--step-faint);
-    box-shadow: 0 0 0 0.25rem var(--bg); transition: background-color 0.2s, scale 0.2s;
+    box-shadow: 0 0 0 0.25rem var(--bg); transition: background-color 0.4s ease, scale 0.4s cubic-bezier(0.3, 0, 0.2, 1);
   }
   /* Noms des étapes : toujours affichés, en gris clair ; l'étape en cours ressort en couleur du texte. */
   :root[data-present] .stage-dot {
     --step-faint: color-mix(in srgb, var(--muted) 50%, var(--bg));
     color: var(--step-faint); transition: color 0.35s ease;
   }
-  /* Au-dessus du point qui glisse : il passe sous les noms plutôt que de les masquer. */
-  :root[data-present] .stage-dot-label { position: relative; z-index: 1; padding: 0 0.3rem 0 0.4rem; background: var(--bg); }
+  :root[data-present] .stage-dot-label { padding: 0 0.3rem 0 0.4rem; background: var(--bg); }
   :root[data-present] :is(.stage-dot[aria-current], .stage-dot.was-current) { color: var(--text); }
-  :root[data-present] .stage-dot[aria-current] .stage-dot-n { background: var(--primary); scale: 1.45; }
+  :root[data-present] :is(.stage-dot[aria-current], .stage-dot.was-current) .stage-dot-n { background: var(--primary); scale: 1.45; }
   :root[data-present] .stage-dot.not-yet { color: var(--step-faint); }
-  /* Positions de départ du changement d'étape (glideStageDot) : sans transition. */
-  :root[data-present] :is(.stage-dot.was-current, .stage-dot.not-yet) { transition: none; }
+  :root[data-present] .stage-dot.not-yet .stage-dot-n { background: var(--step-faint); scale: 1; }
+  /* État de départ du changement d'étape (easeStageDot) : sans transition. */
+  :root[data-present] :is(.stage-dot.was-current, .stage-dot.not-yet, .stage-dot.was-current .stage-dot-n, .stage-dot.not-yet .stage-dot-n) { transition: none; }
   :root[data-present] .stage-nav .stage-dot:hover:not(:disabled) { color: var(--text); }
   :root[data-present] .stage-dot:hover:not(:disabled) .stage-dot-n { background: var(--primary); }
   /* Étape pas encore accessible : encore plus pâle (une couleur, pas une opacité, pour que le fil ne
