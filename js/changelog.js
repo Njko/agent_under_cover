@@ -92,12 +92,14 @@ export const CHANGELOG = [
     items: [
       "La case « Déclarer l'atelier » est proposée partout, application installée comprise, reste visible à côté du bouton de création et se souvient du dernier choix ; laissée décochée, l'écran de fin propose le formulaire.",
       "Un réglage à corriger s'affiche en tête de la rubrique concernée, entourée de rouge, au lieu de rester sous le formulaire.",
+        "Les boutons − et + du nombre de joueurs et de manches se grisent quand le minimum ou le maximum est atteint.",
     ],
     en: {
       title: "Clearer game creation",
       items: [
         "The “Log this workshop” box is offered everywhere, installed app included, stays visible next to the create button and remembers your last choice; left unticked, the end screen offers the form.",
         "A setting to fix is shown at the top of the section concerned, outlined in red, instead of below the form.",
+        "The − and + buttons for the number of players and rounds are greyed out once the minimum or maximum is reached.",
       ],
     },
     de: {
@@ -105,6 +107,7 @@ export const CHANGELOG = [
       items: [
         "Das Kästchen „Workshop melden“ wird überall angeboten, auch in der installierten App, bleibt neben der Schaltfläche zum Erstellen sichtbar und merkt sich die letzte Wahl; nicht angekreuzt, bietet der Endbildschirm das Formular an.",
         "Eine zu korrigierende Einstellung wird oben im betroffenen, rot umrandeten Abschnitt angezeigt statt unter dem Formular.",
+        "Die Schaltflächen − und + für die Anzahl der Spieler und Runden werden ausgegraut, sobald das Minimum oder Maximum erreicht ist.",
       ],
     },
     it: {
@@ -112,6 +115,7 @@ export const CHANGELOG = [
       items: [
         "La casella « Registra il workshop » è proposta ovunque, app installata compresa, resta visibile accanto al pulsante di creazione e ricorda l'ultima scelta; se non spuntata, la schermata finale propone il modulo.",
         "Un'impostazione da correggere appare in cima alla sezione interessata, bordata di rosso, invece che sotto il modulo.",
+        "I pulsanti − e + del numero di giocatori e di manche diventano grigi quando si raggiunge il minimo o il massimo.",
       ],
     },
     es: {
@@ -119,6 +123,7 @@ export const CHANGELOG = [
       items: [
         "La casilla « Registrar el taller » se ofrece en todas partes, aplicación instalada incluida, queda visible junto al botón de creación y recuerda la última elección; sin marcar, la pantalla final propone el formulario.",
         "Un ajuste por corregir aparece al principio de la sección correspondiente, enmarcada en rojo, en lugar de debajo del formulario.",
+        "Los botones − y + del número de jugadores y de rondas se atenúan al alcanzar el mínimo o el máximo.",
       ],
     },
   },

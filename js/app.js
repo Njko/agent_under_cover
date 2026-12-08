@@ -1920,12 +1920,26 @@ function viewHostSetup() {
     if (e.target.dataset.seat) typedNames[e.target.dataset.seat] = e.target.value;
   });
 
+  // Boutons − / + désactivés à la limite (minimum ou maximum atteint). Si le bouton qui vient d'être
+  // désactivé avait le focus, il passe à l'autre bouton pour ne pas être perdu au clavier.
+  const syncSteppers = () => {
+    for (const stepper of form.querySelectorAll(".stepper")) {
+      const input = form.elements[stepper.dataset.target];
+      const value = Number(input.value);
+      for (const btn of stepper.querySelectorAll("[data-step]")) {
+        const off = Number(btn.dataset.step) < 0 ? value <= Number(input.min) : value >= Number(input.max);
+        if (off && document.activeElement === btn) stepper.querySelector(`[data-step]:not([data-step="${btn.dataset.step}"])`).focus();
+        btn.disabled = off;
+      }
+    }
+  };
   form.addEventListener("click", (e) => {
     const step = e.target.closest("[data-step]");
     if (step) {
       const input = form.elements[step.closest(".stepper").dataset.target];
       input.value = Math.min(Number(input.max), Math.max(Number(input.min), Number(input.value) + Number(step.dataset.step)));
       if (input.name === "players") renderNames();
+      syncSteppers();
     }
     if (e.target.closest("#rules-toggle-all")) {
       const boxes = form.querySelectorAll('input[name="rules"]');
@@ -1936,6 +1950,9 @@ function viewHostSetup() {
     syncUcCards();
   });
   form.elements.players.addEventListener("change", renderNames);
+  form.addEventListener("input", (e) => e.target.closest(".stepper") && syncSteppers());
+  form.addEventListener("change", (e) => e.target.closest(".stepper") && syncSteppers());
+  syncSteppers();
 
   document.getElementById("reuse-names-btn")?.addEventListener("click", () => {
     Object.assign(typedNames, prefs.names);
@@ -1943,6 +1960,7 @@ function viewHostSetup() {
     const players = form.elements.players;
     players.value = Math.min(Number(players.max), Math.max(Number(players.value), ...seats));
     renderNames();
+    syncSteppers();
     document.getElementById("reuse-names").remove();
     announce(t("setup.namesReused", { names: lastNames.join(", ") }));
     document.getElementById("name-1").focus();

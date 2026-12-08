@@ -191,6 +191,8 @@ input[type="number"], input.code-input {
 .stepper input { width: max(80px, 3.4em); text-align: center; font-size: 1.3rem; appearance: textfield; -moz-appearance: textfield; }
 .stepper input::-webkit-inner-spin-button, .stepper input::-webkit-outer-spin-button { -webkit-appearance: none; appearance: none; margin: 0; }
 .stepper button { width: max(48px, 2em); font-size: 1.4rem; border-radius: var(--radius-m); border: 1px solid var(--border); background: var(--surface); color: var(--text); }
+/* Limite atteinte (minimum ou maximum) : bouton grisé, sans fond, inactif. */
+.stepper button:disabled { background: transparent; color: var(--muted); opacity: 0.45; cursor: default; }
 
 /* Cartes */
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 14px; }
@@ -1142,7 +1144,7 @@ body { overflow-wrap: anywhere; }
 .resume-item:has(a:is(:active, .is-pressed)) { background-color: var(--press-bg); }
 @media (hover: hover) {
   .btn:not(:disabled):not(.btn--primary):hover, .chip:not([aria-pressed="true"]):hover, .seat-btn:hover,
-  .stepper button:hover, .icon-btn:hover { background-color: var(--press-bg); }
+  .stepper button:not(:disabled):hover, .icon-btn:hover { background-color: var(--press-bg); }
   .btn--primary:not(:disabled):hover { background-color: var(--primary-pressed); border-color: var(--primary-pressed); }
   .topbar-help:hover, .menu-toggle:not([aria-expanded="true"]):hover { background-color: rgba(255, 255, 255, 0.15); }
   .mode-toggle:hover, .present-step:not(:disabled):hover { background-color: var(--press-bg); }
@@ -1162,7 +1164,7 @@ body { overflow-wrap: anywhere; }
 [data-lowtech] .tile:is(:active, .is-pressed) strong, [data-lowtech] .tile:is(:active, .is-pressed) small, [data-lowtech] .seat-btn:is(:active, .is-pressed) small { color: var(--bg); }
 @media (hover: hover) {
   [data-lowtech] .btn:not(:disabled):not(.btn--primary):hover, [data-lowtech] .chip:not([aria-pressed="true"]):hover,
-  [data-lowtech] .seat-btn:hover, [data-lowtech] .stepper button:hover, [data-lowtech] .icon-btn:hover { background-color: transparent; text-decoration: underline; }
+  [data-lowtech] .seat-btn:hover, [data-lowtech] .stepper button:not(:disabled):hover, [data-lowtech] .icon-btn:hover { background-color: transparent; text-decoration: underline; }
   [data-lowtech] .btn--primary:not(:disabled):hover { background-color: var(--primary); }
   [data-lowtech] .topbar-help:hover, [data-lowtech] .menu-toggle:not([aria-expanded="true"]):hover { background-color: transparent; }
   [data-lowtech] .mode-toggle:hover, [data-lowtech] .present-step:not(:disabled):hover { background-color: transparent; text-decoration: underline; }
