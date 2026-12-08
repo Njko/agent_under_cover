@@ -2605,7 +2605,7 @@ function viewHostStage(code, game, state, deal, result, url) {
       </div>`,
     debate: () =>
       coop
-        ? readCardsHtml(state, deal, outNames)
+        ? readCardsHtml(state, deal)
         : `
       <div class="stage-debate">
         <h2 class="visually-hidden">${t("stage.phase.debate")}</h2>
@@ -2858,7 +2858,7 @@ function speakingOrder(deal) {
 // cartes » (au centre de la table) les fait glisser au milieu, côte à côte dans l'ordre de parole, puis
 // les retourne (revealReadCards). Sous une carte désignée, « Disculpé » (on désigne dans la phase
 // « Vote »). Si elles ne tiennent pas sur la largeur, elles défilent en panorama (fitReadCards).
-function readCardsHtml(state, deal, outNames) {
+function readCardsHtml(state, deal) {
   const revealed = state.readRevealed === state.round;
   const rule = deal.rule;
   const order = speakingOrder(deal);
@@ -2872,7 +2872,15 @@ function readCardsHtml(state, deal, outNames) {
             <div class="flip-face flip-back" ${revealed ? 'aria-hidden="true"' : ""}>${backImg(rule, "back", { lazy: false })}</div>
             <div class="flip-face flip-front" ${revealed ? "" : 'aria-hidden="true"'}>${cardHtml({ ruleId: rule.id, card: r.card, label: playerName(state, seat) })}</div>
           </div></div>
-          ${out ? `<p class="read-card-foot"><span class="stage-status">${t(r.role === "undercover" ? "host.unmasked" : "host.cleared")}</span></p>` : ""}
+          ${
+            // Dès qu'un joueur est hors de cause, chaque carte réserve la ligne de la mention : toutes
+            // restent alignées au milieu de la table.
+            out
+              ? `<p class="read-card-foot"><span class="stage-status">${t(r.role === "undercover" ? "host.unmasked" : "host.cleared")}</span></p>`
+              : state.eliminated.length
+                ? '<p class="read-card-foot" aria-hidden="true"></p>'
+                : ""
+          }
         </li>`;
     })
     .join("");
@@ -2888,7 +2896,6 @@ function readCardsHtml(state, deal, outNames) {
     <div class="stage-debate stage-debate--cards">
       <h2 class="visually-hidden">${t("stage.phase.debate")}</h2>
       <div class="stage-debate-top">${timerHtml(true)}</div>
-      ${outNames ? `<p class="stage-out">${t("stage.cleared", { names: outNames })}</p>` : ""}
       <div class="play-table play-table--r${rule.id} ${revealed ? "is-revealed" : ""}">
         <ol class="play-seats play-seats--top" aria-hidden="true">${order.slice(half).map((s, i) => seat(s, half + i)).join("")}</ol>
         <ul class="read-cards ${revealed ? "is-revealed" : ""}" aria-label="${t("stage.readCards")}">${cards}</ul>

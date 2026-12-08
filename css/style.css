@@ -1647,7 +1647,7 @@ a.chip { display: inline-flex; align-items: center; text-decoration: none; }
     --felt: var(--rule1);
     position: relative; flex: 1; align-self: stretch; min-height: 0; display: flex; flex-direction: column; gap: 0.3rem;
     padding: 0.4rem 1rem; border-radius: 2.4rem; overflow: hidden;
-    background: radial-gradient(ellipse at 50% 40%, color-mix(in srgb, var(--felt) 78%, #fff) 0%, var(--felt) 55%, color-mix(in srgb, var(--felt) 70%, #000) 100%);
+    background: radial-gradient(ellipse at 50% 40%, color-mix(in srgb, var(--felt) 88%, #fff) 0%, var(--felt) 50%, color-mix(in srgb, var(--felt) 70%, #000) 100%);
     box-shadow: inset 0 0 0 0.35rem rgb(255 255 255 / 0.14), inset 0 0 2.5rem rgb(0 0 0 / 0.35), 0 0.5rem 1.4rem rgb(0 0 0 / 0.18);
   }
   :root[data-present] .play-table--r2 { --felt: var(--rule2); }
@@ -1682,7 +1682,12 @@ a.chip { display: inline-flex; align-items: center; text-decoration: none; }
      ainsi toute la hauteur de la table (texte lisible du fond de la salle). */
   :root[data-present] .play-table.is-revealed .play-seats { display: none; }
   :root[data-present] .play-reveal { position: absolute; left: 50%; top: 50%; translate: -50% -50%; box-shadow: 0 0 0 0.25rem rgb(255 255 255 / 0.85), 0 0.4rem 1.2rem rgb(0 0 0 / 0.35); }
-  :root[data-present] .play-table .read-card-foot .stage-status { background: var(--surface); }
+  /* « Hors de cause » sous une carte : une pastille lisible sur le tapis. */
+  :root[data-present] .play-table .read-card-foot { justify-content: center; }
+  :root[data-present] .play-table .read-card-foot .stage-status { padding: 0.15rem 0.7rem; border-radius: 99px; background: var(--surface); color: var(--text); box-shadow: 0 0.15rem 0.5rem rgb(0 0 0 / 0.3); white-space: nowrap; }
+  /* Mégamix : l'étiquette d'édition reste petite, sur une ligne, dans la marge de la carte. */
+  :root[data-present] #app[data-stage] .flip-front .card-edition { flex: none; margin: 0 0.6rem 0.3rem; padding: 0.05rem 0.5rem; font-size: var(--fs-xs); white-space: nowrap; max-width: calc(100% - 1.2rem); overflow: hidden; text-overflow: ellipsis; }
+  :root[data-present] #app[data-stage] .flip-front .card-edition::before { flex: none; width: 0.45rem; height: 0.45rem; }
   /* Low-tech : pas de tapis ni d'illustration, un simple cadre. */
   :root[data-present][data-lowtech] .play-table { background: none; box-shadow: none; border: 2px solid var(--text); border-radius: 1.2rem; }
   :root[data-present][data-lowtech] .play-mini { border: 2px solid var(--text); box-shadow: none; rotate: none; }
