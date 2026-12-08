@@ -1,11 +1,11 @@
 # Consignes pour les agents de code
 
-Undercover IA responsable est un serious game web, en français, joué sur les téléphones des participants. C'est un **site 100 % statique, sans backend** : HTML, CSS et JavaScript (modules ES), sans framework ni étape de build.
+Undercover IA responsable est un serious game web, joué sur les téléphones des participants, l'animateur pouvant projeter son écran. L'interface existe en cinq langues (français de référence, anglais, allemand, italien, espagnol). C'est un **site 100 % statique, sans backend** : HTML, CSS et JavaScript (modules ES), sans framework, sans dépendance npm ni étape de build. Il est publié sur GitHub Pages depuis `main`.
 
 ## Commandes
 
 ```bash
-npm test               # tests du moteur de jeu et de l'export Excel (node --test), à lancer après toute modification de js/
+npm test               # tous les tests (node --test, Node 18+) : à lancer après toute modification de js/
 npm run cartes:export  # classeur Excel des cartes (même fichier que le bouton du catalogue)
 npm run liens:generer  # pages d'entrée des liens, par langue (links/), après un changement de textes link.* ou de langue
 npm run apercu         # images d'aperçu des liens par langue (img/apercu-<langue>.png ; Python + Pillow)
@@ -22,25 +22,31 @@ npm run k8s:render     # rendu Kustomize des manifestes Kubernetes
 | Chemin | Rôle |
 | --- | --- |
 | `index.html` | Page unique (CSP en balise meta) |
-| `js/boot.js` | Script classique chargé dans `<head>` : mode low-tech avant le premier affichage |
-| `js/app.js` | Écrans, routeur (fragment d'URL `#/…`), minuteur, accessibilité |
+| `js/boot.js` | Script classique chargé dans `<head>` : mode low-tech et mode Présentation avant le premier affichage |
+| `js/app.js` | Écrans, routeur (fragment d'URL `#/…`), minuteur, vidéoprojecteur, guide de l'animateur, étapes de la visite guidée, accessibilité |
 | `js/demo.js` | Visite guidée (mode démo) : projecteur et bulle d'explication ; les étapes et la partie de démonstration sont dans `js/app.js` (`startDemo`, route `#/demo`) |
 | `js/game.js` | Moteur déterministe : code de partie, distribution, conditions de victoire, scores |
-| `js/cards.js` | Textes français (référence) des 7 règles d'or et des cartes de chaque édition (`EDITIONS`) : 146 cartes par édition, 44 du jeu de base (`deck: "base"`, validées) et 102 de l'extension (`deck: "ext"`, à valider) ; les éditions métier `testeur`, `dev` et `ops` ont 84 cartes (8 bonnes pratiques et 4 undercovers par règle) |
-| `js/i18n.js`, `js/i18n/` | Langues proposées (`LANGUAGES`) et textes traduits : interface (`<langue>.js`, `fr.js` : référence, fonction `t()`), cartes et règles (`cards-<langue>.js`, par identifiant de carte) |
+| `js/cards.js` | Textes français (référence) des 7 règles d'or et des cartes de chaque édition (`EDITIONS`) : `classique` et `po` ont 146 cartes, 44 du jeu de base (`deck: "base"`, validées) et 102 de l'extension (`deck: "ext"`, à valider) ; les éditions métier `testeur`, `dev` et `ops` ont 84 cartes (8 bonnes pratiques et 4 undercovers par règle) |
+| `js/i18n.js`, `js/i18n/` | Langues proposées (`LANGUAGES`) et textes traduits : interface (`<langue>.js`, `fr.js` : référence, fonction `t()`), cartes et règles de toutes les éditions (`cards-<langue>.js`, par identifiant de carte) |
 | `js/changelog.js` | Notes de version (page « Nouveautés ») |
 | `js/xlsx.js` | Export Excel des cartes (navigateur et scripts), sans dépendance |
+| `js/declaration.js` | Lien vers le formulaire « Déclarer l'atelier » (Microsoft Forms) ; vide, la case disparaît. Voir `doc/formulaire-declaration.md` |
 | `js/icons.js` | Dessins SVG du mode low-tech |
 | `js/entree.js`, `links/` | Pages d'entrée des liens à partager, par langue (aperçu Teams : titre, description, image `img/apercu-<langue>.png`), **générées** par `npm run liens:generer` : ne les modifiez pas à la main. Elles retiennent la langue du lien et redirigent vers l'application en gardant le fragment |
 | `liens/` | Anciennes pages d'entrée (en français), gardées pour les liens déjà partagés |
 | `scripts/` | Export Excel des cartes, génération des pages d'entrée, des images d'aperçu, des icônes et des captures d'écran (non servi) |
-| `css/style.css` | Styles des deux thèmes (normal et low-tech, clair et sombre) |
-| `sw.js` | Service worker (hors ligne) |
+| `css/style.css` | Styles des deux thèmes (normal et low-tech, clair et sombre), des éditions spéciales, du grand écran et du mode Présentation |
+| `sw.js` | Service worker (hors ligne), `VERSION` du cache |
 | `manifest.webmanifest`, `icons/`, `img/pwa/` | Application installable (PWA) : manifeste, icônes PNG (générées par `scripts/icones.py`), captures d'écran en français (`scripts/captures.mjs`). La tuile « Installer l'application » et le bandeau de mise à jour sont dans `js/app.js` |
 | `vendor/qrcode.min.js` | Bibliothèque QR, hébergée localement |
-| `tests/` | Tests : moteur, traductions complètes, export Excel, pages d'entrée des liens, manifeste de l'application installable |
+| `tests/` | Tests `node --test` : moteur de jeu (`game`), traductions complètes dans toutes les langues (`i18n`), export Excel et cohérence des cartes (`cartes`), pages d'entrée des liens (`liens`), manifeste de l'application installable (`pwa`), lien de déclaration (`declaration`) |
 | `doc/` | Documentation technique et d'exploitation |
+| `docs/superpowers/` | Spécifications et plans de travail écrits avec les skills Superpowers (voir « Skills utiles ») |
 | `Dockerfile`, `deploy/` | Image nginx et manifestes Kubernetes |
+
+### Routes
+
+Le routeur (`render()` dans `js/app.js`) lit le fragment d'URL : `#/` accueil ; `#/host` création de partie, `#/host/<code>` manche de l'animateur, `#/debrief/<code>[/<manche>]` débrief, `#/end/<code>` fin de partie ; `#/join/<code>/…` et `#/play/<code>/<place>` côté joueur, `#/over/<code>/<place>` fin de partie du joueur (sans rôles), `#/results/<code>/<résultats>` résultats reçus par le QR de l'animateur ; `#/rules` règles ; `#/cards` catalogue « Toutes les cartes » (et export Excel) ; `#/nouveautes` ; `#/lowtech` ; `#/guide/<code>` guide de l'animateur ; `#/demo` visite guidée.
 
 ## Règles à respecter
 
@@ -55,8 +61,8 @@ C'est un engagement documenté dans `doc/fonctionnement-technique.md`. Ne le cas
 
 ### Versions et compatibilité
 
-- À **chaque modification** d'un fichier servi, incrémentez `VERSION` dans `sw.js`. Sinon, les téléphones gardent l'ancienne version en cache.
-- À chaque mise à jour **visible des joueurs ou de l'animateur**, ajoutez une entrée en tête de `js/changelog.js` (date de mise en ligne, changements du point de vue des joueurs) : c'est la page « Nouveautés ».
+- À **chaque modification** d'un fichier servi, incrémentez `VERSION` dans `sw.js` (`v131`, `v132`…). Sinon, les téléphones gardent l'ancienne version en cache. Le service worker sert le cache d'abord ; le bandeau « Mettre à jour » de `js/app.js` active la nouvelle version, sans jamais interrompre une manche de lui-même.
+- À chaque mise à jour **visible des joueurs ou de l'animateur**, ajoutez une entrée en tête de `js/changelog.js` (date de mise en ligne, changements du point de vue des joueurs), **dans les cinq langues** : c'est la page « Nouveautés ». La page regroupe les notes d'un même jour : gardez-les courtes, et fondez une retouche dans la note du jour qu'elle complète plutôt que d'en ajouter une.
 - Un nouveau fichier servi doit être ajouté à `ASSETS` dans `sw.js` (s'il fait partie du cœur de l'application) et, s'il est dans un nouveau dossier, au `Dockerfile` et au `.dockerignore`.
 - Changer le format du code de partie (`FIELDS` dans `js/game.js`) invalide les parties en cours : signalez-le à l'utilisateur.
 
@@ -66,6 +72,7 @@ C'est un engagement documenté dans `doc/fonctionnement-technique.md`. Ne le cas
 - **Textes de l'interface :** jamais écrits en dur dans le code. Ajoutez-les à `js/i18n/fr.js` et affichez-les avec `t("clé", { paramètres })` (voir `js/i18n.js`) : pluriels avec une entrée `{ one, other }`, dates avec `formatDate()`. Échappez avec `esc()` les valeurs saisies par l'utilisateur (prénoms) avant de les passer à `t()`. Ajoutez chaque nouveau texte **dans toutes les langues** de `LANGUAGES` (`npm test` le vérifie), et chaque nouvelle entrée de `js/changelog.js` aussi (propriété par langue, par exemple `en: { title, items }`).
 - **Textes des cartes :** affichez-les avec `cardText(card)`, `cardText(card, "why")` et `ruleText(rule, "theme")` (ou `summary`, `question`), jamais `card.text` directement. Une carte ajoutée, supprimée ou déplacée dans `js/cards.js` décale les identifiants : mettez à jour `js/i18n/cards-<langue>.js` dans le même commit.
 - **Thèmes :** toute nouvelle interface doit fonctionner dans les deux thèmes (normal et low-tech), en clair et en sombre. Les couleurs passent par les variables CSS de `:root`.
+- **Éditions spéciales :** chaque édition (PO, Testeur, Développeur, Ops) a sa couleur, posée par `:root[data-edition="…"]` dans `css/style.css` et reprise par `EDITION_THEME_COLORS` (couleur de la barre du navigateur) dans `js/app.js`. Une nouvelle édition demande : ses règles dans `EDITIONS` (`js/cards.js`), sa description et sa couleur (contraste vérifié dans les quatre thèmes), ses cartes traduites dans chaque `js/i18n/cards-<langue>.js` et son suffixe dans l'export Excel.
 - **Accessibilité (WCAG 2.1 AA) :**
   - contraste d'au moins 4,5:1 ;
   - cibles tactiles d'au moins 44 px ;
@@ -73,10 +80,31 @@ C'est un engagement documenté dans `doc/fonctionnement-technique.md`. Ne le cas
   - libellés sur tous les champs ;
   - pas de défilement horizontal à 320 px, même avec le texte agrandi à 200 %.
 - **Mode low-tech :** pas d'image décorative ni d'animation, police du système.
-- **Style du minuteur :** les options du minuteur (`timerOptionsHtml()`, dans le menu « Autres actions » du vidéoprojecteur, en mode Présentation uniquement) proposent trois cadrans (`TIMER_STYLES` dans `js/app.js` : classique, à flaps, nixie), mémorisés dans `localStorage` (`timerStyle`). Le cadran est dessiné par `paintTimerFace()` ; le texte lu par les lecteurs d'écran reste `formatSeconds()`, et le low-tech garde toujours le cadran classique. Les tailles des cadrans sont en `em`, relatives à `.timer-face`. Les mêmes options choisissent l'affichage (`TIMER_FORMATS` : minutes et secondes, ou secondes seules ; `timerFormat` dans `localStorage`), qui vaut pour tous les cadrans, low-tech compris : `formatSeconds()` et `clockDigits()` le suivent.
 - **Animations (thème normal) :** courtes et sobres (transform et opacity), regroupées en fin de `css/style.css` sous `@media (prefers-reduced-motion: no-preference)` et `:root:not([data-lowtech])`. Un effet piloté en JavaScript vérifie `motionAllowed()`.
-- **Grands écrans (≥ 1024 px, vidéoprojecteur) :** les mises en page en colonnes sont regroupées en fin de `css/style.css` et ciblent l'écran via `#app[data-view="…"]` (posé par `render()`). Les conteneurs de colonnes (`.host-side`, `.host-main`, `.debrief-uc`, `.debrief-civ`, `.results-rounds`) sont en `display: contents` sur mobile : **le rendu mobile ne doit pas changer** quand on retouche le grand écran, et l'ordre du DOM reste celui du mobile.
-- **Mode Présentation (grand écran) :** `data-present` sur `<html>` double la taille de base (200 %, taille unique, sans réglage ; plafonnée à 30 lignes sur la hauteur de l'écran), activé depuis le menu « Réglages d'affichage » (bouton burger de la barre du haut, `js/app.js`, appliqué dès `js/boot.js`). Toute taille de texte s'exprime donc en `rem`/`em` (jamais en px) ; les largeurs en px qui contiennent du texte ont un équivalent en rem dans le bloc « Mode Présentation » de `css/style.css`. Dans ce mode, sur grand écran, la manche, le débrief et la fin de partie de l'animateur s'affichent **en phases** (`viewHostStage`, `viewDebriefStage`, `viewEndStage`, section « Vidéoprojecteur » de `js/app.js`, styles `.stage-*`) : une étape à la fois, sans défilement à 1280 × 720 ; ailleurs ces écrans restent inchangés. En coopératif, la phase « Débat » montre les cartes lues face cachée dans l'ordre de parole (`readCardsHtml`, `fitReadCards`, `revealReadCards`) : retournement en 1 s au total, « Disculpé » sous une carte désignée (on désigne à l'étape « Vote »), panorama seulement si elles dépassent la largeur. Le menu « Autres actions » y projette le QR du **guide de l'animateur** (`viewGuide`, route `#/guide/<code>`, sur téléphone) : déroulé de chaque manche en lecture seule, **sans jamais afficher de rôle**. Un changement des étapes ou des raccourcis du vidéoprojecteur se reporte dans ses textes `guide.*`.
+- **Grands écrans (≥ 1024 px) :** les mises en page en colonnes sont regroupées en fin de `css/style.css` et ciblent l'écran via `#app[data-view="…"]` (posé par `render()`). Les conteneurs de colonnes (`.host-side`, `.host-main`, `.debrief-uc`, `.debrief-civ`, `.results-rounds`) sont en `display: contents` sur mobile : **le rendu mobile ne doit pas changer** quand on retouche le grand écran, et l'ordre du DOM reste celui du mobile.
+
+### Vidéoprojecteur : mode Présentation
+
+- **Activation :** interrupteur « Mode Présentation » du menu « Réglages d'affichage » (bouton ☰ de la barre du haut), à partir de 1024 px de large. `data-present` sur `<html>` (posé dès `js/boot.js`) double la taille de base : 200 %, taille unique sans réglage, plafonnée à 30 lignes sur la hauteur de l'écran. Toute taille de texte s'exprime donc en `rem`/`em` (jamais en px) ; les largeurs en px qui contiennent du texte ont un équivalent en rem dans le bloc « Mode Présentation » de `css/style.css`.
+- **Écrans en étapes :** dans ce mode, sur grand écran, la manche, le débrief et la fin de partie de l'animateur s'affichent une étape à la fois, sans défilement à 1280 × 720 (`viewHostStage`, `viewDebriefStage`, `viewEndStage`, section « Vidéoprojecteur » de `js/app.js`, styles `.stage-*`). Étapes : `STAGE_PHASES` (Rejoindre, Tour de parole, Débat, Vote, Résultat), `STAGE_DEBRIEF` (Carte undercover, Pourquoi, Bonnes pratiques, Discussion), `STAGE_END` (Score, Manches, Résultats). Ailleurs, ces écrans restent inchangés.
+- **Barre d'étapes :** en bas de l'écran (`stageNavHtml`, `bindStageNav`) : étape précédente, liste des étapes (la pastille de l'étape en cours glisse d'une étape à l'autre), étape suivante, action principale et menu « Autres actions ». Les flèches gauche et droite et les touches Page précédente / suivante des télécommandes de présentation changent d'étape (`stepStage`). L'étape est mémorisée dans l'état de l'animateur (`saveStagePhase`) et annoncée aux lecteurs d'écran.
+- **Autres actions (manche) :** QR du guide de l'animateur, modifier les prénoms, QR par joueur, copier le lien, débrief, fin de partie, et les **options du minuteur** (`timerOptionsHtml()`), qui n'existent que là (plus dans le menu ☰ ni sous le cadran).
+- **Minuteur :** trois cadrans (`TIMER_STYLES` : classique, à flaps, nixie ; `timerStyle` dans `localStorage`) dessinés par `paintTimerFace()`, de largeur fixe ; le low-tech garde toujours le cadran classique. L'affichage (`TIMER_FORMATS` : minutes et secondes, ou secondes seules sur 3 chiffres ; `timerFormat`) vaut pour tous les cadrans, low-tech compris : `formatSeconds()` (texte lu par les lecteurs d'écran) et `clockDigits()` le suivent. Les tailles des cadrans sont en `em`, relatives à `.timer-face`. À la fin : « Temps écoulé ! ».
+- **Cartes lues (coopératif) :** la phase « Débat » montre les cartes lues face cachée dans l'ordre de parole (`readCardsHtml`, `fitReadCards`, `revealReadCards`). « Révéler les cartes » les retourne en 1 s au total ; « Disculpé » s'affiche sous une carte désignée (on désigne à l'étape « Vote », pas sous les cartes). Si elles dépassent la largeur, elles passent en **panorama** horizontal bord à bord : défilement à la molette, au clavier (flèches quand le panorama a le focus), au doigt, ou en les attrapant à la souris ; la barre de défilement est masquée.
+- **Guide de l'animateur :** le menu « Autres actions » projette un QR vers `#/guide/<code>` (`viewGuide`), à ouvrir sur le téléphone de l'animateur : déroulé de chaque manche en lecture seule, **sans jamais afficher de rôle**. Un changement des étapes ou des raccourcis du vidéoprojecteur se reporte dans ses textes `guide.*`.
+
+### Visite guidée
+
+La tuile « Visite guidée » de l'accueil ouvre `#/demo` : une partie de démonstration, jamais enregistrée, parcourue par un projecteur et une bulle (`js/demo.js`). Les étapes (`startDemo` dans `js/app.js`) visent des éléments par sélecteur CSS : **si vous modifiez un écran, vérifiez que chaque étape trouve encore sa cible**, en téléphone et sur grand écran.
+
+### Captures d'écran pour validation
+
+Toute modification visible se montre à l'utilisateur en captures avant d'être publiée. Utilisez Playwright (déjà disponible ou `npm install -g playwright`), sans l'ajouter au projet :
+
+- contexte en `locale: "fr-FR"` (sinon l'application peut choisir une autre langue), `serviceWorkers: "block"` et `reducedMotion: "reduce"` pour des images stables (sauf pour montrer une animation) ;
+- servez les fichiers du dépôt sans serveur avec `page.route("**/*", …)` qui répond par le fichier local (`route.fulfill({ path, contentType })`), ou avec le petit serveur de `scripts/captures.mjs` ;
+- formats habituels : téléphone 390 × 844 (`deviceScaleFactor: 2`), ordinateur 1280 × 800, vidéoprojecteur 1280 × 720 en mode Présentation ; en clair, et en sombre ou en low-tech si le changement les touche ;
+- ne commitez pas ces captures (seules celles de `img/pwa/` font partie de l'application).
 
 ## Importer un classeur Excel de cartes
 
@@ -113,3 +141,7 @@ Ajouter, supprimer ou déplacer une carte change la distribution des parties en 
 - **GitHub Pages :** sert la branche `main` à la racine.
 - **Image Docker :** construite, testée et publiée sur `ghcr.io/njko/agent_under_cover` par `.github/workflows/docker-image.yml`. Voir `doc/docker.md`.
 - **Kubernetes :** manifestes Kustomize dans `deploy/kubernetes/`, avec Pod Security `restricted` et une NetworkPolicy sans aucune sortie. Voir `doc/kubernetes.md`.
+
+## Skills utiles
+
+Des skills (format *Agent Skills* : un dossier avec un `SKILL.md`, lu par Claude Code, Codex, Cursor…) aident à faire évoluer ce projet. Ce sont des sources tierces : lisez un skill avant de l'installer, et gardez la priorité aux règles de ce fichier (pas de dépendance, pas de requête externe, CSP). Liste commentée dans le [README](README.md#forker-et-faire-évoluer-le-projet).
