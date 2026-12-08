@@ -163,7 +163,8 @@ main { max-width: 760px; margin: 0 auto; padding-block: 16px 48px; padding-left:
   margin: 0; padding: 8px 12px; min-height: 0; font-weight: 600;
   background: var(--danger-bg); color: var(--danger); border-left: 4px solid var(--danger); border-radius: var(--radius-s);
 }
-fieldset.fs--invalid { border-color: var(--danger); box-shadow: 0 0 0 1px var(--danger); }
+/* Bordure seule, sans ombre : le titre de la rubrique interrompt le cadre, rien ne passe sous le texte. */
+fieldset.fs--invalid { border-color: var(--danger); }
 #setup fieldset { scroll-margin-top: 96px; }
 
 /* Formulaires */

@@ -11,6 +11,15 @@
 export const CHANGELOG = [
   {
     date: "2026-12-08",
+    title: "Erreurs de création de partie bien visibles",
+    items: ["Un réglage à corriger (aucune édition cochée pour le Mégamix, aucune règle d'or…) s'affiche désormais en tête de la rubrique concernée, entourée de rouge, au lieu de rester sous le formulaire."],
+    en: { title: "Game creation errors now visible", items: ["A setting to fix (no edition ticked for Mix, no golden rule…) is now shown at the top of the section concerned, outlined in red, instead of below the form."] },
+    de: { title: "Fehler beim Erstellen des Spiels gut sichtbar", items: ["Eine zu korrigierende Einstellung (keine Edition für den Mischmodus angekreuzt, keine goldene Regel…) wird jetzt oben im betroffenen, rot umrandeten Abschnitt angezeigt statt unter dem Formular."] },
+    it: { title: "Errori di creazione della partita ben visibili", items: ["Un'impostazione da correggere (nessuna edizione selezionata per il Mix, nessuna regola d'oro…) appare ora in cima alla sezione interessata, bordata di rosso, invece che sotto il modulo."] },
+    es: { title: "Errores de creación de partida bien visibles", items: ["Un ajuste por corregir (ninguna edición marcada para el Mix, ninguna regla de oro…) aparece ahora al principio de la sección correspondiente, enmarcada en rojo, en lugar de debajo del formulario."] },
+  },
+  {
+    date: "2026-12-08",
     title: "Déclaration de l'atelier dans l'application installée",
     items: ["La case « Déclarer l'atelier » est de retour à la création de partie dans l'application installée : le formulaire s'ouvre dans votre navigateur, et reste proposé sur l'écran de fin."],
     en: { title: "Workshop declaration in the installed app", items: ["The “Log this workshop” box is back when creating a game in the installed app: the form opens in your browser, and is still offered on the end screen."] },
