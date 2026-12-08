@@ -104,7 +104,7 @@ export default {
   "play.seatCheck": "Controlla sullo schermo di chi conduce che il numero {n} sia accanto al tuo nome.",
   "play.changeSeat": "Cambia numero",
   "play.prevRound": "Manche precedente",
-  "play.end": "Fine partita →",
+  "play.end": "Risultati →",
   "play.next": "Manche successiva →",
 
   "player.n": "Giocatore {n}",
@@ -489,6 +489,7 @@ export default {
   "stage.end.score": "Punteggio",
   "stage.end.rounds": "Manche",
   "stage.end.share": "Risultati",
+  "stage.end.rules": "Da ricordare",
 
   "banner.found": { one: "Undercover smascherato! +{n} punto per la squadra.", other: "Undercover smascherato! +{n} punti per la squadra." },
   "banner.civilians": "I compagni di squadra hanno smascherato l'undercover!",
@@ -541,6 +542,8 @@ export default {
   "end.copy": "Copia il link dei risultati",
   "end.copiedAnnounce": "Link dei risultati copiato.",
   "end.link": "Link dei risultati",
+  "end.takeaways": "Da ricordare",
+  "end.takeawaysLead": { one: "La regola d'oro affrontata in questa partita.", other: "Le {n} regole d'oro affrontate in questa partita." },
 
   "join.title": "Entra in una partita",
   "join.invalid": "Codice non valido. Verificate con chi conduce.",
@@ -549,11 +552,11 @@ export default {
   "join.tapName": "Tocca il tuo nome.",
   "join.pickSeat": "Scegli il numero mostrato accanto al tuo nome sullo schermo di chi conduce.",
 
-  "over.title": "Partita finita!",
-  "over.titleName": "Partita finita, {name}!",
-  "over.textCoop": "Scansiona il <strong>QR code dei risultati</strong> mostrato da chi conduce per vedere il punteggio della squadra e l'undercover di ogni manche giocata.",
-  "over.textCompet": "Scansiona il <strong>QR code dei risultati</strong> mostrato da chi conduce per vedere il punteggio dei due schieramenti e l'undercover di ogni manche giocata.",
-  "over.notOver": "La partita non è finita? Torna alle tue carte: non è stato svelato nulla.",
+  "over.title": "Risultati della partita",
+  "over.titleName": "Risultati della partita",
+  "over.textCoop": "A fine partita, scansiona il <strong>QR code dei risultati</strong> mostrato da chi conduce per vedere il punteggio della squadra e l'undercover di ogni manche giocata.",
+  "over.textCompet": "A fine partita, scansiona il <strong>QR code dei risultati</strong> mostrato da chi conduce per vedere il punteggio dei due schieramenti e l'undercover di ogni manche giocata.",
+  "over.notOver": "La partita continua? Torna alle tue carte: non è stato svelato nulla.",
   "over.cards": "Rivedi le mie carte",
 
   "pass.doneTitle": "Distribuzione terminata",

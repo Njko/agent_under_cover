@@ -2040,6 +2040,17 @@ function viewHost(code) {
   // du QR code ; sur téléphone, il suit « qui commence ». L'écran est redessiné au passage des 1024 px.
   const wide = matchMedia("(min-width: 1024px)").matches;
   const timer = result ? "" : timerHtml(coop);
+  // Manche finie : le débrief (et les résultats à la dernière manche) juste sous le bandeau du résultat,
+  // visible sans défiler ; manche en cours : sous la liste des joueurs.
+  const actions = `
+      <div class="actions actions--host">
+        ${result ? `<button class="btn btn--primary" id="debrief">${t("host.debrief")}</button>` : `<button class="btn" id="debrief">${t("host.reveal")}</button>`}
+        ${
+          // Pas de « Manche suivante » ici : on y passe par le débrief. À la dernière manche,
+          // « Voir les résultats » reste en dernier : à droite, ou en bas sur téléphone.
+          lastRound ? `<a class="btn" href="#/end/${code}" id="finish">${t("host.results")}</a>` : ""
+        }
+      </div>`;
   const pencil = `<svg class="player-name-edit" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M4 20h4L19 9l-4-4L4 16v4Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>`;
 
   app.innerHTML = `
@@ -2078,7 +2089,7 @@ function viewHost(code) {
 
       ${
         result
-          ? resultBanner(result, "div", state.results[state.round])
+          ? resultBanner(result, "div", state.results[state.round]) + actions
           : `<div class="starter">
               <p><span class="emoji">${uiIcon("mic")} </span>${t(coop ? "host.starterCoop" : "host.starterCompet", { name: esc(playerName(state, deal.starter)) })}</p>
               <p class="small">${t(coop ? "host.afterCoop" : "host.afterCompet")}</p>
@@ -2114,14 +2125,7 @@ function viewHost(code) {
           .join("")}
       </ul>
 
-      <div class="actions actions--host">
-        ${result ? `<button class="btn btn--primary" id="debrief">${t("host.debrief")}</button>` : `<button class="btn" id="debrief">${t("host.reveal")}</button>`}
-        ${
-          // Pas de « Manche suivante » ici : on y passe par le débrief. À la dernière manche,
-          // « Voir les résultats » reste en dernier : à droite, ou en bas sur téléphone.
-          lastRound ? `<a class="btn" href="#/end/${code}" id="finish">${t("host.results")}</a>` : ""
-        }
-      </div>
+      ${result ? "" : actions}
       ${lastRound ? "" : `<div class="host-foot"><button class="btn btn--small" id="end-now">${t("host.endNow")}</button></div>`}
       </div>
     </section>`;
@@ -2215,7 +2219,7 @@ function bindHost(code, game, deal, result, url) {
 // L'étape affichée est mémorisée dans l'état de l'animateur (hostState) : un rechargement la retrouve.
 const STAGE_PHASES = ["join", "talk", "debate", "vote", "result"];
 const STAGE_DEBRIEF = ["uc", "why", "civ", "talk"];
-const STAGE_END = ["score", "rounds", "share"];
+const STAGE_END = ["score", "rounds", "rules", "share"];
 
 // Écran en phases affiché : { phases, phase, label(p), locked(p), go(p) }. Remis à zéro par render().
 let stage = null;
@@ -2670,7 +2674,9 @@ function viewEndStage(code, game, state, results, shareUrl) {
   app.dataset.stage = "end";
   const body = {
     score: () => `<div class="stage-score">${teamScoreHtml(game, results, true)}</div>`,
-    rounds: () => `<div class="stage-rounds">${recapHtml(game, state.names, results, null, (round) => `#/debrief/${code}/${round}`)}</div>`,
+    // Au vidéoprojecteur, personne ne touche l'écran : pas d'indication « Touchez une manche ».
+    rounds: () => `<div class="stage-rounds">${recapHtml(game, state.names, results, null, (round) => `#/debrief/${code}/${round}`, false)}</div>`,
+    rules: () => `<div class="stage-takeaways">${takeawaysHtml(game, results)}</div>`,
     share: () => `
       <div class="stage-join">
         ${qrSlot(shareUrl, t("end.qr"), 6, "stage-qr")}
@@ -2930,6 +2936,16 @@ function eliminate(code, game, deal, seat) {
     }
     saveHostState(code, state);
     render();
+    // Vidéoprojecteur : l'étape « Résultat » annonce déjà le verdict ; une fenêtre le répéterait.
+    if (result && isStage()) {
+      closeModal(false);
+      const text = document.createElement("div");
+      text.innerHTML = resultBanner(result, "p", state.results[state.round]);
+      announce(text.textContent.trim());
+      return;
+    }
+    // Téléphone et écran habituel : le bandeau du résultat et le bouton du débrief, à l'écran au retour.
+    if (result) app.querySelector(".banner")?.scrollIntoView({ block: "center" });
     const errors = wrongGuesses(deal, state.eliminated);
     const next = coop
       ? player.role === "undercover"
@@ -3063,7 +3079,7 @@ function resultsHtml(game, names, results, mySeat, roundHref) {
 }
 
 // Récapitulatif des manches (thème, undercover, résultat), avec un lien vers le débrief de chacune.
-function recapHtml(game, names, results, mySeat, roundHref) {
+function recapHtml(game, names, results, mySeat, roundHref, hint = true) {
   const label = (seat) => names[seat] || t("player.n", { n: seat });
   const rounds = Object.keys(results).map(Number).sort((a, b) => a - b);
 
@@ -3072,7 +3088,7 @@ function recapHtml(game, names, results, mySeat, roundHref) {
       rounds.length
         ? `<div class="results-rounds">
           <h2 class="section-title">${t("results.rounds")}</h2>
-          ${roundHref ? `<p class="hint">${t("results.hint")}</p>` : ""}
+          ${roundHref && hint ? `<p class="hint">${t("results.hint")}</p>` : ""}
           <ol class="recap">
             ${rounds
               .map((round) => {
@@ -3104,6 +3120,27 @@ function recapHtml(game, names, results, mySeat, roundHref) {
     }`;
 }
 
+// À retenir : les règles d'or travaillées pendant les manches jouées (sans doublon), énoncé compris.
+function takeawaysHtml(game, results) {
+  const rules = [];
+  for (const [round, res] of Object.entries(results)) {
+    const rule = dealRound(game, Number(round)).rule;
+    if (!"ns".includes(res) && !rules.includes(rule)) rules.push(rule); // ni manche non jouée, ni interrompue
+  }
+  if (!rules.length) return "";
+  return `
+    <div class="takeaways">
+      <h2 class="section-title">${t("end.takeaways")}</h2>
+      <p class="hint">${t("end.takeawaysLead", { n: rules.length })}</p>
+      <ul class="takeaways-list">
+        ${rules
+          .sort((a, b) => a.id - b.id)
+          .map((rule) => `<li>${backImg(rule, "back back--thumb", { small: true })}<div>${ruleTag(rule)}</div></li>`)
+          .join("")}
+      </ul>
+    </div>`;
+}
+
 function viewEnd(code) {
   const game = decodeCode(code);
   if (!game) return viewInvalid(code);
@@ -3122,6 +3159,7 @@ function viewEnd(code) {
       <p class="label center-text">${t("end.game", { code: esc(prettyCode(code)) })}</p>
       <h1 class="center-text">${t("end.title")}</h1>
       ${resultsHtml(game, state.names, results, null, (round) => `#/debrief/${code}/${round}`)}
+      ${takeawaysHtml(game, results)}
 
       <div class="share share--results">
         ${qrSlot(shareUrl, t("end.qr"))}
@@ -3184,6 +3222,7 @@ function viewResults(code, token, round) {
       <p class="label center-text">${t("end.game", { code: esc(prettyCode(game.code)) })}</p>
       <h1 class="center-text">${t("results.title")}</h1>
       ${resultsHtml(game, data.names, data.results, mySeat, (r) => `${resultsHref}~${r}`)}
+      ${takeawaysHtml(game, data.results)}
       <div class="actions">
         <a class="btn btn--primary" href="#/">${t("common.home")}</a>
         <a class="btn" href="#/cards">${t("results.allCards")}</a>
@@ -3360,7 +3399,7 @@ function viewPlay(code, seat) {
         <strong>${t("round.title", { round, rounds: game.rounds })}</strong>
         ${
           last
-            ? `<a class="btn btn--small btn--primary" href="#/over/${game.code}/${seat}">${t("play.end")}</a>`
+            ? `<a class="btn btn--small" href="#/over/${game.code}/${seat}">${t("play.end")}</a>`
             : `<button class="btn btn--small" id="next">${t("play.next")}</button>`
         }
       </div>

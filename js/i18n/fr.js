@@ -105,7 +105,7 @@ export default {
   "play.seatCheck": "Vérifie sur l'écran de l'animateur que le numéro {n} est bien à côté de ton prénom.",
   "play.changeSeat": "Changer de numéro",
   "play.prevRound": "Manche précédente",
-  "play.end": "Fin de partie →",
+  "play.end": "Résultats →",
   "play.next": "Manche suivante →",
 
   "player.n": "Joueur {n}",
@@ -490,6 +490,7 @@ export default {
   "stage.end.score": "Score",
   "stage.end.rounds": "Manches",
   "stage.end.share": "Résultats",
+  "stage.end.rules": "À retenir",
 
   "banner.found": { one: "Undercover démasqué ! +{n} point pour l'équipe.", other: "Undercover démasqué ! +{n} points pour l'équipe." },
   "banner.civilians": "Les équipiers ont démasqué l'undercover !",
@@ -542,6 +543,8 @@ export default {
   "end.copy": "Copier le lien des résultats",
   "end.copiedAnnounce": "Lien des résultats copié.",
   "end.link": "Lien des résultats",
+  "end.takeaways": "À retenir",
+  "end.takeawaysLead": { one: "La règle d'or travaillée pendant cette partie.", other: "Les {n} règles d'or travaillées pendant cette partie." },
 
   "join.title": "Rejoindre une partie",
   "join.invalid": "Code invalide. Vérifiez auprès de l'animateur.",
@@ -550,11 +553,11 @@ export default {
   "join.tapName": "Touche ton prénom.",
   "join.pickSeat": "Choisis le numéro affiché à côté de ton prénom sur l'écran de l'animateur.",
 
-  "over.title": "Partie terminée !",
-  "over.titleName": "Partie terminée, {name} !",
-  "over.textCoop": "Scanne le <strong>QR code des résultats</strong> affiché par l'animateur pour voir le score de l'équipe et l'undercover de chaque manche jouée.",
-  "over.textCompet": "Scanne le <strong>QR code des résultats</strong> affiché par l'animateur pour voir le score des deux camps et l'undercover de chaque manche jouée.",
-  "over.notOver": "La partie n'est pas finie ? Reviens à tes cartes : rien n'a été révélé.",
+  "over.title": "Résultats de la partie",
+  "over.titleName": "Résultats de la partie",
+  "over.textCoop": "À la fin de la partie, scanne le <strong>QR code des résultats</strong> affiché par l'animateur pour voir le score de l'équipe et l'undercover de chaque manche jouée.",
+  "over.textCompet": "À la fin de la partie, scanne le <strong>QR code des résultats</strong> affiché par l'animateur pour voir le score des deux camps et l'undercover de chaque manche jouée.",
+  "over.notOver": "La partie continue ? Reviens à tes cartes : rien n'a été révélé.",
   "over.cards": "Revoir mes cartes",
 
   "pass.doneTitle": "Distribution terminée",

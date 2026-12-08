@@ -871,6 +871,15 @@ body.has-update-banner main, body.has-update-banner .weight { padding-bottom: ca
 .recap li::after { grid-column: 3; grid-row: 1 / span 2; }
 .recap p { margin: 0; }
 .recap-title { font-weight: 600; }
+/* À retenir (fin de partie, résultats) : vignette | règle d'or et son énoncé. */
+.takeaways-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 6px; }
+.takeaways-list li {
+  display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 12px;
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-m); padding: 8px 10px;
+}
+.takeaways-list .round-theme { margin: 0 0 2px; }
+.takeaways-list .rule-summary { margin: 0; }
+.takeaways .hint { margin-top: 0; }
 /* Manche cliquable (fin de partie, résultats) : toute la ligne ouvre son débrief. */
 .recap-item--link { position: relative; }
 .recap-item--link::after {
@@ -1306,7 +1315,7 @@ a.chip { display: inline-flex; align-items: center; text-decoration: none; }
   /* --- Fin de partie et résultats : score en grand à gauche, manches à droite -------------- */
   #app:is([data-view="end"], [data-view="results"]) .end {
     display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); column-gap: 40px; align-items: start;
-    grid-template-areas: "label label" "title title" "score rounds" "share rounds" "declare rounds" "actions actions";
+    grid-template-areas: "label label" "title title" "score rounds" "share rounds" "declare rounds" "takeaways takeaways" "actions actions";
   }
   #app:is([data-view="end"], [data-view="results"]) .end > .label { grid-area: label; }
   #app:is([data-view="end"], [data-view="results"]) .end > h1 { grid-area: title; font-size: clamp(2.2rem, 3vw, 3rem); }
@@ -1318,6 +1327,8 @@ a.chip { display: inline-flex; align-items: center; text-decoration: none; }
   /* QR code des résultats assez grand pour être scanné depuis la salle, sur l'écran projeté. */
   #app:is([data-view="end"], [data-view="results"]) .share--results .qr { width: min(260px, 100%); margin: 0 auto; }
   #app[data-view="end"] .share--declare { grid-area: declare; }
+  #app:is([data-view="end"], [data-view="results"]) .takeaways { grid-area: takeaways; }
+  #app:is([data-view="end"], [data-view="results"]) .takeaways-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 16px; }
   #app:is([data-view="end"], [data-view="results"]) .end > .actions { grid-area: actions; }
 
   /* --- Catalogue des cartes : plus de cartes par ligne ------------------------------------- */
@@ -1690,6 +1701,17 @@ a.chip { display: inline-flex; align-items: center; text-decoration: none; }
   :root[data-present] #app[data-stage] .stage-rounds .section-title {
     position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; margin: 0;
   }
+  /* À retenir : les règles d'or jouées, en deux colonnes ; le titre est dans la barre des étapes. */
+  :root[data-present] #app[data-stage] .stage-takeaways .section-title {
+    position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; margin: 0;
+  }
+  :root[data-present] #app[data-stage] .stage-takeaways .hint { font-size: var(--fs-m); margin: 0 0 1rem; text-align: center; color: var(--text); }
+  :root[data-present] #app[data-stage] .stage-takeaways .takeaways-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem 1rem; }
+  :root[data-present] #app[data-stage] .stage-takeaways .takeaways-list:has(> li:only-child) { grid-template-columns: minmax(0, 40rem); justify-content: center; }
+  :root[data-present] #app[data-stage] .stage-takeaways .takeaways-list li { padding: 0.6rem 0.9rem; }
+  :root[data-present] #app[data-stage] .stage-takeaways .round-theme { font-size: var(--fs-m); }
+  :root[data-present] #app[data-stage] .stage-takeaways .rule-summary { font-size: var(--fs-s); }
+  :root[data-present] #app[data-stage] .stage-takeaways .back--thumb { width: 2.4rem; }
   :root[data-present] #app[data-stage] .stage-rounds .hint { font-size: var(--fs-xs); margin: 0 0 0.5rem; text-align: center; }
   :root[data-present] #app[data-stage] .stage-rounds .recap { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.4rem 1rem; }
   :root[data-present] #app[data-stage] .stage-rounds .recap li { margin: 0; }
@@ -1923,8 +1945,13 @@ section > .chips { flex-wrap: wrap; margin: 8px 0 16px; }
   /* Fin de partie : le score monte depuis 0 (compteur en JavaScript), puis le verdict et les manches
      apparaissent une à une. */
   :root:not([data-lowtech]) .team-score--big .team-score-value + p { animation: rise-in 0.35s ease-out 0.7s both; }
+  /* Vidéoprojecteur, étape « Résultat » : le verdict apparaît, puis les rôles. */
+  :root:not([data-lowtech]) .stage-result .stage-banner { animation: verdict-in 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.3) both; }
+  :root:not([data-lowtech]) .stage-result .stage-players { animation: rise-in 0.35s ease-out 0.45s both; }
+  :root:not([data-lowtech]) .takeaways-list li { animation: rise-in 0.3s ease-out both; }
   :root:not([data-lowtech]) .results-rounds .recap li { animation: rise-in 0.3s ease-out both; animation-delay: calc(0.4s + var(--i, 0) * 60ms); }
 }
+@keyframes verdict-in { from { opacity: 0; transform: scale(0.7); } to { opacity: 1; transform: scale(1); } }
 /* Même liste de fonctions de transformation que .fan-card, pour une interpolation fluide. */
 @keyframes fan-deal {
   from { opacity: 0; transform: translateX(calc(var(--i) * -1 * (var(--w) + 2 * var(--m)))) translateY(36px) rotate(0deg) scale(0.86); }

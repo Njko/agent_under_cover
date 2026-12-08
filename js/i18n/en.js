@@ -109,7 +109,7 @@ export default {
   "play.seatCheck": "Check on the facilitator's screen that number {n} is next to your name.",
   "play.changeSeat": "Change number",
   "play.prevRound": "Previous round",
-  "play.end": "End of game →",
+  "play.end": "Results →",
   "play.next": "Next round →",
 
   "player.n": "Player {n}",
@@ -494,6 +494,7 @@ export default {
   "stage.end.score": "Score",
   "stage.end.rounds": "Rounds",
   "stage.end.share": "Results",
+  "stage.end.rules": "Takeaways",
 
   "banner.found": { one: "Undercover unmasked! +{n} point for the team.", other: "Undercover unmasked! +{n} points for the team." },
   "banner.civilians": "The teammates unmasked the undercover!",
@@ -546,6 +547,8 @@ export default {
   "end.copy": "Copy the results link",
   "end.copiedAnnounce": "Results link copied.",
   "end.link": "Results link",
+  "end.takeaways": "Key takeaways",
+  "end.takeawaysLead": { one: "The golden rule practised in this game.", other: "The {n} golden rules practised in this game." },
 
   "join.title": "Join a game",
   "join.invalid": "Invalid code. Check with the facilitator.",
@@ -554,11 +557,11 @@ export default {
   "join.tapName": "Tap your name.",
   "join.pickSeat": "Choose the number shown next to your name on the facilitator's screen.",
 
-  "over.title": "Game over!",
-  "over.titleName": "Game over, {name}!",
-  "over.textCoop": "Scan the <strong>results QR code</strong> shown by the facilitator to see the team's score and the undercover of each round played.",
-  "over.textCompet": "Scan the <strong>results QR code</strong> shown by the facilitator to see the score of both sides and the undercover of each round played.",
-  "over.notOver": "Game not over yet? Go back to your cards: nothing has been revealed.",
+  "over.title": "Game results",
+  "over.titleName": "Game results",
+  "over.textCoop": "At the end of the game, scan the <strong>results QR code</strong> shown by the facilitator to see the team's score and the undercover of each round played.",
+  "over.textCompet": "At the end of the game, scan the <strong>results QR code</strong> shown by the facilitator to see the score of both sides and the undercover of each round played.",
+  "over.notOver": "Still playing? Go back to your cards: nothing has been revealed.",
   "over.cards": "See my cards again",
 
   "pass.doneTitle": "Dealing complete",

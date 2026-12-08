@@ -104,7 +104,7 @@ export default {
   "play.seatCheck": "Comprueba en la pantalla de quien dirige que el número {n} está junto a tu nombre.",
   "play.changeSeat": "Cambiar de número",
   "play.prevRound": "Ronda anterior",
-  "play.end": "Fin de la partida →",
+  "play.end": "Resultados →",
   "play.next": "Siguiente ronda →",
 
   "player.n": "Jugador {n}",
@@ -489,6 +489,7 @@ export default {
   "stage.end.score": "Puntuación",
   "stage.end.rounds": "Rondas",
   "stage.end.share": "Resultados",
+  "stage.end.rules": "Para recordar",
 
   "banner.found": { one: "¡Undercover desenmascarado! +{n} punto para el equipo.", other: "¡Undercover desenmascarado! +{n} puntos para el equipo." },
   "banner.civilians": "¡Los compañeros han desenmascarado al undercover!",
@@ -541,6 +542,8 @@ export default {
   "end.copy": "Copiar el enlace de los resultados",
   "end.copiedAnnounce": "Enlace de los resultados copiado.",
   "end.link": "Enlace de los resultados",
+  "end.takeaways": "Para recordar",
+  "end.takeawaysLead": { one: "La regla de oro trabajada en esta partida.", other: "Las {n} reglas de oro trabajadas en esta partida." },
 
   "join.title": "Unirse a una partida",
   "join.invalid": "Código no válido. Comprobadlo con quien dirige.",
@@ -549,11 +552,11 @@ export default {
   "join.tapName": "Toca tu nombre.",
   "join.pickSeat": "Elige el número que aparece junto a tu nombre en la pantalla de quien dirige.",
 
-  "over.title": "¡Partida terminada!",
-  "over.titleName": "¡Partida terminada, {name}!",
-  "over.textCoop": "Escanea el <strong>código QR de los resultados</strong> que muestra quien dirige para ver la puntuación del equipo y el undercover de cada ronda jugada.",
-  "over.textCompet": "Escanea el <strong>código QR de los resultados</strong> que muestra quien dirige para ver la puntuación de los dos bandos y el undercover de cada ronda jugada.",
-  "over.notOver": "¿La partida no ha terminado? Vuelve a tus cartas: no se ha revelado nada.",
+  "over.title": "Resultados de la partida",
+  "over.titleName": "Resultados de la partida",
+  "over.textCoop": "Al final de la partida, escanea el <strong>código QR de los resultados</strong> que muestra quien dirige para ver la puntuación del equipo y el undercover de cada ronda jugada.",
+  "over.textCompet": "Al final de la partida, escanea el <strong>código QR de los resultados</strong> que muestra quien dirige para ver la puntuación de los dos bandos y el undercover de cada ronda jugada.",
+  "over.notOver": "¿La partida sigue? Vuelve a tus cartas: no se ha revelado nada.",
   "over.cards": "Volver a ver mis cartas",
 
   "pass.doneTitle": "Reparto terminado",

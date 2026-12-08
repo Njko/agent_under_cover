@@ -104,7 +104,7 @@ export default {
   "play.seatCheck": "Prüfe auf dem Bildschirm der Spielleitung, dass die Nummer {n} neben deinem Namen steht.",
   "play.changeSeat": "Nummer ändern",
   "play.prevRound": "Vorherige Runde",
-  "play.end": "Spielende →",
+  "play.end": "Ergebnisse →",
   "play.next": "Nächste Runde →",
 
   "player.n": "Spieler {n}",
@@ -489,6 +489,7 @@ export default {
   "stage.end.score": "Punktestand",
   "stage.end.rounds": "Runden",
   "stage.end.share": "Ergebnisse",
+  "stage.end.rules": "Zum Mitnehmen",
 
   "banner.found": { one: "Undercover entlarvt! +{n} Punkt für das Team.", other: "Undercover entlarvt! +{n} Punkte für das Team." },
   "banner.civilians": "Die Teammitglieder haben den Undercover entlarvt!",
@@ -541,6 +542,8 @@ export default {
   "end.copy": "Link zu den Ergebnissen kopieren",
   "end.copiedAnnounce": "Link zu den Ergebnissen kopiert.",
   "end.link": "Link zu den Ergebnissen",
+  "end.takeaways": "Zum Mitnehmen",
+  "end.takeawaysLead": { one: "Die goldene Regel, die in diesem Spiel geübt wurde.", other: "Die {n} goldenen Regeln, die in diesem Spiel geübt wurden." },
 
   "join.title": "Spiel beitreten",
   "join.invalid": "Ungültiger Code. Fragen Sie bei der Spielleitung nach.",
@@ -549,11 +552,11 @@ export default {
   "join.tapName": "Tippe auf deinen Namen.",
   "join.pickSeat": "Wähle die Nummer, die auf dem Bildschirm der Spielleitung neben deinem Namen steht.",
 
-  "over.title": "Spiel beendet!",
-  "over.titleName": "Spiel beendet, {name}!",
-  "over.textCoop": "Scanne den <strong>QR-Code der Ergebnisse</strong> auf dem Bildschirm der Spielleitung, um die Punkte des Teams und den Undercover jeder gespielten Runde zu sehen.",
-  "over.textCompet": "Scanne den <strong>QR-Code der Ergebnisse</strong> auf dem Bildschirm der Spielleitung, um die Punkte beider Lager und den Undercover jeder gespielten Runde zu sehen.",
-  "over.notOver": "Das Spiel ist noch nicht vorbei? Kehre zu deinen Karten zurück: Es wurde nichts aufgedeckt.",
+  "over.title": "Ergebnisse des Spiels",
+  "over.titleName": "Ergebnisse des Spiels",
+  "over.textCoop": "Scanne am Ende des Spiels den <strong>QR-Code der Ergebnisse</strong> auf dem Bildschirm der Spielleitung, um die Punkte des Teams und den Undercover jeder gespielten Runde zu sehen.",
+  "over.textCompet": "Scanne am Ende des Spiels den <strong>QR-Code der Ergebnisse</strong> auf dem Bildschirm der Spielleitung, um die Punkte beider Lager und den Undercover jeder gespielten Runde zu sehen.",
+  "over.notOver": "Das Spiel läuft noch? Kehre zu deinen Karten zurück: Es wurde nichts aufgedeckt.",
   "over.cards": "Meine Karten ansehen",
 
   "pass.doneTitle": "Verteilung abgeschlossen",
