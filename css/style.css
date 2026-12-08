@@ -1683,8 +1683,45 @@ a.chip { display: inline-flex; align-items: center; text-decoration: none; }
   :root[data-present] .play-table.is-revealed .play-seats { display: none; }
   :root[data-present] .play-reveal { position: absolute; left: 50%; top: 50%; translate: -50% -50%; box-shadow: 0 0 0 0.25rem rgb(255 255 255 / 0.85), 0 0.4rem 1.2rem rgb(0 0 0 / 0.35); }
   /* « Hors de cause » sous une carte : une pastille lisible sur le tapis. */
-  :root[data-present] .play-table .read-card-foot { justify-content: center; }
+  :root[data-present] .play-table .read-card-foot { position: relative; z-index: 1; justify-content: center; }
   :root[data-present] .play-table .read-card-foot .stage-status { padding: 0.15rem 0.7rem; border-radius: 99px; background: var(--surface); color: var(--text); box-shadow: 0 0.15rem 0.5rem rgb(0 0 0 / 0.3); white-space: nowrap; }
+  /* Vote et Résultat (coopératif) sur la même table : titre ou verdict au-dessus, cartes au milieu. */
+  :root[data-present] .play-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.2rem 1.2rem; text-align: center; }
+  :root[data-present] .play-title { margin: 0; font-size: 1.6rem; line-height: 1.15; }
+  :root[data-present] .play-hint { flex-basis: 100%; font-size: var(--fs-m); color: var(--muted); }
+  :root[data-present] .play-top .stage-banner { margin: 0; font-size: 1.4rem; padding: 0.4rem 1rem; }
+  :root[data-present] .play-top .btn { white-space: nowrap; }
+  :root[data-present] .read-card { position: relative; }
+  /* Vote : la carte entière est le bouton « Désigner ». */
+  :root[data-present] .read-card-pick {
+    position: absolute; left: 0; top: 0; width: var(--card-w, 10rem); height: var(--card-h, 14rem);
+    margin: 0; padding: 0; border: 0; border-radius: var(--radius); background: transparent; cursor: pointer;
+  }
+  :root[data-present] .read-card-pick:hover { box-shadow: 0 0 0 0.25rem var(--surface), 0 0 0 0.45rem var(--danger); }
+  :root[data-present] .read-card-pick:focus-visible { outline: 0.25rem solid var(--surface); outline-offset: 0.15rem; box-shadow: 0 0 0 0.6rem var(--focus); }
+  :root[data-present] .play--vote .read-card.is-out .flip { opacity: 0.6; }
+  /* Résultat : la carte undercover entourée de rouge, les autres estompées. */
+  :root[data-present] .read-card.is-undercover .flip { border-radius: var(--radius); box-shadow: 0 0 0 0.25rem var(--surface), 0 0 0 0.5rem var(--danger), 0 0.6rem 1.6rem rgb(0 0 0 / 0.45); }
+  :root[data-present] .read-card.is-civilian .flip { opacity: 0.6; }
+  :root[data-present] .read-card-tag {
+    position: absolute; left: 50%; top: 0; translate: -50% -45%; z-index: 1; padding: 0.1rem 0.7rem; border-radius: 99px;
+    background: var(--danger); color: var(--danger-text); font-size: var(--fs-s); font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; white-space: nowrap;
+  }
+  :root[data-present] .play--result .read-cards { padding-top: 0.9rem; }
+  :root[data-present][data-lowtech] .read-card-tag { background: var(--text); color: var(--bg); }
+  :root[data-present][data-lowtech] .read-card.is-undercover .flip { box-shadow: none; outline: 0.3rem solid var(--text); outline-offset: 0.15rem; }
+  /* Piste de score (scoreTrackHtml) : une case par point possible, groupées par manche. */
+  :root[data-present] .stage-head .score-track { display: flex; align-items: center; gap: 0.6rem; padding: 0; border: 0; background: none; }
+  :root[data-present] .stage-head .score-track .team-score-value { white-space: nowrap; }
+  :root[data-present] .score-track-rounds { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.2rem; max-width: 22rem; margin: 0; padding: 0; list-style: none; }
+  :root[data-present] .score-track-round { display: flex; gap: 0.12rem; padding: 0.12rem 0.15rem; border: 1px solid var(--border); border-radius: 0.4rem; }
+  :root[data-present] .score-track-round.is-current { border-color: var(--primary); box-shadow: 0 0 0 1px var(--primary); }
+  :root[data-present] .score-track-round.is-skipped { opacity: 0.45; }
+  :root[data-present] .score-pip { width: 0.45rem; height: 0.45rem; border-radius: 50%; background: var(--border); }
+  :root[data-present] .score-pip.is-on { background: var(--win); }
+  :root[data-present][data-lowtech] .score-track-round { border-color: var(--text); border-radius: 0; }
+  :root[data-present][data-lowtech] .score-pip { background: transparent; border: 1px solid var(--text); }
+  :root[data-present][data-lowtech] .score-pip.is-on { background: var(--text); }
   /* Mégamix : l'étiquette d'édition reste petite, sur une ligne, dans la marge de la carte. */
   :root[data-present] #app[data-stage] .flip-front .card-edition { flex: none; margin: 0 0.6rem 0.3rem; padding: 0.05rem 0.5rem; font-size: var(--fs-xs); white-space: nowrap; max-width: calc(100% - 1.2rem); overflow: hidden; text-overflow: ellipsis; }
   :root[data-present] #app[data-stage] .flip-front .card-edition::before { flex: none; width: 0.45rem; height: 0.45rem; }
@@ -2071,11 +2108,23 @@ section > .chips { flex-wrap: wrap; margin: 8px 0 16px; }
   :root:not([data-lowtech]) .team-score--big .team-score-value + p { animation: rise-in 0.35s ease-out 0.7s both; }
   /* Vidéoprojecteur, étape « Résultat » : le verdict apparaît, puis les rôles. */
   :root:not([data-lowtech]) .stage-result .stage-banner { animation: verdict-in 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.3) both; }
+  /* Résultat sur la table : verdict, carte undercover qui ressort, les autres qui s'estompent, puis
+     les points qui s'allument un à un sur la piste de score. */
+  :root:not([data-lowtech]) .play--result .stage-banner { animation: verdict-in 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.3) both; }
+  :root:not([data-lowtech]) .play--result .read-card.is-undercover { animation: uc-out 0.7s ease-out 0.3s both; }
+  :root:not([data-lowtech]) .play--result .read-card.is-civilian .flip { animation: civ-fade 0.6s ease-out 0.3s both; }
+  :root:not([data-lowtech]) .score-pip.is-new { animation: pip-on 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.4) both; }
+  :root:not([data-lowtech]) .score-pip.is-new:nth-child(1) { animation-delay: 0.9s; }
+  :root:not([data-lowtech]) .score-pip.is-new:nth-child(2) { animation-delay: 1.15s; }
+  :root:not([data-lowtech]) .score-pip.is-new:nth-child(3) { animation-delay: 1.4s; }
   :root:not([data-lowtech]) .stage-result .stage-players { animation: rise-in 0.35s ease-out 0.45s both; }
   :root:not([data-lowtech]) .takeaways-list li { animation: rise-in 0.3s ease-out both; }
   :root:not([data-lowtech]) .results-rounds .recap li { animation: rise-in 0.3s ease-out both; animation-delay: calc(0.4s + var(--i, 0) * 60ms); }
 }
 @keyframes verdict-in { from { opacity: 0; transform: scale(0.7); } to { opacity: 1; transform: scale(1); } }
+@keyframes uc-out { 0% { transform: scale(1); } 35% { transform: scale(1.08) rotate(-2deg); } 60% { transform: scale(1.06) rotate(2deg); } 100% { transform: scale(1); } }
+@keyframes civ-fade { from { opacity: 1; } to { opacity: 0.6; } }
+@keyframes pip-on { from { transform: scale(0); background: var(--border); } 60% { transform: scale(1.6); } to { transform: scale(1); } }
 /* Même liste de fonctions de transformation que .fan-card, pour une interpolation fluide. */
 @keyframes fan-deal {
   from { opacity: 0; transform: translateX(calc(var(--i) * -1 * (var(--w) + 2 * var(--m)))) translateY(36px) rotate(0deg) scale(0.86); }

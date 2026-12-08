@@ -85,6 +85,31 @@ function teamScoreHtml(game, results, big = false) {
     </div>`;
 }
 
+// Vidéoprojecteur, coopératif : le score en piste, comme sur un plateau de jeu. Une case par point
+// possible, groupées par manche (3 par manche) ; la manche en cours est entourée. À l'étape
+// « Résultat », les points qui viennent d'être gagnés s'allument l'un après l'autre (is-new).
+// Le total reste écrit à côté (sans le mot « points », la piste le dit) ; les lecteurs d'écran lisent
+// la phrase complète.
+function scoreTrackHtml(game, state, fresh = false) {
+  const rounds = Array.from({ length: game.rounds }, (_, i) => {
+    const r = i + 1;
+    const code = state.results[r];
+    const pts = /^\d$/.test(code ?? "") ? Number(code) : 0;
+    const pips = Array.from(
+      { length: COOP_MAX_POINTS },
+      (_, p) => `<span class="score-pip ${p < pts ? "is-on" : ""} ${p < pts && fresh && r === state.round ? "is-new" : ""}"></span>`
+    ).join("");
+    return `<li class="score-track-round ${r === state.round ? "is-current" : ""} ${code && !/^\d$/.test(code) ? "is-skipped" : ""}">${pips}</li>`;
+  }).join("");
+  const score = teamScore(game, state.results, game.rounds);
+  return `
+    <div class="team-score score-track">
+      <p class="visually-hidden">${t("score.team")} : ${t("score.points", { points: score.points, max: score.max })}</p>
+      <ol class="score-track-rounds" aria-hidden="true">${rounds}</ol>
+      <p class="team-score-value" aria-hidden="true"><strong>${score.points}</strong> / ${score.max}</p>
+    </div>`;
+}
+
 // Score en pastille, sans titre (lu par les lecteurs d'écran), à côté du titre de la manche (écran de la manche sans mode Présentation).
 function scorePillHtml(game, results) {
   const score = teamScore(game, results, game.rounds);
@@ -2501,22 +2526,37 @@ document.addEventListener("keydown", (e) => {
 // « active » est sur la liste (panorama qui déborde).
 function dragScroll(list, active) {
   let start = null;
+  let dragged = false; // un glissement vient de se terminer : le clic qui suit n'est pas un clic
   list.addEventListener("dragstart", (e) => e.preventDefault());
   list.addEventListener("pointerdown", (e) => {
     if (e.pointerType !== "mouse" || e.button !== 0 || !list.classList.contains(active)) return;
-    start = { x: e.clientX, left: list.scrollLeft, moved: false };
-    list.setPointerCapture(e.pointerId);
+    start = { x: e.clientX, left: list.scrollLeft, moved: false, id: e.pointerId };
+    dragged = false;
   });
   list.addEventListener("pointermove", (e) => {
     if (!start) return;
     const dx = e.clientX - start.x;
     if (!start.moved && Math.abs(dx) < 4) return;
+    // La capture ne commence qu'au premier vrai glissement : un simple clic atteint toujours les
+    // boutons posés sur les cartes (désigner au vote).
+    if (!start.moved) list.setPointerCapture(start.id);
     start.moved = true;
     list.classList.add("is-dragging");
     list.scrollLeft = start.left - dx;
   });
+  list.addEventListener(
+    "click",
+    (e) => {
+      if (!dragged) return;
+      dragged = false;
+      e.preventDefault();
+      e.stopPropagation();
+    },
+    true
+  );
   const end = () => {
     if (!start) return;
+    dragged = start.moved;
     start = null;
     list.classList.remove("is-dragging");
   };
@@ -2613,7 +2653,10 @@ function viewHostStage(code, game, state, deal, result, url) {
         <p class="stage-lead">${t(coop ? "stage.debateCoop" : "stage.debateCompet")}</p>
         ${outNames ? `<p class="stage-out">${t(coop ? "stage.cleared" : "stage.eliminated", { names: outNames })}</p>` : ""}
       </div>`,
-    vote: () => `
+    vote: () =>
+      coop
+        ? readCardsHtml(state, deal, { phase: "vote" })
+        : `
       <div class="stage-vote">
         <h2 class="stage-title">${t(coop ? "stage.voteCoop" : "stage.voteCompet")}</h2>
         <p class="stage-lead">${t(coop ? "stage.voteHintCoop" : "stage.voteHintCompet")}</p>
@@ -2621,7 +2664,10 @@ function viewHostStage(code, game, state, deal, result, url) {
           ${deal.roles.map((r) => stagePlayer(state, r, coop, false)).join("")}
         </ul>
       </div>`,
-    result: () => `
+    result: () =>
+      coop
+        ? readCardsHtml(state, deal, { phase: "result", result })
+        : `
       <div class="stage-result">
         ${resultBanner(result, "h2", state.results[state.round]).replace('class="banner', 'class="stage-banner banner')}
         <ul class="stage-players stage-players--roles">
@@ -2646,7 +2692,7 @@ function viewHostStage(code, game, state, deal, result, url) {
       <header class="stage-head">
         <h1>${t("round.title", { round: state.round, rounds: game.rounds })}</h1>
         ${["join", "talk"].includes(phase) ? "" : `<p class="round-theme round-theme--${rule.id}"><span>${t("rule.n", { id: rule.id })}</span> ${esc(ruleText(rule, "theme"))}</p>`}
-        ${teamScoreHtml(game, state.results)}
+        ${coop ? scoreTrackHtml(game, state, phase === "result") : teamScoreHtml(game, state.results)}
         ${["join", "talk"].includes(phase) ? "" : `<p class="stage-head-summary">${esc(ruleText(rule, "summary"))}</p>`}
       </header>
 
@@ -2671,6 +2717,10 @@ function viewHostStage(code, game, state, deal, result, url) {
   bindStageNav(ctl);
   bindHost(code, game, deal, result, url);
   fitReadCards(); // après le minuteur, dont le cadran fixe la hauteur de l'en-tête
+  // Résultat en panorama : la carte undercover est amenée au milieu de l'écran.
+  const list = app.querySelector(".play--result .read-cards.is-panorama");
+  const uc = list?.querySelector(".read-card.is-undercover");
+  if (uc) list.scrollLeft = uc.offsetLeft - list.offsetLeft - (list.clientWidth - uc.offsetWidth) / 2;
 }
 
 // QR du guide, distinct de celui des joueurs : l'animateur le scanne avec son téléphone.
@@ -2858,20 +2908,31 @@ function speakingOrder(deal) {
 // cartes » (au centre de la table) les fait glisser au milieu, côte à côte dans l'ordre de parole, puis
 // les retourne (revealReadCards). Sous une carte désignée, « Disculpé » (on désigne dans la phase
 // « Vote »). Si elles ne tiennent pas sur la largeur, elles défilent en panorama (fitReadCards).
-function readCardsHtml(state, deal) {
-  const revealed = state.readRevealed === state.round;
+function readCardsHtml(state, deal, { phase = "debate", result = null } = {}) {
+  const debate = phase === "debate";
+  const revealed = !debate || state.readRevealed === state.round;
   const rule = deal.rule;
   const order = speakingOrder(deal);
   const cards = order
     .map((seat) => {
       const r = deal.roles[seat - 1];
       const out = state.eliminated.includes(seat);
+      // Résultat : la carte undercover est rouge et désignée comme telle, les autres s'estompent.
+      const uc = phase === "result" && r.role === "undercover";
+      const name = esc(playerName(state, seat));
       return `
-        <li class="read-card ${revealed ? "is-flipped" : ""}">
+        <li class="read-card ${revealed ? "is-flipped" : ""} ${phase === "result" ? (uc ? "is-undercover" : "is-civilian") : ""} ${out ? "is-out" : ""}">
           <div class="flip"><div class="flip-inner">
             <div class="flip-face flip-back" ${revealed ? 'aria-hidden="true"' : ""}>${backImg(rule, "back", { lazy: false })}</div>
             <div class="flip-face flip-front" ${revealed ? "" : 'aria-hidden="true"'}>${cardHtml({ ruleId: rule.id, card: r.card, label: playerName(state, seat) })}</div>
           </div></div>
+          ${uc ? `<span class="read-card-tag">${t("role.undercover")}</span>` : ""}
+          ${
+            // Vote : on désigne en touchant la carte (bouton posé sur toute la carte).
+            phase === "vote" && !out
+              ? `<button class="read-card-pick" data-eliminate="${seat}" aria-label="${t("stage.designateAria", { name })}"></button>`
+              : ""
+          }
           ${
             // Dès qu'un joueur est hors de cause, chaque carte réserve la ligne de la mention : toutes
             // restent alignées au milieu de la table.
@@ -2892,15 +2953,26 @@ function readCardsHtml(state, deal) {
       <span class="play-mini play-mini--tilt${i % 4}">${backImg(rule, "back", { small: true })}</span>
     </li>`;
   const half = Math.ceil(order.length / 2);
+  const top = {
+    debate: () => `<h2 class="visually-hidden">${t("stage.phase.debate")}</h2>
+      <div class="stage-debate-top">${timerHtml(true)}</div>`,
+    vote: () => `<div class="play-top">
+        <h2 class="play-title">${t("stage.voteCoop")}</h2>
+        <p class="play-hint">${t("stage.voteHintCoop")}</p>
+      </div>`,
+    result: () => `<div class="play-top">
+        ${resultBanner(result, "h2", state.results[state.round]).replace('class="banner', 'class="stage-banner banner')}
+        <button class="btn btn--primary" id="debrief">${t("host.debrief")}</button>
+      </div>`,
+  }[phase]();
   return `
-    <div class="stage-debate stage-debate--cards">
-      <h2 class="visually-hidden">${t("stage.phase.debate")}</h2>
-      <div class="stage-debate-top">${timerHtml(true)}</div>
+    <div class="stage-debate stage-debate--cards play play--${phase}">
+      ${top}
       <div class="play-table play-table--r${rule.id} ${revealed ? "is-revealed" : ""}">
-        <ol class="play-seats play-seats--top" aria-hidden="true">${order.slice(half).map((s, i) => seat(s, half + i)).join("")}</ol>
+        ${debate ? `<ol class="play-seats play-seats--top" aria-hidden="true">${order.slice(half).map((s, i) => seat(s, half + i)).join("")}</ol>` : ""}
         <ul class="read-cards ${revealed ? "is-revealed" : ""}" aria-label="${t("stage.readCards")}">${cards}</ul>
         ${revealed ? "" : `<button class="btn btn--primary play-reveal" id="reveal-cards">${t("stage.revealCards")}</button>`}
-        <ol class="play-seats play-seats--bottom" aria-hidden="true">${order.slice(0, half).map((s, i) => seat(s, i)).join("")}</ol>
+        ${debate ? `<ol class="play-seats play-seats--bottom" aria-hidden="true">${order.slice(0, half).map((s, i) => seat(s, i)).join("")}</ol>` : ""}
       </div>
     </div>`;
 }
