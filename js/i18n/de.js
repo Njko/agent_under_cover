@@ -15,7 +15,7 @@ export default {
   "result.c": "Sieg der Teammitglieder",
   "result.i": "Sieg des Undercovers",
   "result.r": "Abgebrochen",
-  "result.s": "Abgebrochen",
+  "result.s": "Abgebrochen · ohne Wertung",
   "result.n": "Nicht gespielt",
 
   "score.excellent": "Hervorragende Teamarbeit!",
@@ -415,7 +415,7 @@ export default {
   "host.shareAria": "Link zum Spiel",
   "host.revealConfirm": "Die Runde ist nicht beendet. Alle Rollen aufdecken?",
   "host.revealOk": "Aufdecken",
-  "host.finishConfirm": "Die letzte Runde ist nicht beendet. Ergebnisse trotzdem anzeigen?",
+  "host.finishConfirm": "Die letzte Runde ist nicht beendet: Sie zählt nicht zur Punktzahl. Ergebnisse trotzdem anzeigen?",
   "host.endNowOne": "Spiel jetzt beenden? Runde {round} wird nicht gespielt: Sie zählt nicht zur Wertung, ihre Karten bleiben aber am Spielende einsehbar.",
   "host.endNowMany": "Spiel jetzt beenden? Die Runden {from} bis {to} werden nicht gespielt: Sie zählen nicht zur Wertung, ihre Karten bleiben aber am Spielende einsehbar.",
   "host.endOk": "Beenden",

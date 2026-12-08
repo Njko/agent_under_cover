@@ -46,9 +46,11 @@ function resultClass(res) {
 
 // Score collectif : total de l'équipe (coopératif) ou manches gagnées par camp (compétitif).
 // « rounds » : nombre de manches sur lequel calculer le maximum (toute la partie, ou les manches jouées).
-// Manches comptées dans le score : toutes sauf celles jamais jouées (« n », partie terminée plus tôt).
+// Manches comptées dans le score : toutes sauf celles jamais jouées (« n », partie terminée plus tôt) et
+// celle arrêtée en cours par la fin de partie (« s ») : l'équipe n'est pas pénalisée pour une manche
+// qu'elle n'a pas pu finir. Une manche dont l'animateur a révélé les rôles (« r ») compte pour 0.
 function countedRounds(results) {
-  return Object.values(results).filter((r) => r !== "n").length;
+  return Object.values(results).filter((r) => r !== "n" && r !== "s").length;
 }
 
 function teamScore(game, results, rounds = countedRounds(results)) {
@@ -2239,16 +2241,19 @@ function saveStagePhase(code, key, value, label) {
 }
 
 // Étape précédente ou suivante (flèches, Page précédente / suivante des télécommandes de présentation).
+// Après la dernière étape, la flèche suivante enchaîne sur l'écran d'après (ctl.after) : débrief après
+// « Résultat », manche suivante après « Discussion ». Une télécommande suffit ainsi pour toute la partie.
 function stepStage(direction) {
   if (!stage) return;
   const i = stage.phases.indexOf(stage.phase) + direction;
   if (i >= 0 && i < stage.phases.length && !stage.locked(stage.phases[i])) stage.go(stage.phases[i]);
+  else if (i === stage.phases.length && stage.after) stage.after();
 }
 
 // Barre du bas : étape précédente, étapes, étape suivante, action principale et menu « Autres actions ».
 function stageNavHtml(ctl, { main = "", more = "" } = {}) {
   const i = ctl.phases.indexOf(ctl.phase);
-  const blocked = (j) => j < 0 || j >= ctl.phases.length || ctl.locked(ctl.phases[j]);
+  const blocked = (j) => (j === ctl.phases.length && ctl.after ? false : j < 0 || j >= ctl.phases.length || ctl.locked(ctl.phases[j]));
   return `
     <nav class="stage-nav" aria-label="${t("stage.nav")}">
       <button class="btn btn--small stage-step" id="stage-prev" ${blocked(i - 1) ? "disabled" : ""}>
@@ -2503,6 +2508,7 @@ function viewHostStage(code, game, state, deal, result, url) {
     // Phases inaccessibles : « Résultat » avant la fin de la manche, les autres une fois la manche jouée.
     locked: (p) => (result ? p !== "result" : p === "result"),
     go: (p) => saveStagePhase(code, "phase", p, t(`stage.phase.${p}`)),
+    after: result ? () => go(`#/debrief/${code}`) : null,
   };
 
   app.innerHTML = `
@@ -2633,6 +2639,7 @@ function viewDebriefStage(code, game, deal, shown, { label, holders, distributed
     label: (p) => t(`stage.debrief.${p}`),
     locked: () => false,
     go: (p) => saveStagePhase(code, "stageDebrief", { round: shown, phase: p }, t(`stage.debrief.${p}`)),
+    after: () => app.querySelector(".stage-end .stage-main")?.click(),
   };
 
   app.innerHTML = `
@@ -2642,7 +2649,11 @@ function viewDebriefStage(code, game, deal, shown, { label, holders, distributed
         <p class="round-theme round-theme--${rule.id}"><span>${t("rule.n", { id: rule.id })}</span> ${esc(ruleText(rule, "theme"))}</p>
       </header>
       <div class="stage-body">${body}</div>
-      ${stageNavHtml(ctl, { main: action, more: timerOptionsHtml() })}
+      ${
+        // L'action qui quitte le débrief n'est mise en avant qu'à la dernière étape : avant, un clic
+        // distrait sauterait la discussion.
+        stageNavHtml(ctl, { main: action(phase === STAGE_DEBRIEF.at(-1)), more: timerOptionsHtml() })
+      }
     </section>`;
 
   stageCols(app.querySelector(".stage-civ .stage-cards"), distributed.length, 3);
@@ -2686,8 +2697,10 @@ function viewEndStage(code, game, state, results, shareUrl) {
       </header>
       <div class="stage-body">${body}</div>
       ${stageNavHtml(ctl, {
-        main: `<a class="btn btn--small btn--primary" href="#/host">${t("setup.title")}</a>`,
+        // Pas d'action principale : « Nouvelle partie » effacerait l'écran avant que les joueurs aient
+        // scanné le QR code des résultats (dernière étape). Elle reste dans « Autres actions ».
         more: `
+          <a class="btn btn--small" href="#/host">${t("setup.title")}</a>
           <button class="btn btn--small" id="copy-results">${t("end.copy")}</button>
           ${
             DECLARATION_FORM_URL && isStandalone()
@@ -2985,14 +2998,16 @@ function viewDebrief(code, { round, names, back, mySeat = null, unplayed = false
   const distributed = rule.civilians.filter((c) => holders(c));
   // Débrief de la manche en cours : on enchaîne sur la manche suivante (ou les résultats), sans
   // repasser par l'écran d'animation de la manche terminée.
-  const action = (small = "") =>
-    back || round
-      ? `<a class="btn btn--primary ${small}" href="${back ? back[0] : `#/end/${code}`}">${back ? back[1] : t("debrief.backResults")}</a>`
+  const action = (small = "", primary = true) => {
+    const cls = `btn ${primary ? "btn--primary" : ""} ${small}`;
+    return back || round
+      ? `<a class="${cls}" href="${back ? back[0] : `#/end/${code}`}">${back ? back[1] : t("debrief.backResults")}</a>`
       : shown >= game.rounds
-        ? `<a class="btn btn--primary ${small}" href="#/end/${code}">${t("host.results")}</a>`
-        : `<button class="btn btn--primary ${small}" id="debrief-next">${t("round.next")}</button>`;
+        ? `<a class="${cls}" href="#/end/${code}">${t("host.results")}</a>`
+        : `<button class="${cls}" id="debrief-next">${t("round.next")}</button>`;
+  };
   // Vidéoprojecteur (animateur) : le débrief en étapes. Les joueurs (names) gardent l'écran habituel.
-  if (!names && isStage()) return viewDebriefStage(code, game, deal, shown, { label, holders, distributed, action: action("btn--small"), unplayed });
+  if (!names && isStage()) return viewDebriefStage(code, game, deal, shown, { label, holders, distributed, action: (primary) => action("btn--small stage-main", primary), unplayed });
 
   app.innerHTML = `
     <section>

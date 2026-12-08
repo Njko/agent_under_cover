@@ -11,6 +11,50 @@
 export const CHANGELOG = [
   {
     date: "2026-12-08",
+    title: "Fin de manche et fin de partie",
+    items: [
+      "Arrêter la partie pendant une manche ne fait plus baisser le score : la manche interrompue est hors score.",
+      "Au vidéoprojecteur, la flèche suivante (ou la télécommande) mène du résultat au débrief, puis de la discussion à la manche suivante.",
+      "« Manche suivante » n'est mise en avant qu'à la dernière étape du débrief, et « Nouvelle partie » est rangée dans « Autres actions » en fin de partie.",
+      "« Hors de cause » remplace « disculpé », qui ne s'accordait pas avec les prénoms féminins.",
+    ],
+    en: {
+      title: "End of round and end of game",
+      items: [
+        "Stopping the game during a round no longer lowers the score: the interrupted round is not scored.",
+        "On the projector, the next arrow (or the clicker) goes from the result to the debrief, then from the discussion to the next round.",
+        "“Next round” is only highlighted at the last debrief step, and “New game” moves to “More actions” at the end of the game.",
+      ],
+    },
+    de: {
+      title: "Rundenende und Spielende",
+      items: [
+        "Wird das Spiel während einer Runde beendet, sinkt die Punktzahl nicht mehr: Die abgebrochene Runde wird nicht gewertet.",
+        "Am Beamer führt der Pfeil nach rechts (oder der Presenter) vom Ergebnis zur Nachbesprechung und von der Diskussion zur nächsten Runde.",
+        "„Nächste Runde“ wird erst im letzten Schritt der Nachbesprechung hervorgehoben, und „Neues Spiel“ steht am Spielende unter „Weitere Aktionen“.",
+      ],
+    },
+    it: {
+      title: "Fine della manche e fine della partita",
+      items: [
+        "Terminare la partita durante una manche non abbassa più il punteggio: la manche interrotta è fuori punteggio.",
+        "Al videoproiettore, la freccia avanti (o il telecomando) porta dal risultato al debriefing, poi dalla discussione alla manche successiva.",
+        "« Manche successiva » è evidenziata solo all'ultimo passaggio del debriefing e « Nuova partita » passa in « Altre azioni » a fine partita.",
+        "« Fuori sospetto » sostituisce « scagionato », che non si accordava con i nomi femminili.",
+      ],
+    },
+    es: {
+      title: "Fin de ronda y fin de partida",
+      items: [
+        "Terminar la partida durante una ronda ya no baja la puntuación: la ronda interrumpida no se puntúa.",
+        "En el proyector, la flecha siguiente (o el mando) lleva del resultado al debriefing y de la discusión a la ronda siguiente.",
+        "« Siguiente ronda » solo se destaca en el último paso del debriefing y « Nueva partida » pasa a « Otras acciones » al final de la partida.",
+        "« Fuera de sospecha » sustituye a « exculpado », que no concordaba con los nombres femeninos.",
+      ],
+    },
+  },
+  {
+    date: "2026-12-08",
     title: "Finitions de l'affichage",
     items: [
       "Les mots ne sont plus coupés par un tiret en fin de ligne, apostrophes et « 1er » à la française, champ du nom de la partie au même style que les autres, et au vidéoprojecteur des boutons et des étapes qui tiennent sur une ligne.",

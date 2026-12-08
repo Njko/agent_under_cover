@@ -20,7 +20,7 @@ export default {
   "result.c": "Teammates win",
   "result.i": "Undercover wins",
   "result.r": "Interrupted",
-  "result.s": "Interrupted",
+  "result.s": "Interrupted · not scored",
   "result.n": "Not played",
 
   "score.excellent": "Excellent teamwork!",
@@ -420,7 +420,7 @@ export default {
   "host.shareAria": "Game link",
   "host.revealConfirm": "The round is not over. Reveal all roles?",
   "host.revealOk": "Reveal",
-  "host.finishConfirm": "The last round is not over. Show the results anyway?",
+  "host.finishConfirm": "The last round is not over: it will not count in the score. Show the results anyway?",
   "host.endNowOne": "End the game now? Round {round} will not be played: it will not count towards the score, but its cards can still be viewed at the end of the game.",
   "host.endNowMany": "End the game now? Rounds {from} to {to} will not be played: they will not count towards the score, but their cards can still be viewed at the end of the game.",
   "host.endOk": "End",
