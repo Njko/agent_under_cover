@@ -737,12 +737,9 @@ function playedRounds(state) {
 
 // Deux minuteurs : le débat avant le vote (écran de la manche) et la discussion du débrief.
 // Textes : clés timer.<minuteur>.aria, .start, .done (.doneCoop pour le débat coopératif), .announce.
-// La discussion du débrief dure toujours 5 minutes : une seule durée, donc ni choix ni mémorisation.
-const TIMERS = {
-  debate: { durations: [30, 60, 90, 120], storeKey: "timerDuration", fallback: 60 },
-  debrief: { durations: [300], fallback: 300 },
-};
-const timer = { key: null, kind: "debate", duration: 60, end: null, remaining: 0, interval: null, audio: null };
+// Durées fixes, sans réglage : 2 minutes de débat, 5 minutes de discussion au débrief.
+const TIMER_DURATIONS = { debate: 120, debrief: 300 };
+const timer = { key: null, kind: "debate", duration: TIMER_DURATIONS.debate, end: null, remaining: 0, interval: null, audio: null };
 
 function timerRemaining() {
   return timer.end ? Math.max(0, timer.end - Date.now()) : timer.remaining;
@@ -759,10 +756,6 @@ function formatSeconds(ms) {
   const total = Math.ceil(ms / 1000);
   if (timerFormat() === "sec") return String(total);
   return `${Math.floor(total / 60)}:${String(total % 60).padStart(2, "0")}`;
-}
-
-function durationLabel(seconds) {
-  return seconds < 120 ? t("unit.seconds", { n: seconds }) : t("unit.minutes", { n: seconds / 60 });
 }
 
 // Options du minuteur : style du cadran et affichage en minutes et secondes ou en secondes seules.
@@ -789,7 +782,6 @@ function timerOptionsHtml() {
 }
 
 function timerHtml(coop, kind = "debate") {
-  const cfg = TIMERS[kind];
   return `
     <section class="timer timer--${kind}" id="timer" aria-label="${t(`timer.${kind}.aria`)}">
       <div class="timer-main">
@@ -799,9 +791,6 @@ function timerHtml(coop, kind = "debate") {
         <span class="emoji" aria-hidden="true">⏰ </span>${t(`timer.${kind}.${kind === "debate" && coop ? "doneCoop" : "done"}`)}
       </p>
       <div class="timer-controls">
-        ${cfg.durations.length < 2 ? "" : `<div class="chips" role="group" aria-label="${t("timer.duration")}">
-          ${cfg.durations.map((d) => `<button type="button" class="chip" data-duration="${d}" data-label="${durationLabel(d)}">${durationLabel(d)}</button>`).join("")}
-        </div>`}
         <button type="button" class="btn btn--small btn--primary" id="timer-toggle" aria-keyshortcuts="Space" title="${t("timer.shortcut")}"></button>
         <button type="button" class="btn btn--small btn--ghost" id="timer-reset">${t("timer.reset")}</button>
       </div>
@@ -1045,25 +1034,16 @@ function paintTimer() {
   const on = running ? 0 : done ? 1 : left < timer.duration * 1000 ? 2 : 3;
   if (!toggle.querySelector(".timer-toggle-labels")) toggle.innerHTML = `<span class="timer-toggle-labels">${labels.map((k) => `<span>${t(k)}</span>`).join("")}</span>`;
   toggle.querySelectorAll(".timer-toggle-labels > span").forEach((s, i) => s.classList.toggle("is-on", i === on));
-  el.querySelectorAll("[data-duration]").forEach((b) => b.setAttribute("aria-pressed", String(Number(b.dataset.duration) === timer.duration)));
 }
 
 function mountTimer(key, kind = "debate") {
   if (timer.key !== key) {
-    const cfg = TIMERS[kind];
     timer.kind = kind;
-    timer.duration = cfg.storeKey ? store.get(cfg.storeKey, cfg.fallback) : cfg.fallback;
-    if (!cfg.durations.includes(timer.duration)) timer.duration = cfg.fallback;
+    timer.duration = TIMER_DURATIONS[kind];
     resetTimer(key);
   }
   const el = document.getElementById("timer");
   el.addEventListener("click", (e) => {
-    const duration = e.target.closest("[data-duration]");
-    if (duration) {
-      timer.duration = Number(duration.dataset.duration);
-      store.set(TIMERS[timer.kind].storeKey, timer.duration);
-      if (!timer.end) timer.remaining = timer.duration * 1000;
-    }
     if (e.target.closest("#timer-toggle")) {
       // Le contexte audio doit être créé lors d'un geste de l'utilisateur.
       try {
