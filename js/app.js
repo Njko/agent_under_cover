@@ -1793,7 +1793,7 @@ function viewHostSetup() {
             <label><input type="radio" name="editionMode" value="one" ${prefs.edition !== MIX ? "checked" : ""}><span>${t("setup.editionOne")}</span></label>
             <label><input type="radio" name="editionMode" value="mix" ${prefs.edition === MIX ? "checked" : ""}><span>${uiIcon("shuffle")}${t("setup.editionMix")}</span></label>
           </div>
-          <p class="edition-count"><span id="edition-count" aria-live="polite"></span>
+          <p class="check-count edition-count"><span id="edition-count" aria-live="polite"></span>
             <button type="button" class="link-btn" id="edition-toggle-all"></button></p>
           <div class="edition-grid edition-grid--one" role="radiogroup" aria-label="${t("setup.editionOne")}">
             ${EDITION_IDS.map(
@@ -1858,6 +1858,9 @@ function viewHostSetup() {
             <button type="button" class="btn btn--small" id="rules-customize" aria-expanded="false" aria-controls="rules-detail">${t("setup.rulesCustomize")}</button>
           </div>
           <div class="rules-detail" id="rules-detail">
+          ${/* Même ligne que pour les éditions du Mélange : compteur et un seul bouton Tout cocher / Tout décocher. */ ""}
+          <p class="check-count"><span id="rules-count" aria-live="polite"></span>
+            <button type="button" class="link-btn" id="rules-toggle-all"></button></p>
           <div class="rule-picks">
             ${RULES.map(
               (r) => `
@@ -1867,10 +1870,6 @@ function viewHostSetup() {
                 <span><strong>${t("rule.n", { id: r.id })}</strong><br>${esc(ruleText(r, "theme"))}</span>
               </label>`
             ).join("")}
-          </div>
-          <div class="inline-actions">
-            <button type="button" class="btn btn--small" data-rules="all">${t("setup.rulesAll")}</button>
-            <button type="button" class="btn btn--small" data-rules="none">${t("setup.rulesNone")}</button>
           </div>
           <label class="radio"><input type="radio" name="ordered" value="0" ${!prefs.ordered ? "checked" : ""}> <span>${t("setup.random")}</span></label>
           <label class="radio"><input type="radio" name="ordered" value="1" ${prefs.ordered ? "checked" : ""}> <span>${t("setup.ordered")}</span></label>
@@ -1928,8 +1927,11 @@ function viewHostSetup() {
       input.value = Math.min(Number(input.max), Math.max(Number(input.min), Number(input.value) + Number(step.dataset.step)));
       if (input.name === "players") renderNames();
     }
-    const bulk = e.target.closest("[data-rules]");
-    if (bulk) form.querySelectorAll('input[name="rules"]').forEach((c) => (c.checked = bulk.dataset.rules === "all"));
+    if (e.target.closest("#rules-toggle-all")) {
+      const boxes = form.querySelectorAll('input[name="rules"]');
+      const all = [...boxes].some((c) => !c.checked);
+      boxes.forEach((c) => (c.checked = all));
+    }
     syncRulesHint();
     syncUcCards();
   });
@@ -1955,6 +1957,8 @@ function viewHostSetup() {
     const rules = form.querySelectorAll('input[name="rules"]:checked').length;
     const rounds = Number(form.elements.rounds.value) || 0;
     const ordered = form.elements.ordered.value === "1";
+    document.getElementById("rules-count").textContent = t("setup.rulesCount", { n: rules, total: RULES.length });
+    document.getElementById("rules-toggle-all").textContent = t(rules === RULES.length ? "setup.uncheckAll" : "setup.checkAll");
     document.getElementById("rules-summary-text").textContent = `${t("setup.chosenRules", { n: rules })} · ${t(ordered ? "setup.ordered" : "setup.random")}`;
     hint.textContent =
       !rules || !rounds
@@ -2006,7 +2010,7 @@ function viewHostSetup() {
     const picked = mixEditions().length;
     document.getElementById("edition-count").textContent = t("setup.editionCount", { n: picked, total: EDITION_IDS.length });
     const toggle = document.getElementById("edition-toggle-all");
-    toggle.textContent = picked === EDITION_IDS.length ? t("setup.editionNone") : t("setup.editionAll");
+    toggle.textContent = t(picked === EDITION_IDS.length ? "setup.uncheckAll" : "setup.checkAll");
     document.getElementById("edition-hint").textContent = t(`setup.editionHint.${chosenEdition()}`);
     applyEdition(chosenEdition(), mixEditions());
   };
@@ -2065,7 +2069,7 @@ function viewHostSetup() {
     else if (error !== errorEl.textContent) showSetupError(error);
   };
   form.addEventListener("change", recheckSetupError);
-  form.addEventListener("click", (e) => e.target.closest("[data-rules], #edition-toggle-all, [data-step]") && recheckSetupError());
+  form.addEventListener("click", (e) => e.target.closest("#rules-toggle-all, #edition-toggle-all, [data-step]") && recheckSetupError());
 
   const currentSettings = () => {
     const undercovers = chosenUndercovers();

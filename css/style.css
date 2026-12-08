@@ -358,8 +358,8 @@ input[type="number"], input.code-input {
 .setup-foot { display: grid; gap: 12px; }
 .setup-foot > .btn { width: 100%; }
 .inline-actions { display: flex; gap: 8px; flex-wrap: wrap; }
-/* Boutons Toutes / Aucune des règles d'or : détachés de la liste au-dessus et de l'ordre en dessous. */
-.fs-rules .inline-actions { margin: 14px 0 16px; }
+/* Ordre des règles d'or : détaché de la liste au-dessus. */
+.fs-rules .rule-picks { margin-bottom: 14px; }
 input:disabled + small, label:has(input:disabled) { opacity: 0.6; }
 
 /* Règle d'or annoncée */
@@ -1267,8 +1267,9 @@ a.chip { display: inline-flex; align-items: center; text-decoration: none; }
 .edition-dot { width: 0.85rem; height: 0.85rem; border-radius: 50%; background: var(--ed); flex: none; }
 .form .edition-tile:has(input:checked) { border-color: var(--ed); box-shadow: inset 0 0 0 1px var(--ed); background: color-mix(in srgb, var(--ed) 9%, var(--surface)); }
 .fs-edition[data-mix="true"] .edition-grid--one, .fs-edition[data-mix="false"] .edition-grid--mix, .fs-edition[data-mix="false"] .edition-count { display: none; }
-.edition-count { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin: 0 0 6px; font-size: var(--fs-s); }
-.edition-count .link-btn { color: var(--primary); font-weight: 700; padding: 4px 0; }
+/* Compteur de cases cochées et bouton Tout cocher / Tout décocher (éditions du Mélange, règles d'or). */
+.check-count { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin: 0 0 6px; font-size: var(--fs-s); }
+.check-count .link-btn { color: var(--primary); font-weight: 700; padding: 4px 0; }
 .fs-edition #edition-hint { margin-top: 10px; }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) .edition-tile, :root:not([data-theme="light"]) .card-edition { --ed-text: color-mix(in srgb, var(--ed) 45%, #ffffff); }
