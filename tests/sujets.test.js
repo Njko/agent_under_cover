@@ -33,6 +33,17 @@ test("personnes et IA sont repérées, avec article élidé et pluriel", () => {
   assert.deepEqual(words("L’IA risponde ai clienti.", "it"), ["ia:L’IA", "humain:clienti"]);
 });
 
+test("un mot ambigu est tranché par son contexte : « un assistant RH » est une IA, « l'assistante RH » une personne", () => {
+  assert.deepEqual(words("Les collaborateurs discutent avec un assistant RH.", "fr"), ["humain:collaborateurs", "ia:assistant RH"]);
+  assert.deepEqual(words("L’assistante RH consacre le temps gagné.", "fr"), ["humain:L’assistante RH"]);
+  assert.deepEqual(words("Employees chat with an HR assistant. The HR assistant spends the time saved.", "en"), [
+    "humain:Employees",
+    "ia:HR assistant",
+    "humain:HR assistant",
+  ]);
+  assert.deepEqual(words("Un assistente HR risponde. L’assistente HR dedica il tempo.", "it"), ["ia:assistente HR", "humain:L’assistente HR"]);
+});
+
 test("les mots qui ne désignent pas un acteur restent simples", () => {
   assert.deepEqual(words("La formation à l’IA responsable reprend le modèle de lettre validé.", "fr"), []);
   assert.deepEqual(words("Le SIAM et les assurances.", "fr"), []);

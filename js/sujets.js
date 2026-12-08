@@ -22,6 +22,8 @@ export const SUJETS = {
       "GitHub Copilot", "Copilot 365", "Copilot", "Secure GPT", "ChatGPT", "Harmonia", "LLM",
       `(?:outils?|assistants?|agents?|modèles?|services?|fonctionnalités?|chatbots?|systèmes?) (?:d${APOS})?IA(?: générative)?`,
       "assistants? de code", "agents? conversationnels?",
+      // Mots ambigus : « un assistant RH » est un chatbot, « l'assistante RH » une personne.
+      "assistants? RH",
       "IA(?! responsable)(?: générative)?",
       "chatbots?", "assistants?", "systèmes?", "résumeurs?", "algorithmes?",
       // « modèle de lettre », « modèle validé » : gabarits de courrier, pas une IA.
@@ -29,7 +31,7 @@ export const SUJETS = {
       "outils?(?! classiques?)(?: de (?:transcription|lettrage|scoring|lecture))?",
     ],
     humain: [
-      "PO", "Product Owners?", "équipes?(?: (?:produit|paie|projet|data|métier))?",
+      "PO", "Product Owners?", "assistantes? RH", "équipes?(?: (?:produit|paie|projet|data|métier))?",
       "testeurs?", "testeuses?", "développeurs?", "développeuses?", "gestionnaires?", "conseillers?", "conseillères?",
       "managers?", "Ops", "recruteurs?", "recruteuses?", "experts?(?: fraude)?", "utilisateurs?", "utilisatrices?",
       "clients?", "assurés?", "collaborateurs?", "collaboratrices?", "DPO", "RH", "BA",
@@ -47,10 +49,12 @@ export const SUJETS = {
     ia: [
       "GitHub Copilot", "Copilot 365", "Copilot", "Secure GPT", "ChatGPT", "Harmonia", "LLMs?",
       "(?:generative )?AI(?: (?:tools?|assistants?|agents?|models?|features?|chatbots?|systems?|services?))?",
-      "chatbots?", "assistants?", "(?:coding|code) assistants?", "systems?", "models?(?! (?:letters?|templates?))", "tools?", "algorithms?", "summari[sz]ers?",
+      "chatbots?", "assistants?", "(?:coding|code) assistants?", "systems?",
+      // « an HR assistant » (chatbot) ; « the HR assistant » est une personne (liste humain).
+      "(?<=an? )HR assistants?", "models?(?! (?:letters?|templates?))", "tools?", "algorithms?", "summari[sz]ers?",
     ],
     humain: [
-      "PO", "product owners?", "teams?(?: members?)?", "testers?", "developers?", "handlers?", "claims handlers?", "advisers?", "advisors?",
+      "PO", "product owners?", "(?<=[Tt]he )HR assistants?", "teams?(?: members?)?", "testers?", "developers?", "handlers?", "claims handlers?", "advisers?", "advisors?",
       "managers?", "Ops", "recruiters?", "experts?", "fraud experts?", "users?", "customers?", "clients?", "policyholders?",
       "employees?", "staff(?! files?)", "colleagues?", "DPO", "HR", "BA", "business analysts?", "AI (?:contacts?|champions?|referents?)", "contact persons?", "work-study students?", "mentors?", "accountants?", "candidates?", "partners?", "branches", "tech leads?", "trainers?", "salaried staff",
       "owners?", "on-call(?: engineers?| team)?", "sponsors?", "participants?", "nobody", "no one", "humans?", "people", "person",
@@ -66,10 +70,10 @@ export const SUJETS = {
       // Mots composés : « Rechnungstool », « Transkriptionstool ».
       "\\p{Lu}\\p{Ll}+tools?",
       "KI-(?:Tools?|Funktion(?:en)?|Assistent(?:en)?|Modell(?:s|e)?|Agent(?:en)?|Chatbots?|Systems?|Systeme)",
-      "(?:generative )?KI", "Chatbots?", "Assistent(?:en)?", "Modell(?:s|e|en)?", "Tools?", "Algorithm(?:us|en)", "Systems?",
+      "(?:generative )?KI", "HR-Assistenten", "Chatbots?", "Assistent(?:en)?", "Modell(?:s|e|en)?", "Tools?", "Algorithm(?:us|en)", "Systems?",
     ],
     humain: [
-      "PO", "Product Owner", "Teams?", "Teammitglieder(?:n)?", "Teamleitung", "Tester(?:n|in|innen)?", "Entwickler(?:n|in|innen)?",
+      "PO", "Product Owner", "HR-Assistentin(?:nen)?", "Teams?", "Teammitglieder(?:n)?", "Teamleitung", "Tester(?:n|in|innen)?", "Entwickler(?:n|in|innen)?",
       "Sachbearbeiter(?:n|s|in|innen)?", "Berater(?:n|in|innen)?", "Versicherte[nr]?", "Nutzer(?:n|s|innen)?", "Kund(?:e|en|in)",
       "Mitarbeitende[n]?", "Mitarbeiter(?:n|innen)?", "Kolleg(?:e|en|in|innen)", "Anbieters?", "Dienstleister[ns]?", "Lieferant(?:en)?",
       "Verantwortliche[nr]?", "Leiter(?:in)?", "Manager(?:in)?", "Führungskr(?:aft|äfte)", "Ops", "Rufbereitschaft", "DPO",
@@ -87,10 +91,10 @@ export const SUJETS = {
     ia: [
       "GitHub Copilot", "Copilot 365", "Copilot", "Secure GPT", "ChatGPT", "Harmonia", "LLM",
       `(?:strumenti|strumento|assistenti|assistente|agenti|agente|modelli|modello|funzionalità|chatbot|sistemi|sistema|servizio)(?: (?:di|d${APOS}))?(?: ?IA)(?: generativa)?`,
-      "IA(?: generativa)?", "chatbot", "assistenti", "assistente", "modell[oi](?! (?:di lettera|validat[oi]))", "strument[oi]", "algoritm[oi]", "sistem[ai]",
+      "IA(?: generativa)?", "chatbot", "(?<=un )assistente HR", "assistenti", "assistente", "modell[oi](?! (?:di lettera|validat[oi]))", "strument[oi]", "algoritm[oi]", "sistem[ai]",
     ],
     humain: [
-      "PO", "product owner", "team", "tester", "sviluppat(?:ore|ori|rice|rici)", "operat(?:ore|ori|rice|rici)", "consulent[ei]",
+      "PO", "product owner", "(?<=[Ll]['’])assistente HR", "team", "tester", "sviluppat(?:ore|ori|rice|rici)", "operat(?:ore|ori|rice|rici)", "consulent[ei]",
       "gestor[ei]", "manager", "Ops", "recruiter", "selezionat(?:ore|ori)", "espert[oi](?: (?:di )?frodi)?", "utent[ei]", "client[ei]",
       "assicurat[oie]", "collaborat(?:ore|ori|rice|rici)", "dipendenti", "colleghi", "DPO", "HR", "risorse umane", "BA",
       "referent[ei](?: IA)?", "(?<=(?:il|i|del|dei|al|ai) )responsabil[ei]", "reperibil(?:e|i|ità)", "sponsor", "partecipanti", "nessuno",
@@ -104,10 +108,10 @@ export const SUJETS = {
     ia: [
       "GitHub Copilot", "Copilot 365", "Copilot", "Secure GPT", "ChatGPT", "Harmonia", "LLM",
       "(?:herramientas?|asistentes?|agentes?|modelos?|funcionalidad(?:es)?|chatbots?|sistemas?|servicio)(?: de)? IA(?: generativa)?",
-      "IA(?: generativa)?", "chatbots?", "asistentes?", "modelos?(?! (?:de carta|validados?))", "herramientas?", "algoritmos?", "sistemas?",
+      "IA(?: generativa)?", "chatbots?", "(?<=un )asistente de RR\\.? ?HH\\.?", "asistentes?", "modelos?(?! (?:de carta|validados?))", "herramientas?", "algoritmos?", "sistemas?",
     ],
     humain: [
-      "PO", "product owners?", "equipos?", "testers?", "desarrollador(?:es|as?)?", "gestor(?:es|as?)?", "tramitador(?:es|as?)?",
+      "PO", "product owners?", "equipos?", "(?<=[Ll]a )asistente de RR\\.? ?HH\\.?", "testers?", "desarrollador(?:es|as?)?", "gestor(?:es|as?)?", "tramitador(?:es|as?)?",
       "asesor(?:es|as?)?", "managers?", "Ops", "reclutador(?:es|as?)?", "expert[oa]s?(?: (?:en|de) fraude)?", "usuari[oa]s?",
       "clientes?", "asegurad[oa]s?", "empleados?", "colaborador(?:es|as?)?", "compañeros?", "DPO", "RR\\.? ?HH\\.?", "BA",
       "referentes?(?: (?:de )?IA)?", "(?<=(?:el|la|los|las|del) )responsables?", "(?<=(?:la|de) )guardia", "patrocinador(?:es)?", "sponsors?",
