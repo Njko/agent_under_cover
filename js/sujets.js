@@ -51,7 +51,7 @@ export const SUJETS = {
       "(?:generative )?AI(?: (?:tools?|assistants?|agents?|models?|features?|chatbots?|systems?|services?))?",
       "chatbots?", "assistants?", "(?:coding|code) assistants?", "systems?",
       // « an HR assistant » (chatbot) ; « the HR assistant » est une personne (liste humain).
-      "(?<=an? )HR assistants?", "models?(?! (?:letters?|templates?))", "tools?", "algorithms?", "summari[sz]ers?",
+      "(?<=[Aa]n? )HR assistants?", "models?(?! (?:letters?|templates?))", "tools?", "algorithms?", "summari[sz]ers?",
     ],
     humain: [
       "PO", "product owners?", "(?<=[Tt]he )HR assistants?", "teams?(?: members?)?", "testers?", "developers?", "handlers?", "claims handlers?", "advisers?", "advisors?",
@@ -91,7 +91,7 @@ export const SUJETS = {
     ia: [
       "GitHub Copilot", "Copilot 365", "Copilot", "Secure GPT", "ChatGPT", "Harmonia", "LLM",
       `(?:strumenti|strumento|assistenti|assistente|agenti|agente|modelli|modello|funzionalità|chatbot|sistemi|sistema|servizio)(?: (?:di|d${APOS}))?(?: ?IA)(?: generativa)?`,
-      "IA(?: generativa)?", "chatbot", "(?<=un )assistente HR", "assistenti", "assistente", "modell[oi](?! (?:di lettera|validat[oi]))", "strument[oi]", "algoritm[oi]", "sistem[ai]",
+      "IA(?: generativa)?", "chatbot", "(?<=[Uu]n )assistente HR", "assistenti", "assistente", "modell[oi](?! (?:di lettera|validat[oi]))", "strument[oi]", "algoritm[oi]", "sistem[ai]",
     ],
     humain: [
       "PO", "product owner", "(?<=[Ll]['’])assistente HR", "team", "tester", "sviluppat(?:ore|ori|rice|rici)", "operat(?:ore|ori|rice|rici)", "consulent[ei]",
@@ -108,7 +108,7 @@ export const SUJETS = {
     ia: [
       "GitHub Copilot", "Copilot 365", "Copilot", "Secure GPT", "ChatGPT", "Harmonia", "LLM",
       "(?:herramientas?|asistentes?|agentes?|modelos?|funcionalidad(?:es)?|chatbots?|sistemas?|servicio)(?: de)? IA(?: generativa)?",
-      "IA(?: generativa)?", "chatbots?", "(?<=un )asistente de RR\\.? ?HH\\.?", "asistentes?", "modelos?(?! (?:de carta|validados?))", "herramientas?", "algoritmos?", "sistemas?",
+      "IA(?: generativa)?", "chatbots?", "(?<=[Uu]n )asistente de RR\\.? ?HH\\.?", "asistentes?", "modelos?(?! (?:de carta|validados?))", "herramientas?", "algoritmos?", "sistemas?",
     ],
     humain: [
       "PO", "product owners?", "equipos?", "(?<=[Ll]a )asistente de RR\\.? ?HH\\.?", "testers?", "desarrollador(?:es|as?)?", "gestor(?:es|as?)?", "tramitador(?:es|as?)?",
