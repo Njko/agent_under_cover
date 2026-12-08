@@ -11,6 +11,37 @@
 export const CHANGELOG = [
   {
     date: "2026-12-08",
+    title: "Vidéoprojecteur : le débat sur une table de jeu",
+    items: [
+      "En mode coopératif, la phase Débat montre une table aux couleurs de la règle d'or : chaque joueur y est assis dans l'ordre de parole, sa carte posée devant lui. « Révéler les cartes » les fait glisser au milieu de la table, puis les retourne.",
+    ],
+    en: {
+      title: "Projector: the debate on a game table",
+      items: [
+        "In cooperative mode, the Debate phase shows a table in the colours of the golden rule: each player sits there in speaking order, with their card in front of them. “Reveal the cards” slides them to the middle of the table, then turns them over.",
+      ],
+    },
+    de: {
+      title: "Beamer: die Debatte an einem Spieltisch",
+      items: [
+        "Im kooperativen Modus zeigt die Phase Debatte einen Tisch in den Farben der goldenen Regel: Jede Person sitzt dort in der Redereihenfolge, ihre Karte vor sich. „Karten aufdecken“ schiebt sie in die Tischmitte und dreht sie dann um.",
+      ],
+    },
+    it: {
+      title: "Videoproiettore: il dibattito su un tavolo da gioco",
+      items: [
+        "In modalità cooperativa, la fase Dibattito mostra un tavolo nei colori della regola d'oro: ogni giocatore vi siede nell'ordine di parola, con la sua carta davanti. «Rivela le carte» le fa scivolare al centro del tavolo, poi le gira.",
+      ],
+    },
+    es: {
+      title: "Videoproyector: el debate en una mesa de juego",
+      items: [
+        "En modo cooperativo, la fase Debate muestra una mesa con los colores de la regla de oro: cada jugador se sienta en el orden de palabra, con su carta delante. «Revelar las cartas» las desliza al centro de la mesa y luego les da la vuelta.",
+      ],
+    },
+  },
+  {
+    date: "2026-12-08",
     title: "Mode Mégamix et code de partie en 3 groupes",
     items: [
       "Nouveau mode Mégamix : cochez plusieurs éditions (choix en tuiles), chaque manche mêle leurs cartes, avec une pastille pour l'édition de chaque carte et une barre du haut aux couleurs des éditions cochées.",

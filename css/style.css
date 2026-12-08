@@ -1640,6 +1640,54 @@ a.chip { display: inline-flex; align-items: center; text-decoration: none; }
   :root[data-present] #app[data-stage] .flip-front .card-text { flex: 1; margin: 0; padding: 0.5rem 0.6rem; line-height: 1.3; }
   :root[data-present] #app[data-stage] .flip-front .card-label { font-size: var(--fs-s); font-weight: 700; margin: 0 0.6rem 0.4rem; padding-top: 0.2rem; }
   :root[data-present] .read-card-foot { min-height: 44px; margin: 0; display: flex; align-items: center; }
+  /* Table de jeu (readCardsHtml) : un tapis à la couleur de la règle d'or, les joueurs assis en haut et
+     en bas, leur carte posée face cachée devant eux. Une fois révélées, les cartes sont au milieu et
+     les places ne gardent que les prénoms. */
+  :root[data-present] .play-table {
+    --felt: var(--rule1);
+    position: relative; flex: 1; align-self: stretch; min-height: 0; display: flex; flex-direction: column; gap: 0.3rem;
+    padding: 0.4rem 1rem; border-radius: 2.4rem; overflow: hidden;
+    background: radial-gradient(ellipse at 50% 40%, color-mix(in srgb, var(--felt) 78%, #fff) 0%, var(--felt) 55%, color-mix(in srgb, var(--felt) 70%, #000) 100%);
+    box-shadow: inset 0 0 0 0.35rem rgb(255 255 255 / 0.14), inset 0 0 2.5rem rgb(0 0 0 / 0.35), 0 0.5rem 1.4rem rgb(0 0 0 / 0.18);
+  }
+  :root[data-present] .play-table--r2 { --felt: var(--rule2); }
+  :root[data-present] .play-table--r3 { --felt: var(--rule3); }
+  :root[data-present] .play-table--r4 { --felt: var(--rule4); }
+  :root[data-present] .play-table--r5 { --felt: var(--rule5); }
+  :root[data-present] .play-table--r6 { --felt: var(--rule6); }
+  :root[data-present] .play-table--r7 { --felt: var(--rule7); }
+  :root[data-present] .play-table:not(.is-revealed) .read-cards { visibility: hidden; }
+  :root[data-present] .play-table .read-cards { align-items: center; }
+  /* Panorama : les cartes défilent d'un bord à l'autre du tapis, qui les coupe à son arrondi. */
+  :root[data-present] .play-table .read-cards.is-panorama { margin-inline: -1rem; }
+  :root[data-present] .play-seats { display: flex; justify-content: space-evenly; gap: 0.6rem; margin: 0; padding: 0; list-style: none; }
+  :root[data-present] .play-seats--top { flex-direction: row-reverse; }
+  :root[data-present] .play-seat { display: flex; flex-direction: column; align-items: center; gap: 0.35rem; min-width: 0; }
+  :root[data-present] .play-seats--bottom .play-seat { flex-direction: column-reverse; }
+  :root[data-present] .play-seat-name {
+    max-width: 9rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    padding: 0.15rem 0.8rem; border-radius: 99px; background: var(--surface); color: var(--text);
+    font-size: var(--fs-m); font-weight: 700; box-shadow: 0 0.15rem 0.5rem rgb(0 0 0 / 0.3);
+  }
+  :root[data-present] .play-seat.is-out .play-seat-name { color: var(--muted); }
+  :root[data-present] .play-mini { width: 2.2rem; height: 3.07rem; border-radius: 0.25rem; overflow: hidden; box-shadow: 0 0.15rem 0.4rem rgb(0 0 0 / 0.45); }
+  :root[data-present] .play-mini .back { width: 100%; height: 100%; margin: 0; }
+  :root[data-present] .play-mini img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  :root[data-present] .play-mini .back-text { display: none; }
+  :root[data-present] .play-mini--tilt0 { rotate: -6deg; }
+  :root[data-present] .play-mini--tilt1 { rotate: 4deg; }
+  :root[data-present] .play-mini--tilt2 { rotate: -2deg; }
+  :root[data-present] .play-mini--tilt3 { rotate: 7deg; }
+  /* Une fois les cartes au milieu, les places s'effacent : les prénoms sont sur les cartes, qui gardent
+     ainsi toute la hauteur de la table (texte lisible du fond de la salle). */
+  :root[data-present] .play-table.is-revealed .play-seats { display: none; }
+  :root[data-present] .play-reveal { position: absolute; left: 50%; top: 50%; translate: -50% -50%; box-shadow: 0 0 0 0.25rem rgb(255 255 255 / 0.85), 0 0.4rem 1.2rem rgb(0 0 0 / 0.35); }
+  :root[data-present] .play-table .read-card-foot .stage-status { background: var(--surface); }
+  /* Low-tech : pas de tapis ni d'illustration, un simple cadre. */
+  :root[data-present][data-lowtech] .play-table { background: none; box-shadow: none; border: 2px solid var(--text); border-radius: 1.2rem; }
+  :root[data-present][data-lowtech] .play-mini { border: 2px solid var(--text); box-shadow: none; rotate: none; }
+  :root[data-present][data-lowtech] .play-seat-name { box-shadow: none; border: 1px solid var(--text); }
+  :root[data-present][data-lowtech] .play-reveal { box-shadow: none; }
 
   /* Vote et Résultat : les joueurs en grandes tuiles (jusqu'à 5 par ligne). */
   :root[data-present] .stage-vote, :root[data-present] .stage-result { text-align: center; }

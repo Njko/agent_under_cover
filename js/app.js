@@ -2852,14 +2852,17 @@ function speakingOrder(deal) {
   return Array.from({ length: n }, (_, i) => ((deal.starter - 1 + i) % n) + 1);
 }
 
-// Vidéoprojecteur, mode coopératif, phase « Débat » : les cartes lues, face cachée côte à côte dans l'ordre
-// de parole, sous un minuteur compact. « Révéler les cartes » les retourne une à une (1 s en tout, voir
-// revealReadCards) ; sous une carte désignée, « Disculpé » (on désigne dans la phase « Vote »). Si elles ne tiennent pas sur la
-// largeur de l'écran, elles défilent en panorama ; sinon, aucun défilement (fitReadCards).
+// Vidéoprojecteur, mode coopératif, phase « Débat » : une table de jeu, à la couleur de la règle d'or,
+// sous un minuteur compact. Les joueurs y sont assis dans l'ordre de parole (en bas de gauche à droite,
+// puis en haut de droite à gauche), chacun avec sa carte lue posée face cachée devant lui. « Révéler les
+// cartes » (au centre de la table) les fait glisser au milieu, côte à côte dans l'ordre de parole, puis
+// les retourne (revealReadCards). Sous une carte désignée, « Disculpé » (on désigne dans la phase
+// « Vote »). Si elles ne tiennent pas sur la largeur, elles défilent en panorama (fitReadCards).
 function readCardsHtml(state, deal, outNames) {
   const revealed = state.readRevealed === state.round;
   const rule = deal.rule;
-  const cards = speakingOrder(deal)
+  const order = speakingOrder(deal);
+  const cards = order
     .map((seat) => {
       const r = deal.roles[seat - 1];
       const out = state.eliminated.includes(seat);
@@ -2873,15 +2876,25 @@ function readCardsHtml(state, deal, outNames) {
         </li>`;
     })
     .join("");
+  // Places autour de la table : décoratives (les prénoms sont aussi sur les cartes), donc masquées
+  // aux lecteurs d'écran. data-order : rang dans l'ordre de parole, pour retrouver la carte de chacun.
+  const seat = (seatNo, i) => `
+    <li class="play-seat ${state.eliminated.includes(seatNo) ? "is-out" : ""}" data-order="${i}">
+      <span class="play-seat-name">${esc(playerName(state, seatNo))}</span>
+      <span class="play-mini play-mini--tilt${i % 4}">${backImg(rule, "back", { small: true })}</span>
+    </li>`;
+  const half = Math.ceil(order.length / 2);
   return `
     <div class="stage-debate stage-debate--cards">
       <h2 class="visually-hidden">${t("stage.phase.debate")}</h2>
-      <div class="stage-debate-top">
-        ${timerHtml(true)}
-        ${revealed ? "" : `<button class="btn btn--primary" id="reveal-cards">${t("stage.revealCards")}</button>`}
-      </div>
+      <div class="stage-debate-top">${timerHtml(true)}</div>
       ${outNames ? `<p class="stage-out">${t("stage.cleared", { names: outNames })}</p>` : ""}
-      <ul class="read-cards ${revealed ? "is-revealed" : ""}" aria-label="${t("stage.readCards")}">${cards}</ul>
+      <div class="play-table play-table--r${rule.id} ${revealed ? "is-revealed" : ""}">
+        <ol class="play-seats play-seats--top" aria-hidden="true">${order.slice(half).map((s, i) => seat(s, half + i)).join("")}</ol>
+        <ul class="read-cards ${revealed ? "is-revealed" : ""}" aria-label="${t("stage.readCards")}">${cards}</ul>
+        ${revealed ? "" : `<button class="btn btn--primary play-reveal" id="reveal-cards">${t("stage.revealCards")}</button>`}
+        <ol class="play-seats play-seats--bottom" aria-hidden="true">${order.slice(0, half).map((s, i) => seat(s, i)).join("")}</ol>
+      </div>
     </div>`;
 }
 
@@ -2945,29 +2958,60 @@ window.addEventListener("resize", () => {
   if (app.querySelector(".read-cards")) fitReadCards();
 });
 
-// Retournement des cartes, l'une après l'autre : 1 s pour l'ensemble, quel que soit le nombre de cartes
-// (0,4 s par carte, départs répartis sur le reste). Sans animation en low-tech ou si l'animation est réduite.
+// Révélation : les cartes quittent la place de chaque joueur et glissent au milieu de la table (0,65 s,
+// départs étalés sur 0,35 s), puis se retournent l'une après l'autre : 1 s pour l'ensemble, quel que
+// soit le nombre de cartes (0,4 s par carte, départs répartis sur le reste). Sans animation en
+// low-tech ou si l'appareil demande moins d'animations.
 const FLIP_TOTAL = 1000;
 const FLIP_ONE = 400;
+const SLIDE_ONE = 650;
+const SLIDE_SPREAD = 350;
 function revealReadCards(code) {
   const s = hostState(code);
   s.readRevealed = s.round;
   saveHostState(code, s);
+  const table = app.querySelector(".play-table");
   const list = app.querySelector(".read-cards");
   const items = [...list.children];
-  const step = items.length > 1 ? (FLIP_TOTAL - FLIP_ONE) / (items.length - 1) : 0;
+  // Position de départ de chaque carte : la carte posée devant son joueur, avant que la table change.
+  const minis = [...app.querySelectorAll(".play-seat")].sort((a, b) => a.dataset.order - b.dataset.order).map((el) => el.querySelector(".play-mini"));
+  const from = minis.map((m) => m.getBoundingClientRect());
+  const tilt = minis.map((m) => getComputedStyle(m).rotate);
+  table.classList.add("is-revealed");
+  list.classList.add("is-revealed");
+  document.getElementById("reveal-cards")?.remove();
+  fitReadCards();
   const flip = (item) => {
     item.classList.add("is-flipped");
     item.querySelector(".flip-back").setAttribute("aria-hidden", "true");
     item.querySelector(".flip-front").removeAttribute("aria-hidden");
   };
-  if (motionAllowed()) items.forEach((item, i) => setTimeout(() => flip(item), i * step));
-  else items.forEach(flip);
-  list.classList.add("is-revealed");
-  const btn = document.getElementById("reveal-cards");
+  if (motionAllowed()) {
+    const slideStep = items.length > 1 ? SLIDE_SPREAD / (items.length - 1) : 0;
+    const flipStep = items.length > 1 ? (FLIP_TOTAL - FLIP_ONE) / (items.length - 1) : 0;
+    const panorama = list.classList.contains("is-panorama");
+    // Hors panorama, les cartes en vol dépassent de la rangée : elle ne les coupe pas pendant le trajet.
+    if (!panorama) list.style.overflow = "visible";
+    const flights = items.map((item, i) => {
+      const card = item.querySelector(".flip");
+      const a = from[i];
+      const b = card.getBoundingClientRect();
+      if (!a?.width || !b.width) return Promise.resolve();
+      const dx = a.left + a.width / 2 - (b.left + b.width / 2);
+      const dy = a.top + a.height / 2 - (b.top + b.height / 2);
+      const rot = tilt[i] && tilt[i] !== "none" ? tilt[i] : "0deg";
+      return card.animate(
+        [{ transform: `translate(${dx}px, ${dy}px) rotate(${rot}) scale(${a.width / b.width})` }, { transform: "none" }],
+        { duration: SLIDE_ONE, delay: i * slideStep, easing: "cubic-bezier(0.2, 0.8, 0.2, 1)", fill: "backwards" }
+      ).finished.catch(() => {});
+    });
+    Promise.all(flights).then(() => {
+      list.style.overflow = "";
+      items.forEach((item, i) => setTimeout(() => flip(item), i * flipStep));
+    });
+  } else items.forEach(flip);
   // Le focus passe au minuteur : c'est la suite logique (lancer le débat).
   document.getElementById("timer-toggle")?.focus();
-  btn?.remove();
   announce(t("stage.cardsRevealed"));
 }
 
