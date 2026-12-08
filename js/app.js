@@ -2620,27 +2620,47 @@ function viewHostStage(code, game, state, deal, result, url) {
   const outNames = state.eliminated.map((seat) => esc(playerName(state, seat))).join(", ");
 
   const body = {
-    join: () => `
-      <div class="stage-join">
-        ${qrSlot(url, t("host.qr"), 6, "stage-qr")}
-        <div class="stage-join-text">
-          ${gameTitle(code) ? `<p class="stage-kicker">${esc(gameTitle(code))}</p>` : ""}
-          <h2 class="stage-title">${t(state.round > 1 ? "stage.joinNext" : "stage.join", { round: state.round })}</h2>
-          <p class="stage-lead">${t(state.round > 1 ? "host.reminder" : "stage.joinHint", { round: state.round })}</p>
-          <p class="label">${t("host.code")}</p>
-          <p class="code stage-code">${esc(prettyCode(code))}</p>
+    // Rejoindre et Tour de parole : la même table de jeu que les étapes suivantes, les joueurs déjà
+    // assis autour. Au centre, le QR code, puis la règle d'or et le joueur qui commence.
+    join: () => {
+      const seats = playSeatsHtml(state, deal, { minis: false });
+      return `
+      <div class="play play--join">
+        <div class="play-table play-table--r${rule.id}">
+          ${seats.top}
+          <div class="play-center stage-join">
+            ${qrSlot(url, t("host.qr"), 6, "stage-qr")}
+            <div class="stage-join-text">
+              ${gameTitle(code) ? `<p class="stage-kicker">${esc(gameTitle(code))}</p>` : ""}
+              <h2 class="stage-title">${t(state.round > 1 ? "stage.joinNext" : "stage.join", { round: state.round })}</h2>
+              <p class="stage-lead">${t(state.round > 1 ? "host.reminder" : "stage.joinHint", { round: state.round })}</p>
+              <p class="label">${t("host.code")}</p>
+              <p class="code stage-code">${esc(prettyCode(code))}</p>
+            </div>
+          </div>
+          ${seats.bottom}
         </div>
-      </div>`,
-    talk: () => `
-      <div class="stage-talk">
-        ${backImg(rule, "back stage-back", { lazy: false })}
-        <div>
-          <p class="round-theme round-theme--${rule.id} stage-rule"><span>${t("rule.n", { id: rule.id })}</span> ${esc(ruleText(rule, "theme"))}</p>
-          <p class="stage-summary">${esc(ruleText(rule, "summary"))}</p>
-          <h2 class="stage-title stage-starter"><span class="emoji">${uiIcon("mic")} </span>${t("stage.starts", { name: esc(playerName(state, deal.starter)) })}</h2>
-          <p class="stage-lead">${t(coop ? "stage.talkCoop" : "stage.talkCompet")}</p>
+      </div>`;
+    },
+    talk: () => {
+      const seats = playSeatsHtml(state, deal, { ranks: true, lit: deal.starter });
+      return `
+      <div class="play play--talk">
+        <div class="play-table play-table--r${rule.id}">
+          ${seats.top}
+          <div class="play-center stage-talk">
+            ${backImg(rule, "back stage-back", { lazy: false })}
+            <div>
+              <p class="round-theme round-theme--${rule.id} stage-rule"><span>${t("rule.n", { id: rule.id })}</span> ${esc(ruleText(rule, "theme"))}</p>
+              <p class="stage-summary">${esc(ruleText(rule, "summary"))}</p>
+              <h2 class="stage-title stage-starter"><span class="emoji">${uiIcon("mic")} </span>${t("stage.starts", { name: esc(playerName(state, deal.starter)) })}</h2>
+              <p class="stage-lead">${t(coop ? "stage.talkCoop" : "stage.talkCompet")}</p>
+            </div>
+          </div>
+          ${seats.bottom}
         </div>
-      </div>`,
+      </div>`;
+    },
     debate: () =>
       coop
         ? readCardsHtml(state, deal)
@@ -2900,6 +2920,25 @@ function speakingOrder(deal) {
   return Array.from({ length: n }, (_, i) => ((deal.starter - 1 + i) % n) + 1);
 }
 
+// Places autour de la table de jeu (vidéoprojecteur), dans l'ordre de parole : en bas de gauche à
+// droite, puis en haut de droite à gauche. Décoratives (les prénoms figurent aussi ailleurs à l'écran),
+// donc masquées aux lecteurs d'écran. data-order : rang dans l'ordre de parole, pour retrouver la carte
+// de chacun. Options : cartes posées face cachée (minis), rang affiché (ranks), joueur mis en avant
+// (lit : numéro de place).
+function playSeatsHtml(state, deal, { minis = true, ranks = false, lit = 0 } = {}) {
+  const order = speakingOrder(deal);
+  const seat = (seatNo, i) => `
+    <li class="play-seat ${state.eliminated.includes(seatNo) ? "is-out" : ""} ${seatNo === lit ? "is-lit" : ""}" data-order="${i}">
+      <span class="play-seat-name">${ranks ? `<span class="play-seat-rank">${i + 1}</span>` : ""}${esc(playerName(state, seatNo))}</span>
+      ${minis ? `<span class="play-mini play-mini--tilt${i % 4}">${backImg(deal.rule, "back", { small: true })}</span>` : ""}
+    </li>`;
+  const half = Math.ceil(order.length / 2);
+  return {
+    top: `<ol class="play-seats play-seats--top" aria-hidden="true">${order.slice(half).map((s, i) => seat(s, half + i)).join("")}</ol>`,
+    bottom: `<ol class="play-seats play-seats--bottom" aria-hidden="true">${order.slice(0, half).map((s, i) => seat(s, i)).join("")}</ol>`,
+  };
+}
+
 // Vidéoprojecteur, mode coopératif, phase « Débat » : une table de jeu, à la couleur de la règle d'or,
 // sous un minuteur compact. Les joueurs y sont assis dans l'ordre de parole (en bas de gauche à droite,
 // puis en haut de droite à gauche), chacun avec sa carte lue posée face cachée devant lui. « Révéler les
@@ -2943,14 +2982,6 @@ function readCardsHtml(state, deal, { phase = "debate", result = null } = {}) {
         </li>`;
     })
     .join("");
-  // Places autour de la table : décoratives (les prénoms sont aussi sur les cartes), donc masquées
-  // aux lecteurs d'écran. data-order : rang dans l'ordre de parole, pour retrouver la carte de chacun.
-  const seat = (seatNo, i) => `
-    <li class="play-seat ${state.eliminated.includes(seatNo) ? "is-out" : ""}" data-order="${i}">
-      <span class="play-seat-name">${esc(playerName(state, seatNo))}</span>
-      <span class="play-mini play-mini--tilt${i % 4}">${backImg(rule, "back", { small: true })}</span>
-    </li>`;
-  const half = Math.ceil(order.length / 2);
   const top = {
     debate: () => `<h2 class="visually-hidden">${t("stage.phase.debate")}</h2>
       <div class="stage-debate-top">${timerHtml(true)}</div>`,
@@ -2966,10 +2997,10 @@ function readCardsHtml(state, deal, { phase = "debate", result = null } = {}) {
     <div class="stage-debate stage-debate--cards play play--${phase}">
       ${top}
       <div class="play-table play-table--r${rule.id} ${revealed ? "is-revealed" : ""}">
-        ${debate ? `<ol class="play-seats play-seats--top" aria-hidden="true">${order.slice(half).map((s, i) => seat(s, half + i)).join("")}</ol>` : ""}
+        ${debate ? playSeatsHtml(state, deal).top : ""}
         <ul class="read-cards ${revealed ? "is-revealed" : ""}" aria-label="${t("stage.readCards")}">${cards}</ul>
         ${revealed ? "" : `<button class="btn btn--primary play-reveal" id="reveal-cards">${t("stage.revealCards")}</button>`}
-        ${debate ? `<ol class="play-seats play-seats--bottom" aria-hidden="true">${order.slice(0, half).map((s, i) => seat(s, i)).join("")}</ol>` : ""}
+        ${debate ? playSeatsHtml(state, deal).bottom : ""}
       </div>
     </div>`;
 }

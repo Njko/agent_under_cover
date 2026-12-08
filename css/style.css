@@ -1685,6 +1685,37 @@ a.chip { display: inline-flex; align-items: center; text-decoration: none; }
   /* « Hors de cause » sous une carte : une pastille lisible sur le tapis. */
   :root[data-present] .play-table .read-card-foot { position: relative; z-index: 1; justify-content: center; }
   :root[data-present] .play-table .read-card-foot .stage-status { padding: 0.15rem 0.7rem; border-radius: 99px; background: var(--surface); color: var(--text); box-shadow: 0 0.15rem 0.5rem rgb(0 0 0 / 0.3); white-space: nowrap; }
+  /* Rejoindre et Tour de parole sur la table : le contenu de l'étape au centre du tapis, en clair. */
+  :root[data-present] .stage-body:has(> .play) { place-items: stretch; grid-template-columns: minmax(0, 1fr); overflow: visible; padding: 0.2rem 0; }
+  :root[data-present] .stage-body > .play { width: 100%; min-height: 0; display: flex; flex-direction: column; }
+  :root[data-present] .play-center { flex: 1; min-height: 0; align-self: center; max-width: 100%; color: #fff; }
+  :root[data-present] .play-center.stage-join, :root[data-present] .play-center.stage-talk { grid-template-columns: auto minmax(0, 36rem); justify-content: center; }
+  :root[data-present] .play-center.stage-join, :root[data-present] .play-center.stage-talk { gap: 1.6rem; }
+  :root[data-present] .play-center .stage-qr { width: min(10.5rem, 28vh); }
+  :root[data-present] .play-center .stage-title { font-size: 1.8rem; margin-bottom: 0.3rem; }
+  :root[data-present] .play-center .stage-lead { font-size: 1.05rem; }
+  :root[data-present] .play-center :is(.stage-kicker, .label, .stage-summary) { color: rgb(255 255 255 / 0.85); }
+  :root[data-present] .play-center .stage-join .label, :root[data-present] .play-center.stage-join .label { margin-top: 0.6rem; }
+  :root[data-present] .play-center .stage-code { font-size: 1.9rem; color: #fff; }
+  :root[data-present] .play-center .stage-back { width: min(5.6rem, 12vw); box-shadow: 0 0.6rem 1.4rem rgb(0 0 0 / 0.45); border-radius: 0.5rem; rotate: -4deg; }
+  :root[data-present] .play-center .stage-rule { color: #fff; font-size: 1.15rem; }
+  :root[data-present] .play-center .stage-summary { font-size: var(--fs-m); font-style: italic; margin-bottom: 0.8rem; }
+  :root[data-present] .play-center .stage-starter { font-size: 1.8rem; }
+  /* Rang dans l'ordre de parole, et place du joueur qui commence, mise en avant. */
+  :root[data-present] .play-seat-rank {
+    display: inline-grid; place-items: center; width: 1.2rem; height: 1.2rem; margin-right: 0.4rem; border-radius: 50%;
+    background: var(--border); color: var(--text); font-size: var(--fs-xs); font-weight: 800; vertical-align: 0.08em;
+  }
+  :root[data-present] .play-seat.is-lit .play-seat-name { background: var(--primary); color: var(--primary-text); box-shadow: 0 0 0 0.2rem var(--surface), 0 0 0 0.45rem rgb(255 255 255 / 0.35), 0 0.3rem 0.8rem rgb(0 0 0 / 0.4); }
+  :root[data-present] .play-seat.is-lit .play-seat-rank { background: var(--primary-text); color: var(--primary); }
+  :root[data-present] .play-seat.is-lit .play-mini { box-shadow: 0 0 0 0.15rem var(--surface), 0 0 1rem 0.2rem rgb(255 255 255 / 0.6); }
+  :root[data-present][data-lowtech] .play-center, :root[data-present][data-lowtech] .play-center :is(.stage-kicker, .label, .stage-summary, .stage-code, .stage-rule) { color: var(--text); }
+  :root[data-present][data-lowtech] .play-seat.is-lit .play-seat-name { background: var(--text); color: var(--bg); box-shadow: none; }
+  :root[data-present][data-lowtech] .play-seat-rank { background: transparent; border: 1px solid currentColor; color: inherit; }
+  :root[data-present][data-lowtech] .play-seat.is-lit .play-seat-rank { background: transparent; color: inherit; }
+  /* Low-tech : pas de dos de carte au centre (le nom de la règle est écrit juste à côté). */
+  :root[data-present][data-lowtech] .play-center .lt-back { display: none; }
+  :root[data-present][data-lowtech] .play-center.stage-talk { grid-template-columns: minmax(0, 36rem); }
   /* Vote et Résultat (coopératif) sur la même table : titre ou verdict au-dessus, cartes au milieu. */
   :root[data-present] .play-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.2rem 1.2rem; text-align: center; }
   :root[data-present] .play-title { margin: 0; font-size: 1.6rem; line-height: 1.15; }
