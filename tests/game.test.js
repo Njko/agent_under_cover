@@ -351,3 +351,15 @@ test("mode Mélange : chaque édition d'une manche figure sur au moins deux cart
     }
   }
 });
+
+test("une seule édition sans assez de cartes : message qui nomme l'édition et propose le Mégamix", () => {
+  const rules = RULES.map((r) => r.id);
+  const error = validateSettings({ players: 10, undercovers: 1, rules, deck: "ext", edition: "testeur" });
+  assert.match(error, /Testeur/);
+  assert.match(error, /Mégamix/);
+  assert.match(error, /9 joueurs au plus/);
+  // Même nombre de joueurs : deux undercovers, ou le Mégamix, suffisent.
+  assert.equal(validateSettings({ players: 10, undercovers: 2, rules, deck: "ext", edition: "testeur" }), null);
+  assert.equal(validateSettings({ players: 10, undercovers: 1, rules, deck: "ext", edition: MIX, editions: ["testeur", "dev"] }), null);
+  assert.equal(validateSettings({ players: 10, undercovers: 1, rules, deck: "ext", edition: "classique" }), null);
+});

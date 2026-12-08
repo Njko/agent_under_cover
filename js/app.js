@@ -24,6 +24,7 @@ import {
   outcome,
   rulePool,
   validateSettings,
+  deckShortage,
   wrongGuesses,
 } from "./game.js";
 
@@ -2061,7 +2062,7 @@ function viewHostSetup() {
     form.querySelector(".fs--invalid")?.classList.remove("fs--invalid");
     form.querySelector(".setup-foot").before(errorEl);
   };
-  const showSetupError = (error) => {
+  const showSetupError = (error, scroll = true) => {
     clearSetupError();
     const match = errorFields.find(([key]) => t(key, { max: MAX_ROUNDS, n: key === "error.compet" ? MIN_COMPET_PLAYERS : MIN_PLAYERS_TWO_UNDERCOVERS }) === error);
     const field = form.querySelector(match ? match[1] : ".fs-players");
@@ -2075,7 +2076,7 @@ function viewHostSetup() {
     const { top, bottom } = target.getBoundingClientRect();
     const foot = form.querySelector(".setup-foot").getBoundingClientRect();
     // Déjà entièrement visible (au-dessus du pied collant) : on ne fait pas défiler.
-    if (top < 0 || errorEl.getBoundingClientRect().bottom > Math.min(innerHeight, foot.top)) {
+    if (scroll && (top < 0 || errorEl.getBoundingClientRect().bottom > Math.min(innerHeight, foot.top))) {
       target.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
     }
   };
@@ -2088,6 +2089,17 @@ function viewHostSetup() {
   };
   form.addEventListener("change", recheckSetupError);
   form.addEventListener("click", (e) => e.target.closest("#rules-toggle-all, #edition-toggle-all, [data-step]") && recheckSetupError());
+  // Une seule édition sans assez de cartes pour ce nombre de joueurs : prévenu tout de suite, sans
+  // attendre le bouton de création (qui reste bloqué par validateSettings), et sans faire défiler.
+  const syncShortage = () => {
+    const shortage = deckShortage(currentSettings());
+    if (shortage) {
+      if (shortage !== errorEl.textContent) showSetupError(shortage, false);
+    } else recheckSetupError();
+  };
+  form.addEventListener("input", syncShortage);
+  form.addEventListener("change", syncShortage);
+  form.addEventListener("click", (e) => e.target.closest("#rules-toggle-all, #edition-toggle-all, [data-step]") && syncShortage());
 
   const currentSettings = () => {
     const undercovers = chosenUndercovers();
@@ -2106,6 +2118,7 @@ function viewHostSetup() {
       ucCards: undercovers === 2 ? "distinct" : "same",
     };
   };
+  syncShortage();
 
   form.addEventListener("submit", (e) => {
     e.preventDefault();

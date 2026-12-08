@@ -589,6 +589,7 @@ export default {
   "error.noRule": "Choose at least one golden rule.",
   "error.baseDeck": "Above {n} players, the base deck does not have enough different cards.",
   "error.shortage": "Golden rule {id} only has {available} good practices in this deck, for {civilians} teammates: add an undercover or remove this rule.",
+  "error.editionShortage": "The {edition} edition doesn't have enough cards for {players} players: {available} good practices per golden rule, for {civilians} teammates. Switch to {mix} or play with {max} players at most.",
   "error.rounds": "The number of rounds must be between 1 and {max}.",
 
   // Pages d'entrée des liens (scripts/liens-generer.mjs) et image d'aperçu (scripts/apercu.py).

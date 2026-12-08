@@ -157,6 +157,15 @@ export function validateSettings({ players, undercovers, rules = [1], rounds = 1
  */
 export function deckShortage({ players, undercovers, rules, deck = "base", edition = "classique", editions }) {
   const civilians = players - undercovers;
+  // Une seule édition : le message nomme l'édition et propose le Mégamix (ou moins de joueurs).
+  if (edition !== MIX) {
+    const chosen = gameRules({ edition }).filter((r) => rules.includes(r.id));
+    const available = Math.min(...chosen.map((r) => rulePool(r, deck).civilians.length));
+    if (chosen.length && available < civilians) {
+      return t("error.editionShortage", { edition: t(`edition.${edition}`), players, available, civilians, max: available + undercovers, mix: t("setup.editionMix") });
+    }
+    return null;
+  }
   for (const rule of gameRules({ edition, editions }).filter((r) => rules.includes(r.id))) {
     const available = rulePool(rule, deck).civilians.length;
     if (available < civilians) return t("error.shortage", { id: rule.id, available, civilians });

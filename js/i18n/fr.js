@@ -585,6 +585,7 @@ export default {
   "error.noRule": "Choisissez au moins une règle d'or.",
   "error.baseDeck": "Au-delà de {n} joueurs, le jeu de base n'a pas assez de cartes différentes.",
   "error.shortage": "La règle d'or {id} n'a que {available} bonnes pratiques dans ce jeu de cartes, pour {civilians} équipiers : ajoutez un undercover ou retirez cette règle.",
+  "error.editionShortage": "L'édition {edition} n'a pas assez de cartes pour {players} joueurs : {available} bonnes pratiques par règle d'or, pour {civilians} équipiers. Passez en {mix} ou jouez à {max} joueurs au plus.",
   "error.rounds": "Le nombre de manches doit être compris entre 1 et {max}.",
 
   // Pages d'entrée des liens (scripts/liens-generer.mjs) et image d'aperçu (scripts/apercu.py).

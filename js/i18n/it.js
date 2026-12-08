@@ -584,6 +584,7 @@ export default {
   "error.noRule": "Scegliete almeno una regola d'oro.",
   "error.baseDeck": "Oltre {n} giocatori, il gioco base non ha abbastanza carte diverse.",
   "error.shortage": "La regola d'oro {id} ha solo {available} buone pratiche in questo mazzo, per {civilians} compagni di squadra: aggiungete un undercover o togliete questa regola.",
+  "error.editionShortage": "L'edizione {edition} non ha abbastanza carte per {players} giocatori: {available} buone pratiche per regola d'oro, per {civilians} compagni di squadra. Passate a {mix} o giocate al massimo in {max}.",
   "error.rounds": "Il numero di manche deve essere compreso tra 1 e {max}.",
 
   // Pages d'entrée des liens (scripts/liens-generer.mjs) et image d'aperçu (scripts/apercu.py).

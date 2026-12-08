@@ -584,6 +584,7 @@ export default {
   "error.noRule": "Wählen Sie mindestens eine goldene Regel.",
   "error.baseDeck": "Bei mehr als {n} Spielern hat das Grundspiel nicht genug verschiedene Karten.",
   "error.shortage": "Die goldene Regel {id} hat in diesem Kartenspiel nur {available} gute Praktiken, für {civilians} Teammitglieder: Fügen Sie einen Undercover hinzu oder entfernen Sie diese Regel.",
+  "error.editionShortage": "Die Edition {edition} hat nicht genug Karten für {players} Spieler: {available} gute Praktiken pro goldene Regel, für {civilians} Teammitglieder. Wechseln Sie zu {mix} oder spielen Sie mit höchstens {max} Spielern.",
   "error.rounds": "Die Anzahl der Runden muss zwischen 1 und {max} liegen.",
 
   // Pages d'entrée des liens (scripts/liens-generer.mjs) et image d'aperçu (scripts/apercu.py).

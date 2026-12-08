@@ -584,6 +584,7 @@ export default {
   "error.noRule": "Elegid al menos una regla de oro.",
   "error.baseDeck": "Con más de {n} jugadores, el juego básico no tiene suficientes cartas distintas.",
   "error.shortage": "La regla de oro {id} solo tiene {available} buenas prácticas en este juego de cartas, para {civilians} compañeros: añadid un undercover o quitad esta regla.",
+  "error.editionShortage": "La edición {edition} no tiene suficientes cartas para {players} jugadores: {available} buenas prácticas por regla de oro, para {civilians} compañeros. Pasad a {mix} o jugad con {max} jugadores como máximo.",
   "error.rounds": "El número de rondas debe estar entre 1 y {max}.",
 
   // Pages d'entrée des liens (scripts/liens-generer.mjs) et image d'aperçu (scripts/apercu.py).
