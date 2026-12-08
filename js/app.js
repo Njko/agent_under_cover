@@ -137,7 +137,7 @@ const store = {
 // Efface d'un téléphone tout ce qui concerne une partie (animateur ou joueur).
 function forgetGame(code) {
   for (const key of store.keys()) {
-    if ([`host:${code}`, `names:${code}`, `title:${code}`].includes(key) || key.startsWith(`player:${code}:`)) store.remove(key);
+    if ([`host:${code}`, `names:${code}`, `title:${code}`, `declared:${code}`].includes(key) || key.startsWith(`player:${code}:`)) store.remove(key);
   }
   if (store.get("lastPlayer", null)?.code === code) store.remove("lastPlayer");
 }
@@ -1851,19 +1851,22 @@ function viewHostSetup() {
           <label class="radio"><input type="radio" name="undercovers" value="2" ${prefs.undercovers === 2 ? "checked" : ""}> <span>${t("setup.twoUndercovers", { n: MIN_PLAYERS_TWO_UNDERCOVERS })}</span></label>
         </fieldset>
 
-        ${
-          // Application installée : pas d'onglets ; sur iPhone, le formulaire ouvert ici recouvrirait la
-          // partie sans retour visible. Le lien est alors proposé sur l'écran de fin (viewEnd).
-          DECLARATION_FORM_URL && !isStandalone()
-            ? `<div class="declare-pick">
-                <label class="check"><input type="checkbox" name="declare" aria-describedby="declare-hint"> <span>${t("setup.declare")}</span></label>
-                <p class="hint" id="declare-hint">${t("setup.declareHint")}</p>
-              </div>`
-            : ""
-        }
-
         <p class="error" id="setup-error" role="alert"></p>
-        <button class="btn btn--primary" type="submit">${t("setup.submit")}</button>
+        ${/* Pied du formulaire : la case de déclaration reste collée au bouton de validation, visible en bas
+             de l'écran sur grand écran et en mode Présentation (elle se perdait sous le formulaire). */ ""}
+        <div class="setup-foot">
+          ${
+            // Application installée : pas d'onglets ; sur iPhone, le formulaire ouvert ici recouvrirait la
+            // partie sans retour visible. Le lien est alors proposé sur l'écran de fin (viewEnd).
+            DECLARATION_FORM_URL && !isStandalone()
+              ? `<div class="declare-pick">
+                  <label class="check"><input type="checkbox" name="declare" aria-describedby="declare-hint" ${store.get("declare", false) ? "checked" : ""}> <span>${t("setup.declare")}</span></label>
+                  <p class="hint" id="declare-hint">${t("setup.declareHint")}</p>
+                </div>`
+              : ""
+          }
+          <button class="btn btn--primary" type="submit">${t("setup.submit")}</button>
+        </div>
       </form>
     </section>`;
 
@@ -1998,7 +2001,10 @@ function viewHostSetup() {
     saveHostState(code, { ...hostState(code), names });
     // Déclaration de l'atelier (comptage par direction) : le formulaire de l'organisation s'ouvre dans un
     // nouvel onglet, prérempli avec le code tout juste tiré. Rien ne s'affiche sur l'écran projeté.
+    // Choix mémorisé sur l'appareil : l'animateur qui déclare ses ateliers retrouve la case cochée.
+    if (form.elements.declare) store.set("declare", form.elements.declare.checked);
     if (form.elements.declare?.checked) {
+      store.set(`declared:${code}`, true);
       window.open(declarationUrl(DECLARATION_FORM_URL, { date: new Date(), edition: settings.edition, players: settings.players, code }), "_blank", "noopener");
     }
     go(`#/host/${code}`);
@@ -2690,9 +2696,9 @@ function viewEndStage(code, game, state, results, shareUrl) {
           <a class="btn btn--small" href="#/host">${t("setup.title")}</a>
           <button class="btn btn--small" id="copy-results">${t("end.copy")}</button>
           ${
-            DECLARATION_FORM_URL && isStandalone()
+            needsDeclareLink(code)
               ? `<a class="btn btn--small" href="${esc(declarationUrl(DECLARATION_FORM_URL, { date: new Date(), edition: game.edition, players: game.players, code }))}"
-                  target="_blank" rel="noopener noreferrer">${t("end.declareOpen")}</a>`
+                  target="_blank" rel="noopener noreferrer">${t("end.declare")}</a>`
               : ""
           }
           <a class="btn btn--small" href="#/">${t("common.backHome")}</a>`,
@@ -3122,6 +3128,11 @@ function takeawaysHtml(game, results) {
     </div>`;
 }
 
+// Lien de déclaration de l'atelier sur l'écran de fin : quand elle n'a pas été ouverte à la création.
+function needsDeclareLink(code) {
+  return Boolean(DECLARATION_FORM_URL) && (isStandalone() || !store.get(`declared:${code}`, false));
+}
+
 function viewEnd(code) {
   const game = decodeCode(code);
   if (!game) return viewInvalid(code);
@@ -3151,9 +3162,9 @@ function viewEnd(code) {
         </div>
       </div>
       ${
-        // Application installée : la déclaration de l'atelier n'a pas été ouverte à la création de la
-        // partie (voir viewHostSetup) ; l'animateur l'ouvre ici, quand il le décide.
-        DECLARATION_FORM_URL && isStandalone()
+        // Déclaration de l'atelier pas ouverte à la création de la partie (application installée, ou case
+        // laissée décochée) : l'animateur l'ouvre ici, quand il le décide.
+        needsDeclareLink(code)
           ? `<div class="share share--declare">
               <div>
                 <p class="label">${t("end.declare")}</p>

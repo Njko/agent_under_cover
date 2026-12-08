@@ -11,6 +11,42 @@
 export const CHANGELOG = [
   {
     date: "2026-12-08",
+    title: "Déclaration de l'atelier toujours en vue",
+    items: [
+      "Sur grand écran et en mode Présentation, la case « Déclarer l'atelier » reste visible en bas de l'écran, à côté du bouton de création, et se souvient du dernier choix.",
+      "Case laissée décochée : l'écran de fin propose d'ouvrir le formulaire (dans « Autres actions » en mode Présentation).",
+    ],
+    en: {
+      title: "Workshop logging always in view",
+      items: [
+        "On large screens and in Presentation mode, the “Log this workshop” box stays visible at the bottom of the screen, next to the create button, and remembers your last choice.",
+        "Box left unticked: the end screen offers to open the form (under “More actions” in Presentation mode).",
+      ],
+    },
+    de: {
+      title: "Workshop-Meldung immer sichtbar",
+      items: [
+        "Auf großen Bildschirmen und im Präsentationsmodus bleibt das Kästchen „Workshop melden“ unten neben der Schaltfläche zum Erstellen sichtbar und merkt sich die letzte Wahl.",
+        "Kästchen nicht angekreuzt: Der Endbildschirm bietet an, das Formular zu öffnen (im Präsentationsmodus unter „Weitere Aktionen“).",
+      ],
+    },
+    it: {
+      title: "Registrazione del workshop sempre in vista",
+      items: [
+        "Su grande schermo e in modalità Presentazione, la casella « Registra il workshop » resta visibile in basso, accanto al pulsante di creazione, e ricorda l'ultima scelta.",
+        "Casella non spuntata: la schermata finale propone di aprire il modulo (in « Altre azioni » in modalità Presentazione).",
+      ],
+    },
+    es: {
+      title: "Registro del taller siempre a la vista",
+      items: [
+        "En pantalla grande y en modo Presentación, la casilla « Registrar el taller » queda visible abajo, junto al botón de creación, y recuerda la última elección.",
+        "Casilla sin marcar: la pantalla final propone abrir el formulario (en « Otras acciones » en modo Presentación).",
+      ],
+    },
+  },
+  {
+    date: "2026-12-08",
     title: "Qui fait quoi sur les cartes",
     items: [
       "Sur les cartes, les personnes et les IA qui agissent sont en gras : les personnes soulignées d'un trait, l'IA en pointillés.",
