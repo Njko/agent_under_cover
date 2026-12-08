@@ -203,659 +203,182 @@ export const CHANGELOG = [
   {
     date: "2026-12-01",
     title: "Nouvel écran « Comment jouer ? »",
-    items: [
-      "L'aide commence par l'objectif du jeu : démasquer la pratique qui enfreint la règle d'or. Elle présente ensuite la partie en 4 étapes illustrées, puis les modes de jeu, les points et le débrief, avec un sommaire pour aller droit à la bonne section.",
-      "Un encadré « Préparer l'atelier » réunit pour l'animateur ce qu'il faut prévoir (joueurs, écran, durée) et les 4 étapes de mise en place, avec un bouton pour créer la partie.",
-    ],
-    en: {
-      title: "New “How to play” screen",
-      items: [
-        "Help now opens with the goal of the game: unmask the practice that breaks the golden rule. It then shows the game in 4 illustrated steps, followed by the game modes, points and debrief, with a table of contents to jump straight to the right section.",
-        "A “Preparing the workshop” box gathers what the facilitator needs (players, screen, time) and the 4 setup steps, with a button to create the game.",
-      ],
-    },
-    de: {
-      title: "Neuer Bildschirm „Spielanleitung“",
-      items: [
-        "Die Hilfe beginnt mit dem Ziel des Spiels: die Praxis entlarven, die gegen die goldene Regel verstößt. Danach zeigt sie das Spiel in 4 bebilderten Schritten, dann die Spielmodi, die Punkte und die Nachbesprechung, mit einem Inhaltsverzeichnis, um direkt zum richtigen Abschnitt zu springen.",
-        "Ein Kasten „Den Workshop vorbereiten“ fasst für die Spielleitung zusammen, was nötig ist (Spieler, Bildschirm, Dauer), und die 4 Schritte der Vorbereitung, mit einer Schaltfläche zum Erstellen des Spiels.",
-      ],
-    },
-    it: {
-      title: "Nuova schermata «Come si gioca?»",
-      items: [
-        "L'aiuto si apre con l'obiettivo del gioco: smascherare la pratica che viola la regola d'oro. Presenta poi la partita in 4 tappe illustrate, quindi le modalità di gioco, i punti e il debriefing, con un sommario per andare dritti alla sezione giusta.",
-        "Un riquadro «Preparare il workshop» riunisce per chi conduce ciò che serve (giocatori, schermo, durata) e le 4 tappe di preparazione, con un pulsante per creare la partita.",
-      ],
-    },
-    es: {
-      title: "Nueva pantalla «¿Cómo se juega?»",
-      items: [
-        "La ayuda empieza por el objetivo del juego: desenmascarar la práctica que incumple la regla de oro. Después presenta la partida en 4 pasos ilustrados y luego los modos de juego, los puntos y el debriefing, con un índice para ir directo a la sección adecuada.",
-        "Un recuadro «Preparar el taller» reúne para quien dirige lo que hay que prever (jugadores, pantalla, duración) y los 4 pasos de preparación, con un botón para crear la partida.",
-      ],
-    },
-  },
-  {
-    date: "2026-11-30",
-    title: "Cartes de même taille dans les deux éditions",
-    items: ["Dans le catalogue, les cartes ont la même hauteur dans les deux éditions : celle de la carte la plus longue, toutes éditions confondues. Le catalogue garde le même aspect quand on passe d'une édition à l'autre."],
-    en: { title: "Same card size in both editions", items: ["In the catalogue, cards have the same height in both editions: that of the longest card across all editions. The catalogue looks the same when you switch editions."] },
-    de: { title: "Gleiche Kartengröße in beiden Editionen", items: ["Im Katalog haben die Karten in beiden Editionen dieselbe Höhe: die der längsten Karte aller Editionen. Der Katalog sieht beim Wechsel der Edition gleich aus."] },
-    it: { title: "Carte della stessa altezza nelle due edizioni", items: ["Nel catalogo, le carte hanno la stessa altezza nelle due edizioni: quella della carta più lunga, tutte le edizioni comprese. Il catalogo ha lo stesso aspetto quando si cambia edizione."] },
-    es: { title: "Cartas del mismo tamaño en las dos ediciones", items: ["En el catálogo, las cartas tienen la misma altura en las dos ediciones: la de la carta más larga, todas las ediciones incluidas. El catálogo mantiene el mismo aspecto al cambiar de edición."] },
-  },
-  {
-    date: "2026-11-30",
-    title: "Dos de carte du catalogue",
-    items: ["Dans le catalogue, le dos de carte a la même taille que les cartes, dans toutes les éditions : l'illustration, entière et centrée sur un fond de sa couleur, n'est plus rognée ni déformée (notamment sous Safari), et son double filet suit le bord de la carte."],
-    en: { title: "Card back in the catalogue", items: ["In the catalogue, the card back is the same size as the cards in every edition: the artwork, whole and centred on a background of its colour, is no longer cropped or stretched (especially in Safari), and its double border follows the edge of the card."] },
-    de: { title: "Kartenrückseite im Katalog", items: ["Im Katalog ist die Kartenrückseite in allen Editionen so groß wie die Karten: Die Illustration, vollständig und zentriert auf einem Hintergrund ihrer Farbe, wird nicht mehr beschnitten oder verzerrt (besonders in Safari), und ihr doppelter Rahmen folgt dem Kartenrand."] },
-    it: { title: "Retro delle carte nel catalogo", items: ["Nel catalogo, il retro delle carte ha la stessa dimensione delle carte in tutte le edizioni: l'illustrazione, intera e centrata su uno sfondo del suo colore, non è più tagliata né deformata (soprattutto in Safari) e la sua doppia cornice segue il bordo della carta."] },
-    es: { title: "Reverso de carta en el catálogo", items: ["En el catálogo, el reverso de la carta tiene el mismo tamaño que las cartas en todas las ediciones: la ilustración, entera y centrada sobre un fondo de su color, ya no se recorta ni se deforma (sobre todo en Safari), y su doble marco sigue el borde de la carta."] },
-  },
-  {
-    date: "2026-11-30",
-    title: "Un seul jeu de cartes",
-    items: ["Toutes les cartes se présentent désormais de la même façon : le catalogue n'a plus de filtre par jeu de cartes, et ni les cartes ni le résumé de la partie n'indiquent plus de quel jeu elles viennent.", "L'export Excel du catalogue n'a plus de colonne « Jeu »."],
-    en: { title: "A single deck", items: ["All cards now look the same: the catalogue no longer filters by deck, and neither the cards nor the game summary say which deck they come from.", "The catalogue's Excel export no longer has a “Deck” column."] },
-    de: { title: "Ein einziges Kartenspiel", items: ["Alle Karten sehen jetzt gleich aus: Der Katalog filtert nicht mehr nach Kartenspiel, und weder die Karten noch die Spielübersicht zeigen an, aus welchem Spiel sie stammen.", "Der Excel-Export des Katalogs hat keine Spalte „Spiel“ mehr."] },
-    it: { title: "Un solo mazzo", items: ["Tutte le carte si presentano ora allo stesso modo: il catalogo non filtra più per mazzo, e né le carte né il riepilogo della partita indicano più da quale mazzo provengono.", "L'esportazione Excel del catalogo non ha più la colonna «Mazzo»."] },
-    es: { title: "Un solo juego de cartas", items: ["Todas las cartas se presentan ahora igual: el catálogo ya no filtra por juego de cartas, y ni las cartas ni el resumen de la partida indican de qué juego proceden.", "La exportación a Excel del catálogo ya no tiene la columna «Juego»."] },
-  },
-  {
-    date: "2026-11-30",
-    title: "Questions du débrief",
-    items: ["La question « Quelle phrase précise de la carte undercover enfreint la règle ? » est retirée des questions pour la discussion."],
-    en: { title: "Debrief questions", items: ["The question “Which exact sentence on the undercover card breaks the rule?” has been removed from the discussion questions."] },
-    de: { title: "Fragen der Nachbesprechung", items: ["Die Frage „Welcher genaue Satz der Undercover-Karte verstößt gegen die Regel?“ wurde aus den Diskussionsfragen entfernt."] },
-    it: { title: "Domande del debriefing", items: ["La domanda «Quale frase precisa della carta undercover viola la regola?» è stata tolta dalle domande per la discussione."] },
-    es: { title: "Preguntas del debriefing", items: ["La pregunta «¿Qué frase exacta de la carta undercover incumple la regla?» se ha retirado de las preguntas para el debate."] },
-  },
-  {
-    date: "2026-11-30",
-    title: "Barre du haut toujours visible",
-    items: ["La barre du haut (menu, accueil, aide) reste collée en haut de l'écran : le contenu défile dessous."],
-    en: { title: "Top bar always visible", items: ["The top bar (menu, home, help) stays pinned to the top of the screen: content scrolls underneath."] },
-    de: { title: "Obere Leiste immer sichtbar", items: ["Die obere Leiste (Menü, Startseite, Hilfe) bleibt oben am Bildschirm: Der Inhalt scrollt darunter."] },
-    it: { title: "Barra in alto sempre visibile", items: ["La barra in alto (menu, home, aiuto) resta fissata in cima allo schermo: il contenuto scorre sotto."] },
-    es: { title: "Barra superior siempre visible", items: ["La barra superior (menú, inicio, ayuda) queda fija en la parte de arriba de la pantalla: el contenido se desplaza por debajo."] },
-  },
-  {
-    date: "2026-11-30",
-    title: "Mode Présentation plus lisible",
-    items: [
-      "Les pastilles des numéros de joueurs grandissent avec le texte et gardent de la marge autour du chiffre, comme l'icône de l'œil sur le tableau de bord.",
-      "Sur les vidéoprojecteurs courants (1024 à 1600 px de large), les prénoms des joueurs ne sont plus coupés et le débrief garde deux colonnes équilibrées, quelle que soit la taille du texte.",
-    ],
-    en: { title: "More readable presentation mode", items: ["Player number badges grow with the text and keep some space around the number, like the eye icon on the dashboard.", "On common projectors (1024 to 1600 px wide), player names are no longer cut off and the debrief keeps two balanced columns, whatever the text size."] },
-    de: { title: "Besser lesbarer Präsentationsmodus", items: ["Die Nummernkreise der Spieler wachsen mit dem Text und lassen Platz um die Zahl, ebenso das Augensymbol im Dashboard.", "Auf gängigen Beamern (1024 bis 1600 px breit) werden die Vornamen nicht mehr abgeschnitten, und die Nachbesprechung behält zwei ausgewogene Spalten, unabhängig von der Textgröße."] },
-    it: { title: "Modalità presentazione più leggibile", items: ["I cerchi con il numero dei giocatori crescono con il testo e lasciano spazio intorno alla cifra, come l'icona dell'occhio nel pannello.", "Sui proiettori più comuni (da 1024 a 1600 px di larghezza), i nomi dei giocatori non sono più tagliati e il debriefing mantiene due colonne equilibrate, qualunque sia la dimensione del testo."] },
-    es: { title: "Modo presentación más legible", items: ["Los círculos con el número de los jugadores crecen con el texto y dejan margen alrededor de la cifra, igual que el icono del ojo en el panel.", "En los proyectores habituales (de 1024 a 1600 px de ancho), los nombres de los jugadores ya no se cortan y el debriefing mantiene dos columnas equilibradas, sea cual sea el tamaño del texto."] },
-  },
-  {
-    date: "2026-11-30",
-    title: "Nombre de joueurs lisible en mode Présentation",
-    items: ["À la création de la partie, les champs du nombre de joueurs et de manches grandissent avec le texte : le chiffre reste lisible jusqu'à 200 %, et les petites flèches du champ, remplacées par les boutons − et +, ne le masquent plus."],
-    en: { title: "Number of players readable in presentation mode", items: ["When creating a game, the number of players and rounds fields grow with the text: the number stays readable up to 200%, and the field's tiny arrows, replaced by the − and + buttons, no longer hide it."] },
-    de: { title: "Spielerzahl im Präsentationsmodus lesbar", items: ["Beim Erstellen eines Spiels wachsen die Felder für Spieler- und Rundenzahl mit dem Text: Die Zahl bleibt bis 200 % lesbar, und die kleinen Pfeile des Feldes, ersetzt durch die Schaltflächen − und +, verdecken sie nicht mehr."] },
-    it: { title: "Numero di giocatori leggibile in modalità presentazione", items: ["Creando una partita, i campi del numero di giocatori e di manche crescono con il testo: il numero resta leggibile fino al 200% e le piccole frecce del campo, sostituite dai pulsanti − e +, non lo nascondono più."] },
-    es: { title: "Número de jugadores legible en modo presentación", items: ["Al crear una partida, los campos del número de jugadores y de rondas crecen con el texto: el número sigue legible hasta el 200 % y las pequeñas flechas del campo, sustituidas por los botones − y +, ya no lo tapan."] },
-  },
-  {
-    date: "2026-11-30",
-    title: "Nouveautés classées par date",
-    items: ["Cette page regroupe désormais les changements par jour de mise en ligne, le sujet de chacun en gras."],
-    en: { title: "What's new, by date", items: ["This page now groups changes by release day, each one introduced by its topic in bold."] },
-    de: { title: "Neuigkeiten nach Datum", items: ["Diese Seite fasst die Änderungen jetzt nach Veröffentlichungstag zusammen, jeweils mit dem Thema in Fettschrift."] },
-    it: { title: "Novità per data", items: ["Questa pagina raggruppa ora le modifiche per giorno di pubblicazione, ognuna introdotta dal suo argomento in grassetto."] },
-    es: { title: "Novedades por fecha", items: ["Esta página agrupa ahora los cambios por día de publicación, cada uno introducido por su tema en negrita."] },
-  },
-  {
-    date: "2026-11-30",
-    title: "Éventail de cartes animé",
-    items: [
-      "Sur l'accueil, l'éventail n'apparaît plus en deux temps (texte puis illustration) : il attend que ses images soient prêtes, puis le paquet monte et s'ouvre en éventail. Sans animation si votre appareil demande moins d'animations.",
-    ],
-    en: {
-      title: "Animated fan of cards",
-      items: [
-        "On the home screen, the fan no longer appears in two steps (text, then artwork): it waits until its images are ready, then the deck rises and opens into a fan. No animation if your device asks for reduced motion.",
-      ],
-    },
-    de: {
-      title: "Animierter Kartenfächer",
-      items: [
-        "Auf der Startseite erscheint der Fächer nicht mehr in zwei Schritten (erst Text, dann Bild): Er wartet, bis seine Bilder bereit sind, dann steigt der Stapel auf und öffnet sich zum Fächer. Ohne Animation, wenn Ihr Gerät weniger Bewegung wünscht.",
-      ],
-    },
-    it: {
-      title: "Ventaglio di carte animato",
-      items: [
-        "Nella pagina iniziale, il ventaglio non appare più in due tempi (prima il testo, poi l'illustrazione): aspetta che le immagini siano pronte, poi il mazzo sale e si apre a ventaglio. Senza animazione se il tuo dispositivo chiede meno movimento.",
-      ],
-    },
-    es: {
-      title: "Abanico de cartas animado",
-      items: [
-        "En la pantalla de inicio, el abanico ya no aparece en dos tiempos (primero el texto, luego la ilustración): espera a que sus imágenes estén listas y entonces el mazo sube y se abre en abanico. Sin animación si tu dispositivo pide menos movimiento.",
-      ],
-    },
-  },
-  {
-    date: "2026-11-30",
-    title: "Suppression d'une partie sans rechargement",
-    items: [
-      "Sur l'accueil, supprimer une partie (ou toutes) ne recharge plus l'écran : seule la liste des parties change, l'éventail de cartes reste en place.",
-    ],
-    en: {
-      title: "Deleting a game without reloading",
-      items: [
-        "On the home screen, deleting a game (or all of them) no longer reloads the screen: only the list of games changes, the fan of cards stays in place.",
-      ],
-    },
-    de: {
-      title: "Spiel löschen ohne Neuladen",
-      items: [
-        "Auf der Startseite lädt das Löschen eines Spiels (oder aller Spiele) den Bildschirm nicht mehr neu: Nur die Liste der Spiele ändert sich, der Kartenfächer bleibt stehen.",
-      ],
-    },
-    it: {
-      title: "Eliminare una partita senza ricaricare",
-      items: [
-        "Nella pagina iniziale, eliminare una partita (o tutte) non ricarica più lo schermo: cambia solo l'elenco delle partite, il ventaglio di carte resta al suo posto.",
-      ],
-    },
-    es: {
-      title: "Borrar una partida sin recargar",
-      items: [
-        "En la pantalla de inicio, borrar una partida (o todas) ya no recarga la pantalla: solo cambia la lista de partidas y el abanico de cartas se queda en su sitio.",
-      ],
-    },
-  },
-  {
-    date: "2026-11-30",
-    title: "Nouveau logo",
-    items: [
-      "Undercover change de logo : un masque d'agent secret aux yeux de pixels, prolongé par un circuit, pour « l'IA sous couverture ». Il apparaît dans la barre du haut, sur l'icône de l'application installée et dans l'aperçu des liens partagés.",
-    ],
-    en: {
-      title: "New logo",
-      items: [
-        "Undercover has a new logo: a secret agent's mask with pixel eyes, extended by a circuit, for “AI undercover”. It appears in the top bar, on the installed app's icon and in the preview of shared links.",
-      ],
-    },
-    de: {
-      title: "Neues Logo",
-      items: [
-        "Undercover hat ein neues Logo: eine Geheimagenten-Maske mit Pixelaugen, die in einen Schaltkreis übergeht – „KI undercover“. Es erscheint in der oberen Leiste, auf dem Symbol der installierten App und in der Vorschau geteilter Links.",
-      ],
-    },
-    it: {
-      title: "Nuovo logo",
-      items: [
-        "Undercover cambia logo: una maschera da agente segreto con occhi di pixel, che si prolunga in un circuito, per «l'IA sotto copertura». Appare nella barra in alto, sull'icona dell'app installata e nell'anteprima dei link condivisi.",
-      ],
-    },
-    es: {
-      title: "Nuevo logo",
-      items: [
-        "Undercover estrena logo: una máscara de agente secreto con ojos de píxeles, que se prolonga en un circuito, para «la IA encubierta». Aparece en la barra superior, en el icono de la aplicación instalada y en la vista previa de los enlaces compartidos.",
-      ],
-    },
-  },
-  {
-    date: "2026-11-30",
-    title: "Menu des réglages d'affichage",
-    items: [
-      "Les réglages d'affichage sont regroupés dans un menu, bouton ☰ en haut à gauche : mode low-tech et, sur ordinateur, mode Présentation et taille du texte. La barre du haut ne garde que le nom du jeu et l'aide.",
-    ],
-    en: {
-      title: "Display settings menu",
-      items: [
-        "Display settings are grouped in a menu, ☰ button at the top left: low-tech mode and, on a computer, presentation mode and text size. The top bar keeps only the game's name and the help.",
-      ],
-    },
-    de: {
-      title: "Menü für die Anzeigeeinstellungen",
-      items: [
-        "Die Anzeigeeinstellungen sind in einem Menü zusammengefasst, Schaltfläche ☰ oben links: Low-Tech-Modus und, auf dem Computer, Präsentationsmodus und Textgröße. Die obere Leiste zeigt nur noch den Namen des Spiels und die Hilfe.",
-      ],
-    },
-    it: {
-      title: "Menu delle impostazioni di visualizzazione",
-      items: [
-        "Le impostazioni di visualizzazione sono riunite in un menu, pulsante ☰ in alto a sinistra: modalità low-tech e, sul computer, modalità presentazione e dimensione del testo. La barra in alto mostra solo il nome del gioco e l'aiuto.",
-      ],
-    },
-    es: {
-      title: "Menú de ajustes de visualización",
-      items: [
-        "Los ajustes de visualización se agrupan en un menú, botón ☰ arriba a la izquierda: modo low-tech y, en el ordenador, modo presentación y tamaño del texto. La barra superior solo muestra el nombre del juego y la ayuda.",
-      ],
-    },
+    items: ["L'objectif du jeu, la partie en 4 étapes illustrées et un encadré « Préparer l'atelier » pour l'animateur."],
+    en: { title: "New “How to play” screen", items: ["The goal of the game, the game in 4 illustrated steps and a “Preparing the workshop” box for the facilitator."] },
+    de: { title: "Neuer Bildschirm „Spielanleitung“", items: ["Das Ziel des Spiels, das Spiel in 4 bebilderten Schritten und ein Kasten „Den Workshop vorbereiten“ für die Spielleitung."] },
+    it: { title: "Nuova schermata «Come si gioca?»", items: ["L'obiettivo del gioco, la partita in 4 passi illustrati e un riquadro «Preparare il workshop» per l'animatore."] },
+    es: { title: "Nueva pantalla «¿Cómo se juega?»", items: ["El objetivo del juego, la partida en 4 pasos ilustrados y un recuadro «Preparar el taller» para el animador."] },
   },
   {
     date: "2026-11-30",
     title: "Mode Présentation pour le vidéoprojecteur",
-    items: [
-      "Sur un ordinateur, le bouton « Présentation » de la barre du haut agrandit tous les textes et passe en plein écran, pour que la salle lise le tableau de bord, le débrief et les résultats de loin. Les boutons A− et A+ règlent la taille de 125 à 200 %, et le choix est gardé pour les parties suivantes. Sur téléphone, rien ne change.",
-    ],
-    en: {
-      title: "Presentation mode for the projector",
-      items: [
-        "On a computer, the “Present” button in the top bar enlarges all text and switches to full screen, so the room can read the dashboard, the debrief and the results from afar. The A− and A+ buttons set the size from 125 to 200%, and your choice is kept for the next games. Nothing changes on phones.",
-      ],
-    },
-    de: {
-      title: "Präsentationsmodus für den Beamer",
-      items: [
-        "Auf einem Computer vergrößert die Schaltfläche „Präsentation“ oben alle Texte und schaltet in den Vollbildmodus, damit der Raum Dashboard, Nachbesprechung und Ergebnisse aus der Ferne lesen kann. Mit A− und A+ stellen Sie die Größe von 125 bis 200 % ein; die Wahl bleibt für die nächsten Spiele erhalten. Auf dem Telefon ändert sich nichts.",
-      ],
-    },
-    it: {
-      title: "Modalità presentazione per il proiettore",
-      items: [
-        "Su un computer, il pulsante «Presentazione» nella barra in alto ingrandisce tutti i testi e passa a schermo intero, così la sala può leggere da lontano il pannello, il debriefing e i risultati. I pulsanti A− e A+ regolano la dimensione dal 125 al 200% e la scelta resta per le partite successive. Sul telefono non cambia nulla.",
-      ],
-    },
-    es: {
-      title: "Modo presentación para el proyector",
-      items: [
-        "En un ordenador, el botón «Presentación» de la barra superior amplía todos los textos y pasa a pantalla completa, para que la sala lea de lejos el panel, el debriefing y los resultados. Los botones A− y A+ ajustan el tamaño del 125 al 200 % y la elección se guarda para las siguientes partidas. En el móvil no cambia nada.",
-      ],
-    },
+    items: ["Sur ordinateur, les textes s'agrandissent et passent en plein écran pour que la salle lise de loin. Il s'active depuis le menu ☰."],
+    en: { title: "Presentation mode for the projector", items: ["On a computer, text gets larger and goes full screen so the room can read from afar. Turn it on from the ☰ menu."] },
+    de: { title: "Präsentationsmodus für den Beamer", items: ["Am Computer werden die Texte größer und im Vollbild angezeigt, damit der Raum sie aus der Ferne lesen kann. Er wird im Menü ☰ eingeschaltet."] },
+    it: { title: "Modalità presentazione per il videoproiettore", items: ["Sul computer, i testi si ingrandiscono e passano a schermo intero perché la sala possa leggere da lontano. Si attiva dal menu ☰."] },
+    es: { title: "Modo presentación para el proyector", items: ["En el ordenador, los textos se agrandan y pasan a pantalla completa para que la sala lea de lejos. Se activa desde el menú ☰."] },
   },
   {
     date: "2026-11-30",
-    title: "Fenêtres qui ne font plus défiler la page",
-    items: [
-      "Quand une fenêtre est ouverte (toutes les cartes de la manche, confirmation, installation…), seul son contenu défile : la page derrière reste immobile, même en arrivant au bout de la fenêtre.",
-    ],
-    en: {
-      title: "Dialogs no longer scroll the page",
-      items: [
-        "When a dialog is open (all the cards of the round, confirmation, installation…), only its content scrolls: the page behind stays still, even when you reach the end of the dialog.",
-      ],
-    },
-    de: {
-      title: "Fenster scrollen die Seite nicht mehr",
-      items: [
-        "Ist ein Fenster geöffnet (alle Karten der Runde, Bestätigung, Installation …), scrollt nur dessen Inhalt: Die Seite dahinter bleibt stehen, auch am Ende des Fensters.",
-      ],
-    },
-    it: {
-      title: "Le finestre non fanno più scorrere la pagina",
-      items: [
-        "Quando una finestra è aperta (tutte le carte della manche, conferma, installazione…), scorre solo il suo contenuto: la pagina dietro resta ferma, anche arrivando in fondo alla finestra.",
-      ],
-    },
-    es: {
-      title: "Las ventanas ya no desplazan la página",
-      items: [
-        "Cuando hay una ventana abierta (todas las cartas de la ronda, confirmación, instalación…), solo se desplaza su contenido: la página de detrás se queda quieta, incluso al llegar al final de la ventana.",
-      ],
-    },
+    title: "Nouveau logo",
+    items: ["Un masque d'agent secret aux yeux de pixels, prolongé par un circuit."],
+    en: { title: "New logo", items: ["A secret agent's mask with pixel eyes, extended by a circuit."] },
+    de: { title: "Neues Logo", items: ["Eine Geheimagentenmaske mit Pixelaugen, verlängert durch einen Schaltkreis."] },
+    it: { title: "Nuovo logo", items: ["Una maschera da agente segreto con occhi di pixel, prolungata da un circuito."] },
+    es: { title: "Nuevo logotipo", items: ["Una máscara de agente secreto con ojos de píxeles, prolongada por un circuito."] },
   },
   {
     date: "2026-11-30",
-    title: "Déclarer l'atelier depuis l'application installée",
-    items: [
-      "Dans l'application installée (notamment sur iPhone), le formulaire de déclaration ne s'ouvre plus à la création de la partie, où il recouvrait la partie sans retour possible. Le bouton « Ouvrir le formulaire » est proposé sur l'écran de fin de partie de l'animateur. Dans le navigateur, rien ne change.",
-    ],
-    en: {
-      title: "Log the workshop from the installed app",
-      items: [
-        "In the installed app (on iPhone in particular), the logging form no longer opens when the game is created, where it covered the game with no way back. The “Open the form” button is offered on the facilitator's end-of-game screen. Nothing changes in the browser.",
-      ],
-    },
-    de: {
-      title: "Workshop aus der installierten App melden",
-      items: [
-        "In der installierten App (insbesondere auf dem iPhone) öffnet sich das Meldeformular nicht mehr beim Erstellen des Spiels, wo es das Spiel ohne Rückweg verdeckte. Die Schaltfläche „Formular öffnen“ erscheint auf dem Spielende-Bildschirm der Spielleitung. Im Browser ändert sich nichts.",
-      ],
-    },
-    it: {
-      title: "Registrare il workshop dall'app installata",
-      items: [
-        "Nell'app installata (in particolare su iPhone), il modulo di registrazione non si apre più alla creazione della partita, dove copriva la partita senza possibilità di tornare indietro. Il pulsante «Apri il modulo» è proposto nella schermata di fine partita di chi conduce. Nel browser non cambia nulla.",
-      ],
-    },
-    es: {
-      title: "Registrar el taller desde la aplicación instalada",
-      items: [
-        "En la aplicación instalada (sobre todo en iPhone), el formulario de registro ya no se abre al crear la partida, donde tapaba la partida sin forma de volver. El botón «Abrir el formulario» aparece en la pantalla de fin de partida de quien anima. En el navegador no cambia nada.",
-      ],
-    },
+    title: "Un seul jeu de cartes",
+    items: ["Plus de distinction entre le jeu de base et l'extension, ni dans le catalogue ni en partie."],
+    en: { title: "A single deck", items: ["No more distinction between the base deck and the expansion, in the catalogue or in the game."] },
+    de: { title: "Ein einziges Kartenspiel", items: ["Keine Unterscheidung mehr zwischen Grundspiel und Erweiterung, weder im Katalog noch im Spiel."] },
+    it: { title: "Un solo mazzo", items: ["Nessuna distinzione tra il mazzo base e l'espansione, né nel catalogo né in partita."] },
+    es: { title: "Una sola baraja", items: ["Ya no se distingue entre la baraja base y la expansión, ni en el catálogo ni en la partida."] },
   },
   {
     date: "2026-11-29",
     title: "Installer l'application",
-    items: [
-      "Sur l'accueil, la tuile « Installer l'application » ajoute Undercover à l'écran d'accueil du téléphone, de la tablette ou de l'ordinateur. Installée, elle s'ouvre en plein écran et fonctionne sans réseau, cartes et QR codes compris. Sur iPhone et iPad, la tuile explique le geste à faire dans Safari.",
-      "Quand une nouvelle version est publiée, un bandeau le signale : « Mettre à jour » la charge tout de suite, « Plus tard » laisse finir la manche. La partie en cours est conservée.",
-    ],
-    en: {
-      title: "Install the app",
-      items: [
-        "On the home screen, the “Install the app” tile adds Undercover to the home screen of your phone, tablet or computer. Once installed, it opens full screen and works offline, cards and QR codes included. On iPhone and iPad, the tile explains what to do in Safari.",
-        "When a new version is published, a banner says so: “Update” loads it straight away, “Later” lets you finish the round. The game in progress is kept.",
-      ],
-    },
-    de: {
-      title: "App installieren",
-      items: [
-        "Auf der Startseite fügt die Kachel „App installieren“ Undercover zum Startbildschirm Ihres Telefons, Tablets oder Computers hinzu. Installiert öffnet sie sich im Vollbild und funktioniert ohne Netz, einschließlich Karten und QR-Codes. Auf iPhone und iPad erklärt die Kachel, was in Safari zu tun ist.",
-        "Wird eine neue Version veröffentlicht, weist ein Banner darauf hin: „Aktualisieren“ lädt sie sofort, „Später“ lässt Sie die Runde beenden. Das laufende Spiel bleibt erhalten.",
-      ],
-    },
-    it: {
-      title: "Installare l'app",
-      items: [
-        "Nella pagina iniziale, il riquadro «Installa l'app» aggiunge Undercover alla schermata Home del telefono, del tablet o del computer. Una volta installata, si apre a schermo intero e funziona senza rete, carte e codici QR compresi. Su iPhone e iPad, il riquadro spiega cosa fare in Safari.",
-        "Quando viene pubblicata una nuova versione, un banner lo segnala: «Aggiorna» la carica subito, «Più tardi» ti lascia finire la manche. La partita in corso viene conservata.",
-      ],
-    },
-    es: {
-      title: "Instalar la aplicación",
-      items: [
-        "En la pantalla de inicio, la casilla «Instalar la aplicación» añade Undercover a la pantalla de inicio del móvil, la tableta o el ordenador. Una vez instalada, se abre a pantalla completa y funciona sin conexión, cartas y códigos QR incluidos. En iPhone y iPad, la casilla explica qué hacer en Safari.",
-        "Cuando se publica una nueva versión, un aviso lo indica: «Actualizar» la carga enseguida, «Más tarde» te deja terminar la ronda. La partida en curso se conserva.",
-      ],
-    },
+    items: ["Une tuile de l'accueil ajoute Undercover au téléphone ou à l'ordinateur, et l'application fonctionne sans réseau. Un bandeau propose les mises à jour sans perdre la partie en cours."],
+    en: { title: "Install the app", items: ["A tile on the home screen adds Undercover to your phone or computer, and the app works offline. A banner offers updates without losing the game in progress."] },
+    de: { title: "App installieren", items: ["Eine Kachel auf der Startseite fügt Undercover dem Handy oder Computer hinzu, und die App funktioniert ohne Netz. Ein Banner bietet Updates an, ohne das laufende Spiel zu verlieren."] },
+    it: { title: "Installare l'app", items: ["Un riquadro della home aggiunge Undercover al telefono o al computer, e l'app funziona senza rete. Un banner propone gli aggiornamenti senza perdere la partita in corso."] },
+    es: { title: "Instalar la aplicación", items: ["Un recuadro de la pantalla de inicio añade Undercover al teléfono o al ordenador, y la aplicación funciona sin conexión. Un aviso propone las actualizaciones sin perder la partida en curso."] },
+  },
+  {
+    date: "2026-11-24",
+    title: "Plusieurs parties sur l'appareil",
+    items: ["Chaque partie peut avoir un nom, et l'accueil les liste toutes."],
+    en: { title: "Several games on the device", items: ["Each game can have a name, and the home screen lists them all."] },
+    de: { title: "Mehrere Spiele auf dem Gerät", items: ["Jedes Spiel kann einen Namen erhalten, und die Startseite listet sie alle auf."] },
+    it: { title: "Più partite sul dispositivo", items: ["Ogni partita può avere un nome, e la home le elenca tutte."] },
+    es: { title: "Varias partidas en el dispositivo", items: ["Cada partida puede tener un nombre, y la pantalla de inicio las muestra todas."] },
+  },
+  {
+    date: "2026-11-24",
+    title: "Préparation simplifiée ou avancée",
+    items: ["Avec une estimation de la durée de l'atelier."],
+    en: { title: "Simple or advanced setup", items: ["With an estimate of how long the workshop will take."] },
+    de: { title: "Vereinfachte oder erweiterte Vorbereitung", items: ["Mit einer Schätzung der Workshop-Dauer."] },
+    it: { title: "Preparazione semplificata o avanzata", items: ["Con una stima della durata del workshop."] },
+    es: { title: "Preparación simplificada o avanzada", items: ["Con una estimación de la duración del taller."] },
   },
   {
     date: "2026-11-24",
     title: "Déclarer l'atelier",
-    items: [
-      "En créant une partie, la case « Déclarer l'atelier en créant la partie » (cochée par défaut) ouvre dans un nouvel onglet le formulaire de l'organisation, déjà rempli (date, édition, nombre de joueurs, code de partie). L'animateur y indique combien de participants viennent de chaque direction. Aucun prénom n'est transmis, et rien ne s'affiche sur l'écran projeté.",
-    ],
-    en: {
-      title: "Log the workshop",
-      items: [
-        "When creating a game, the “Log this workshop when creating the game” box (ticked by default) opens your organisation's form in a new tab, already filled in (date, edition, number of players, game code). The facilitator enters how many participants come from each department. No first names are sent, and nothing appears on the projected screen.",
-      ],
-    },
-    de: {
-      title: "Workshop melden",
-      items: [
-        "Beim Erstellen eines Spiels öffnet das Kästchen „Workshop beim Erstellen des Spiels melden“ (standardmäßig angekreuzt) das Formular Ihrer Organisation in einem neuen Tab, bereits ausgefüllt (Datum, Edition, Anzahl der Spieler, Spielcode). Die Spielleitung gibt an, wie viele Teilnehmende aus jeder Abteilung kommen. Es werden keine Vornamen übermittelt, und auf dem projizierten Bildschirm erscheint nichts.",
-      ],
-    },
-    it: {
-      title: "Registrare il workshop",
-      items: [
-        "Creando una partita, la casella «Registra il workshop alla creazione della partita» (selezionata per impostazione predefinita) apre in una nuova scheda il modulo della tua organizzazione, già compilato (data, edizione, numero di giocatori, codice della partita). Chi conduce indica quanti partecipanti vengono da ciascuna direzione. Nessun nome viene trasmesso e sullo schermo proiettato non appare nulla.",
-      ],
-    },
-    es: {
-      title: "Registrar el taller",
-      items: [
-        "Al crear una partida, la casilla «Registrar el taller al crear la partida» (marcada por defecto) abre en una nueva pestaña el formulario de tu organización, ya rellenado (fecha, edición, número de jugadores, código de la partida). Quien anima indica cuántos participantes vienen de cada dirección. No se envía ningún nombre y no aparece nada en la pantalla proyectada.",
-      ],
-    },
-  },
-  {
-    date: "2026-11-24",
-    title: "Toutes les cartes à l'écran, parties nommées",
-    items: [
-      "Mode coopératif : le bouton « Afficher toutes les cartes » montre au groupe les cartes de tous les joueurs sur un même écran, sans les rôles, pour comparer avant de désigner. La manche continue.",
-      "Chaque partie peut recevoir un nom à sa création. L'accueil liste toutes les parties enregistrées sur l'appareil (animées ou rejointes), avec leur nom : une nouvelle partie ne remplace plus la précédente.",
-      "Deux préparations de partie : « simplifiée » (mode coopératif, 1 undercover) et « avancée » (toutes les options).",
-      "Avec 2 undercovers, chacun a désormais sa propre carte : l'option « la même carte pour les deux » disparaît.",
-      "Les parties se jouent désormais toujours avec le jeu de base et l'extension : le choix du jeu de cartes disparaît de la création de partie.",
-      "En créant une partie, l'animateur voit une estimation de la durée de l'atelier selon le nombre de manches (environ une heure pour 3 à 4 manches).",
-      "Après le débrief d'une manche, le bouton « Manche suivante » (ou « Voir les résultats » à la dernière manche) enchaîne directement, sans repasser par l'écran des rôles de la manche terminée.",
-      "En fin de partie, « Retour au tableau de bord » devient « Retour à l'accueil » et ramène à l'accueil (parties enregistrées, cartes, aide).",
-      "Les consignes parlent d'« appareil » plutôt que de « téléphone » : on peut aussi jouer sur ordinateur.",
-    ],
-    en: {
-      title: "All cards on screen, named games",
-      items: [
-        "Cooperative mode: the “Show all cards” button shows the group every player's card on a single screen, without roles, to compare before designating someone. The round goes on.",
-        "Each game can be given a name when it is created. The home screen lists all the games saved on the device (run or joined), with their name: a new game no longer replaces the previous one.",
-        "Two ways to set up a game: “simple” (cooperative mode, 1 undercover) and “advanced” (all options).",
-        "With 2 undercovers, each now has their own card: the “same card for both” option is gone.",
-        "Games are now always played with the base deck and the expansion: the choice of deck is gone from game creation.",
-        "When creating a game, the facilitator sees an estimate of the workshop length based on the number of rounds (about an hour for 3 to 4 rounds).",
-        "After a round's debrief, the “Next round” button (or “See the results” after the last round) moves straight on, without going back through the roles screen of the finished round.",
-        "At the end of the game, “Back to the dashboard” becomes “Back to home” and returns to the home screen (saved games, cards, help).",
-        "Instructions now say “device” rather than “phone”: the game can also be played on a computer.",
-      ],
-    },
-    de: {
-      title: "Alle Karten auf dem Bildschirm, benannte Spiele",
-      items: [
-        "Kooperativer Modus: Die Schaltfläche „Alle Karten anzeigen“ zeigt der Gruppe die Karten aller Spieler auf einem Bildschirm, ohne Rollen, um vor der Wahl zu vergleichen. Die Runde geht weiter.",
-        "Jedes Spiel kann beim Erstellen einen Namen erhalten. Die Startseite listet alle auf dem Gerät gespeicherten Spiele (moderiert oder beigetreten) mit ihrem Namen: Ein neues Spiel ersetzt das vorherige nicht mehr.",
-        "Zwei Arten der Vorbereitung: „vereinfacht“ (kooperativer Modus, 1 Undercover) und „erweitert“ (alle Optionen).",
-        "Mit 2 Undercover hat jeder jetzt seine eigene Karte: Die Option „dieselbe Karte für beide“ entfällt.",
-        "Gespielt wird jetzt immer mit dem Grundspiel und der Erweiterung: Die Auswahl der Karten entfällt beim Erstellen eines Spiels.",
-        "Beim Erstellen eines Spiels sieht die Spielleitung eine Schätzung der Workshop-Dauer je nach Anzahl der Runden (etwa eine Stunde für 3 bis 4 Runden).",
-        "Nach der Nachbesprechung einer Runde geht es mit „Nächste Runde“ (oder „Ergebnisse ansehen“ nach der letzten Runde) direkt weiter, ohne Umweg über den Rollenbildschirm der beendeten Runde.",
-        "Am Spielende wird „Zurück zur Übersicht“ zu „Zurück zur Startseite“ und führt zur Startseite (gespeicherte Spiele, Karten, Hilfe).",
-        "Die Anleitungen sprechen von „Gerät“ statt „Telefon“: Man kann auch am Computer spielen.",
-      ],
-    },
-    it: {
-      title: "Tutte le carte sullo schermo, partite con un nome",
-      items: [
-        "Modalità cooperativa: il pulsante «Mostra tutte le carte» mostra al gruppo le carte di tutti i giocatori su un'unica schermata, senza i ruoli, per confrontarle prima di designare qualcuno. La manche continua.",
-        "Ogni partita può ricevere un nome alla creazione. La home elenca tutte le partite salvate sul dispositivo (condotte o a cui si partecipa), con il loro nome: una nuova partita non sostituisce più la precedente.",
-        "Due preparazioni della partita: «semplificata» (modalità cooperativa, 1 undercover) e «avanzata» (tutte le opzioni).",
-        "Con 2 undercover, ognuno ha ora la propria carta: l'opzione «la stessa carta per entrambi» scompare.",
-        "Le partite si giocano ora sempre con il gioco base e l'espansione: la scelta del mazzo scompare dalla creazione della partita.",
-        "Creando una partita, chi conduce vede una stima della durata del workshop in base al numero di manche (circa un'ora per 3-4 manche).",
-        "Dopo il debriefing di una manche, il pulsante «Manche successiva» (o «Vedi i risultati» all'ultima manche) prosegue direttamente, senza ripassare dalla schermata dei ruoli della manche finita.",
-        "A fine partita, «Torna al pannello» diventa «Torna alla home» e riporta alla home (partite salvate, carte, aiuto).",
-        "Le istruzioni parlano di «dispositivo» invece che di «telefono»: si può giocare anche al computer.",
-      ],
-    },
-    es: {
-      title: "Todas las cartas en pantalla, partidas con nombre",
-      items: [
-        "Modo cooperativo: el botón «Mostrar todas las cartas» muestra al grupo las cartas de todos los jugadores en una misma pantalla, sin los roles, para compararlas antes de designar a alguien. La ronda continúa.",
-        "Cada partida puede recibir un nombre al crearla. La pantalla de inicio lista todas las partidas guardadas en el dispositivo (dirigidas o a las que se ha unido), con su nombre: una nueva partida ya no sustituye a la anterior.",
-        "Dos preparaciones de partida: «simplificada» (modo cooperativo, 1 undercover) y «avanzada» (todas las opciones).",
-        "Con 2 undercovers, cada uno tiene ahora su propia carta: desaparece la opción «la misma carta para los dos».",
-        "Las partidas se juegan ahora siempre con el juego básico y la expansión: la elección de las cartas desaparece de la creación de la partida.",
-        "Al crear una partida, quien dirige ve una estimación de la duración del taller según el número de rondas (alrededor de una hora para 3 a 4 rondas).",
-        "Después del debate de una ronda, el botón «Siguiente ronda» (o «Ver los resultados» en la última ronda) continúa directamente, sin volver a la pantalla de roles de la ronda terminada.",
-        "Al final de la partida, «Volver al panel» pasa a ser «Volver al inicio» y lleva a la pantalla de inicio (partidas guardadas, cartas, ayuda).",
-        "Las instrucciones hablan de «dispositivo» en lugar de «teléfono»: también se puede jugar en un ordenador.",
-      ],
-    },
+    items: ["Le formulaire de l'organisation s'ouvre déjà rempli, sans aucun prénom."],
+    en: { title: "Register the workshop", items: ["The organisation's form opens already filled in, without any first names."] },
+    de: { title: "Workshop melden", items: ["Das Formular der Organisation öffnet sich bereits ausgefüllt, ohne Vornamen."] },
+    it: { title: "Dichiarare il workshop", items: ["Il modulo dell'organizzazione si apre già compilato, senza alcun nome."] },
+    es: { title: "Declarar el taller", items: ["El formulario de la organización se abre ya rellenado, sin ningún nombre."] },
   },
   {
     date: "2026-11-23",
     title: "Le jeu en cinq langues",
-    items: [
-      "Le jeu est désormais disponible en français, anglais, allemand, italien et espagnol : interface, aide et toutes les cartes des deux éditions. Les traductions sont encore à relire.",
-      "La langue est celle du téléphone, ou celle du lien ouvert. Pour en changer, utilisez le choix « Langue » en bas de l'accueil, de l'écran « Rejoindre une partie » ou de l'écran de sa carte : il est mémorisé sur ce téléphone.",
-      "Dans une même partie, chacun peut jouer dans sa langue : le code de partie et la distribution des cartes ne changent pas.",
-      "Les liens et QR codes de l'animateur sont dans sa langue : dans Teams ou une messagerie, leur aperçu (titre, description, image) est traduit.",
-      "L'export Excel du catalogue contient aussi les traductions, en colonnes à côté du français, pour les faire relire.",
-    ],
-    en: {
-      title: "The game in five languages",
-      items: [
-        "The game is now available in French, English, German, Italian and Spanish: interface, help and all the cards of both editions. The translations still need to be reviewed.",
-        "The language follows your phone's settings, or the link you opened. To change it, use the “Language” option at the bottom of the home screen, the “Join a game” screen or your card screen: it is remembered on this phone.",
-        "Within the same game, everyone can play in their own language: the game code and the cards dealt do not change.",
-        "The facilitator's links and QR codes are in their language: in Teams or a messaging app, their preview (title, description, image) is translated.",
-        "The catalogue's Excel export also contains the translations, in columns next to the French, so they can be reviewed.",
-      ],
-    },
-    de: {
-      title: "Das Spiel in fünf Sprachen",
-      items: [
-        "Das Spiel ist jetzt auf Französisch, Englisch, Deutsch, Italienisch und Spanisch verfügbar: Oberfläche, Hilfe und alle Karten beider Editionen. Die Übersetzungen müssen noch geprüft werden.",
-        "Die Sprache richtet sich nach dem Telefon oder nach dem geöffneten Link. Zum Wechseln nutzen Sie die Auswahl „Sprache“ unten auf der Startseite, auf dem Bildschirm „Spiel beitreten“ oder auf dem Bildschirm Ihrer Karte: Sie wird auf diesem Telefon gespeichert.",
-        "Im selben Spiel kann jeder in seiner Sprache spielen: Der Spielcode und die verteilten Karten ändern sich nicht.",
-        "Die Links und QR-Codes der Spielleitung sind in ihrer Sprache: In Teams oder einem Messenger ist ihre Vorschau (Titel, Beschreibung, Bild) übersetzt.",
-        "Der Excel-Export des Katalogs enthält auch die Übersetzungen, in Spalten neben dem Französischen, damit sie geprüft werden können.",
-      ],
-    },
-    it: {
-      title: "Il gioco in cinque lingue",
-      items: [
-        "Il gioco è ora disponibile in francese, inglese, tedesco, italiano e spagnolo: interfaccia, aiuto e tutte le carte delle due edizioni. Le traduzioni sono ancora da rivedere.",
-        "La lingua è quella del telefono, o quella del link aperto. Per cambiarla, usate la scelta «Lingua» in fondo alla home, alla schermata «Entra in una partita» o alla schermata della propria carta: viene memorizzata su questo telefono.",
-        "Nella stessa partita, ognuno può giocare nella propria lingua: il codice della partita e la distribuzione delle carte non cambiano.",
-        "I link e i QR code di chi conduce sono nella sua lingua: in Teams o in una chat, la loro anteprima (titolo, descrizione, immagine) è tradotta.",
-        "L'esportazione Excel del catalogo contiene anche le traduzioni, in colonne accanto al francese, per farle rivedere.",
-      ],
-    },
-    es: {
-      title: "El juego en cinco idiomas",
-      items: [
-        "El juego ya está disponible en francés, inglés, alemán, italiano y español: interfaz, ayuda y todas las cartas de las dos ediciones. Las traducciones aún están por revisar.",
-        "El idioma es el del teléfono, o el del enlace abierto. Para cambiarlo, usad la opción «Idioma» al pie de la página de inicio, de la pantalla «Unirse a una partida» o de la pantalla de vuestra carta: se guarda en este teléfono.",
-        "En una misma partida, cada uno puede jugar en su idioma: el código de la partida y el reparto de las cartas no cambian.",
-        "Los enlaces y códigos QR de quien dirige están en su idioma: en Teams o en una mensajería, su vista previa (título, descripción, imagen) está traducida.",
-        "La exportación a Excel del catálogo también contiene las traducciones, en columnas junto al francés, para que se revisen.",
-      ],
-    },
-  },
-  {
-    date: "2026-11-23",
-    title: "Dos de cartes plus lisibles",
-    items: [
-      "Le titre de la règle d'or est désormais écrit en texte sur le dos des cartes, et non plus dans l'image : il reste net à toutes les tailles d'écran et il est lu par les lecteurs d'écran. Le libellé « Règle d'or » est un peu plus clair, pour mieux ressortir sur le fond.",
-      "Les illustrations et les couleurs ne changent pas.",
-    ],
-    en: {
-      title: "Easier-to-read card backs",
-      items: [
-        "The golden rule's title is now written as text on the card backs, rather than in the image: it stays sharp at every screen size and is read out by screen readers. The “Golden rule” label is slightly lighter, to stand out better against the background.",
-        "The illustrations and colours are unchanged.",
-      ],
-    },
-    de: {
-      title: "Besser lesbare Kartenrückseiten",
-      items: [
-        "Der Titel der goldenen Regel steht jetzt als Text auf der Kartenrückseite und nicht mehr im Bild: Er bleibt auf allen Bildschirmgrößen scharf und wird von Screenreadern vorgelesen. Die Beschriftung „Goldene Regel“ ist etwas heller, damit sie sich besser vom Hintergrund abhebt.",
-        "Illustrationen und Farben bleiben unverändert.",
-      ],
-    },
-    it: {
-      title: "Dorsi delle carte più leggibili",
-      items: [
-        "Il titolo della regola d'oro è ora scritto come testo sul dorso delle carte, e non più nell'immagine: resta nitido su tutti gli schermi ed è letto dai lettori di schermo. L'etichetta «Regola d'oro» è un po' più chiara, per risaltare meglio sullo sfondo.",
-        "Le illustrazioni e i colori non cambiano.",
-      ],
-    },
-    es: {
-      title: "Dorsos de las cartas más legibles",
-      items: [
-        "El título de la regla de oro aparece ahora como texto en el dorso de las cartas, y no en la imagen: se ve nítido en todos los tamaños de pantalla y lo leen los lectores de pantalla. La etiqueta «Regla de oro» es algo más clara, para destacar mejor sobre el fondo.",
-        "Las ilustraciones y los colores no cambian.",
-      ],
-    },
-  },
-  {
-    date: "2026-11-23",
-    title: "Afficher la carte d'un joueur",
-    items: [
-      "Mode coopératif : sur l'écran de l'animateur, le bouton en forme d'œil, à gauche de « Désigner », affiche la carte d'un joueur à tout le groupe, par exemple au vidéoprojecteur pendant qu'il la lit. Son rôle n'est pas révélé.",
-      "Le mode compétitif n'a pas ce bouton : chacun y décrit sa carte avec ses mots, et l'afficher trahirait le bluff de l'undercover. La préparation de la partie le précise.",
-    ],
-  },
-  {
-    date: "2026-11-23",
-    title: "Illustrations des règles d'or remises à leur place",
-    items: [
-      "Chaque dos de carte montre désormais l'illustration de sa règle d'or : la main qui garde le contrôle pour le contrôle humain, le bouclier pour la sécurité, l'institution reliée à tous les domaines pour la gouvernance, la feuille pour l'impact environnemental, le cercle de personnes pour l'équité et l'inclusion, le cœur pour l'IA au cœur de l'humain. Les titres et les couleurs ne changent pas.",
-      "Le mode low-tech suit le même changement.",
-    ],
-  },
-  {
-    date: "2026-11-17",
-    title: "Aperçu des liens, code plus long, écran animateur allégé",
-    items: [
-      "Les liens envoyés dans Teams ou une messagerie affichent désormais un aperçu propre : un titre qui dit ce que l'on ouvre (rejoindre une partie, résultats de la partie…) et une image du jeu. Les liens déjà envoyés gardent l'ancien aperçu.",
-      "L'écran de l'animateur n'affiche plus le bouton « Distribuer sur ce téléphone », sans objet quand l'écran est projeté.",
-      "Le code de partie compte désormais 9 caractères au lieu de 8, pour prévoir de nouvelles éditions spéciales. Les codes des parties en cours ne sont plus valables : créez une nouvelle partie.",
-    ],
+    items: ["Français, anglais, allemand, italien et espagnol, pour l'interface, l'aide et les cartes. Dans une même partie, chacun joue dans sa langue."],
+    en: { title: "The game in five languages", items: ["French, English, German, Italian and Spanish, for the interface, the help and the cards. In the same game, everyone plays in their own language."] },
+    de: { title: "Das Spiel in fünf Sprachen", items: ["Französisch, Englisch, Deutsch, Italienisch und Spanisch, für Oberfläche, Hilfe und Karten. Im selben Spiel spielt jeder in seiner Sprache."] },
+    it: { title: "Il gioco in cinque lingue", items: ["Francese, inglese, tedesco, italiano e spagnolo, per l'interfaccia, la guida e le carte. Nella stessa partita, ognuno gioca nella propria lingua."] },
+    es: { title: "El juego en cinco idiomas", items: ["Francés, inglés, alemán, italiano y español, para la interfaz, la ayuda y las cartas. En una misma partida, cada uno juega en su idioma."] },
   },
   {
     date: "2026-11-17",
     title: "Édition Product Owner",
-    items: [
-      "Les cartes undercover sont plus difficiles à repérer : 6 cartes par règle d'or au lieu de 4, dont 2 faciles, 2 moyennes et 2 difficiles. Dans les cartes difficiles, l'infraction se cache dans un détail et la formulation ressemble à celle d'une bonne pratique.",
-      "Les nouvelles cartes undercover font partie de l'extension : le jeu de base garde une carte facile par règle.",
-      "Les « civils » deviennent des « équipiers », un terme plus clair pour celles et ceux qui ne connaissent pas le jeu d'origine. L'undercover garde son nom.",
-      "Nouvelle édition spéciale pour les Product Owners : mêmes 7 règles d'or, mais des cartes tirées de situations de PO (discovery, backlog, recette, roadmap, parties prenantes).",
-      "Une partie en édition spéciale a un thème vert et un badge dans la barre du haut, pour la distinguer d'une session générique.",
-      "Le catalogue des cartes propose les deux éditions.",
-    ],
+    items: ["Une édition spéciale aux cartes tirées du quotidien des PO."],
+    en: { title: "Product Owner edition", items: ["A special edition with cards drawn from the daily work of POs."] },
+    de: { title: "Product-Owner-Edition", items: ["Eine Sonderedition mit Karten aus dem Arbeitsalltag von POs."] },
+    it: { title: "Edizione Product Owner", items: ["Un'edizione speciale con carte tratte dalla quotidianità dei PO."] },
+    es: { title: "Edición Product Owner", items: ["Una edición especial con cartas sacadas del día a día de los PO."] },
+  },
+  {
+    date: "2026-11-17",
+    title: "Undercovers plus difficiles à repérer",
+    items: ["6 cartes par règle d'or, en trois niveaux de difficulté."],
+    en: { title: "Undercovers harder to spot", items: ["6 cards per golden rule, in three difficulty levels."] },
+    de: { title: "Undercover schwerer zu erkennen", items: ["6 Karten pro goldener Regel, in drei Schwierigkeitsstufen."] },
+    it: { title: "Undercover più difficili da individuare", items: ["6 carte per regola d'oro, in tre livelli di difficoltà."] },
+    es: { title: "Undercovers más difíciles de detectar", items: ["6 cartas por regla de oro, en tres niveles de dificultad."] },
+  },
+  {
+    date: "2026-11-17",
+    title: "Les « civils » deviennent des « équipiers »",
+    items: ["Un terme plus clair pour celles et ceux qui ne connaissent pas le jeu d'origine."],
+    en: { title: "“Civilians” become “teammates”", items: ["A clearer term for those who don't know the original game."] },
+    de: { title: "Aus „Zivilisten“ werden „Teammitglieder“", items: ["Ein klarerer Begriff für alle, die das Originalspiel nicht kennen."] },
+    it: { title: "I «civili» diventano «compagni di squadra»", items: ["Un termine più chiaro per chi non conosce il gioco originale."] },
+    es: { title: "Los «civiles» pasan a ser «compañeros»", items: ["Un término más claro para quienes no conocen el juego original."] },
   },
   {
     date: "2026-11-06",
     title: "Retours d'utilisateurs",
-    items: [
-      "La carte se retourne d'une touche, d'un clic ou d'un glissement, et le même geste la cache : plus besoin de garder le doigt appuyé.",
-      "Faire glisser le doigt de haut en bas sur la carte fait défiler la page, comme ailleurs sur le site.",
-      "L'en-tête de chaque carte affiche le numéro et le titre de sa règle d'or ; l'énoncé de la règle apparaît dans un bandeau distinct.",
-      "Deux joueurs ne reçoivent plus jamais la même carte dans une manche.",
-      "2 undercovers à partir de 7 joueurs seulement : en dessous, le choix reste visible mais n'est pas disponible.",
-      "10 joueurs au maximum. Au-delà de 5 joueurs, le jeu de base et l'extension sont obligatoires : le jeu de base seul n'a pas assez de cartes différentes (4 bonnes pratiques seulement pour la règle 1).",
-      "Un second appui sur « ? » referme l'aide et ramène à l'écran précédent.",
-      "Nouvelle page « Nouveautés » : ce qui a changé à chaque mise à jour.",
-      "Le catalogue des cartes s'exporte en fichier Excel, pour revoir et modifier les textes plus facilement.",
-    ],
+    items: ["La carte se retourne d'une touche, deux joueurs n'ont jamais la même carte dans une manche, et le jeu va jusqu'à 10 joueurs. La page « Nouveautés » et l'export Excel du catalogue apparaissent aussi."],
+    en: { title: "User feedback", items: ["The card turns over with one tap, two players never get the same card in a round, and the game goes up to 10 players. The “What's new” page and the catalogue's Excel export also arrive."] },
+    de: { title: "Rückmeldungen der Nutzer", items: ["Die Karte dreht sich mit einem Tippen um, zwei Spieler haben in einer Runde nie dieselbe Karte, und das Spiel geht bis 10 Spieler. Dazu kommen die Seite „Neuigkeiten“ und der Excel-Export des Katalogs."] },
+    it: { title: "Riscontri degli utenti", items: ["La carta si gira con un tocco, due giocatori non hanno mai la stessa carta in una manche e il gioco arriva fino a 10 giocatori. Arrivano anche la pagina «Novità» e l'esportazione Excel del catalogo."] },
+    es: { title: "Comentarios de los usuarios", items: ["La carta se gira con un toque, dos jugadores nunca tienen la misma carta en una ronda y el juego llega hasta 10 jugadores. Llegan también la página «Novedades» y la exportación a Excel del catálogo."] },
   },
   {
     date: "2026-10-27",
     title: "Une carte par undercover",
-    items: [
-      "Avec 2 undercovers, l'animateur choisit s'ils ont la même carte ou une carte différente chacun (avec l'extension).",
-      "Les codes de partie créés avant cette version ne sont plus acceptés.",
-    ],
+    items: ["Avec 2 undercovers, chacun peut avoir sa propre carte."],
+    en: { title: "One card per undercover", items: ["With 2 undercovers, each can have their own card."] },
+    de: { title: "Eine Karte pro Undercover", items: ["Bei 2 Undercover kann jeder seine eigene Karte haben."] },
+    it: { title: "Una carta per undercover", items: ["Con 2 undercover, ognuno può avere la propria carta."] },
+    es: { title: "Una carta por undercover", items: ["Con 2 undercovers, cada uno puede tener su propia carta."] },
   },
   {
     date: "2026-10-26",
-    title: "Extension métiers et fin de partie",
-    items: [
-      "Extension de 88 cartes tirées des métiers administratifs de l'assurance, à valider en atelier : 132 cartes au total.",
-      "Les règles d'or reprennent les formulations exactes de la charte ; la page des règles présente l'objectif du jeu.",
-      "Catalogue des cartes plus lisible : une section repliable par règle, des cartes de même taille, un filtre jeu de base / extension.",
-      "En fin de partie, chaque manche se rouvre pour revoir qui avait quelle carte, y compris les manches non jouées d'une partie terminée plus tôt.",
-      "Animations sobres dans l'affichage normal : carte qui se retourne, éventail de l'accueil, score qui progresse, débrief dévoilé dans l'ordre.",
-      "Accessibilité du mode low-tech améliorée (contrastes, titres pour les lecteurs d'écran).",
-    ],
+    title: "Extension métiers de l'assurance",
+    items: ["88 nouvelles cartes."],
+    en: { title: "Insurance jobs expansion", items: ["88 new cards."] },
+    de: { title: "Erweiterung Versicherungsberufe", items: ["88 neue Karten."] },
+    it: { title: "Espansione mestieri delle assicurazioni", items: ["88 nuove carte."] },
+    es: { title: "Expansión oficios de los seguros", items: ["88 cartas nuevas."] },
+  },
+  {
+    date: "2026-10-26",
+    title: "Fin de partie",
+    items: ["Chaque manche se rouvre pour revoir qui avait quelle carte."],
+    en: { title: "End of the game", items: ["Each round can be reopened to see who had which card."] },
+    de: { title: "Spielende", items: ["Jede Runde lässt sich wieder öffnen, um zu sehen, wer welche Karte hatte."] },
+    it: { title: "Fine partita", items: ["Ogni manche si riapre per rivedere chi aveva quale carta."] },
+    es: { title: "Final de la partida", items: ["Cada ronda se puede reabrir para ver quién tenía cada carta."] },
   },
   {
     date: "2026-10-24",
     title: "Retours des premiers ateliers",
-    items: [
-      "Fin du chrono bien visible, débat d'une minute par défaut et minuteur de discussion au débrief.",
-      "Le rôle d'undercover et le premier joueur tournent d'une manche à l'autre.",
-      "Mode compétitif à partir de 4 joueurs ; conseils de bluff pour l'undercover et mission pour les civils.",
-      "Questions de débrief propres à chaque règle d'or ; cartes undercover réécrites pour ne plus se repérer d'emblée.",
-      "Messages rassurants en cas de désignation à tort, rappel « Manche suivante » côté animateur.",
-    ],
+    items: ["Le rôle d'undercover et le premier joueur tournent à chaque manche. Le mode compétitif apporte des conseils de bluff, et chaque règle d'or a ses questions de débrief, avec un minuteur."],
+    en: { title: "Feedback from the first workshops", items: ["The undercover role and the first player rotate each round. Competitive mode brings bluffing tips, and each golden rule has its own debrief questions, with a timer."] },
+    de: { title: "Rückmeldungen aus den ersten Workshops", items: ["Die Undercover-Rolle und der erste Spieler wechseln jede Runde. Der kompetitive Modus bringt Bluff-Tipps, und jede goldene Regel hat ihre eigenen Fragen zur Nachbesprechung, mit Timer."] },
+    it: { title: "Riscontri dei primi workshop", items: ["Il ruolo di undercover e il primo giocatore cambiano a ogni manche. La modalità competitiva porta consigli per bluffare, e ogni regola d'oro ha le sue domande di debriefing, con un timer."] },
+    es: { title: "Comentarios de los primeros talleres", items: ["El papel de undercover y el primer jugador rotan en cada ronda. El modo competitivo trae consejos para farolear, y cada regla de oro tiene sus preguntas de debriefing, con temporizador."] },
   },
   {
     date: "2026-10-22",
     title: "Grand écran",
-    items: ["Mise en page adaptée aux grands écrans et au vidéoprojecteur."],
+    items: ["La mise en page s'adapte aux grands écrans et au vidéoprojecteur."],
+    en: { title: "Big screen", items: ["The layout adapts to large screens and projectors."] },
+    de: { title: "Großer Bildschirm", items: ["Das Layout passt sich großen Bildschirmen und dem Beamer an."] },
+    it: { title: "Grande schermo", items: ["L'impaginazione si adatta ai grandi schermi e al videoproiettore."] },
+    es: { title: "Pantalla grande", items: ["El diseño se adapta a las pantallas grandes y al proyector."] },
   },
   {
     date: "2026-10-21",
     title: "Modes de jeu et low-tech",
-    items: [
-      "Modes coopératif (score d'équipe) et compétitif.",
-      "Prénoms des joueurs, choix des règles d'or jouées, nombre de manches et minuteur de débat.",
-      "Dos de cartes illustrés des 7 règles d'or.",
-      "Mode low-tech : affichage sobre et léger, qui consomme moins de données.",
-      "Corrections d'accessibilité (WCAG 2.1 AA).",
-    ],
+    items: ["Modes coopératif et compétitif, dos de cartes illustrés pour les 7 règles d'or, et un mode low-tech sobre et léger."],
+    en: { title: "Game modes and low-tech", items: ["Cooperative and competitive modes, illustrated card backs for the 7 golden rules, and a plain, lightweight low-tech mode."] },
+    de: { title: "Spielmodi und Low-Tech", items: ["Kooperativer und kompetitiver Modus, illustrierte Kartenrückseiten für die 7 goldenen Regeln und ein schlichter, leichter Low-Tech-Modus."] },
+    it: { title: "Modalità di gioco e low-tech", items: ["Modalità cooperativa e competitiva, retri delle carte illustrati per le 7 regole d'oro e una modalità low-tech sobria e leggera."] },
+    es: { title: "Modos de juego y low-tech", items: ["Modos cooperativo y competitivo, reversos de cartas ilustrados para las 7 reglas de oro y un modo low-tech sobrio y ligero."] },
   },
   {
     date: "2026-10-20",
     title: "Première version",
-    items: ["Le jeu de cartes « IA responsable » se joue sur les appareils des participants, avec un QR code pour rejoindre la partie."],
+    items: ["Le jeu de cartes « IA responsable » se joue sur les appareils des participants, qui rejoignent la partie avec un QR code."],
+    en: { title: "First version", items: ["The “Responsible AI” card game is played on participants' devices; they join the game with a QR code."] },
+    de: { title: "Erste Version", items: ["Das Kartenspiel „Verantwortungsvolle KI“ wird auf den Geräten der Teilnehmenden gespielt, die dem Spiel per QR-Code beitreten."] },
+    it: { title: "Prima versione", items: ["Il gioco di carte «IA responsabile» si gioca sui dispositivi dei partecipanti, che entrano nella partita con un QR code."] },
+    es: { title: "Primera versión", items: ["El juego de cartas «IA responsable» se juega en los dispositivos de los participantes, que se unen a la partida con un código QR."] },
   },
 ];
 
