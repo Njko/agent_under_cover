@@ -13,6 +13,7 @@ export const CHANGELOG = [
     date: "2026-12-08",
     title: "Vidéoprojecteur : la manche sur une table de jeu",
     items: [
+      "Sur le téléphone de chaque joueur : son rang dans l'ordre de parole, et un carnet « Mes soupçons » (Fiable, ? ou Louche pour chaque autre joueur) qui reste sur son téléphone.",
       "Dès « Rejoindre », la manche se joue autour d'une table : les joueurs y sont assis, le QR code est posé au centre, puis au tour de parole chacun a sa carte face cachée devant lui et la place de celui qui commence s'allume.",
       "En mode coopératif, la phase Débat montre une table aux couleurs de la règle d'or : chaque joueur y est assis dans l'ordre de parole, sa carte posée devant lui. « Révéler les cartes » les fait glisser au milieu de la table, puis les retourne.",
       "Au vote, on désigne le suspect en touchant sa carte. Au résultat, la carte undercover ressort en rouge, les autres s'estompent, et les points s'allument sur une piste de score, manche par manche.",
@@ -20,6 +21,7 @@ export const CHANGELOG = [
     en: {
       title: "Projector: the round on a game table",
       items: [
+        "On each player's phone: their place in the speaking order, and a “My suspicions” notebook (Trusted, ? or Shady for each other player) that stays on their phone.",
         "From “Join” onwards, the round is played around a table: the players sit there, the QR code lies in the middle, then during the reading turn each player has their card face down in front of them and the first speaker's seat lights up.",
         "In cooperative mode, the Debate phase shows a table in the colours of the golden rule: each player sits there in speaking order, with their card in front of them. “Reveal the cards” slides them to the middle of the table, then turns them over.",
         "At the vote, you accuse a suspect by tapping their card. At the result, the undercover card stands out in red, the others fade, and the points light up on a score track, round by round.",
@@ -28,6 +30,7 @@ export const CHANGELOG = [
     de: {
       title: "Beamer: die Runde an einem Spieltisch",
       items: [
+        "Auf dem Handy jeder Person: ihre Position in der Redereihenfolge und ein Notizbuch „Mein Verdacht“ (Glaubwürdig, ? oder Verdächtig für jede andere Person), das auf dem Handy bleibt.",
         "Ab „Beitreten“ wird die Runde an einem Tisch gespielt: Die Personen sitzen dort, der QR-Code liegt in der Mitte, dann hat beim Vorlesen jede ihre Karte verdeckt vor sich, und der Platz der Person, die beginnt, leuchtet auf.",
         "Im kooperativen Modus zeigt die Phase Debatte einen Tisch in den Farben der goldenen Regel: Jede Person sitzt dort in der Redereihenfolge, ihre Karte vor sich. „Karten aufdecken“ schiebt sie in die Tischmitte und dreht sie dann um.",
         "Bei der Abstimmung benennt man die verdächtige Person, indem man ihre Karte antippt. Beim Ergebnis hebt sich die Undercover-Karte rot hervor, die anderen verblassen, und die Punkte leuchten Runde für Runde auf einer Punkteleiste auf.",
@@ -36,6 +39,7 @@ export const CHANGELOG = [
     it: {
       title: "Videoproiettore: la manche su un tavolo da gioco",
       items: [
+        "Sul telefono di ogni giocatore: la sua posizione nell'ordine di parola e un taccuino «I miei sospetti» (Affidabile, ? o Sospetto per ogni altro giocatore) che resta sul suo telefono.",
         "Da «Unisciti», la manche si gioca attorno a un tavolo: i giocatori vi sono seduti, il QR code è al centro, poi durante il giro di parola ognuno ha la sua carta coperta davanti e il posto di chi inizia si illumina.",
         "In modalità cooperativa, la fase Dibattito mostra un tavolo nei colori della regola d'oro: ogni giocatore vi siede nell'ordine di parola, con la sua carta davanti. «Rivela le carte» le fa scivolare al centro del tavolo, poi le gira.",
         "Al voto, si indica il sospettato toccando la sua carta. Al risultato, la carta undercover risalta in rosso, le altre sbiadiscono e i punti si accendono su una pista del punteggio, manche dopo manche.",
@@ -44,6 +48,7 @@ export const CHANGELOG = [
     es: {
       title: "Videoproyector: la ronda en una mesa de juego",
       items: [
+        "En el teléfono de cada jugador: su posición en el orden de palabra y un cuaderno «Mis sospechas» (Fiable, ? o Sospechoso para cada otro jugador) que se queda en su teléfono.",
         "Desde «Unirse», la ronda se juega alrededor de una mesa: los jugadores están sentados, el código QR está en el centro, y en el turno de palabra cada uno tiene su carta boca abajo delante y el sitio de quien empieza se ilumina.",
         "En modo cooperativo, la fase Debate muestra una mesa con los colores de la regla de oro: cada jugador se sienta en el orden de palabra, con su carta delante. «Revelar las cartas» las desliza al centro de la mesa y luego les da la vuelta.",
         "En la votación, se señala al sospechoso tocando su carta. En el resultado, la carta undercover destaca en rojo, las demás se atenúan y los puntos se encienden en una pista de puntuación, ronda a ronda.",

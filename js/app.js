@@ -163,14 +163,14 @@ const store = {
 // Efface d'un téléphone tout ce qui concerne une partie (animateur ou joueur).
 function forgetGame(code) {
   for (const key of store.keys()) {
-    if ([`host:${code}`, `names:${code}`, `title:${code}`, `declared:${code}`].includes(key) || key.startsWith(`player:${code}:`)) store.remove(key);
+    if ([`host:${code}`, `names:${code}`, `title:${code}`, `declared:${code}`].includes(key) || key.startsWith(`player:${code}:`) || key.startsWith(`notes:${code}:`)) store.remove(key);
   }
   if (store.get("lastPlayer", null)?.code === code) store.remove("lastPlayer");
 }
 
 function forgetAllGames() {
   for (const key of store.keys()) {
-    if (/^(host|names|player|title):/.test(key) || key === "lastHost" || key === "lastPlayer") store.remove(key);
+    if (/^(host|names|player|title|notes):/.test(key) || key === "lastHost" || key === "lastPlayer") store.remove(key);
   }
 }
 
@@ -3652,6 +3652,59 @@ function viewJoin(prefill, seatPrefill, namesToken) {
   update();
 }
 
+// Écran du joueur : son rang dans l'ordre de parole (le même qu'au vidéoprojecteur).
+function speakingTurnHtml(game, deal, seat) {
+  const order = speakingOrder(deal);
+  const rank = order.indexOf(seat);
+  const names = knownNames(game.code);
+  const nameOf = (s) => esc(names[s] || t("player.n", { n: s }));
+  return `<p class="speak-turn"><span class="speak-turn-rank" aria-hidden="true">${rank + 1}</span>
+    <span>${rank === 0 ? t("play.turnFirst") : t("play.turnAfter", { rank: rank + 1, name: nameOf(order[rank - 1]) })}</span></p>`;
+}
+
+// Carnet « Mes soupçons » : pour chaque autre joueur, Fiable, ? ou Louche. Il reste sur ce téléphone
+// (localStorage, une page par manche), n'est envoyé nulle part et n'apparaît sur aucun autre écran.
+const NOTE_VALUES = ["ok", "unsure", "sus"];
+function notesHtml(game, deal, seat, round) {
+  const names = knownNames(game.code);
+  const notes = store.get(`notes:${game.code}:${seat}:${round}`, {});
+  const others = speakingOrder(deal).filter((s) => s !== seat);
+  return `
+    <section class="notes" aria-labelledby="notes-title">
+      <h2 id="notes-title">${t("notes.title")}</h2>
+      <p class="hint">${t("notes.hint")}</p>
+      <ul class="notes-list">
+        ${others
+          .map((s) => {
+            const name = esc(names[s] || t("player.n", { n: s }));
+            const value = NOTE_VALUES.includes(notes[s]) ? notes[s] : "unsure";
+            return `<li class="note">
+              <span class="note-name" id="note-${s}">${name}</span>
+              <div class="note-seg" role="radiogroup" aria-labelledby="note-${s}">
+                ${NOTE_VALUES.map(
+                  (v) => `<label class="note-opt note-opt--${v}"><input type="radio" name="note-${s}" value="${v}" data-seat="${s}" ${v === value ? "checked" : ""}>
+                    <span ${v === "unsure" ? 'aria-hidden="true"' : ""}>${t(`notes.${v}`)}</span>${v === "unsure" ? `<span class="visually-hidden">${t("notes.unsureLabel")}</span>` : ""}</label>`
+                ).join("")}
+              </div>
+            </li>`;
+          })
+          .join("")}
+      </ul>
+    </section>`;
+}
+
+function bindNotes(code, seat, round) {
+  const key = `notes:${code}:${seat}:${round}`;
+  app.querySelector(".notes")?.addEventListener("change", (e) => {
+    const input = e.target.closest("input[data-seat]");
+    if (!input) return;
+    const notes = store.get(key, {});
+    if (input.value === "unsure") delete notes[input.dataset.seat];
+    else notes[input.dataset.seat] = input.value;
+    store.set(key, notes);
+  });
+}
+
 function viewPlay(code, seat) {
   const game = decodeCode(code);
   if (!game || !(seat >= 1 && seat <= game.players)) return viewInvalid(code);
@@ -3686,13 +3739,16 @@ function viewPlay(code, seat) {
         }
       </div>
 
+      ${speakingTurnHtml(game, deal, seat)}
       ${secretHtml(deal.rule, playerCardHtml(game, deal, me))}
 
       <p class="hint">${playerHint(game)}</p>
+      ${notesHtml(game, deal, seat, round)}
       ${languagePicker()}
     </section>`;
 
   bindSecret();
+  bindNotes(game.code, seat, round);
   bindLanguagePicker();
   document.getElementById("prev").onclick = () => {
     store.set(key, Math.max(1, round - 1));
@@ -3748,7 +3804,8 @@ function viewPass(code) {
         <p class="label">${t("round.plain", { round: state.round, rounds: game.rounds })} · ${t("pass.label")}</p>
         <h1>${esc(playerName(state, seat))}</h1>
         <p>${t("pass.text")}</p>
-        ${secretHtml(deal.rule, playerCardHtml(game, deal, me))}
+        ${speakingTurnHtml(game, deal, seat)}
+      ${secretHtml(deal.rule, playerCardHtml(game, deal, me))}
         <p class="hint">${playerHint(game)}</p>
         <button class="btn btn--primary" id="next-seat">${t("pass.next")}</button>
       </section>`;

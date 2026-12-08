@@ -1256,6 +1256,29 @@ a.chip { display: inline-flex; align-items: center; text-decoration: none; }
 [data-tile-edition="testeur"], [data-card-edition="testeur"] { --ed: #5b21b6; }
 [data-tile-edition="dev"], [data-card-edition="dev"] { --ed: #9a3412; }
 [data-tile-edition="ops"], [data-card-edition="ops"] { --ed: #831843; }
+/* Écran du joueur : rang dans l'ordre de parole, et carnet « Mes soupçons » (notesHtml). */
+.speak-turn { display: flex; align-items: center; gap: 10px; margin: 12px 0; padding: 10px 12px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-m); }
+.speak-turn-rank { flex: none; display: grid; place-items: center; min-width: 2rem; height: 2rem; padding: 0 6px; border-radius: 99px; background: var(--primary); color: var(--primary-text); font-weight: 800; }
+.notes { margin: 20px 0 8px; }
+.notes h2 { margin: 0 0 2px; font-size: 1.15rem; }
+.notes > .hint { margin: 0 0 10px; }
+.notes-list { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.note { display: flex; align-items: center; gap: 10px; padding: 6px 6px 6px 12px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-m); }
+
+.note-name { min-width: 0; font-weight: 700; overflow-wrap: anywhere; }
+.note-seg { display: flex; flex: none; margin-left: auto; border: 1px solid var(--border); border-radius: var(--radius-s); overflow: hidden; }
+.note-opt { position: relative; display: grid; place-items: center; min-width: 44px; min-height: 44px; padding: 0 10px; font-size: var(--fs-s); font-weight: 700; color: var(--muted); cursor: pointer; }
+.note-opt + .note-opt { border-left: 1px solid var(--border); }
+.note-opt input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.note-opt:has(input:focus-visible) { outline: 3px solid var(--focus); outline-offset: -3px; }
+.note-opt--ok:has(input:checked) { background: var(--win-bg); color: var(--win); }
+.note-opt--unsure:has(input:checked) { background: var(--press-bg); color: var(--text); }
+.note-opt--sus:has(input:checked) { background: var(--danger-bg); color: var(--danger); }
+[data-lowtech] :is(.speak-turn, .note, .note-seg) { border-color: var(--text); border-radius: 0; background: transparent; }
+[data-lowtech] .speak-turn-rank { background: transparent; color: var(--text); border: 1px solid var(--text); border-radius: 0; }
+[data-lowtech] .note-opt { color: var(--text); }
+[data-lowtech] .note-opt:has(input:checked) { background: var(--text); color: var(--bg); }
+
 .edition-switch { display: grid; grid-template-columns: 1fr 1fr; border: 2px solid var(--primary); border-radius: var(--radius-m); overflow: hidden; margin-bottom: 12px; }
 .form .edition-switch label { flex-direction: row; justify-content: center; align-items: center; gap: 6px; padding: 10px 6px; color: var(--primary); font-weight: 700; cursor: pointer; text-align: center; }
 .edition-switch .ui-icon { margin-right: 2px; }
