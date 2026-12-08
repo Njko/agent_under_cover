@@ -11,127 +11,37 @@
 export const CHANGELOG = [
   {
     date: "2026-12-08",
-    title: "Erreurs de création de partie bien visibles",
-    items: ["Un réglage à corriger (aucune édition cochée pour le Mégamix, aucune règle d'or…) s'affiche désormais en tête de la rubrique concernée, entourée de rouge, au lieu de rester sous le formulaire."],
-    en: { title: "Game creation errors now visible", items: ["A setting to fix (no edition ticked for Mix, no golden rule…) is now shown at the top of the section concerned, outlined in red, instead of below the form."] },
-    de: { title: "Fehler beim Erstellen des Spiels gut sichtbar", items: ["Eine zu korrigierende Einstellung (keine Edition für den Mischmodus angekreuzt, keine goldene Regel…) wird jetzt oben im betroffenen, rot umrandeten Abschnitt angezeigt statt unter dem Formular."] },
-    it: { title: "Errori di creazione della partita ben visibili", items: ["Un'impostazione da correggere (nessuna edizione selezionata per il Mix, nessuna regola d'oro…) appare ora in cima alla sezione interessata, bordata di rosso, invece che sotto il modulo."] },
-    es: { title: "Errores de creación de partida bien visibles", items: ["Un ajuste por corregir (ninguna edición marcada para el Mix, ninguna regla de oro…) aparece ahora al principio de la sección correspondiente, enmarcada en rojo, en lugar de debajo del formulario."] },
-  },
-  {
-    date: "2026-12-08",
-    title: "Déclaration de l'atelier dans l'application installée",
-    items: ["La case « Déclarer l'atelier » est de retour à la création de partie dans l'application installée : le formulaire s'ouvre dans votre navigateur, et reste proposé sur l'écran de fin."],
-    en: { title: "Workshop declaration in the installed app", items: ["The “Log this workshop” box is back when creating a game in the installed app: the form opens in your browser, and is still offered on the end screen."] },
-    de: { title: "Workshop-Meldung in der installierten App", items: ["Das Kästchen „Workshop beim Erstellen des Spiels melden“ ist beim Erstellen eines Spiels in der installierten App zurück: Das Formular öffnet sich in Ihrem Browser und wird weiterhin auf dem Abschlussbildschirm angeboten."] },
-    it: { title: "Dichiarazione del workshop nell'app installata", items: ["La casella «Registra il workshop» torna nella creazione della partita nell'app installata: il modulo si apre nel browser e resta proposto nella schermata finale."] },
-    es: { title: "Declaración del taller en la aplicación instalada", items: ["La casilla «Registrar el taller» vuelve a la creación de partida en la aplicación instalada: el formulario se abre en tu navegador y sigue ofreciéndose en la pantalla final."] },
-  },
-  {
-    date: "2026-12-08",
     title: "Mode Mégamix et code de partie en 3 groupes",
     items: [
-      "Nouveau mode Mégamix : cochez plusieurs éditions, chaque manche mêle leurs cartes, une pastille indique l'édition de chaque carte, et la barre du haut prend les couleurs des éditions cochées.",
-      "Choix de l'édition plus compact, en tuiles.",
-      "Le code de partie passe à 12 caractères, affichés en 3 groupes de 4, plus faciles à lire et à retenir. Les parties créées avant cette mise à jour sont à recréer.",
+      "Nouveau mode Mégamix : cochez plusieurs éditions (choix en tuiles), chaque manche mêle leurs cartes, avec une pastille pour l'édition de chaque carte et une barre du haut aux couleurs des éditions cochées.",
+      "Le code de partie passe à 12 caractères, en 3 groupes de 4, plus faciles à lire. Les parties créées avant cette mise à jour sont à recréer.",
     ],
     en: {
       title: "Mix mode and a game code in 3 groups",
       items: [
-        "New Mix mode: tick several editions, each round mixes their cards, a badge shows each card's edition, and the top bar takes on the colours of the ticked editions.",
-        "More compact edition picker, with tiles.",
-        "The game code now has 12 characters, shown in 3 groups of 4, easier to read and remember. Games created before this update must be created again.",
+        "New Mix mode: tick several editions (picked as tiles), each round mixes their cards, with a badge for each card's edition and a top bar in the colours of the ticked editions.",
+        "The game code now has 12 characters, in 3 groups of 4, easier to read. Games created before this update must be created again.",
       ],
     },
     de: {
       title: "Mischmodus und Spielcode in 3 Gruppen",
       items: [
-        "Neuer Mischmodus: Kreuzen Sie mehrere Editionen an, jede Runde mischt ihre Karten, ein Etikett zeigt die Edition jeder Karte, und die obere Leiste nimmt die Farben der angekreuzten Editionen an.",
-        "Kompaktere Auswahl der Edition, in Kacheln.",
-        "Der Spielcode hat jetzt 12 Zeichen in 3 Vierergruppen, leichter zu lesen und zu merken. Vor diesem Update erstellte Spiele müssen neu erstellt werden.",
+        "Neuer Mischmodus: Kreuzen Sie mehrere Editionen an (Auswahl in Kacheln), jede Runde mischt ihre Karten, mit einem Etikett für die Edition jeder Karte und einer oberen Leiste in den Farben der angekreuzten Editionen.",
+        "Der Spielcode hat jetzt 12 Zeichen in 3 Vierergruppen, leichter zu lesen. Vor diesem Update erstellte Spiele müssen neu erstellt werden.",
       ],
     },
     it: {
       title: "Modalità Mix e codice di gioco in 3 gruppi",
       items: [
-        "Nuova modalità Mix: spunta più edizioni, ogni manche ne mescola le carte un'etichetta indica l'edizione di ogni carta e la barra in alto prende i colori delle edizioni spuntate.",
-        "Scelta dell'edizione più compatta, a riquadri.",
-        "Il codice di gioco passa a 12 caratteri, mostrati in 3 gruppi di 4, più facili da leggere e ricordare. Le partite create prima di questo aggiornamento vanno ricreate.",
+        "Nuova modalità Mix: spunta più edizioni (scelta a riquadri), ogni manche ne mescola le carte, con un'etichetta per l'edizione di ogni carta e la barra in alto nei colori delle edizioni spuntate.",
+        "Il codice di gioco passa a 12 caratteri, in 3 gruppi di 4, più facili da leggere. Le partite create prima di questo aggiornamento vanno ricreate.",
       ],
     },
     es: {
       title: "Modo Mezcla y código de partida en 3 grupos",
       items: [
-        "Nuevo modo Mezcla: marca varias ediciones, cada ronda mezcla sus cartas una etiqueta indica la edición de cada carta y la barra superior toma los colores de las ediciones marcadas.",
-        "Elección de la edición más compacta, en mosaicos.",
-        "El código de partida pasa a 12 caracteres, en 3 grupos de 4, más fáciles de leer y recordar. Las partidas creadas antes de esta actualización deben crearse de nuevo.",
-      ],
-    },
-  },
-  {
-    date: "2026-12-08",
-    title: "Déclaration de l'atelier toujours en vue",
-    items: [
-      "Sur grand écran et en mode Présentation, la case « Déclarer l'atelier » reste visible en bas de l'écran, à côté du bouton de création, et se souvient du dernier choix.",
-      "Case laissée décochée : l'écran de fin propose d'ouvrir le formulaire (dans « Autres actions » en mode Présentation).",
-    ],
-    en: {
-      title: "Workshop logging always in view",
-      items: [
-        "On large screens and in Presentation mode, the “Log this workshop” box stays visible at the bottom of the screen, next to the create button, and remembers your last choice.",
-        "Box left unticked: the end screen offers to open the form (under “More actions” in Presentation mode).",
-      ],
-    },
-    de: {
-      title: "Workshop-Meldung immer sichtbar",
-      items: [
-        "Auf großen Bildschirmen und im Präsentationsmodus bleibt das Kästchen „Workshop melden“ unten neben der Schaltfläche zum Erstellen sichtbar und merkt sich die letzte Wahl.",
-        "Kästchen nicht angekreuzt: Der Endbildschirm bietet an, das Formular zu öffnen (im Präsentationsmodus unter „Weitere Aktionen“).",
-      ],
-    },
-    it: {
-      title: "Registrazione del workshop sempre in vista",
-      items: [
-        "Su grande schermo e in modalità Presentazione, la casella « Registra il workshop » resta visibile in basso, accanto al pulsante di creazione, e ricorda l'ultima scelta.",
-        "Casella non spuntata: la schermata finale propone di aprire il modulo (in « Altre azioni » in modalità Presentazione).",
-      ],
-    },
-    es: {
-      title: "Registro del taller siempre a la vista",
-      items: [
-        "En pantalla grande y en modo Presentación, la casilla « Registrar el taller » queda visible abajo, junto al botón de creación, y recuerda la última elección.",
-        "Casilla sin marcar: la pantalla final propone abrir el formulario (en « Otras acciones » en modo Presentación).",
-      ],
-    },
-  },
-  {
-    date: "2026-12-08",
-    title: "Qui fait quoi sur les cartes",
-    items: [
-      "Sur les cartes, les personnes et les IA qui agissent sont en gras : les personnes soulignées d'un trait, l'IA en pointillés.",
-    ],
-    en: {
-      title: "Who does what on the cards",
-      items: [
-        "On the cards, the people and the AI taking action are in bold: people underlined with a solid line, AI with a dotted line.",
-      ],
-    },
-    de: {
-      title: "Wer macht was auf den Karten",
-      items: [
-        "Auf den Karten sind die handelnden Personen und KI fett: Personen durchgehend unterstrichen, KI gepunktet.",
-      ],
-    },
-    it: {
-      title: "Chi fa cosa sulle carte",
-      items: [
-        "Sulle carte, le persone e le IA che agiscono sono in grassetto: le persone sottolineate con una linea continua, l'IA a puntini.",
-      ],
-    },
-    es: {
-      title: "Quién hace qué en las cartas",
-      items: [
-        "En las cartas, las personas y las IA que actúan aparecen en negrita: las personas subrayadas con una línea continua y la IA con puntos.",
+        "Nuevo modo Mezcla: marca varias ediciones (elección en mosaicos), cada ronda mezcla sus cartas, con una etiqueta para la edición de cada carta y la barra superior en los colores de las ediciones marcadas.",
+        "El código de partida pasa a 12 caracteres, en 3 grupos de 4, más fáciles de leer. Las partidas creadas antes de esta actualización deben crearse de nuevo.",
       ],
     },
   },
@@ -140,93 +50,106 @@ export const CHANGELOG = [
     title: "Fin de manche et fin de partie",
     items: [
       "Arrêter la partie pendant une manche ne fait plus baisser le score : la manche interrompue est hors score.",
-      "Au vidéoprojecteur, la flèche suivante (ou la télécommande) mène du résultat au débrief, puis de la discussion à la manche suivante.",
-      "« Manche suivante » n'est mise en avant qu'à la dernière étape du débrief, et « Nouvelle partie » est rangée dans « Autres actions » en fin de partie.",
-      "« Hors de cause » remplace « disculpé », qui ne s'accordait pas avec les prénoms féminins.",
-      "Au vidéoprojecteur, le verdict de la manche n'est plus annoncé deux fois : il apparaît directement à l'étape « Résultat ».",
-      "Fin de partie : nouvelle étape « À retenir » avec les règles d'or travaillées, aussi dans les résultats des joueurs.",
-      "Sur le téléphone de l'animateur, le bouton du débrief s'affiche juste sous le résultat de la manche.",
-      "Côté joueur, « Résultats → » remplace « Fin de partie → », qui annonçait la fin trop tôt.",
+      "Au vidéoprojecteur, la flèche suivante (ou la télécommande) enchaîne résultat, débrief et manche suivante, et le verdict n'est plus annoncé deux fois.",
+      "Nouvelle étape « À retenir » en fin de partie, avec les règles d'or travaillées, aussi dans les résultats des joueurs.",
     ],
     en: {
       title: "End of round and end of game",
       items: [
         "Stopping the game during a round no longer lowers the score: the interrupted round is not scored.",
-        "On the projector, the next arrow (or the clicker) goes from the result to the debrief, then from the discussion to the next round.",
-        "“Next round” is only highlighted at the last debrief step, and “New game” moves to “More actions” at the end of the game.",
-        "On the projector, the round's verdict is no longer announced twice: it appears directly at the “Result” step.",
-        "End of game: a new “Takeaways” step lists the golden rules practised, also in the players' results.",
-        "On the facilitator's phone, the debrief button now shows right under the round result.",
-        "For players, “Results →” replaces “End of game →”, which announced the end too early.",
+        "On the projector, the next arrow (or the clicker) goes from the result to the debrief and on to the next round, and the verdict is no longer announced twice.",
+        "A new “Takeaways” step at the end of the game lists the golden rules practised, also in the players' results.",
       ],
     },
     de: {
       title: "Rundenende und Spielende",
       items: [
         "Wird das Spiel während einer Runde beendet, sinkt die Punktzahl nicht mehr: Die abgebrochene Runde wird nicht gewertet.",
-        "Am Beamer führt der Pfeil nach rechts (oder der Presenter) vom Ergebnis zur Nachbesprechung und von der Diskussion zur nächsten Runde.",
-        "„Nächste Runde“ wird erst im letzten Schritt der Nachbesprechung hervorgehoben, und „Neues Spiel“ steht am Spielende unter „Weitere Aktionen“.",
-        "Am Beamer wird das Ergebnis der Runde nicht mehr zweimal angekündigt: Es erscheint direkt im Schritt „Ergebnis“.",
-        "Spielende: Ein neuer Schritt „Zum Mitnehmen“ zeigt die geübten goldenen Regeln, auch in den Ergebnissen der Spielenden.",
-        "Auf dem Telefon der Spielleitung steht die Schaltfläche der Nachbesprechung direkt unter dem Rundenergebnis.",
-        "Für Spielende ersetzt „Ergebnisse →“ die Schaltfläche „Spielende →“, die das Ende zu früh ankündigte.",
+        "Am Beamer führt der Pfeil nach rechts (oder der Presenter) vom Ergebnis zur Nachbesprechung und weiter zur nächsten Runde, und das Ergebnis wird nicht mehr zweimal angekündigt.",
+        "Ein neuer Schritt „Zum Mitnehmen“ am Spielende zeigt die geübten goldenen Regeln, auch in den Ergebnissen der Spielenden.",
       ],
     },
     it: {
       title: "Fine della manche e fine della partita",
       items: [
         "Terminare la partita durante una manche non abbassa più il punteggio: la manche interrotta è fuori punteggio.",
-        "Al videoproiettore, la freccia avanti (o il telecomando) porta dal risultato al debriefing, poi dalla discussione alla manche successiva.",
-        "« Manche successiva » è evidenziata solo all'ultimo passaggio del debriefing e « Nuova partita » passa in « Altre azioni » a fine partita.",
-        "« Fuori sospetto » sostituisce « scagionato », che non si accordava con i nomi femminili.",
-        "Al videoproiettore, il verdetto della manche non viene più annunciato due volte: appare direttamente al passaggio « Risultato ».",
-        "Fine partita: un nuovo passaggio « Da ricordare » elenca le regole d'oro affrontate, anche nei risultati dei giocatori.",
-        "Sul telefono di chi conduce, il pulsante del debriefing appare subito sotto il risultato della manche.",
-        "Per i giocatori, « Risultati → » sostituisce « Fine partita → », che annunciava la fine troppo presto.",
+        "Al videoproiettore, la freccia avanti (o il telecomando) porta dal risultato al debriefing e poi alla manche successiva, e il verdetto non viene più annunciato due volte.",
+        "Un nuovo passaggio « Da ricordare » a fine partita elenca le regole d'oro affrontate, anche nei risultati dei giocatori.",
       ],
     },
     es: {
       title: "Fin de ronda y fin de partida",
       items: [
         "Terminar la partida durante una ronda ya no baja la puntuación: la ronda interrumpida no se puntúa.",
-        "En el proyector, la flecha siguiente (o el mando) lleva del resultado al debriefing y de la discusión a la ronda siguiente.",
-        "« Siguiente ronda » solo se destaca en el último paso del debriefing y « Nueva partida » pasa a « Otras acciones » al final de la partida.",
-        "« Fuera de sospecha » sustituye a « exculpado », que no concordaba con los nombres femeninos.",
-        "En el proyector, el veredicto de la ronda ya no se anuncia dos veces: aparece directamente en el paso « Resultado ».",
-        "Fin de la partida: un nuevo paso « Para recordar » muestra las reglas de oro trabajadas, también en los resultados de los jugadores.",
-        "En el teléfono de quien dirige, el botón del debriefing aparece justo debajo del resultado de la ronda.",
-        "Para los jugadores, « Resultados → » sustituye a « Fin de la partida → », que anunciaba el final demasiado pronto.",
+        "En el proyector, la flecha siguiente (o el mando) lleva del resultado al debriefing y luego a la ronda siguiente, y el veredicto ya no se anuncia dos veces.",
+        "Un nuevo paso « Para recordar » al final de la partida muestra las reglas de oro trabajadas, también en los resultados de los jugadores.",
       ],
     },
   },
   {
     date: "2026-12-08",
-    title: "Finitions de l'affichage",
+    title: "Création de partie plus claire",
     items: [
-      "Les mots ne sont plus coupés par un tiret en fin de ligne, apostrophes et « 1er » à la française, champ du nom de la partie au même style que les autres, et au vidéoprojecteur des boutons et des étapes qui tiennent sur une ligne.",
+      "La case « Déclarer l'atelier » est proposée partout, application installée comprise, reste visible à côté du bouton de création et se souvient du dernier choix ; laissée décochée, l'écran de fin propose le formulaire.",
+      "Un réglage à corriger s'affiche en tête de la rubrique concernée, entourée de rouge, au lieu de rester sous le formulaire.",
     ],
     en: {
-      title: "Display polish",
+      title: "Clearer game creation",
       items: [
-        "Words are no longer split with a hyphen at the end of a line, typographic apostrophes, a game name field styled like the others, and on the projector, buttons and steps that fit on one line.",
+        "The “Log this workshop” box is offered everywhere, installed app included, stays visible next to the create button and remembers your last choice; left unticked, the end screen offers the form.",
+        "A setting to fix is shown at the top of the section concerned, outlined in red, instead of below the form.",
       ],
     },
     de: {
-      title: "Feinschliff der Anzeige",
+      title: "Übersichtlicheres Erstellen des Spiels",
       items: [
-        "Wörter werden am Zeilenende nicht mehr mit Bindestrich getrennt, typografische Apostrophe, das Feld für den Spielnamen im gleichen Stil wie die anderen, und am Beamer passen Schaltflächen und Schritte in eine Zeile.",
+        "Das Kästchen „Workshop melden“ wird überall angeboten, auch in der installierten App, bleibt neben der Schaltfläche zum Erstellen sichtbar und merkt sich die letzte Wahl; nicht angekreuzt, bietet der Endbildschirm das Formular an.",
+        "Eine zu korrigierende Einstellung wird oben im betroffenen, rot umrandeten Abschnitt angezeigt statt unter dem Formular.",
       ],
     },
     it: {
-      title: "Rifiniture della visualizzazione",
+      title: "Creazione della partita più chiara",
       items: [
-        "Le parole non vengono più spezzate con un trattino a fine riga, apostrofi tipografici, il campo del nome della partita nello stesso stile degli altri e, al videoproiettore, pulsanti e passaggi su una sola riga.",
+        "La casella « Registra il workshop » è proposta ovunque, app installata compresa, resta visibile accanto al pulsante di creazione e ricorda l'ultima scelta; se non spuntata, la schermata finale propone il modulo.",
+        "Un'impostazione da correggere appare in cima alla sezione interessata, bordata di rosso, invece che sotto il modulo.",
       ],
     },
     es: {
-      title: "Retoques de la visualización",
+      title: "Creación de partida más clara",
       items: [
-        "Las palabras ya no se cortan con un guion al final de la línea, apóstrofos tipográficos, el campo del nombre de la partida con el mismo estilo que los demás y, en el proyector, botones y pasos que caben en una línea.",
+        "La casilla « Registrar el taller » se ofrece en todas partes, aplicación instalada incluida, queda visible junto al botón de creación y recuerda la última elección; sin marcar, la pantalla final propone el formulario.",
+        "Un ajuste por corregir aparece al principio de la sección correspondiente, enmarcada en rojo, en lugar de debajo del formulario.",
+      ],
+    },
+  },
+  {
+    date: "2026-12-08",
+    title: "Cartes plus lisibles",
+    items: [
+      "Les personnes et les IA qui agissent sont en gras (personnes soulignées d'un trait, IA en pointillés), les mots ne sont plus coupés en fin de ligne, et « Hors de cause » remplace « disculpé ».",
+    ],
+    en: {
+      title: "Easier-to-read cards",
+      items: [
+        "The people and the AI taking action are in bold (people underlined with a solid line, AI with a dotted line), and words are no longer split at the end of a line.",
+      ],
+    },
+    de: {
+      title: "Besser lesbare Karten",
+      items: [
+        "Die handelnden Personen und KI sind fett (Personen durchgehend unterstrichen, KI gepunktet), und Wörter werden am Zeilenende nicht mehr getrennt.",
+      ],
+    },
+    it: {
+      title: "Carte più leggibili",
+      items: [
+        "Le persone e le IA che agiscono sono in grassetto (persone sottolineate con una linea continua, IA a puntini), le parole non vengono più spezzate a fine riga e « Fuori sospetto » sostituisce « scagionato ».",
+      ],
+    },
+    es: {
+      title: "Cartas más legibles",
+      items: [
+        "Las personas y las IA que actúan aparecen en negrita (personas subrayadas con una línea continua, IA con puntos), las palabras ya no se cortan al final de la línea y « Fuera de sospecha » sustituye a « exculpado ».",
       ],
     },
   },
