@@ -7,7 +7,7 @@ L'application est **100 % statique** : elle tourne sur GitHub Pages, sans serveu
 ## Principe du jeu
 
 - L'animateur saisit les **prénoms** des joueurs (3 à 10) : chacun touche son prénom en rejoignant la partie.
-- Il choisit l'**édition** (Classique ou une édition spéciale, chacune avec sa couleur) ou un **Mélange** de plusieurs éditions cochées (chaque carte porte alors une pastille de son édition), le **nombre de manches** et les **règles d'or** jouées (toutes, quelques-unes ou une seule), au hasard ou dans l'ordre.
+- Il choisit l'**édition** (Classique ou une édition spéciale, chacune avec sa couleur) ou un **Mégamix** de plusieurs éditions cochées (chaque carte porte alors une pastille de son édition), le **nombre de manches** et les **règles d'or** jouées (toutes, quelques-unes ou une seule), au hasard ou dans l'ordre.
 - À chaque manche, une règle est tirée parmi celles choisies (toutes passent avant qu'une revienne) et annoncée : les cartes apparaissent face cachée avec le dos de la règle.
 - Les **équipiers** reçoivent chacun une bonne pratique de cette règle : deux joueurs n'ont jamais la même carte. Les parties se jouent toujours avec le jeu de base et l'extension : le jeu de base seul n'aurait pas assez de cartes différentes au-delà de 5 joueurs (4 bonnes pratiques pour la règle 1).
 - L'**undercover** reçoit la carte « UNDERCOVER » de la règle : elle parle du même sujet mais *enfreint* la règle. Deux undercovers sont possibles à partir de 7 joueurs (l'extension compte 4 cartes undercover par règle) : chacun reçoit alors une carte différente. Le mode compétitif et les 2 undercovers se choisissent en préparation « avancée » ; la préparation « simplifiée » joue en coopératif avec 1 undercover.

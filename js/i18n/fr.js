@@ -51,7 +51,7 @@ export default {
   "edition.testeur": "Testeur",
   "edition.dev": "Développeur",
   "edition.ops": "Ops",
-  "edition.melange": "Mélange",
+  "edition.melange": "Mégamix",
 
   "lowtech.toggleOn": "Mode low-tech activé : toucher pour revenir à l'affichage normal",
   "lowtech.toggleOff": "Activer le mode low-tech (moins de données, moins d'énergie)",
@@ -321,7 +321,7 @@ export default {
   "setup.editionHint.dev": "Édition spéciale : situations vécues par un développeur. 9 joueurs au plus.",
   "setup.editionHint.ops": "Édition spéciale : situations vécues par un ingénieur Ops. 9 joueurs au plus.",
   "setup.editionOne": "Une édition",
-  "setup.editionMix": "Mélange",
+  "setup.editionMix": "Mégamix",
   "setup.editionHint.melange": "Chaque manche mêle des cartes de plusieurs éditions cochées ; la règle jouée est la même pour tous. Jusqu'à 10 joueurs avec l'extension.",
   "setup.editionCount": "{n} éditions cochées sur {total}",
   "setup.editionAll": "Tout cocher",
@@ -578,7 +578,7 @@ export default {
   "invalid.enter": "Saisir un code",
 
   "error.players": "Le nombre de joueurs doit être compris entre {min} et {max}.",
-  "error.mixEditions": "Cochez au moins 2 éditions pour le mélange.",
+  "error.mixEditions": "Cochez au moins 2 éditions pour le Mégamix.",
   "error.undercovers": "Il faut 1 ou 2 undercovers.",
   "error.civilians": "Il faut au moins 2 équipiers : ajoutez des joueurs ou retirez un undercover.",
   "error.twoUndercovers": "Deux undercovers, c'est à partir de {n} joueurs : ajoutez des joueurs ou choisissez 1 undercover.",

@@ -20,9 +20,9 @@ export const CHANGELOG = [
   },
   {
     date: "2026-12-08",
-    title: "Mode Mélange et code de partie en 3 groupes",
+    title: "Mode Mégamix et code de partie en 3 groupes",
     items: [
-      "Nouveau mode Mélange : cochez plusieurs éditions, chaque manche mêle leurs cartes, une pastille indique l'édition de chaque carte, et la barre du haut prend les couleurs des éditions cochées.",
+      "Nouveau mode Mégamix : cochez plusieurs éditions, chaque manche mêle leurs cartes, une pastille indique l'édition de chaque carte, et la barre du haut prend les couleurs des éditions cochées.",
       "Choix de l'édition plus compact, en tuiles.",
       "Le code de partie passe à 12 caractères, affichés en 3 groupes de 4, plus faciles à lire et à retenir. Les parties créées avant cette mise à jour sont à recréer.",
     ],
