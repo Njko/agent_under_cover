@@ -1646,7 +1646,7 @@ a.chip { display: inline-flex; align-items: center; text-decoration: none; }
   :root[data-present] .play-table {
     --felt: var(--rule1);
     position: relative; flex: 1; align-self: stretch; min-height: 0; display: flex; flex-direction: column; gap: 0.3rem;
-    padding: 0.4rem 1rem; border-radius: 2.4rem; overflow: hidden;
+    padding: 0.4rem 1rem; border-radius: 2.4rem;
     background: radial-gradient(ellipse at 50% 40%, color-mix(in srgb, var(--felt) 88%, #fff) 0%, var(--felt) 50%, color-mix(in srgb, var(--felt) 70%, #000) 100%);
     box-shadow: inset 0 0 0 0.35rem rgb(255 255 255 / 0.14), inset 0 0 2.5rem rgb(0 0 0 / 0.35), 0 0.5rem 1.4rem rgb(0 0 0 / 0.18);
   }
@@ -1658,8 +1658,8 @@ a.chip { display: inline-flex; align-items: center; text-decoration: none; }
   :root[data-present] .play-table--r7 { --felt: var(--rule7); }
   :root[data-present] .play-table:not(.is-revealed) .read-cards { visibility: hidden; }
   :root[data-present] .play-table .read-cards { align-items: center; }
-  /* Panorama : les cartes défilent d'un bord à l'autre du tapis, qui les coupe à son arrondi. */
-  :root[data-present] .play-table .read-cards.is-panorama { margin-inline: -1rem; }
+  /* Panorama : les cartes défilent d'un bord à l'autre de l'écran, par-dessus le bord du tapis. */
+  :root[data-present] .play-table .read-cards.is-panorama { margin-inline: calc(-1rem - max(24px, 3vw)); }
   :root[data-present] .play-seats { display: flex; justify-content: space-evenly; gap: 0.6rem; margin: 0; padding: 0; list-style: none; }
   :root[data-present] .play-seats--top { flex-direction: row-reverse; }
   :root[data-present] .play-seat { display: flex; flex-direction: column; align-items: center; gap: 0.35rem; min-width: 0; }
@@ -1697,7 +1697,11 @@ a.chip { display: inline-flex; align-items: center; text-decoration: none; }
     position: absolute; left: 0; top: 0; width: var(--card-w, 10rem); height: var(--card-h, 14rem);
     margin: 0; padding: 0; border: 0; border-radius: var(--radius); background: transparent; cursor: pointer;
   }
-  :root[data-present] .read-card-pick:hover { box-shadow: 0 0 0 0.25rem var(--surface), 0 0 0 0.45rem var(--danger); }
+  /* Survol : la carte se soulève, comme prise en main ; le focus clavier garde un contour net. */
+  :root[data-present] .play--vote .read-card .flip { transition: transform 0.15s ease-out, box-shadow 0.15s ease-out; border-radius: var(--radius); }
+  :root[data-present] .play--vote .read-card:has(.read-card-pick:hover) .flip { transform: translateY(-0.5rem); box-shadow: 0 1rem 1.6rem rgb(0 0 0 / 0.45); }
+  :root[data-present] .play--vote .read-card:has(.read-card-pick:hover) .read-card-pick { transform: translateY(-0.5rem); }
+  :root[data-present] .play--vote .read-cards { padding-top: 0.7rem; }
   :root[data-present] .read-card-pick:focus-visible { outline: 0.25rem solid var(--surface); outline-offset: 0.15rem; box-shadow: 0 0 0 0.6rem var(--focus); }
   :root[data-present] .play--vote .read-card.is-out .flip { opacity: 0.6; }
   /* Résultat : la carte undercover entourée de rouge, les autres estompées. */
