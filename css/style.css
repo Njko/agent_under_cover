@@ -2097,7 +2097,10 @@ section > .chips { flex-wrap: wrap; margin: 8px 0 16px; }
   /* Changement d'écran : léger fondu montant. */
   :root:not([data-lowtech]) #app.view-enter { animation: rise-in 0.22s ease-out; }
   /* Vidéoprojecteur : même fondu à chaque changement de phase de la manche. */
-  :root:not([data-lowtech]) #app[data-stage] .stage-body > * { animation: rise-in 0.22s ease-out; }
+  :root:not([data-lowtech]) #app[data-stage] .stage-body > :not(.play) { animation: rise-in 0.22s ease-out; }
+  /* Table de jeu : elle reste en place d'une phase à l'autre (pas de fondu, qui la ferait clignoter) ;
+     seul ce qui change au-dessus et au centre apparaît en fondu. */
+  :root:not([data-lowtech]) #app[data-stage] .play :is(.play-top, .play-center, .stage-debate-top) { animation: fade-in 0.25s ease-out; }
   /* Retournement des cartes lues (revealReadCards : départs échelonnés, 1 s en tout). */
   :root:not([data-lowtech]) .flip-inner { transition: transform 0.4s ease-in-out; }
 
@@ -2129,6 +2132,7 @@ section > .chips { flex-wrap: wrap; margin: 8px 0 16px; }
 }
 .score-delta { display: inline-block; margin-left: 6px; font-weight: 800; color: var(--win); animation: score-delta 1.4s ease-out forwards; }
 @keyframes rise-in { from { opacity: 0; transform: translateY(8px); } }
+@keyframes fade-in { from { opacity: 0; } }
 @keyframes pop-in { from { opacity: 0; transform: scale(0.85); } }
 @keyframes win-glow { from { box-shadow: 0 0 0 0 var(--win); } to { box-shadow: 0 0 0 14px transparent; } }
 @keyframes score-delta {
