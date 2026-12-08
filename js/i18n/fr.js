@@ -317,9 +317,9 @@ export default {
   "setup.title": "Nouvelle partie",
   "setup.editionHint.classique": "Pour un public large.",
   "setup.editionHint.po": "Édition spéciale : situations vécues par un Product Owner.",
-  "setup.editionHint.testeur": "Édition spéciale : situations vécues par un testeur. 9 joueurs au plus.",
-  "setup.editionHint.dev": "Édition spéciale : situations vécues par un développeur. 9 joueurs au plus.",
-  "setup.editionHint.ops": "Édition spéciale : situations vécues par un ingénieur Ops. 9 joueurs au plus.",
+  "setup.editionHint.testeur": "Édition spéciale : situations vécues par un testeur. 9 joueurs max.",
+  "setup.editionHint.dev": "Édition spéciale : situations vécues par un développeur. 9 joueurs max.",
+  "setup.editionHint.ops": "Édition spéciale : situations vécues par un ingénieur Ops. 9 joueurs max.",
   "setup.editionOne": "Par édition",
   "setup.editionMix": "Mégamix",
   "setup.editionHint.melange": "Chaque manche mêle des cartes de plusieurs éditions cochées ; la règle jouée est la même pour tous. Jusqu'à 10 joueurs avec l'extension.",
@@ -585,7 +585,7 @@ export default {
   "error.noRule": "Choisissez au moins une règle d'or.",
   "error.baseDeck": "Au-delà de {n} joueurs, le jeu de base n'a pas assez de cartes différentes.",
   "error.shortage": "La règle d'or {id} n'a que {available} bonnes pratiques dans ce jeu de cartes, pour {civilians} équipiers : ajoutez un undercover ou retirez cette règle.",
-  "error.editionShortage": "L'édition {edition} n'a pas assez de cartes pour {players} joueurs : {available} bonnes pratiques par règle d'or, pour {civilians} équipiers. Passez en {mix} ou jouez à {max} joueurs au plus.",
+  "error.editionShortage": "L'édition {edition} n'a pas assez de cartes pour {players} joueurs : {available} bonnes pratiques par règle d'or, pour {civilians} équipiers. Passez en {mix} ou jouez à {max} joueurs max.",
   "error.rounds": "Le nombre de manches doit être compris entre 1 et {max}.",
 
   // Pages d'entrée des liens (scripts/liens-generer.mjs) et image d'aperçu (scripts/apercu.py).
