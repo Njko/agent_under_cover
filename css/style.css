@@ -1829,9 +1829,10 @@ a.chip { display: inline-flex; align-items: center; text-decoration: none; }
   :root[data-present] .stage-steps {
     position: relative; list-style: none; display: flex; flex-wrap: nowrap; align-items: center; gap: 0.9rem; margin: 0 0.4rem; padding: 0;
   }
-  /* Le fil qui relie les étapes. */
-  :root[data-present] .stage-steps::before { content: ""; position: absolute; left: 0.4rem; right: 0.4rem; top: 50%; height: 1px; background: var(--border); }
   :root[data-present] .stage-steps li { position: relative; }
+  /* Le fil qui relie les étapes : un trait dans chaque intervalle, jamais sous un nom (ni contour ni fond
+     autour des points et des noms, qui masqueraient des lettres). */
+  :root[data-present] .stage-steps li + li::before { content: ""; position: absolute; right: calc(100% + 0.3rem); width: 0.45rem; top: 50%; height: 1px; background: var(--border); }
   /* Barre sur une seule ligne : aucun libellé (étape, bouton) ne passe sur deux lignes. */
   :root[data-present] :is(.stage-dot, .stage-end .btn, .stage-end summary) { white-space: nowrap; }
   :root[data-present] .stage-dot {
@@ -1840,14 +1841,14 @@ a.chip { display: inline-flex; align-items: center; text-decoration: none; }
   }
   :root[data-present] .stage-dot-n {
     position: relative; z-index: 1; display: block; width: 0.55rem; height: 0.55rem; border-radius: 50%; font-size: 0; background: var(--step-faint);
-    box-shadow: 0 0 0 0.25rem var(--bg); transition: background-color 0.2s, scale 0.2s;
+    transition: background-color 0.2s, scale 0.2s;
   }
   /* Noms des étapes : toujours affichés, en gris clair ; l'étape en cours ressort en couleur du texte. */
   :root[data-present] .stage-dot {
     --step-faint: color-mix(in srgb, var(--muted) 50%, var(--bg));
     color: var(--step-faint); transition: color 0.35s ease;
   }
-  :root[data-present] .stage-dot-label { padding: 0 0.3rem 0 0.4rem; background: var(--bg); }
+  :root[data-present] .stage-dot-label { padding: 0 0.3rem 0 0.4rem; }
   :root[data-present] :is(.stage-dot[aria-current], .stage-dot.was-current) { color: var(--text); }
   :root[data-present] .stage-dot[aria-current] .stage-dot-n { background: var(--primary); scale: 1.45; }
   :root[data-present] .stage-dot.not-yet { color: var(--step-faint); }
@@ -1964,7 +1965,7 @@ a.chip { display: inline-flex; align-items: center; text-decoration: none; }
   :root[data-present]:has(#app[data-stage]) .modal-box .card-text { font-size: 1.3rem; }
 
   /* Low-tech : pas d'ombre ni de fond coloré pour l'étape en cours, un trait suffit. */
-  :root[data-present][data-lowtech] .stage-steps::before { display: none; }
+  :root[data-present][data-lowtech] .stage-steps li::before { display: none; }
   :root[data-present][data-lowtech] .stage-dot[aria-current] .stage-dot-label { text-decoration: underline; text-underline-offset: 0.25em; text-decoration-thickness: 2px; }
   :root[data-present][data-lowtech] .stage-more-menu { box-shadow: none; }
 }

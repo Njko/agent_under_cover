@@ -2518,8 +2518,7 @@ function glideStageDot(ctl) {
   const from = app.querySelector(`.stage-dot[data-phase="${prev.phase}"]`);
   const to = app.querySelector(".stage-dot[aria-current]");
   if (!from || !to) return;
-  // Point de départ : la barre telle qu'elle était, sans transition. Le point passe par-dessus les noms,
-  // sans son halo (qui effacerait des lettres sur son passage).
+  // Point de départ : la barre telle qu'elle était, sans transition. Le point passe par-dessus les noms.
   from.classList.add("was-current");
   to.classList.add("not-yet");
   const dot = to.querySelector(".stage-dot-n");
@@ -2528,7 +2527,7 @@ function glideStageDot(ctl) {
   requestAnimationFrame(() => {
     from.classList.remove("was-current");
     to.classList.remove("not-yet");
-    dot.animate([{ transform: `translateX(${dx}px)`, scale: 1, boxShadow: "none" }, { transform: "none", boxShadow: "none" }], { duration: 450, easing: "cubic-bezier(0.3, 0, 0.2, 1)" });
+    dot.animate([{ transform: `translateX(${dx}px)`, scale: 1 }, { transform: "none" }], { duration: 450, easing: "cubic-bezier(0.3, 0, 0.2, 1)" });
   });
 }
 
