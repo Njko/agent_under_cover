@@ -548,7 +548,7 @@ export default {
   "end.title": "Fin de partie",
   "end.qr": "QR code des résultats de la partie",
   "end.share": "Résultats de l'atelier",
-  "end.shareHint": "Scannez ce code pour retrouver le récapitulatif de cette session et les pratiques/cas d'usages que vous avez débattus",
+  "end.shareHint": "Scannez ce code pour retrouver le récapitulatif de cette session et les pratiques/cas d'usage que vous avez débattus",
   "end.declare": "Déclarer l'atelier",
   "end.declareHint": "Ouvrez le formulaire de votre organisation pour compter les participants par direction. Aucun prénom n'est transmis.",
   "end.declareOpen": "Ouvrir le formulaire",
