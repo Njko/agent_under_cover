@@ -2184,6 +2184,15 @@ section > .chips { flex-wrap: wrap; margin: 8px 0 16px; }
 .secret .card { height: 100%; }
 .secret .card-text { overflow: visible; }
 .secret-cover--back .back { height: 100%; object-fit: cover; }
+/* Mode Présentation mémorisé sur un ordinateur où l'on joue : les textes doublent, la carte doit suivre.
+   Largeur en rem (340 px à 16 px), plafonnée pour tenir dans la hauteur de l'écran : sinon le texte agrandi allonge la carte et le dos, rogné par
+   object-fit: cover, perd ses bords. */
+@media (min-width: 1024px) {
+  :root[data-present] { --secret-w: min(21.25rem, 100vw - 32px, (100vh - 4rem) * 640 / 893); }
+  :root[data-present] .secret { width: min(var(--secret-w), 100%); min-height: calc(var(--secret-w) * 893 / 640); }
+  :root[data-present] .secret-toggle { width: min(var(--secret-w), 100%); }
+  :root[data-present] .secret-hint { max-width: var(--secret-w); }
+}
 
 /* =============================================================================================
    Animations sobres (thème normal uniquement)
