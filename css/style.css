@@ -1735,6 +1735,17 @@ a.chip { display: inline-flex; align-items: center; text-decoration: none; }
   /* Même place en haut à toutes les étapes (soulèvement au survol du vote, étiquette du résultat) : les
      cartes ne bougent pas d'une étape à l'autre. */
   :root[data-present] .play > .read-cards { padding-top: 0.9rem; }
+  /* Débrief, étape « Pourquoi » : encart à droite de la carte undercover, posé sur la table. */
+  :root[data-present] .read-why { flex: 0 0 calc(var(--card-w, 10rem) * 1.5); display: flex; align-items: center; height: var(--card-h, 14rem); }
+  :root[data-present] #app[data-stage] .read-why .why {
+    margin: 0; max-height: 100%; overflow: hidden; padding: 1rem 1.2rem; line-height: 1.35; text-align: left;
+    background: var(--card-bg, var(--surface)); color: var(--text); border-left-width: 0.4rem; border-radius: var(--radius); box-shadow: 0 0.6rem 1.6rem rgb(0 0 0 / 0.35);
+    animation: why-in 0.45s 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  }
+  :root[data-present] .read-why-title { display: block; margin-bottom: 0.4rem; font-size: 0.6em; text-transform: uppercase; letter-spacing: 0.05em; color: var(--danger); }
+  @keyframes why-in { from { opacity: 0; transform: translateX(-1.5rem); } }
+  :root[data-lowtech] .read-why .why { animation: none; }
+  @media (prefers-reduced-motion: reduce) { :root[data-present] #app[data-stage] .read-why .why { animation: none; } }
   :root[data-present] .play > .read-cards:not(.is-revealed) { visibility: hidden; }
   /* Low-tech : la table n'est qu'un contour ; les cartes posées dessus le masquent. */
   :root[data-present][data-lowtech] .play > .read-cards .flip-face { background: var(--bg); }
@@ -1935,7 +1946,6 @@ a.chip { display: inline-flex; align-items: center; text-decoration: none; }
   /* Débrief : la carte undercover, son explication, les cartes des équipiers, puis les questions.
      Les règles du débrief habituel (#app[data-view="debrief"]) sont neutralisées par #app[data-stage]. */
   :root[data-present] #app[data-stage] > .stage { display: grid; grid-template-columns: minmax(0, 1fr); align-items: stretch; }
-  :root[data-present] .stage-uc, :root[data-present] .stage-civ, :root[data-present] .stage-why { text-align: center; }
   :root[data-present] .stage-cards { display: grid; gap: 0.8rem; grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr)); text-align: left; margin-top: 0.4rem; }
   :root[data-present] #app[data-stage] .stage-cards .card { margin: 0; min-height: 0; }
     /* La règle est dans l'en-tête de l'écran : le bandeau des cartes garde sa couleur, sans texte. */
@@ -1943,12 +1953,7 @@ a.chip { display: inline-flex; align-items: center; text-decoration: none; }
   :root[data-present] #app[data-stage] .stage-cards .card-head > * { display: none; }
   /* Carte undercover : liseré rouge, dans la couleur de son cadre. */
   :root[data-present] #app[data-stage] :is(.stage-cards, .flip-front) .card--undercover .card-head { background: var(--danger); }
-  :root[data-present] .stage-uc .stage-title, :root[data-present] .stage-civ .stage-title, :root[data-present] .stage-why .stage-title { font-size: 1.5rem; }
-  :root[data-present] .stage-civ .stage-title { font-size: 1.2rem; margin-bottom: 0.3rem; }
-  :root[data-present] .stage-civ .stage-cards { gap: 0.5rem; }
   /* Équipiers : taille du texte selon le nombre de cartes (jusqu'à 9 sur trois lignes). */
-  :root[data-present] #app[data-stage] .stage-civ .card-text { font-size: 0.95rem; line-height: 1.3; padding: 0.5rem 0.8rem; }
-  :root[data-present] #app[data-stage] .stage-civ .card-label { font-size: var(--fs-s); font-weight: 700; margin: 0 0.8rem 0.5rem; padding-top: 0.2rem; }
   /* Panorama (fitStageCards) : cartes côte à côte sur toute la largeur, défilement horizontal seulement.
      Un peu plus de trois cartes visibles : la carte coupée à droite invite à faire défiler. */
   :root[data-present] .stage-body > :has(> .stage-cards--panorama) { width: 100%; text-align: left; }
@@ -1967,11 +1972,6 @@ a.chip { display: inline-flex; align-items: center; text-decoration: none; }
   :root[data-present] #app[data-stage] .stage-cards--uc .card-text { font-size: 1.55rem; line-height: 1.3; padding: 0.8rem 1.2rem; }
   :root[data-present] #app[data-stage] .stage-cards--uc .card-label { font-size: 1.2rem; font-weight: 700; }
   :root[data-present] #app[data-stage] .stage-cards--uc:has(.card + .card) .card-text { font-size: 1.15rem; }
-  :root[data-present] .stage-why-item { margin: 0 auto 1rem; max-width: 48rem; text-align: left; }
-  :root[data-present] .stage-quote { margin: 0 0 0.6rem; padding-left: 0.8rem; border-left: 4px solid var(--danger); font-size: 1rem; color: var(--muted); }
-  :root[data-present] #app[data-stage] .stage-why .why { margin: 0; font-size: 1.6rem; line-height: 1.35; padding: 0.9rem 1.2rem; }
-  :root[data-present] #app[data-stage] .stage-why:has(.stage-why-item + .stage-why-item) .why { font-size: 1.15rem; padding: 0.6rem 1rem; }
-  :root[data-present] .stage-why:has(.stage-why-item + .stage-why-item) .stage-quote { font-size: var(--fs-s); margin-bottom: 0.4rem; }
   :root[data-present] .stage-questions { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 17rem); align-items: center; gap: 2rem; }
   :root[data-present] .stage-questions .stage-title { font-size: 1rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
   :root[data-present] .stage-question { font-size: 1.5rem; font-weight: 700; line-height: 1.25; margin-bottom: 1rem; }

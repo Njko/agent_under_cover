@@ -2363,11 +2363,11 @@ function bindHost(code, game, deal, result, url) {
 // - Manche : Rejoindre, Tour de parole, Débat, Vote, Résultat. Les phases suivent l'état de la partie :
 //   une manche gagnée affiche « Résultat » ; un suspect disculpé (ou un équipier éliminé) ramène au
 //   débat (voir eliminate).
-// - Débrief : carte undercover, pourquoi elle enfreint la règle, cartes des équipiers, questions.
+// - Débrief : carte undercover et pourquoi elle enfreint la règle, cartes des équipiers, questions.
 // - Fin de partie : score, récapitulatif des manches, résultats pour les joueurs (QR code).
 // L'étape affichée est mémorisée dans l'état de l'animateur (hostState) : un rechargement la retrouve.
 const STAGE_PHASES = ["join", "talk", "debate", "vote", "result"];
-const STAGE_DEBRIEF = ["uc", "why", "civ", "talk"];
+const STAGE_DEBRIEF = ["uc", "civ", "talk"];
 const STAGE_END = ["score", "rounds", "rules", "share"];
 
 // Écran en phases affiché : { phases, phase, label(p), locked(p), go(p) }. Remis à zéro par render().
@@ -2872,18 +2872,21 @@ function editNames(code, game) {
 // Débrief au vidéoprojecteur, cartes undercover et cartes des équipiers : la même table de jeu, vue de
 // biais, que pendant le Débat et le Vote. Le titre de l'étape est derrière la table (play-back), les
 // cartes sont posées à plat par-dessus, face visible, avec le nom de qui les avait (read-cards,
-// fitReadCards). La carte undercover est entourée de rouge, comme au Résultat.
+// fitReadCards). La carte undercover est entourée de rouge, comme au Résultat, avec à sa droite un
+// encart qui dit pourquoi elle enfreint la règle. Plusieurs undercovers : carte, encart, carte,
+// encart… en panorama.
 function debriefTableHtml(rule, title, cards, note = "") {
   const items = cards
     .map(
-      ({ card, label, uc }) => `
+      ({ card, label, uc, why }) => `
         <li class="read-card is-flipped ${uc ? "is-undercover" : ""}">
           <div class="flip"><div class="flip-inner">
             <div class="flip-face flip-back" aria-hidden="true">${backImg(rule, "back", { lazy: false })}</div>
             <div class="flip-face flip-front">${cardHtml({ ruleId: rule.id, card, label })}</div>
           </div></div>
           ${uc ? `<span class="read-card-tag">${t("role.undercover")}</span>` : ""}
-        </li>`
+        </li>
+        ${why ? `<li class="read-why"><p class="why"><strong class="read-why-title">${t("card.why")}</strong> ${esc(why)}</p></li>` : ""}`
     )
     .join("");
   return `
@@ -2906,21 +2909,9 @@ function viewDebriefStage(code, game, deal, shown, { label, holders, distributed
       debriefTableHtml(
         rule,
         t("debrief.undercovers", { n: deal.undercovers.length }),
-        deal.undercovers.map((u) => ({ card: u, label: holders(u), uc: true })),
+        deal.undercovers.map((u) => ({ card: u, label: holders(u), uc: true, why: cardText(u, "why") })),
         unplayed ? `<p class="stage-out">${t("debrief.unplayedNote")}</p>` : ""
       ),
-    why: () => `
-      <div class="stage-why">
-        <h2 class="stage-title">${t("stage.whyTitle")}</h2>
-        ${deal.undercovers
-          .map(
-            (u) => `<figure class="stage-why-item">
-              <blockquote class="stage-quote">${markSubjects(cardText(u), lang, esc)}</blockquote>
-              <figcaption class="why">${esc(cardText(u, "why"))}</figcaption>
-            </figure>`
-          )
-          .join("")}
-      </div>`,
     civ: () => debriefTableHtml(rule, t("debrief.civilians"), distributed.map((c) => ({ card: c, label: holders(c) }))),
     talk: () => `
       <div class="stage-questions">
@@ -3148,6 +3139,7 @@ function followHorizon(play, ms) {
 // sinon une taille qui laisse voir 5 cartes entières et le début de la 6e, et le panorama défile pour
 // les suivantes. Jamais plus haut que la place sous le minuteur ; le texte de chaque carte se réduit
 // pour tenir dans la carte.
+const WHY_W = 1.5;
 function fitReadCards() {
   fitPlay();
   const list = app.querySelector(".read-cards");
@@ -3159,14 +3151,16 @@ function fitReadCards() {
   const maxH = Math.max(120, list.clientHeight - pad - (foot?.offsetHeight || 0) - gap / 2);
   const side = Math.max(24, innerWidth * 0.03); // marge de la page, de chaque côté
   // Débrief : une ou deux cartes seulement (undercover) gardent la taille des cartes de la manche.
-  const n = list.closest(".play--debrief") ? Math.max(items.length, 5) : items.length;
-  const fitW = (list.clientWidth - 2 * side - (n - 1) * gap) / n;
+  // Encart « pourquoi » : WHY_W fois la largeur d'une carte.
+  const units = items.reduce((u, el) => u + (el.classList.contains("read-why") ? WHY_W : 1), 0);
+  const n = list.closest(".play--debrief") ? Math.max(units, 5) : units;
+  const fitW = (list.clientWidth - 2 * side - (items.length - 1) * gap) / n;
   const fiveW = (list.clientWidth - side - 5 * gap) / 5.35;
   const h = Math.min(maxH, (Math.max(fitW, fiveW) * 893) / 640);
   const w = (h * 640) / 893;
   list.style.setProperty("--card-h", `${h}px`);
   list.style.setProperty("--card-w", `${w}px`);
-  const overflows = items.length * w + (items.length - 1) * gap > list.clientWidth - 2 * side + 1;
+  const overflows = units * w + (items.length - 1) * gap > list.clientWidth - 2 * side + 1;
   list.classList.toggle("is-panorama", overflows);
   if (overflows) {
     list.tabIndex = 0;
@@ -3180,9 +3174,13 @@ function fitReadCards() {
   // jusqu'à 0,45 rem tant qu'une carte déborde.
   const cards = [...list.querySelectorAll(".flip-front .card")];
   let size = Math.max(1, (w * 0.075) / (parseFloat(getComputedStyle(document.documentElement).fontSize) || 16));
-  const apply = () => cards.forEach((card) => (card.querySelector(".card-text").style.fontSize = `${size}rem`));
+  const whys = [...list.querySelectorAll(".read-why .why")];
+  const apply = () => {
+    cards.forEach((card) => (card.querySelector(".card-text").style.fontSize = `${size}rem`));
+    whys.forEach((why) => (why.style.fontSize = `${size}rem`));
+  };
   apply();
-  while (size > 0.45 && cards.some((card) => card.scrollHeight > card.clientHeight + 1)) {
+  while (size > 0.45 && [...cards, ...whys].some((el) => el.scrollHeight > el.clientHeight + 1)) {
     size -= 0.05;
     apply();
   }
