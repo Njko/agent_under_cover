@@ -2919,8 +2919,8 @@ function viewDebriefStage(code, game, deal, shown, { label, holders, distributed
           <h2 class="stage-title">${t("debrief.questions")}</h2>
           <p class="stage-question">${esc(ruleText(rule, "question"))}</p>
           <ul class="stage-more-questions">
-            <li>${t("debrief.q3")}</li>
             <li>${t("debrief.q2")}</li>
+            <li>${t("debrief.q3")}</li>
             <li>${t("debrief.q4")}</li>
           </ul>
         </div>
@@ -3478,8 +3478,8 @@ function viewDebrief(code, { round, names, back, mySeat = null, unplayed = false
       ${names ? "" : timerHtml(game.mode === "coop", "debrief")}
       <ul class="questions">
         <li><strong>${esc(ruleText(rule, "question"))}</strong></li>
-        <li>${t("debrief.q3")}</li>
         <li>${t("debrief.q2")}</li>
+        <li>${t("debrief.q3")}</li>
         <li>${t("debrief.q4")}</li>
       </ul>
       </div>

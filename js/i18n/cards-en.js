@@ -8,37 +8,37 @@ export default {
     1: {
       theme: "Human Oversight & Accountability",
       summary: "AI remains under human control at every stage of its use.",
-      question: "Where you work, who checks what the AI produces before it is used?",
+      question: "Tell us about a time someone reviewed, or should have reviewed, what the AI had produced.",
     },
     2: {
       theme: "Security & Robustness",
       summary: "Use of AI systems that are effective, reliable and secure.",
-      question: "Where you work, who checks that an AI tool stays reliable over time?",
+      question: "Tell us about a time a tool got it wrong or broke down: how was it noticed?",
     },
     3: {
       theme: "Data & AI Governance",
       summary: "Bodies are set up to ensure oversight and enforcement of AI policies.",
-      question: "Where you work, who must you present an AI project to before launching it?",
+      question: "Tell us how a new AI tool arrives where you work: who gives the green light?",
     },
     4: {
       theme: "Environmental Impact",
       summary: "Commitment to stabilising the carbon emissions linked to AI operations.",
-      question: "Where you work, which use of AI could consume less?",
+      question: "Tell us about a use of AI that seems very resource-hungry for what it brings.",
     },
     5: {
       theme: "Trust & Transparency",
       summary: "Clear and systematic information is provided when interacting with AI systems.",
-      question: "Where you work, do people always know when they are dealing with an AI?",
+      question: "Tell us about a time you found out afterwards that an answer came from an AI.",
     },
     6: {
       theme: "Fairness & Inclusion",
       summary: "Training on responsible AI, ethics and sustainability is offered to everyone.",
-      question: "Where you work, who does not yet have access to responsible AI training?",
+      question: "Tell us how you learned to use AI: training, a colleague, on your own?",
     },
     7: {
       theme: "Human-Centred AI",
       summary: "Every AI system must create value for customers, employees and society.",
-      question: "Where you work, which use of AI really brings something to customers or colleagues?",
+      question: "Tell us about a daily task that AI could really make easier for you.",
     },
   },
   cards: {

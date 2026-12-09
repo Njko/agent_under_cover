@@ -11,32 +11,32 @@
 export const CHANGELOG = [
   {
     date: "2026-12-09",
-    title: "Débrief : des questions plus simples",
+    title: "Débrief : à vous de raconter",
     items: [
-      "Chaque règle d'or a désormais une seule question courte, qui part de votre quotidien : « Chez vous, qui vérifie ce que produit l'IA avant qu'on s'en serve ? ». Suivent trois relances : que changer dans la carte undercover, avez-vous déjà vu cette situation, quelle bonne pratique essayer dès demain.",
+      "Les questions du débrief invitent à partager des expériences plutôt qu'à analyser : une invitation courte par règle d'or (« Racontez une fois où quelqu'un a relu, ou aurait dû relire, ce que l'IA avait produit »), puis : avez-vous vécu une situation qui ressemble à ces cartes, comment cela pourrait-il se passer avec davantage d'IA dans vos outils, quelle bonne pratique aimeriez-vous voir chez vous.",
     ],
     en: {
-      title: "Debrief: simpler questions",
+      title: "Debrief: your turn to share",
       items: [
-        "Each golden rule now has a single short question that starts from your daily work: \"Where you work, who checks what the AI produces before it is used?\". Three follow-ups come next: what to change in the undercover card, have you seen this situation, which good practice to try tomorrow.",
+        "The debrief questions now invite people to share experiences rather than analyse: one short prompt per golden rule (\"Tell us about a time someone reviewed, or should have reviewed, what the AI had produced\"), then: have you experienced a situation like these cards, how could this play out with more AI in your tools, which good practice would you like to see where you work.",
       ],
     },
     de: {
-      title: "Nachbesprechung: einfachere Fragen",
+      title: "Nachbesprechung: Jetzt erzählen Sie",
       items: [
-        "Jede goldene Regel hat jetzt eine einzige kurze Frage, die von Ihrem Arbeitsalltag ausgeht: „Wer prüft bei Ihnen, was die KI erzeugt, bevor es verwendet wird?“. Danach folgen drei Anschlussfragen: Was an der Undercover-Karte ändern, kennen Sie diese Situation, welche gute Praxis gleich morgen ausprobieren.",
+        "Die Fragen der Nachbesprechung laden dazu ein, Erfahrungen zu teilen, statt zu analysieren: ein kurzer Impuls pro goldener Regel („Erzählen Sie von einem Fall, in dem jemand geprüft hat – oder hätte prüfen sollen –, was die KI erzeugt hatte“), dann: Haben Sie eine Situation wie auf diesen Karten erlebt, wie könnte das mit mehr KI in Ihren Tools aussehen, welche gute Praxis würden Sie gern bei Ihnen sehen.",
       ],
     },
     it: {
-      title: "Debriefing: domande più semplici",
+      title: "Debriefing: tocca a voi raccontare",
       items: [
-        "Ogni regola d'oro ha ora una sola domanda breve, che parte dal vostro quotidiano: «Da voi, chi verifica ciò che produce l'IA prima di usarlo?». Seguono tre rilanci: cosa cambiare nella carta undercover, avete già visto questa situazione, quale buona pratica provare già domani.",
+        "Le domande del debriefing invitano a condividere esperienze più che ad analizzare: un invito breve per regola d'oro («Raccontate una volta in cui qualcuno ha riletto, o avrebbe dovuto rileggere, ciò che l'IA aveva prodotto»), poi: avete vissuto una situazione simile a queste carte, come potrebbe andare con più IA nei vostri strumenti, quale buona pratica vorreste vedere da voi.",
       ],
     },
     es: {
-      title: "Debate final: preguntas más sencillas",
+      title: "Debate final: os toca contar",
       items: [
-        "Cada regla de oro tiene ahora una sola pregunta corta, que parte de vuestro día a día: «En vuestro caso, ¿quién verifica lo que produce la IA antes de usarlo?». Le siguen tres preguntas: qué cambiar en la carta undercover, si habéis visto ya esta situación, qué buena práctica probar mañana mismo.",
+        "Las preguntas del debate final invitan a compartir experiencias más que a analizar: una invitación corta por regla de oro («Contad una vez en que alguien revisó, o debería haber revisado, lo que la IA había producido»), y luego: ¿habéis vivido una situación parecida a estas cartas?, ¿cómo podría ser con más IA en vuestras herramientas?, ¿qué buena práctica os gustaría ver en vuestro caso?",
       ],
     },
   },

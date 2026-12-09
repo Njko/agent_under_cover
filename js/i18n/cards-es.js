@@ -8,37 +8,37 @@ export default {
     1: {
       theme: "Control humano & Responsabilidad",
       summary: "La IA permanece bajo control humano en cada etapa de su uso.",
-      question: "En vuestro caso, ¿quién verifica lo que produce la IA antes de usarlo?",
+      question: "Contad una vez en que alguien revisó, o debería haber revisado, lo que la IA había producido.",
     },
     2: {
       theme: "Seguridad & Robustez",
       summary: "Uso de sistemas de IA eficaces, fiables y seguros.",
-      question: "En vuestro caso, ¿quién verifica que una herramienta de IA siga siendo fiable con el tiempo?",
+      question: "Contad una vez en que una herramienta se equivocó o falló: ¿cómo se notó?",
     },
     3: {
       theme: "Gobernanza de los datos y de la IA",
       summary: "Órganos establecidos para garantizar el control y la aplicación de las políticas de IA.",
-      question: "En vuestro caso, ¿a quién hay que presentar un proyecto de IA antes de lanzarlo?",
+      question: "Contad cómo llega una nueva herramienta de IA en vuestro caso: ¿quién da luz verde?",
     },
     4: {
       theme: "Impacto medioambiental",
       summary: "Compromiso de estabilizar las emisiones de carbono ligadas a las operaciones de IA.",
-      question: "En vuestro caso, ¿qué uso de la IA podría consumir menos?",
+      question: "Contad un uso de la IA que os parezca muy costoso para lo que aporta.",
     },
     5: {
       theme: "Confianza & Transparencia",
       summary: "Se proporciona una información clara y sistemática en las interacciones con los sistemas de IA.",
-      question: "En vuestro caso, ¿se sabe siempre cuándo se interactúa con una IA?",
+      question: "Contad una vez en que descubristeis después que una respuesta venía de una IA.",
     },
     6: {
       theme: "Equidad & Inclusión",
       summary: "Se ofrecen a todos formaciones sobre IA responsable, ética y sostenibilidad.",
-      question: "En vuestro caso, ¿quién no tiene aún acceso a una formación sobre IA responsable?",
+      question: "Contad cómo aprendisteis a usar la IA: ¿formación, un compañero, por vuestra cuenta?",
     },
     7: {
       theme: "La IA al servicio de las personas",
       summary: "Cada sistema de IA debe crear valor para los clientes, los empleados y la sociedad.",
-      question: "En vuestro caso, ¿qué uso de la IA aporta de verdad algo a los clientes o a los compañeros?",
+      question: "Contad una tarea de vuestro día a día que la IA podría facilitaros de verdad.",
     },
   },
   cards: {

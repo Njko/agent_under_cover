@@ -38,7 +38,7 @@ export const RULES = [
     back: "img/dos/regle-1.webp",
     summary: "L'IA reste sous contrôle humain à chaque étape de son utilisation.",
     question:
-      "Chez vous, qui vérifie ce que produit l'IA avant qu'on s'en serve ?",
+      "Racontez une fois où quelqu'un a relu, ou aurait dû relire, ce que l'IA avait produit.",
     civilians: [
       { deck: "base", text: "L'IA produit du code. Chaque livraison passe par revue de code et tests." },
       { deck: "base", text: "Avec Copilot 365, le conseiller prépare une réponse sur une franchise. Il vérifie le contrat et valide le message avant envoi." },
@@ -105,7 +105,7 @@ export const RULES = [
     back: "img/dos/regle-2.webp",
     summary: "Utilisation de systèmes d'IA performants, fiables et sécurisés.",
     question:
-      "Chez vous, qui vérifie qu'un outil d'IA reste fiable dans la durée ?",
+      "Racontez une fois où un outil s'est trompé ou est tombé en panne : comment l'a-t-on remarqué ?",
     civilians: [
       { deck: "base", text: "Avant sa mise en production, le modèle IA a été testé sur plusieurs jeux de données représentatifs afin d'évaluer sa fiabilité et ses performances." },
       { deck: "base", text: "Les équipes métiers participent aux tests afin de vérifier que les résultats produits sont cohérents avec les besoins réels du terrain." },
@@ -173,7 +173,7 @@ export const RULES = [
     back: "img/dos/regle-3.webp",
     summary: "Instances mises en place pour garantir le contrôle et l'application des politiques d'IA.",
     question:
-      "Chez vous, à qui faut-il présenter un projet d'IA avant de le lancer ?",
+      "Racontez comment arrive un nouvel outil d'IA chez vous : qui donne son feu vert ?",
     civilians: [
       { deck: "base", text: "Avant de mettre le chatbot en production, l'équipe présente le projet devant un comité qui vérifie son alignement avec les politiques IA du Groupe." },
       { deck: "base", text: "Une équipe Data Science a documenté son modèle : objectif ; données utilisées ; responsables ; risques identifiés. La documentation est mise à jour à chaque évolution." },
@@ -241,7 +241,7 @@ export const RULES = [
     back: "img/dos/regle-4.webp",
     summary: "Engagement pour stabiliser les émissions de carbone liées aux opérations d'IA.",
     question:
-      "Chez vous, quel usage de l'IA pourrait consommer moins ?",
+      "Racontez un usage de l'IA qui vous paraît bien gourmand pour ce qu'il apporte.",
     civilians: [
       { deck: "base", text: "L'équipe limite les générations inutiles. Elle affine progressivement ses prompts au lieu de lancer des dizaines de requêtes successives." },
       { deck: "base", text: "Avant de lancer un nouveau projet IA, l'équipe utilise la calculatrice carbone du Groupe afin d'estimer l'impact environnemental de la solution envisagée." },
@@ -309,7 +309,7 @@ export const RULES = [
     back: "img/dos/regle-5.webp",
     summary: "Une information claire et systématique est fournie lors des interactions avec les systèmes d'IA.",
     question:
-      "Chez vous, sait-on toujours quand on échange avec une IA ?",
+      "Racontez une fois où vous avez découvert après coup qu'une réponse venait d'une IA.",
     civilians: [
       { deck: "base", text: "L'application informe clairement l'utilisateur que l'IA peut commettre des erreurs et que certaines réponses doivent être vérifiées." },
       { deck: "base", text: "Lorsqu'un compte-rendu est généré automatiquement, une mention indique qu'il a été produit avec l'aide d'une IA et invite l'utilisateur à le relire avant diffusion." },
@@ -377,7 +377,7 @@ export const RULES = [
     back: "img/dos/regle-6.webp",
     summary: "Des formations sur l'IA responsable, l'éthique et la durabilité sont proposées à tous.",
     question:
-      "Chez vous, qui n'a pas encore accès à une formation sur l'IA responsable ?",
+      "Racontez comment vous avez appris à utiliser l'IA : formation, collègue, seul ?",
     civilians: [
       { deck: "base", text: "Une nouvelle formation IA est proposée à l'ensemble des collaborateurs, quel que soit leur métier ou leur niveau technique. Des parcours débutant, intermédiaire et avancé sont disponibles." },
       { deck: "base", text: "Tous les collaborateurs concernés suivent un module obligatoire sur les usages responsables de l'IA, les risques et les bonnes pratiques." },
@@ -445,7 +445,7 @@ export const RULES = [
     back: "img/dos/regle-7.webp",
     summary: "Chaque système d'IA doit créer de la valeur pour les clients, les collaborateurs et la société.",
     question:
-      "Chez vous, quel usage de l'IA apporte vraiment quelque chose aux clients ou aux collègues ?",
+      "Racontez une tâche de votre quotidien que l'IA pourrait vraiment vous faciliter.",
     civilians: [
       { deck: "base", text: "Une IA prépare les informations pertinentes avant un rendez-vous client afin de réduire les tâches administratives et permettre au conseiller de consacrer davantage de temps à l'écoute et au conseil." },
       { deck: "base", text: "Un assistant IA répond aux questions sur les procédures internes afin d'aider les nouveaux arrivants à gagner en autonomie." },

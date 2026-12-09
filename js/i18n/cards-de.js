@@ -8,37 +8,37 @@ export default {
     1: {
       theme: "Menschliche Kontrolle & Verantwortung",
       summary: "KI bleibt in jeder Phase ihrer Nutzung unter menschlicher Kontrolle.",
-      question: "Wer prüft bei Ihnen, was die KI erzeugt, bevor es verwendet wird?",
+      question: "Erzählen Sie von einem Fall, in dem jemand geprüft hat – oder hätte prüfen sollen –, was die KI erzeugt hatte.",
     },
     2: {
       theme: "Sicherheit & Robustheit",
       summary: "Einsatz leistungsfähiger, zuverlässiger und sicherer KI-Systeme.",
-      question: "Wer prüft bei Ihnen, dass ein KI-Tool dauerhaft zuverlässig bleibt?",
+      question: "Erzählen Sie von einem Fall, in dem sich ein Tool geirrt hat oder ausgefallen ist: Wie wurde es bemerkt?",
     },
     3: {
       theme: "Daten- & KI-Governance",
       summary: "Es gibt Gremien, die die Kontrolle und Anwendung der KI-Richtlinien sicherstellen.",
-      question: "Wem muss man bei Ihnen ein KI-Projekt vorstellen, bevor es startet?",
+      question: "Erzählen Sie, wie ein neues KI-Tool bei Ihnen eingeführt wird: Wer gibt grünes Licht?",
     },
     4: {
       theme: "Umweltauswirkungen",
       summary: "Verpflichtung, die CO₂-Emissionen aus dem KI-Betrieb zu stabilisieren.",
-      question: "Welche KI-Nutzung könnte bei Ihnen weniger verbrauchen?",
+      question: "Erzählen Sie von einer KI-Nutzung, die Ihnen für ihren Nutzen sehr ressourcenhungrig erscheint.",
     },
     5: {
       theme: "Vertrauen & Transparenz",
       summary: "Bei der Interaktion mit KI-Systemen wird klar und systematisch informiert.",
-      question: "Weiß man bei Ihnen immer, wann man mit einer KI kommuniziert?",
+      question: "Erzählen Sie von einem Fall, in dem Sie erst hinterher erfahren haben, dass eine Antwort von einer KI kam.",
     },
     6: {
       theme: "Fairness & Inklusion",
       summary: "Schulungen zu verantwortungsvoller KI, Ethik und Nachhaltigkeit werden allen angeboten.",
-      question: "Wer hat bei Ihnen noch keinen Zugang zu einer Schulung zu verantwortungsvoller KI?",
+      question: "Erzählen Sie, wie Sie den Umgang mit KI gelernt haben: Schulung, Kollegen, allein?",
     },
     7: {
       theme: "KI im Dienst des Menschen",
       summary: "Jedes KI-System muss Mehrwert für Kunden, Mitarbeitende und die Gesellschaft schaffen.",
-      question: "Welche KI-Nutzung bringt bei Ihnen Kunden oder Kollegen wirklich etwas?",
+      question: "Erzählen Sie von einer Aufgabe in Ihrem Alltag, die KI Ihnen wirklich erleichtern könnte.",
     },
   },
   cards: {

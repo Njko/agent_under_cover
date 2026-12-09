@@ -8,37 +8,37 @@ export default {
     1: {
       theme: "Controllo umano & Responsabilità",
       summary: "L'IA resta sotto controllo umano in ogni fase del suo utilizzo.",
-      question: "Da voi, chi verifica ciò che produce l'IA prima di usarlo?",
+      question: "Raccontate una volta in cui qualcuno ha riletto, o avrebbe dovuto rileggere, ciò che l'IA aveva prodotto.",
     },
     2: {
       theme: "Sicurezza & Robustezza",
       summary: "Utilizzo di sistemi di IA performanti, affidabili e sicuri.",
-      question: "Da voi, chi verifica che uno strumento di IA resti affidabile nel tempo?",
+      question: "Raccontate una volta in cui uno strumento ha sbagliato o si è guastato: come ce ne si è accorti?",
     },
     3: {
       theme: "Governance dei dati e dell'IA",
       summary: "Organi istituiti per garantire il controllo e l'applicazione delle politiche sull'IA.",
-      question: "Da voi, a chi bisogna presentare un progetto di IA prima di avviarlo?",
+      question: "Raccontate come arriva da voi un nuovo strumento di IA: chi dà il via libera?",
     },
     4: {
       theme: "Impatto ambientale",
       summary: "Impegno a stabilizzare le emissioni di carbonio legate alle attività di IA.",
-      question: "Da voi, quale uso dell'IA potrebbe consumare meno?",
+      question: "Raccontate un uso dell'IA che vi sembra molto dispendioso per ciò che porta.",
     },
     5: {
       theme: "Fiducia & Trasparenza",
       summary: "Un'informazione chiara e sistematica viene fornita nelle interazioni con i sistemi di IA.",
-      question: "Da voi, si sa sempre quando si interagisce con un'IA?",
+      question: "Raccontate una volta in cui avete scoperto dopo che una risposta veniva da un'IA.",
     },
     6: {
       theme: "Equità & Inclusione",
       summary: "Formazioni sull'IA responsabile, l'etica e la sostenibilità sono proposte a tutti.",
-      question: "Da voi, chi non ha ancora accesso a una formazione sull'IA responsabile?",
+      question: "Raccontate come avete imparato a usare l'IA: formazione, un collega, da soli?",
     },
     7: {
       theme: "L'IA al servizio dell'uomo",
       summary: "Ogni sistema di IA deve creare valore per i clienti, i collaboratori e la società.",
-      question: "Da voi, quale uso dell'IA porta davvero qualcosa ai clienti o ai colleghi?",
+      question: "Raccontate un compito quotidiano che l'IA potrebbe davvero semplificarvi.",
     },
   },
   cards: {
