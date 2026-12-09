@@ -3570,7 +3570,12 @@ function viewEnd(code) {
   if (!game) return viewInvalid(code);
   const state = hostState(code);
   // Partie terminée : l'accueil la range dans « Parties terminées » (voir savedGamesHtml).
-  if (store.get(`host:${code}`, null) && !state.ended) saveHostState(code, { ...state, ended: true });
+  // Revoir une manche depuis la fin repart toujours de sa carte undercover, pas de l'étape quittée.
+  if (store.get(`host:${code}`, null) && (!state.ended || state.stageDebrief)) {
+    state.ended = true;
+    delete state.stageDebrief;
+    saveHostState(code, state);
+  }
   // Partie terminée plus tôt : les manches jamais jouées restent consultables (« Non jouée », hors score).
   const results = Object.fromEntries(
     Array.from({ length: game.rounds }, (_, i) => [i + 1, i < playedRounds(state) ? state.results[i + 1] || "s" : "n"])
