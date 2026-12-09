@@ -10,6 +10,15 @@
 
 export const CHANGELOG = [
   {
+    date: "2026-12-09",
+    title: "Noms des règles d'or",
+    items: ["Les noms des règles d'or ne sont plus jamais coupés au milieu d'un mot, sur les cartes comme dans le reste du jeu."],
+    en: { title: "Golden rule names", items: ["Golden rule names are never split in the middle of a word any more, on the cards or anywhere else in the game."] },
+    de: { title: "Namen der goldenen Regeln", items: ["Die Namen der goldenen Regeln werden nicht mehr mitten im Wort getrennt, weder auf den Karten noch sonst im Spiel."] },
+    it: { title: "Nomi delle regole d'oro", items: ["I nomi delle regole d'oro non vengono più spezzati a metà parola, né sulle carte né nel resto del gioco."] },
+    es: { title: "Nombres de las reglas de oro", items: ["Los nombres de las reglas de oro ya no se cortan en mitad de una palabra, ni en las cartas ni en el resto del juego."] },
+  },
+  {
     date: "2026-12-08",
     title: "Vidéoprojecteur : la manche sur une table de jeu",
     items: [

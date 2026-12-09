@@ -641,7 +641,7 @@ function backImg(rule, className = "back", { lazy = true, small = false } = {}) 
       <div class="lt-back ${className}" role="img" aria-label="${alt}">
         <svg class="lt-icon" viewBox="0 0 64 64" aria-hidden="true" focusable="false">${ICONS[rule.id]}</svg>
         <span class="lt-back-label">${t("rule.n", { id: rule.id })}</span>
-        <strong>${esc(ruleText(rule, "theme"))}</strong>
+        <strong><span class="rule-name">${esc(ruleText(rule, "theme"))}</span></strong>
         <span class="lt-back-foot">${t("back.foot")}</span>
       </div>`;
   }
@@ -655,7 +655,7 @@ function backImg(rule, className = "back", { lazy = true, small = false } = {}) 
       <img src="${src}" width="${w}" height="${h}" draggable="false" ${loading} alt="">
       <span class="back-text" aria-hidden="true">
         <span class="back-label">${t("back.label")}</span>
-        <strong>${esc(ruleText(rule, "theme"))}</strong>
+        <strong><span class="rule-name">${esc(ruleText(rule, "theme"))}</span></strong>
         <span class="back-foot">${t("back.foot")}</span>
       </span>
     </div>`;
@@ -744,7 +744,7 @@ function playerHint(game) {
 }
 
 function ruleTag(rule) {
-  return `<p class="round-theme round-theme--${rule.id}"><span>${t("rule.n", { id: rule.id })}</span> ${esc(ruleText(rule, "theme"))}</p>
+  return `<p class="round-theme rule-name round-theme--${rule.id}"><span>${t("rule.n", { id: rule.id })}</span> ${esc(ruleText(rule, "theme"))}</p>
     <p class="rule-summary">${esc(ruleText(rule, "summary"))}</p>`;
 }
 
@@ -1617,7 +1617,7 @@ function viewCards(edition) {
             <button type="button" class="rule-toggle" aria-expanded="${opened.has(r.id)}" aria-controls="rule-panel-${r.id}">
               ${backImg(r, "back back--thumb", { small: true })}
               <span class="rule-section-title">
-                <span class="rule-title">${t("rule.n", { id: r.id })} · ${esc(ruleText(r, "theme"))}</span>
+                <span class="rule-title">${t("rule.n", { id: r.id })} · <span class="rule-name">${esc(ruleText(r, "theme"))}</span></span>
                 <small>${t("cards.civilianCount", { n: civilians.length })} · ${t("cards.undercoverCount", { n: undercovers.length })}</small>
               </span>
             </button>
@@ -1891,7 +1891,7 @@ function viewHostSetup() {
               <label class="check rule-pick">
                 <input type="checkbox" name="rules" value="${r.id}" ${prefs.rules.includes(r.id) ? "checked" : ""}>
                 ${backImg(r, "back back--thumb", { small: true })}
-                <span><strong>${t("rule.n", { id: r.id })}</strong><br>${esc(ruleText(r, "theme"))}</span>
+                <span><strong>${t("rule.n", { id: r.id })}</strong><br><span class="rule-name">${esc(ruleText(r, "theme"))}</span></span>
               </label>`
             ).join("")}
           </div>
@@ -2697,7 +2697,7 @@ function viewHostStage(code, game, state, deal, result, url) {
           <div class="play-center stage-talk">
             ${backImg(rule, "back stage-back", { lazy: false })}
             <div>
-              <p class="round-theme round-theme--${rule.id} stage-rule" data-morph="rule"><span>${t("rule.n", { id: rule.id })}</span> ${esc(ruleText(rule, "theme"))}</p>
+              <p class="round-theme rule-name round-theme--${rule.id} stage-rule" data-morph="rule"><span>${t("rule.n", { id: rule.id })}</span> ${esc(ruleText(rule, "theme"))}</p>
               <p class="stage-summary" data-morph="summary">${esc(ruleText(rule, "summary"))}</p>
               <h2 class="stage-title stage-starter"><span class="emoji">${uiIcon("mic")} </span>${t("stage.starts", { name: esc(playerName(state, deal.starter)) })}</h2>
               <p class="stage-lead">${t(coop ? "stage.talkCoop" : "stage.talkCompet")}</p>
@@ -2755,7 +2755,7 @@ function viewHostStage(code, game, state, deal, result, url) {
     <section class="stage stage--${phase}">
       <header class="stage-head">
         <h1>${t("round.title", { round: state.round, rounds: game.rounds })}</h1>
-        ${["join", "talk"].includes(phase) ? "" : `<p class="round-theme round-theme--${rule.id}" data-morph="rule"><span>${t("rule.n", { id: rule.id })}</span> ${esc(ruleText(rule, "theme"))}</p>`}
+        ${["join", "talk"].includes(phase) ? "" : `<p class="round-theme rule-name round-theme--${rule.id}" data-morph="rule"><span>${t("rule.n", { id: rule.id })}</span> ${esc(ruleText(rule, "theme"))}</p>`}
         ${coop ? scoreTrackHtml(game, state, phase === "result") : teamScoreHtml(game, state.results)}
         ${["join", "talk"].includes(phase) ? "" : `<p class="stage-head-summary" data-morph="summary">${esc(ruleText(rule, "summary"))}</p>`}
       </header>
@@ -2890,7 +2890,7 @@ function viewDebriefStage(code, game, deal, shown, { label, holders, distributed
     <section class="stage stage--debrief-${phase}">
       <header class="stage-head">
         <h1>${t("round.plain", { round: shown, rounds: game.rounds })} · ${t(unplayed ? "debrief.unplayed" : "debrief.label")}</h1>
-        <p class="round-theme round-theme--${rule.id}"><span>${t("rule.n", { id: rule.id })}</span> ${esc(ruleText(rule, "theme"))}</p>
+        <p class="round-theme rule-name round-theme--${rule.id}"><span>${t("rule.n", { id: rule.id })}</span> ${esc(ruleText(rule, "theme"))}</p>
       </header>
       <div class="stage-body">${body}</div>
       ${
@@ -3354,7 +3354,7 @@ function viewDebrief(code, { round, names, back, mySeat = null, unplayed = false
         ${backImg(rule, "back back--round", { lazy: false, small: true })}
         <div>
           <p class="label">${t("round.plain", { round: shown, rounds: game.rounds })} · ${t(unplayed ? "debrief.unplayed" : "debrief.label")}</p>
-          <h1>${t("rule.n", { id: rule.id })} · ${esc(ruleText(rule, "theme"))}</h1>
+          <h1>${t("rule.n", { id: rule.id })} · <span class="rule-name">${esc(ruleText(rule, "theme"))}</span></h1>
           <p class="rule-summary">${esc(ruleText(rule, "summary"))}</p>
         </div>
       </div>
@@ -3426,8 +3426,8 @@ function recapHtml(game, names, results, mySeat, roundHref, hint = true) {
                   <div>
                     <p class="recap-title">${
                       roundHref
-                        ? `<a class="recap-link" href="${roundHref(round)}">${t("round.n", { round })} · ${esc(ruleText(deal.rule, "theme"))}</a>`
-                        : `${t("round.n", { round })} · ${esc(ruleText(deal.rule, "theme"))}`
+                        ? `<a class="recap-link" href="${roundHref(round)}">${t("round.n", { round })} · <span class="rule-name">${esc(ruleText(deal.rule, "theme"))}</span></a>`
+                        : `${t("round.n", { round })} · <span class="rule-name">${esc(ruleText(deal.rule, "theme"))}</span>`
                     }</p>
                     <p class="small">${
                       res === "n" ? t("results.unplayed") : t("results.undercover", { names: esc(undercovers.join(", ")) })
