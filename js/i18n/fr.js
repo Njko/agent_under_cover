@@ -530,7 +530,7 @@ export default {
   "debrief.unplayedNote": "Cette manche n'a pas été jouée : voici les cartes qui auraient été distribuées, pour en discuter quand même.",
   "debrief.undercovers": { one: "La carte undercover", other: "Les cartes undercover" },
   "debrief.civilians": "Les cartes des équipiers",
-  "debrief.questions": "À vous de raconter",
+  "debrief.questions": "Parlons-en",
   "debrief.q2": "Avez-vous déjà vécu une situation qui ressemble à ces cartes ?",
   "debrief.q3": "Avec davantage d'IA dans vos outils, comment cela pourrait-il se passer chez vous ?",
   "debrief.q4": "Quelle bonne pratique de cette manche aimeriez-vous voir chez vous ?",

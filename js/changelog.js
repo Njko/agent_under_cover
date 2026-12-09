@@ -11,30 +11,30 @@
 export const CHANGELOG = [
   {
     date: "2026-12-09",
-    title: "Débrief : à vous de raconter",
+    title: "Débrief : parlons-en",
     items: [
       "Les questions du débrief invitent à partager des expériences plutôt qu'à analyser : une invitation courte par règle d'or (« Racontez une fois où quelqu'un a relu, ou aurait dû relire, ce que l'IA avait produit »), puis : avez-vous vécu une situation qui ressemble à ces cartes, comment cela pourrait-il se passer avec davantage d'IA dans vos outils, quelle bonne pratique aimeriez-vous voir chez vous.",
     ],
     en: {
-      title: "Debrief: your turn to share",
+      title: "Debrief: let's talk about it",
       items: [
         "The debrief questions now invite people to share experiences rather than analyse: one short prompt per golden rule (\"Tell us about a time someone reviewed, or should have reviewed, what the AI had produced\"), then: have you experienced a situation like these cards, how could this play out with more AI in your tools, which good practice would you like to see where you work.",
       ],
     },
     de: {
-      title: "Nachbesprechung: Jetzt erzählen Sie",
+      title: "Nachbesprechung: Reden wir darüber",
       items: [
         "Die Fragen der Nachbesprechung laden dazu ein, Erfahrungen zu teilen, statt zu analysieren: ein kurzer Impuls pro goldener Regel („Erzählen Sie von einem Fall, in dem jemand geprüft hat – oder hätte prüfen sollen –, was die KI erzeugt hatte“), dann: Haben Sie eine Situation wie auf diesen Karten erlebt, wie könnte das mit mehr KI in Ihren Tools aussehen, welche gute Praxis würden Sie gern bei Ihnen sehen.",
       ],
     },
     it: {
-      title: "Debriefing: tocca a voi raccontare",
+      title: "Debriefing: parliamone",
       items: [
         "Le domande del debriefing invitano a condividere esperienze più che ad analizzare: un invito breve per regola d'oro («Raccontate una volta in cui qualcuno ha riletto, o avrebbe dovuto rileggere, ciò che l'IA aveva prodotto»), poi: avete vissuto una situazione simile a queste carte, come potrebbe andare con più IA nei vostri strumenti, quale buona pratica vorreste vedere da voi.",
       ],
     },
     es: {
-      title: "Debate final: os toca contar",
+      title: "Debate final: hablemos de ello",
       items: [
         "Las preguntas del debate final invitan a compartir experiencias más que a analizar: una invitación corta por regla de oro («Contad una vez en que alguien revisó, o debería haber revisado, lo que la IA había producido»), y luego: ¿habéis vivido una situación parecida a estas cartas?, ¿cómo podría ser con más IA en vuestras herramientas?, ¿qué buena práctica os gustaría ver en vuestro caso?",
       ],

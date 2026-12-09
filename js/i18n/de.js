@@ -529,7 +529,7 @@ export default {
   "debrief.unplayedNote": "Diese Runde wurde nicht gespielt: Hier sind die Karten, die verteilt worden wären, um trotzdem darüber zu sprechen.",
   "debrief.undercovers": { one: "Die Undercover-Karte", other: "Die Undercover-Karten" },
   "debrief.civilians": "Die Karten der Teammitglieder",
-  "debrief.questions": "Jetzt erzählen Sie",
+  "debrief.questions": "Reden wir darüber",
   "debrief.q2": "Haben Sie schon eine Situation wie auf diesen Karten erlebt?",
   "debrief.q3": "Wie könnte das bei Ihnen aussehen, mit mehr KI in Ihren Tools?",
   "debrief.q4": "Welche gute Praxis aus dieser Runde würden Sie gern bei Ihnen sehen?",

@@ -534,7 +534,7 @@ export default {
   "debrief.unplayedNote": "This round was not played: here are the cards that would have been dealt, so you can still discuss them.",
   "debrief.undercovers": { one: "The undercover card", other: "The undercover cards" },
   "debrief.civilians": "The teammates' cards",
-  "debrief.questions": "Your turn to share",
+  "debrief.questions": "Let's talk about it",
   "debrief.q2": "Have you ever experienced a situation like these cards?",
   "debrief.q3": "With more AI in your tools, how could this play out where you work?",
   "debrief.q4": "Which good practice from this round would you like to see where you work?",
