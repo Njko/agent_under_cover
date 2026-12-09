@@ -536,7 +536,6 @@ export default {
   "debrief.civilians": "The teammates' cards",
   "debrief.questions": "Let's talk about it",
   "debrief.q2": "Have you ever experienced a situation like these cards?",
-  "debrief.q3": "With more AI in your tools, how could this play out where you work?",
   "debrief.q4": "Which good practice from this round would you like to see where you work?",
 
   "results.rounds": "The rounds",

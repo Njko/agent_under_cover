@@ -531,7 +531,6 @@ export default {
   "debrief.civilians": "Le carte dei compagni di squadra",
   "debrief.questions": "Parliamone",
   "debrief.q2": "Avete già vissuto una situazione simile a queste carte?",
-  "debrief.q3": "Con più IA nei vostri strumenti, come potrebbe andare da voi?",
   "debrief.q4": "Quale buona pratica di questa manche vorreste vedere da voi?",
 
   "results.rounds": "Le manche",

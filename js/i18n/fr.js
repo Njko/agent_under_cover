@@ -532,7 +532,6 @@ export default {
   "debrief.civilians": "Les cartes des équipiers",
   "debrief.questions": "Parlons-en",
   "debrief.q2": "Avez-vous déjà vécu une situation qui ressemble à ces cartes ?",
-  "debrief.q3": "Avec davantage d'IA dans vos outils, comment cela pourrait-il se passer chez vous ?",
   "debrief.q4": "Quelle bonne pratique de cette manche aimeriez-vous voir chez vous ?",
 
   "results.rounds": "Les manches",

@@ -531,7 +531,6 @@ export default {
   "debrief.civilians": "Die Karten der Teammitglieder",
   "debrief.questions": "Reden wir darüber",
   "debrief.q2": "Haben Sie schon eine Situation wie auf diesen Karten erlebt?",
-  "debrief.q3": "Wie könnte das bei Ihnen aussehen, mit mehr KI in Ihren Tools?",
   "debrief.q4": "Welche gute Praxis aus dieser Runde würden Sie gern bei Ihnen sehen?",
 
   "results.rounds": "Die Runden",

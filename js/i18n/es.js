@@ -531,7 +531,6 @@ export default {
   "debrief.civilians": "Las cartas de los compañeros",
   "debrief.questions": "Hablemos de ello",
   "debrief.q2": "¿Habéis vivido ya una situación parecida a estas cartas?",
-  "debrief.q3": "Con más IA en vuestras herramientas, ¿cómo podría ser en vuestro caso?",
   "debrief.q4": "¿Qué buena práctica de esta ronda os gustaría ver en vuestro caso?",
 
   "results.rounds": "Las rondas",
