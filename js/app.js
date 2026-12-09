@@ -2898,10 +2898,12 @@ function debriefTableHtml(rule, title, cards, note = "") {
 }
 
 // Débrief au vidéoprojecteur : une étape à la fois (voir l'en-tête de cette section).
-function viewDebriefStage(code, game, deal, shown, { label, holders, distributed, action, unplayed }) {
+function viewDebriefStage(code, game, deal, shown, { label, holders, distributed, action, unplayed, review }) {
   const rule = deal.rule;
   const s = hostState(code);
-  const phase = s.stageDebrief?.round === shown && STAGE_DEBRIEF.includes(s.stageDebrief.phase) ? s.stageDebrief.phase : "uc";
+  // Partie terminée : on revoit les cartes, sans l'étape Discussion.
+  const phases = review ? STAGE_DEBRIEF.filter((p) => p !== "talk") : STAGE_DEBRIEF;
+  const phase = s.stageDebrief?.round === shown && phases.includes(s.stageDebrief.phase) ? s.stageDebrief.phase : "uc";
   app.dataset.stage = "debrief";
 
   const body = {
@@ -2928,7 +2930,7 @@ function viewDebriefStage(code, game, deal, shown, { label, holders, distributed
   }[phase]();
 
   const ctl = {
-    phases: STAGE_DEBRIEF,
+    phases,
     phase,
     label: (p) => t(`stage.debrief.${p}`),
     locked: () => false,
@@ -2947,7 +2949,7 @@ function viewDebriefStage(code, game, deal, shown, { label, holders, distributed
       ${
         // L'action qui quitte le débrief n'est mise en avant qu'à la dernière étape : avant, un clic
         // distrait sauterait la discussion.
-        stageNavHtml(ctl, { main: action(phase === STAGE_DEBRIEF.at(-1)), more: timerOptionsHtml() })
+        stageNavHtml(ctl, { main: action(phase === phases.at(-1)), more: timerOptionsHtml() })
       }
     </section>`;
 
@@ -3430,6 +3432,8 @@ function viewDebrief(code, { round, names, back, mySeat = null, unplayed = false
       .map((r) => label(r.seat))
       .join(", ");
   const distributed = rule.civilians.filter((c) => holders(c));
+  // Revue après la partie (écran de fin ou résultats reçus par QR) : les cartes seulement, sans la discussion.
+  const review = Boolean(names) || Boolean(state.ended);
   // Débrief de la manche en cours : on enchaîne sur la manche suivante (ou les résultats), sans
   // repasser par l'écran d'animation de la manche terminée.
   const action = (small = "", primary = true) => {
@@ -3441,7 +3445,7 @@ function viewDebrief(code, { round, names, back, mySeat = null, unplayed = false
         : `<button class="${cls}" id="debrief-next">${t("round.next")}</button>`;
   };
   // Vidéoprojecteur (animateur) : le débrief en étapes. Les joueurs (names) gardent l'écran habituel.
-  if (!names && isStage()) return viewDebriefStage(code, game, deal, shown, { label, holders, distributed, action: (primary) => action("btn--small stage-main", primary), unplayed });
+  if (!names && isStage()) return viewDebriefStage(code, game, deal, shown, { label, holders, distributed, action: (primary) => action("btn--small stage-main", primary), unplayed, review });
 
   app.innerHTML = `
     <section>
@@ -3472,20 +3476,24 @@ function viewDebrief(code, { round, names, back, mySeat = null, unplayed = false
       </div>
       </div>
 
-      <div class="debrief-talk">
+      ${
+        review
+          ? ""
+          : `<div class="debrief-talk">
       <h2>${t("debrief.questions")}</h2>
-      ${names ? "" : timerHtml(game.mode === "coop", "debrief")}
+      ${timerHtml(game.mode === "coop", "debrief")}
       <ul class="questions">
         <li><strong>${esc(ruleText(rule, "question"))}</strong></li>
         <li>${t("debrief.q2")}</li>
         <li>${t("debrief.q4")}</li>
       </ul>
-      </div>
+      </div>`
+      }
 
       <div class="actions">${action()}</div>
     </section>`;
   app.querySelectorAll(".debrief-civ .grid > .card").forEach((card, i) => card.style.setProperty("--i", Math.min(i, 16)));
-  if (!names) mountTimer(`debrief:${code}:${shown}`, "debrief");
+  if (!review) mountTimer(`debrief:${code}:${shown}`, "debrief");
   document.getElementById("debrief-next")?.addEventListener("click", () => startNextRound(code, game));
 }
 
