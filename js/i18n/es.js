@@ -462,6 +462,7 @@ export default {
   "stage.namesSaved": "Nombres guardados.",
   "stage.panorama": "Cartas, desplazar en horizontal",
   "stage.revealCards": "Revelar las cartas",
+  "stage.revealFirst": "Revela primero las cartas",
   "stage.readCards": "Cartas leídas, en el orden de palabra",
   "stage.cardsRevealed": "Cartas reveladas.",
   "stage.guide": "Guía del animador",

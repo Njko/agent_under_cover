@@ -467,6 +467,7 @@ export default {
   "stage.namesSaved": "Names saved.",
   "stage.panorama": "Cards, scroll horizontally",
   "stage.revealCards": "Reveal the cards",
+  "stage.revealFirst": "Reveal the cards first",
   "stage.readCards": "Cards read, in speaking order",
   "stage.cardsRevealed": "Cards revealed.",
   "stage.guide": "Facilitator's guide",

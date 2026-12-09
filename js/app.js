@@ -817,7 +817,8 @@ function timerOptionsHtml() {
     </div>`;
 }
 
-function timerHtml(coop, kind = "debate") {
+// locked : débat coopératif avant « Révéler les cartes » ; le minuteur attend les cartes (revealReadCards).
+function timerHtml(coop, kind = "debate", { locked = false } = {}) {
   return `
     <section class="timer timer--${kind}" id="timer" aria-label="${t(`timer.${kind}.aria`)}">
       <div class="timer-main">
@@ -827,7 +828,7 @@ function timerHtml(coop, kind = "debate") {
         <span class="emoji" aria-hidden="true">⏰ </span>${t(`timer.${kind}.${kind === "debate" && coop ? "doneCoop" : "done"}`)}
       </p>
       <div class="timer-controls">
-        <button type="button" class="btn btn--small btn--primary" id="timer-toggle" aria-keyshortcuts="Space" title="${t("timer.shortcut")}"></button>
+        <button type="button" class="btn btn--small btn--primary" id="timer-toggle" aria-keyshortcuts="Space" title="${t(locked ? "stage.revealFirst" : "timer.shortcut")}" ${locked ? "disabled" : ""}></button>
         <button type="button" class="btn btn--small btn--ghost" id="timer-reset">${t("timer.reset")}</button>
       </div>
     </section>`;
@@ -2500,7 +2501,7 @@ function stageNavHtml(ctl, { main = "", more = "" } = {}) {
       <ol class="stage-steps">
         ${ctl.phases
           .map(
-            (p, n) => `<li><button class="stage-dot" data-phase="${p}" title="${ctl.label(p)}" ${p === ctl.phase ? 'aria-current="step"' : ""} ${ctl.locked(p) ? "disabled" : ""}>
+            (p, n) => `<li><button class="stage-dot" data-phase="${p}" title="${(ctl.locked(p) && ctl.hint?.(p)) || ctl.label(p)}" ${p === ctl.phase ? 'aria-current="step"' : ""} ${ctl.locked(p) ? "disabled" : ""}>
               <span class="stage-dot-n" aria-hidden="true">${n + 1}</span> <span class="stage-dot-label">${ctl.label(p)}</span></button></li>`
           )
           .join("")}
@@ -2786,7 +2787,10 @@ function viewHostStage(code, game, state, deal, result, url) {
     phase,
     label: (p) => t(`stage.phase.${p}`),
     // Phases inaccessibles : « Résultat » avant la fin de la manche, les autres une fois la manche jouée.
-    locked: (p) => (result ? p !== "result" : p === "result"),
+    // En coopératif, « Vote » attend que les cartes lues soient révélées au Débat : le vote les montre,
+    // y passer avant reviendrait à les révéler sans le geste « Révéler les cartes ».
+    locked: (p) => (result ? p !== "result" : p === "result" || (p === "vote" && coop && hostState(code).readRevealed !== state.round)),
+    hint: (p) => (p === "vote" && !result ? t("stage.revealFirst") : ""),
     go: (p) => saveStagePhase(code, "phase", p, t(`stage.phase.${p}`)),
     after: result ? () => go(`#/debrief/${code}`) : null,
   };
@@ -3081,7 +3085,7 @@ function readCardsHtml(state, deal, { phase = "debate", result = null } = {}) {
     .join("");
   const top = {
     debate: () => `<h2 class="visually-hidden">${t("stage.phase.debate")}</h2>
-      <div class="stage-debate-top">${timerHtml(true)}</div>`,
+      <div class="stage-debate-top">${timerHtml(true, "debate", { locked: !revealed })}</div>`,
     vote: () => `<div class="play-top">
         <h2 class="play-title">${t("stage.voteCoop")}</h2>
       </div>`,
@@ -3230,6 +3234,20 @@ function revealReadCards(code) {
   table.classList.add("is-revealed");
   list.classList.add("is-revealed");
   document.getElementById("reveal-cards")?.remove();
+  // Le vote devient accessible (barre du bas et flèche suivante).
+  const vote = app.querySelector('.stage-dot[data-phase="vote"]');
+  if (vote) {
+    vote.disabled = false;
+    vote.title = stage.label("vote");
+  }
+  const next = document.getElementById("stage-next");
+  if (next) next.disabled = false;
+  // Le minuteur du débat se lance aussi seulement une fois les cartes révélées.
+  const toggle = document.getElementById("timer-toggle");
+  if (toggle) {
+    toggle.disabled = false;
+    toggle.title = t("timer.shortcut");
+  }
   fitReadCards();
   const flip = (item) => {
     item.classList.add("is-flipped");

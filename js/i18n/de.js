@@ -462,6 +462,7 @@ export default {
   "stage.namesSaved": "Namen gespeichert.",
   "stage.panorama": "Karten, horizontal scrollen",
   "stage.revealCards": "Karten aufdecken",
+  "stage.revealFirst": "Decke zuerst die Karten auf",
   "stage.readCards": "Gelesene Karten, in der Redereihenfolge",
   "stage.cardsRevealed": "Karten aufgedeckt.",
   "stage.guide": "Leitfaden für die Spielleitung",

@@ -463,6 +463,7 @@ export default {
   "stage.namesSaved": "Prénoms enregistrés.",
   "stage.panorama": "Cartes, à faire défiler horizontalement",
   "stage.revealCards": "Révéler les cartes",
+  "stage.revealFirst": "Révélez d'abord les cartes",
   "stage.readCards": "Cartes lues, dans l'ordre de parole",
   "stage.cardsRevealed": "Cartes révélées.",
   "stage.guide": "Guide de l'animateur",

@@ -1933,6 +1933,8 @@ a.chip { display: inline-flex; align-items: center; text-decoration: none; }
     :root[data-present] .stage-step { transition: opacity 0.3s; }
     :root[data-present] .stage-nav:not(:hover, :focus-within) .stage-step { opacity: 0.25; }
     }
+  /* Flèche sans étape où aller (début, fin, vote avant la révélation des cartes) : pâle, même au survol. */
+  :root[data-present] .stage-nav .stage-step:disabled { opacity: 0.25; cursor: default; }
   :root[data-present] .stage-end { display: flex; align-items: center; gap: 0.4rem; margin-left: auto; }
   :root[data-present] .stage-more { position: relative; }
   :root[data-present] .stage-more summary { list-style: none; }
