@@ -2395,41 +2395,47 @@ function saveStagePhase(code, key, value, label) {
   announce(t("stage.announce", { name: label }));
 }
 
-// Passage d'une phase à l'autre au vidéoprojecteur : ce qui existe des deux côtés se déplace au lieu
-// de disparaître et réapparaître. La table garde sa place et change de hauteur en douceur ; la règle
-// d'or et son résumé (au centre de la table au Tour de parole, dans l'en-tête ensuite) glissent
-// d'un endroit à l'autre (data-morph). Sans animation en low-tech ou si l'appareil en demande moins.
-const MORPH_MS = 600;
+// Passage d'une phase à l'autre au vidéoprojecteur : une caméra filme la table. Au Tour de parole, elle
+// la filme d'en haut ; au Débat, elle bascule de biais (--tilt) et découvre ce qui était caché derrière
+// la table (minuteur, puis titre du vote, puis verdict), qui monte de derrière son bord du fond. La table
+// ne change jamais de taille. La règle d'or (petite carte, nom, énoncé : data-morph) glisse du centre de
+// la table vers l'en-tête, et inversement. Sans animation en low-tech ou si l'appareil en demande moins.
+const MORPH_MS = 750;
+const TILT_MS = 900;
 function morphSnapshot() {
   if (!app.dataset.stage || !motionAllowed()) return null;
   const rect = (el) => el && el.getBoundingClientRect();
   const parts = {};
   app.querySelectorAll("[data-morph]").forEach((el) => (parts[el.dataset.morph] = { box: rect(el), color: getComputedStyle(el).color, font: parseFloat(getComputedStyle(el).fontSize) }));
-  return { table: rect(app.querySelector(".play-table")), parts };
+  const play = app.querySelector(".play");
+  return { parts, tilted: play ? play.classList.contains("play--tilted") : null, top: app.querySelector(".play-back")?.textContent.trim() };
 }
 function morphFrom(before) {
   if (!before || !app.dataset.stage) return;
-  const timing = { duration: MORPH_MS, easing: "cubic-bezier(0.3, 0, 0.2, 1)" };
-  const table = app.querySelector(".play-table");
-  if (before.table && table) {
-    const now = table.getBoundingClientRect();
-    const dy = before.table.top - now.top;
-    if (Math.abs(dy) > 1 || Math.abs(before.table.height - now.height) > 1)
-      table.animate(
-        [
-          { transform: `translateY(${dy}px)`, height: `${before.table.height}px`, flex: "none" },
-          { transform: "none", height: `${now.height}px`, flex: "none" },
-        ],
-        timing
-      );
+  const play = app.querySelector(".play");
+  const table = play?.querySelector(".play-table");
+  const tilted = !!play?.classList.contains("play--tilted");
+  const turn = table && before.tilted !== null && before.tilted !== tilted;
+  if (turn) {
+    const angle = getComputedStyle(table).getPropertyValue("--table-tilt").trim() || "40deg";
+    const [from, to] = tilted ? ["0deg", angle] : [angle, "0deg"];
+    table.animate([{ "--tilt": from }, { "--tilt": to }], { duration: TILT_MS, easing: "cubic-bezier(0.45, 0, 0.2, 1)" });
+    if (tilted) followHorizon(play, TILT_MS);
   }
+  // Ce qui est derrière la table monte de derrière son bord, une fois la caméra basculée.
+  if (tilted && (turn || before.top !== app.querySelector(".play-back")?.textContent.trim()))
+    play.querySelectorAll(".play-back > :not(.visually-hidden)").forEach((el) =>
+      el.animate([{ transform: "translateY(130%)" }, { transform: "none" }], { duration: 500, delay: turn ? TILT_MS * 0.5 : 0, easing: "cubic-bezier(0.2, 0.8, 0.2, 1)", fill: "backwards" })
+    );
   let moved = false;
   app.querySelectorAll("[data-morph]").forEach((el) => {
     const from = before.parts[el.dataset.morph];
     if (!from) return;
     const to = el.getBoundingClientRect();
+    if (!to.width || !from.box.width) return;
     const dx = from.box.left - to.left, dy = from.box.top - to.top;
-    const k = from.font / (parseFloat(getComputedStyle(el).fontSize) || from.font); // même taille de texte qu'avant
+    // Même taille qu'avant : celle du texte, ou de la carte.
+    const k = el.dataset.morph === "card" ? from.box.width / to.width : from.font / (parseFloat(getComputedStyle(el).fontSize) || from.font);
     if (Math.abs(dx) < 1 && Math.abs(dy) < 1) return;
     // Au-dessus de la table pendant le trajet, puis retour au style de la feuille de styles.
     Object.assign(el.style, { transformOrigin: "0 0", position: "relative", zIndex: "7" });
@@ -2440,18 +2446,17 @@ function morphFrom(before) {
         { transform: `translate(${dx}px, ${dy}px) scale(${k})`, color: from.color },
         { transform: "none", color },
       ],
-      timing
+      { duration: MORPH_MS, easing: "cubic-bezier(0.3, 0, 0.2, 1)" }
     ).finished.then(done, done);
     moved = true;
   });
-  // Ce qui apparaît (minuteur, consigne) attend que la règle ait quitté la table.
   // Au retour vers le Tour de parole, la règle redescend au centre de la table : le reste du centre
-  // (carte, joueur qui commence) apparaît autour d'elle.
-  if (!moved) return;
+  // (joueur qui commence, consigne) et le bouton « Révéler les cartes » apparaissent ensuite.
+  if (!moved && !turn) return;
   app.querySelectorAll(".play-center").forEach((el) => (el.style.animation = "none"));
   app
-    .querySelectorAll(".play :is(.play-top, .stage-debate-top, .play-reveal, .play-center > :not(div), .play-center > div > :not([data-morph]))")
-    .forEach((el) => el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: MORPH_MS * 0.7, fill: "backwards" }));
+    .querySelectorAll(".play :is(.play-reveal, .play-center > :not(div), .play-center > div:not([data-morph]) > :not([data-morph]))")
+    .forEach((el) => el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: TILT_MS * 0.7, fill: "backwards" }));
 }
 
 // Étape précédente ou suivante (flèches, Page précédente / suivante des télécommandes de présentation).
@@ -2657,6 +2662,21 @@ function stageCols(list, n, max = 5) {
   list?.style.setProperty("--cols", Math.max(1, Math.ceil(n / rows)));
 }
 
+// Règle d'or dans l'en-tête de la manche : petite carte, nom et énoncé, rangés à côté de « Manche n / N »
+// dès le Débat. Au Tour de parole (et à Rejoindre), la règle est au centre de la table : l'en-tête garde
+// sa place, invisible, pour que la table ne change pas de taille d'une étape à l'autre.
+function stageHeadRuleHtml(rule, onTable) {
+  const morph = (name) => (onTable ? "" : `data-morph="${name}"`);
+  return `
+    <div class="stage-head-rule ${onTable ? "is-placeholder" : ""}" ${onTable ? 'aria-hidden="true"' : ""}>
+      <div class="stage-head-card" ${morph("card")}>${backImg(rule, "back", { small: true, lazy: false })}</div>
+      <div class="stage-head-text">
+        <p class="round-theme rule-name round-theme--${rule.id}" ${morph("rule")}><span>${t("rule.n", { id: rule.id })}</span> ${esc(ruleText(rule, "theme"))}</p>
+        <p class="stage-head-summary" ${morph("summary")}>${esc(ruleText(rule, "summary"))}</p>
+      </div>
+    </div>`;
+}
+
 function viewHostStage(code, game, state, deal, result, url) {
   const coop = game.mode === "coop";
   const phase = stagePhase(state, result);
@@ -2695,7 +2715,7 @@ function viewHostStage(code, game, state, deal, result, url) {
         <div class="play-table play-table--r${rule.id}">
           ${seats.top}
           <div class="play-center stage-talk">
-            ${backImg(rule, "back stage-back", { lazy: false })}
+            <div class="stage-back-wrap" data-morph="card">${backImg(rule, "back stage-back", { lazy: false })}</div>
             <div>
               <p class="round-theme rule-name round-theme--${rule.id} stage-rule" data-morph="rule"><span>${t("rule.n", { id: rule.id })}</span> ${esc(ruleText(rule, "theme"))}</p>
               <p class="stage-summary" data-morph="summary">${esc(ruleText(rule, "summary"))}</p>
@@ -2755,9 +2775,8 @@ function viewHostStage(code, game, state, deal, result, url) {
     <section class="stage stage--${phase}">
       <header class="stage-head">
         <h1>${t("round.title", { round: state.round, rounds: game.rounds })}</h1>
-        ${["join", "talk"].includes(phase) ? "" : `<p class="round-theme rule-name round-theme--${rule.id}" data-morph="rule"><span>${t("rule.n", { id: rule.id })}</span> ${esc(ruleText(rule, "theme"))}</p>`}
+        ${stageHeadRuleHtml(rule, ["join", "talk"].includes(phase))}
         ${coop ? scoreTrackHtml(game, state, phase === "result") : teamScoreHtml(game, state.results)}
-        ${["join", "talk"].includes(phase) ? "" : `<p class="stage-head-summary" data-morph="summary">${esc(ruleText(rule, "summary"))}</p>`}
       </header>
 
       <div class="stage-body">${body}</div>
@@ -3039,37 +3058,73 @@ function readCardsHtml(state, deal, { phase = "debate", result = null } = {}) {
         <button class="btn btn--primary" id="debrief">${t("host.debrief")}</button>
       </div>`,
   }[phase]();
+  // La table, vue de biais (play--tilted) : ce qui était caché derrière elle (minuteur, titre du vote,
+  // verdict) apparaît au-dessus de son bord du fond (play-back). Les cartes lues sont posées à plat
+  // par-dessus la table, en panorama (read-cards).
+  const seats = debate ? playSeatsHtml(state, deal) : { top: "", bottom: "" };
   return `
-    <div class="stage-debate stage-debate--cards play play--${phase}">
-      ${top}
+    <div class="stage-debate stage-debate--cards play play--tilted play--${phase}">
+      <div class="play-back">${top}</div>
       <div class="play-table play-table--r${rule.id} ${revealed ? "is-revealed" : ""}">
-        ${debate ? playSeatsHtml(state, deal).top : ""}
-        <ul class="read-cards ${revealed ? "is-revealed" : ""}" aria-label="${t("stage.readCards")}">${cards}</ul>
+        <span class="play-far" aria-hidden="true"></span>
+        ${seats.top}
         ${revealed ? "" : `<button class="btn btn--primary play-reveal" id="reveal-cards">${t("stage.revealCards")}</button>`}
-        ${debate ? playSeatsHtml(state, deal).bottom : ""}
+        ${seats.bottom}
       </div>
+      <ul class="read-cards ${revealed ? "is-revealed" : ""}" aria-label="${t("stage.readCards")}">${cards}</ul>
     </div>`;
 }
 
-// Taille des cartes : toute la hauteur disponible, aux proportions du dos de carte. Panorama seulement
-// si elles dépassent la largeur ; le texte de chaque carte se réduit pour tenir dans la carte.
+// Caméra basculée : bord du fond de la table à l'écran (--horizon, haut de ce qui est derrière la
+// table) et haut des cartes posées par-dessus (--cards-top). Calculé pour l'angle final, et non mesuré :
+// pendant le mouvement de caméra, followHorizon suit le bord image par image.
+function fitPlay() {
+  const play = app.querySelector(".play--tilted");
+  const table = play?.querySelector(".play-table");
+  if (!table) return;
+  const cs = getComputedStyle(play);
+  const P = parseFloat(cs.perspective) || 1e6;
+  const y0 = parseFloat(cs.perspectiveOrigin.split(" ")[1]) || 0;
+  const a = (parseFloat(getComputedStyle(table).getPropertyValue("--table-tilt")) * Math.PI) / 180 || 0;
+  const H = table.offsetHeight, T = table.offsetTop;
+  const y = y0 + (T + H - H * Math.cos(a) - y0) * (P / (P + H * Math.sin(a)));
+  play.style.setProperty("--horizon", `${Math.max(0, y)}px`);
+  play.style.setProperty("--cards-top", `${Math.max(0, y - 8)}px`);
+}
+function followHorizon(play, ms) {
+  const far = play.querySelector(".play-far");
+  if (!far) return;
+  const end = performance.now() + ms;
+  const step = () => {
+    if (!play.isConnected) return;
+    if (performance.now() >= end) return fitPlay();
+    play.style.setProperty("--horizon", `${Math.max(0, far.getBoundingClientRect().top - play.getBoundingClientRect().top)}px`);
+    requestAnimationFrame(step);
+  };
+  step();
+}
+
+// Taille des cartes, posées à plat par-dessus la table : toutes si elles tiennent sur la largeur ;
+// sinon une taille qui laisse voir 5 cartes entières et le début de la 6e, et le panorama défile pour
+// les suivantes. Jamais plus haut que la place sous le minuteur ; le texte de chaque carte se réduit
+// pour tenir dans la carte.
 function fitReadCards() {
+  fitPlay();
   const list = app.querySelector(".read-cards");
   if (!list) return;
   const items = [...list.children];
   const foot = list.querySelector(".read-card-foot");
   const gap = parseFloat(getComputedStyle(list).columnGap) || 0;
   const pad = parseFloat(getComputedStyle(list).paddingTop) + parseFloat(getComputedStyle(list).paddingBottom);
-  // Hauteur disponible ; si les cartes ne tiennent pas sur la largeur, elles rétrécissent jusqu'à 70 %
-  // de cette hauteur, puis passent en panorama.
   const maxH = Math.max(120, list.clientHeight - pad - (foot?.offsetHeight || 0) - gap / 2);
-  const fitW = (list.clientWidth - pad - (items.length - 1) * gap) / items.length;
-  const fitH = (fitW * 893) / 640;
-  const h = fitH >= 0.7 * maxH ? Math.min(maxH, fitH) : maxH;
+  const side = Math.max(24, innerWidth * 0.03); // marge de la page, de chaque côté
+  const fitW = (list.clientWidth - 2 * side - (items.length - 1) * gap) / items.length;
+  const fiveW = (list.clientWidth - side - 5 * gap) / 5.35;
+  const h = Math.min(maxH, (Math.max(fitW, fiveW) * 893) / 640);
   const w = (h * 640) / 893;
   list.style.setProperty("--card-h", `${h}px`);
   list.style.setProperty("--card-w", `${w}px`);
-  const overflows = items.length * w + (items.length - 1) * gap > list.clientWidth + 1;
+  const overflows = items.length * w + (items.length - 1) * gap > list.clientWidth - 2 * side + 1;
   list.classList.toggle("is-panorama", overflows);
   if (overflows) {
     list.tabIndex = 0;
@@ -3079,9 +3134,10 @@ function fitReadCards() {
     list.removeAttribute("role");
     list.scrollLeft = 0;
   }
-  // Texte des cartes : une même taille pour toutes, de 1 rem jusqu'à 0,45 rem, tant qu'une carte déborde.
+  // Texte des cartes : une même taille pour toutes, à l'échelle de la carte (au moins 1 rem), réduite
+  // jusqu'à 0,45 rem tant qu'une carte déborde.
   const cards = [...list.querySelectorAll(".flip-front .card")];
-  let size = 1;
+  let size = Math.max(1, (w * 0.075) / (parseFloat(getComputedStyle(document.documentElement).fontSize) || 16));
   const apply = () => cards.forEach((card) => (card.querySelector(".card-text").style.fontSize = `${size}rem`));
   apply();
   while (size > 0.45 && cards.some((card) => card.scrollHeight > card.clientHeight + 1)) {

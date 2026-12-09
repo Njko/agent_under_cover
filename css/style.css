@@ -1573,6 +1573,9 @@ a.chip { display: inline-flex; align-items: center; text-decoration: none; }
   :root[data-present] #app:is([data-view="end"], [data-view="results"]) .share--results .qr { width: min(12rem, 100%); }
 }
 
+/* Angle de la caméra qui filme la table (vidéoprojecteur) : animé d'une étape à l'autre (morphFrom). */
+@property --tilt { syntax: "<angle>"; inherits: true; initial-value: 0deg; }
+
 /* --- Vidéoprojecteur : la manche en phases (viewHostStage, mode Présentation ≥ 1024 px) ----------
    Une seule information à la fois, en très grand, sur la hauteur de l'écran : en-tête (manche, règle,
    score), phase au centre, barre des étapes et des commandes en bas. Les commandes de l'animateur
@@ -1589,8 +1592,25 @@ a.chip { display: inline-flex; align-items: center; text-decoration: none; }
   :root[data-present] .stage-head .round-theme { margin: 0; font-size: 1rem; }
   :root[data-present] .stage-head .team-score { margin: 0 0 0 auto; font-size: var(--fs-s); padding: 0.2rem 0.7rem; align-items: center; gap: 0 0.6rem; }
   :root[data-present] .stage-head .team-score-value { font-size: 1rem; }
-  /* Énoncé de la règle d'or, sur sa propre ligne sous le titre (sauf « Rejoindre » et « Tour de parole », qui l'affichent déjà). */
-  :root[data-present] .stage-head-summary { flex-basis: 100%; order: 1; margin: -0.2rem 0 0; font-size: var(--fs-s); font-style: italic; color: var(--muted); }
+  /* Règle d'or rangée à côté de « Manche n / N » (stageHeadRuleHtml) : petite carte, nom, énoncé. Elle
+     garde sa place, invisible, à Rejoindre et au Tour de parole (la règle est alors sur la table). */
+  /* Manche | carte | nom de la règle … score / énoncé sous le nom, jusqu'au bord droit. */
+  :root[data-present] .stage-head:has(> .stage-head-rule) { display: grid; grid-template-columns: auto auto minmax(0, 1fr) auto; align-items: center; gap: 0 1.2rem; }
+  :root[data-present] .stage-head:has(> .stage-head-rule) > h1 { grid-row: 1 / 3; }
+  :root[data-present] .stage-head-rule, :root[data-present] .stage-head-text { display: contents; }
+  :root[data-present] .stage-head-rule ~ * { grid-column: 4; grid-row: 1; }
+  :root[data-present] .stage-head-rule .round-theme { grid-column: 3; grid-row: 1; align-self: end; }
+  :root[data-present] .stage-head-rule .stage-head-summary { grid-column: 3 / 5; grid-row: 2; align-self: start; }
+  :root[data-present] .stage-head-rule.is-placeholder { visibility: hidden; }
+  :root[data-present] .stage-head-card { grid-column: 2; grid-row: 1 / 3; width: 2.4rem; rotate: -4deg; }
+  :root[data-present] .stage-head-card .back { width: 100%; margin: 0; border-radius: 0.3rem; overflow: hidden; box-shadow: 0 0.2rem 0.5rem rgb(0 0 0 / 0.3); }
+  :root[data-present] .stage-head-card img { width: 100%; height: auto; display: block; }
+  :root[data-present] .stage-head-card .back-text { display: none; }
+  :root[data-present] .stage-head-text { min-width: 0; }
+  :root[data-present] .stage-head-summary {
+    margin: 0.1rem 0 0; font-size: var(--fs-s); font-style: italic; color: var(--muted);
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  }
 
   :root[data-present] .stage-body { display: grid; place-items: center; place-items: safe center; min-height: 0; padding: 0.5rem 0; overflow: auto; }
   :root[data-present] .stage-body > * { width: min(100%, 58rem); }
@@ -1682,10 +1702,38 @@ a.chip { display: inline-flex; align-items: center; text-decoration: none; }
   :root[data-present] .play-table--r5 { --felt: var(--rule5); }
   :root[data-present] .play-table--r6 { --felt: var(--rule6); }
   :root[data-present] .play-table--r7 { --felt: var(--rule7); }
-  :root[data-present] .play-table:not(.is-revealed) .read-cards { visibility: hidden; }
-  :root[data-present] .play-table .read-cards { align-items: center; }
-  /* Panorama : les cartes défilent d'un bord à l'autre de l'écran, par-dessus le bord du tapis. */
-  :root[data-present] .play-table .read-cards.is-panorama { margin-inline: calc(-1rem - max(24px, 3vw)); }
+  /* La caméra (perspective) filme la table, toujours de la même taille : d'en haut à Rejoindre et au
+     Tour de parole, de biais (--table-tilt) à partir du Débat. Ce qui est caché derrière la table
+     (play-back : minuteur, titre du vote, verdict) apparaît au-dessus de son bord du fond (--horizon,
+     calculé par fitPlay). Prénoms et « Révéler les cartes » restent debout, face à la salle. */
+  :root[data-present] .play { --table-tilt: 40deg; position: relative; perspective: 175vh; perspective-origin: 50% 5%; }
+  :root[data-present] .play > .play-table {
+    position: absolute; inset: 0; justify-content: space-between;
+    transform-origin: 50% 100%; transform: rotateX(var(--tilt)); transform-style: preserve-3d;
+  }
+  :root[data-present] .play--tilted > .play-table { --tilt: var(--table-tilt); }
+  :root[data-present] .play-far { position: absolute; left: 50%; top: 0; width: 1px; height: 1px; }
+  :root[data-present] .play :is(.play-seats, .play-seat) { transform-style: preserve-3d; }
+  :root[data-present] .play .play-seat-name { transform-origin: 50% calc(100% + 0.6rem); transform: translateZ(0.8rem) rotateX(calc(-1 * var(--tilt))); }
+  :root[data-present] .play .play-reveal { transform-origin: 50% 100%; transform: translateZ(0.6rem) rotateX(calc(-1 * var(--tilt))); }
+  :root[data-present] .play-back {
+    position: absolute; left: 0; right: 0; top: 0; height: var(--horizon, 0px); overflow: hidden;
+    display: flex; flex-direction: column; justify-content: flex-end; align-items: center; padding: 0 0 0.6rem;
+  }
+  :root[data-present] .play-back > :not(.visually-hidden) { flex: none; }
+  /* Cartes lues : posées à plat par-dessus la table, du bord du fond jusqu'en bas ; en panorama, elles
+     défilent d'un bord à l'autre de l'écran. */
+  :root[data-present] .play > .read-cards {
+    position: absolute; top: var(--cards-top, 0px); bottom: 0; left: calc(-1 * max(24px, 3vw)); right: calc(-1 * max(24px, 3vw));
+    align-items: center; padding-inline: max(24px, 3vw); z-index: 2;
+  }
+  :root[data-present] .play > .read-cards.is-panorama { margin-inline: 0; padding-inline: 0.8rem 0; }
+  :root[data-present] .play > .read-cards:not(.is-revealed) { visibility: hidden; }
+  /* Low-tech : la table n'est qu'un contour ; les cartes posées dessus le masquent. */
+  :root[data-present][data-lowtech] .play > .read-cards .flip-face { background: var(--bg); }
+  /* Tour de parole : cartes des places un peu plus petites, pour laisser la place au centre de la table. */
+  :root[data-present] .play--talk .play-mini { width: 1.8rem; height: 2.5rem; }
+  :root[data-present][data-lowtech] .play--talk .play-mini { display: none; }
   :root[data-present] .play-seats { display: flex; justify-content: space-evenly; gap: 0.6rem; margin: 0; padding: 0; list-style: none; }
   :root[data-present] .play-seats--top { flex-direction: row-reverse; }
   :root[data-present] .play-seat { display: flex; flex-direction: column; align-items: center; gap: 0.35rem; min-width: 0; }
@@ -1709,13 +1757,14 @@ a.chip { display: inline-flex; align-items: center; text-decoration: none; }
   :root[data-present] .play-table.is-revealed .play-seats { display: none; }
   :root[data-present] .play-reveal { position: absolute; left: 50%; top: 50%; translate: -50% -50%; box-shadow: 0 0 0 0.25rem rgb(255 255 255 / 0.85), 0 0.4rem 1.2rem rgb(0 0 0 / 0.35); }
   /* « Hors de cause » sous une carte : une pastille lisible sur le tapis. */
-  :root[data-present] .play-table .read-card-foot { position: relative; z-index: 1; justify-content: center; }
-  :root[data-present] .play-table .read-card-foot .stage-status { padding: 0.15rem 0.7rem; border-radius: 99px; background: var(--surface); color: var(--text); box-shadow: 0 0.15rem 0.5rem rgb(0 0 0 / 0.3); white-space: nowrap; }
+  :root[data-present] .play .read-card-foot { position: relative; z-index: 1; justify-content: center; }
+  :root[data-present] .play .read-card-foot .stage-status { padding: 0.15rem 0.7rem; border-radius: 99px; background: var(--surface); color: var(--text); box-shadow: 0 0.15rem 0.5rem rgb(0 0 0 / 0.3); white-space: nowrap; }
   /* Rejoindre et Tour de parole sur la table : le contenu de l'étape au centre du tapis, en clair. */
   :root[data-present] .stage-body:has(> .play) { place-items: stretch; grid-template-columns: minmax(0, 1fr); overflow: visible; padding: 0.2rem 0; }
-  :root[data-present] .stage-body > .play { width: 100%; min-height: 0; display: flex; flex-direction: column; }
+  :root[data-present] .stage-body > .play { width: 100%; min-height: 0; }
   :root[data-present] .play-center { flex: 1; min-height: 0; align-self: center; max-width: 100%; color: #fff; }
   :root[data-present] .play-center.stage-join, :root[data-present] .play-center.stage-talk { grid-template-columns: auto minmax(0, 36rem); justify-content: center; }
+  :root[data-present] .play-center.stage-talk { grid-template-columns: auto minmax(0, 46rem); }
   :root[data-present] .play-center.stage-join, :root[data-present] .play-center.stage-talk { gap: 1.6rem; }
   :root[data-present] .play-center .stage-qr { width: min(10.5rem, 28vh); }
   :root[data-present] .play-center .stage-title { font-size: 1.8rem; margin-bottom: 0.3rem; }
@@ -1723,10 +1772,10 @@ a.chip { display: inline-flex; align-items: center; text-decoration: none; }
   :root[data-present] .play-center :is(.stage-kicker, .label, .stage-summary) { color: rgb(255 255 255 / 0.85); }
   :root[data-present] .play-center .stage-join .label, :root[data-present] .play-center.stage-join .label { margin-top: 0.6rem; }
   :root[data-present] .play-center .stage-code { font-size: 1.9rem; color: #fff; }
-  :root[data-present] .play-center .stage-back { width: min(5.6rem, 12vw); box-shadow: 0 0.6rem 1.4rem rgb(0 0 0 / 0.45); border-radius: 0.5rem; rotate: -4deg; }
+  :root[data-present] .play-center .stage-back { width: min(5.6rem, 12vw, 17vh); box-shadow: 0 0.6rem 1.4rem rgb(0 0 0 / 0.45); border-radius: 0.5rem; rotate: -4deg; }
   :root[data-present] .play-center .stage-rule { color: #fff; font-size: 1.15rem; }
-  :root[data-present] .play-center .stage-summary { font-size: var(--fs-m); font-style: italic; margin-bottom: 0.8rem; }
-  :root[data-present] .play-center .stage-starter { font-size: 1.8rem; }
+  :root[data-present] .play-center .stage-summary { font-size: var(--fs-m); font-style: italic; margin-bottom: 0.4rem; }
+  :root[data-present] .play-center .stage-starter { font-size: min(1.8rem, 5.5vh); }
   /* Rang dans l'ordre de parole, et place du joueur qui commence, mise en avant. */
   :root[data-present] .play-seat-rank {
     display: inline-grid; place-items: center; width: 1.2rem; height: 1.2rem; margin-right: 0.4rem; border-radius: 50%;

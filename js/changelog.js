@@ -11,6 +11,42 @@
 export const CHANGELOG = [
   {
     date: "2026-12-09",
+    title: "Vidéoprojecteur : une caméra filme la table",
+    items: [
+      "La table ne change plus de taille d'une étape à l'autre : au Débat, la caméra bascule pour la filmer de biais et découvre le minuteur caché derrière elle ; au Vote, le titre prend sa place. La règle d'or se range, avec sa petite carte, à côté du numéro de la manche.",
+      "Les cartes révélées sont plus grandes et lisibles de loin : on en voit au moins cinq d'un coup, les suivantes défilent.",
+    ],
+    en: {
+      title: "Projector: a camera films the table",
+      items: [
+        "The table no longer changes size from one step to the next: at the Debate, the camera tilts to film it at an angle and reveals the timer hidden behind it; at the Vote, the title takes its place. The golden rule moves, with its small card, next to the round number.",
+        "Revealed cards are larger and readable from afar: at least five show at once, the next ones scroll.",
+      ],
+    },
+    de: {
+      title: "Beamer: eine Kamera filmt den Tisch",
+      items: [
+        "Der Tisch ändert seine Größe nicht mehr von Schritt zu Schritt: In der Diskussion kippt die Kamera, filmt ihn schräg und zeigt den dahinter versteckten Timer; bei der Abstimmung nimmt der Titel seinen Platz ein. Die goldene Regel rückt mit ihrer kleinen Karte neben die Rundennummer.",
+        "Aufgedeckte Karten sind größer und von Weitem lesbar: Mindestens fünf sind gleichzeitig zu sehen, die weiteren lassen sich durchblättern.",
+      ],
+    },
+    it: {
+      title: "Proiettore: una telecamera riprende il tavolo",
+      items: [
+        "Il tavolo non cambia più dimensione da una fase all'altra: al Dibattito la telecamera si inclina per riprenderlo di sbieco e scopre il timer nascosto dietro; al Voto il titolo ne prende il posto. La regola d'oro si sposta, con la sua piccola carta, accanto al numero del turno.",
+        "Le carte rivelate sono più grandi e leggibili da lontano: se ne vedono almeno cinque insieme, le successive scorrono.",
+      ],
+    },
+    es: {
+      title: "Proyector: una cámara filma la mesa",
+      items: [
+        "La mesa ya no cambia de tamaño de una etapa a otra: en el Debate, la cámara se inclina para filmarla de lado y descubre el temporizador escondido detrás; en la Votación, el título ocupa su lugar. La regla de oro se coloca, con su pequeña carta, junto al número de la ronda.",
+        "Las cartas reveladas son más grandes y legibles de lejos: se ven al menos cinco a la vez, las siguientes se desplazan.",
+      ],
+    },
+  },
+  {
+    date: "2026-12-09",
     title: "Noms des règles d'or",
     items: ["Les noms des règles d'or ne sont plus jamais coupés au milieu d'un mot, sur les cartes comme dans le reste du jeu."],
     en: { title: "Golden rule names", items: ["Golden rule names are never split in the middle of a word any more, on the cards or anywhere else in the game."] },
