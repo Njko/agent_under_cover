@@ -2408,7 +2408,8 @@ function morphSnapshot() {
   const parts = {};
   app.querySelectorAll("[data-morph]").forEach((el) => (parts[el.dataset.morph] = { box: rect(el), color: getComputedStyle(el).color, font: parseFloat(getComputedStyle(el).fontSize) }));
   const play = app.querySelector(".play");
-  return { parts, tilted: play ? play.classList.contains("play--tilted") : null, top: app.querySelector(".play-back")?.textContent.trim() };
+  const back = app.querySelector(".play-back");
+  return { parts, tilted: play ? play.classList.contains("play--tilted") : null, back, top: back?.textContent.trim() };
 }
 function morphFrom(before) {
   if (!before || !app.dataset.stage) return;
@@ -2422,11 +2423,30 @@ function morphFrom(before) {
     table.animate([{ "--tilt": from }, { "--tilt": to }], { duration: TILT_MS, easing: "cubic-bezier(0.45, 0, 0.2, 1)" });
     if (tilted) followHorizon(play, TILT_MS);
   }
-  // Ce qui est derrière la table monte de derrière son bord, une fois la caméra basculée.
-  if (tilted && (turn || before.top !== app.querySelector(".play-back")?.textContent.trim()))
-    play.querySelectorAll(".play-back > :not(.visually-hidden)").forEach((el) =>
-      el.animate([{ transform: "translateY(130%)" }, { transform: "none" }], { duration: 500, delay: turn ? TILT_MS * 0.5 : 0, easing: "cubic-bezier(0.2, 0.8, 0.2, 1)", fill: "backwards" })
+  // Ce qui est derrière la table monte de derrière son bord, une fois la caméra basculée. D'une étape
+  // à l'autre sans bouger la caméra (Débat → Vote → Résultat), l'ancien contenu (minuteur, titre)
+  // redescend d'abord derrière la table : rien ne disparaît d'un coup.
+  const back = play?.querySelector(".play-back");
+  const changed = back && before.top !== back.textContent.trim();
+  if (tilted && (turn || changed)) {
+    let delay = turn ? TILT_MS * 0.5 : 0;
+    if (!turn && before.back) {
+      const ghost = document.createElement("div");
+      ghost.className = "play-back-ghost";
+      ghost.setAttribute("aria-hidden", "true");
+      ghost.append(...[...before.back.children].filter((el) => !el.classList.contains("visually-hidden")));
+      ghost.querySelectorAll("[id]").forEach((el) => el.removeAttribute("id"));
+      back.append(ghost);
+      ghost.animate([{ transform: "none" }, { transform: "translateY(130%)" }], { duration: 350, easing: "cubic-bezier(0.5, 0, 0.8, 0.4)", fill: "forwards" }).finished.then(
+        () => ghost.remove(),
+        () => ghost.remove()
+      );
+      delay = 250;
+    }
+    back.querySelectorAll(":scope > :not(.visually-hidden, .play-back-ghost)").forEach((el) =>
+      el.animate([{ transform: "translateY(130%)" }, { transform: "none" }], { duration: 500, delay, easing: "cubic-bezier(0.2, 0.8, 0.2, 1)", fill: "backwards" })
     );
+  }
   let moved = false;
   app.querySelectorAll("[data-morph]").forEach((el) => {
     const from = before.parts[el.dataset.morph];

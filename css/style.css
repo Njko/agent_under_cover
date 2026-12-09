@@ -1721,6 +1721,8 @@ a.chip { display: inline-flex; align-items: center; text-decoration: none; }
     display: flex; flex-direction: column; justify-content: flex-end; align-items: center; padding: 0 0 0.6rem;
   }
   :root[data-present] .play-back > :not(.visually-hidden) { flex: none; }
+  /* Ancien contenu qui redescend derrière la table pendant que le nouveau monte (morphFrom). */
+  :root[data-present] .play-back-ghost { position: absolute; left: 0; right: 0; bottom: 0.6rem; display: flex; flex-direction: column; align-items: center; pointer-events: none; }
   /* Cartes lues : posées à plat par-dessus la table, du bord du fond jusqu'en bas ; en panorama, elles
      défilent d'un bord à l'autre de l'écran. */
   :root[data-present] .play > .read-cards {
@@ -1728,6 +1730,9 @@ a.chip { display: inline-flex; align-items: center; text-decoration: none; }
     align-items: center; padding-inline: max(24px, 3vw); z-index: 2;
   }
   :root[data-present] .play > .read-cards.is-panorama { margin-inline: 0; padding-inline: 0.8rem 0; }
+  /* Même place en haut à toutes les étapes (soulèvement au survol du vote, étiquette du résultat) : les
+     cartes ne bougent pas d'une étape à l'autre. */
+  :root[data-present] .play > .read-cards { padding-top: 0.9rem; }
   :root[data-present] .play > .read-cards:not(.is-revealed) { visibility: hidden; }
   /* Low-tech : la table n'est qu'un contour ; les cartes posées dessus le masquent. */
   :root[data-present][data-lowtech] .play > .read-cards .flip-face { background: var(--bg); }
@@ -1806,7 +1811,6 @@ a.chip { display: inline-flex; align-items: center; text-decoration: none; }
   :root[data-present] .play--vote .read-card .flip { transition: transform 0.15s ease-out, box-shadow 0.15s ease-out; border-radius: var(--radius); }
   :root[data-present] .play--vote .read-card:has(.read-card-pick:hover) .flip { transform: translateY(-0.5rem); box-shadow: 0 1rem 1.6rem rgb(0 0 0 / 0.45); }
   :root[data-present] .play--vote .read-card:has(.read-card-pick:hover) .read-card-pick { transform: translateY(-0.5rem); }
-  :root[data-present] .play--vote .read-cards { padding-top: 0.7rem; }
   :root[data-present] .read-card-pick:focus-visible { outline: 0.25rem solid var(--surface); outline-offset: 0.15rem; box-shadow: 0 0 0 0.6rem var(--focus); }
   :root[data-present] .play--vote .read-card.is-out .flip { opacity: 0.6; }
   /* Résultat : la carte undercover entourée de rouge, les autres estompées. */
@@ -1816,7 +1820,6 @@ a.chip { display: inline-flex; align-items: center; text-decoration: none; }
     position: absolute; left: 50%; top: 0; translate: -50% -45%; z-index: 1; padding: 0.1rem 0.7rem; border-radius: 99px;
     background: var(--danger); color: var(--danger-text); font-size: var(--fs-s); font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; white-space: nowrap;
   }
-  :root[data-present] .play--result .read-cards { padding-top: 0.9rem; }
   :root[data-present][data-lowtech] .read-card-tag { background: var(--text); color: var(--bg); }
   :root[data-present][data-lowtech] .read-card.is-undercover .flip { box-shadow: none; outline: 0.3rem solid var(--text); outline-offset: 0.15rem; }
   /* Piste de score (scoreTrackHtml) : une case par point possible, groupées par manche. */
@@ -2171,7 +2174,7 @@ section > .chips { flex-wrap: wrap; margin: 8px 0 16px; }
   :root:not([data-lowtech]) #app[data-stage] .stage-body > :not(.play) { animation: rise-in 0.22s ease-out; }
   /* Table de jeu : elle reste en place d'une phase à l'autre (pas de fondu, qui la ferait clignoter) ;
      seul ce qui change au-dessus et au centre apparaît en fondu. */
-  :root:not([data-lowtech]) #app[data-stage] .play :is(.play-top, .play-center, .stage-debate-top) { animation: fade-in 0.25s ease-out; }
+  :root:not([data-lowtech]) #app[data-stage] .play .play-center { animation: fade-in 0.25s ease-out; }
   /* Retournement des cartes lues (revealReadCards : départs échelonnés, 1 s en tout). */
   :root:not([data-lowtech]) .flip-inner { transition: transform 0.4s ease-in-out; }
 
