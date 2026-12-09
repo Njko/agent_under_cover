@@ -8,37 +8,37 @@ export default {
     1: {
       theme: "Human Oversight & Accountability",
       summary: "AI remains under human control at every stage of its use.",
-      question: "Checking each AI output (rule 1) or monitoring the system over time (rule 2): who does what where you work?",
+      question: "Where you work, who checks what the AI produces before it is used?",
     },
     2: {
       theme: "Security & Robustness",
       summary: "Use of AI systems that are effective, reliable and secure.",
-      question: "Testing, monitoring, being able to stop the system (rule 2): how is that different from checking each output before using it (rule 1)?",
+      question: "Where you work, who checks that an AI tool stays reliable over time?",
     },
     3: {
       theme: "Data & AI Governance",
       summary: "Bodies are set up to ensure oversight and enforcement of AI policies.",
-      question: "Which bodies oversee AI projects where you work, and at what point should you call on them?",
+      question: "Where you work, who must you present an AI project to before launching it?",
     },
     4: {
       theme: "Environmental Impact",
       summary: "Commitment to stabilising the carbon emissions linked to AI operations.",
-      question: "How can you track the carbon emissions linked to your use of AI: carbon calculator, model size, number of requests…? What do you already use?",
+      question: "Where you work, which use of AI could consume less?",
     },
     5: {
       theme: "Trust & Transparency",
       summary: "Clear and systematic information is provided when interacting with AI systems.",
-      question: "In your tools, does the user always know they are dealing with an AI, and do they know its limits?",
+      question: "Where you work, do people always know when they are dealing with an AI?",
     },
     6: {
       theme: "Fairness & Inclusion",
       summary: "Training on responsible AI, ethics and sustainability is offered to everyone.",
-      question: "Is responsible AI training really accessible to everyone where you work, whatever their job and level?",
+      question: "Where you work, who does not yet have access to responsible AI training?",
     },
     7: {
       theme: "Human-Centred AI",
       summary: "Every AI system must create value for customers, employees and society.",
-      question: "What concrete need justifies this use of AI, and how can you check that it really frees up time?",
+      question: "Where you work, which use of AI really brings something to customers or colleagues?",
     },
   },
   cards: {

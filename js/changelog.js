@@ -11,6 +11,37 @@
 export const CHANGELOG = [
   {
     date: "2026-12-09",
+    title: "Débrief : des questions plus simples",
+    items: [
+      "Chaque règle d'or a désormais une seule question courte, qui part de votre quotidien : « Chez vous, qui vérifie ce que produit l'IA avant qu'on s'en serve ? ». Suivent trois relances : que changer dans la carte undercover, avez-vous déjà vu cette situation, quelle bonne pratique essayer dès demain.",
+    ],
+    en: {
+      title: "Debrief: simpler questions",
+      items: [
+        "Each golden rule now has a single short question that starts from your daily work: \"Where you work, who checks what the AI produces before it is used?\". Three follow-ups come next: what to change in the undercover card, have you seen this situation, which good practice to try tomorrow.",
+      ],
+    },
+    de: {
+      title: "Nachbesprechung: einfachere Fragen",
+      items: [
+        "Jede goldene Regel hat jetzt eine einzige kurze Frage, die von Ihrem Arbeitsalltag ausgeht: „Wer prüft bei Ihnen, was die KI erzeugt, bevor es verwendet wird?“. Danach folgen drei Anschlussfragen: Was an der Undercover-Karte ändern, kennen Sie diese Situation, welche gute Praxis gleich morgen ausprobieren.",
+      ],
+    },
+    it: {
+      title: "Debriefing: domande più semplici",
+      items: [
+        "Ogni regola d'oro ha ora una sola domanda breve, che parte dal vostro quotidiano: «Da voi, chi verifica ciò che produce l'IA prima di usarlo?». Seguono tre rilanci: cosa cambiare nella carta undercover, avete già visto questa situazione, quale buona pratica provare già domani.",
+      ],
+    },
+    es: {
+      title: "Debate final: preguntas más sencillas",
+      items: [
+        "Cada regla de oro tiene ahora una sola pregunta corta, que parte de vuestro día a día: «En vuestro caso, ¿quién verifica lo que produce la IA antes de usarlo?». Le siguen tres preguntas: qué cambiar en la carta undercover, si habéis visto ya esta situación, qué buena práctica probar mañana mismo.",
+      ],
+    },
+  },
+  {
+    date: "2026-12-09",
     title: "Vidéoprojecteur : une caméra filme la table",
     items: [
       "La table ne change plus de taille d'une étape à l'autre : au Débat, la caméra bascule pour la filmer de biais et découvre le minuteur caché derrière elle ; au Vote, le titre prend sa place. La règle d'or se range, avec sa petite carte, à côté du numéro de la manche.",

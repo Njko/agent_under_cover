@@ -8,37 +8,37 @@ export default {
     1: {
       theme: "Menschliche Kontrolle & Verantwortung",
       summary: "KI bleibt in jeder Phase ihrer Nutzung unter menschlicher Kontrolle.",
-      question: "Jedes KI-Ergebnis prüfen (Regel 1) oder das System dauerhaft überwachen (Regel 2): Wer macht bei Ihnen was?",
+      question: "Wer prüft bei Ihnen, was die KI erzeugt, bevor es verwendet wird?",
     },
     2: {
       theme: "Sicherheit & Robustheit",
       summary: "Einsatz leistungsfähiger, zuverlässiger und sicherer KI-Systeme.",
-      question: "Das System testen, überwachen und abschalten können (Regel 2): Worin unterscheidet sich das davon, jedes Ergebnis vor der Nutzung zu prüfen (Regel 1)?",
+      question: "Wer prüft bei Ihnen, dass ein KI-Tool dauerhaft zuverlässig bleibt?",
     },
     3: {
       theme: "Daten- & KI-Governance",
       summary: "Es gibt Gremien, die die Kontrolle und Anwendung der KI-Richtlinien sicherstellen.",
-      question: "Welche Gremien kontrollieren bei Ihnen KI-Projekte, und wann muss man sie einschalten?",
+      question: "Wem muss man bei Ihnen ein KI-Projekt vorstellen, bevor es startet?",
     },
     4: {
       theme: "Umweltauswirkungen",
       summary: "Verpflichtung, die CO₂-Emissionen aus dem KI-Betrieb zu stabilisieren.",
-      question: "Wie lassen sich die CO₂-Emissionen Ihrer KI-Nutzung verfolgen: CO₂-Rechner, Modellgröße, Anzahl der Anfragen …? Was nutzen Sie bereits?",
+      question: "Welche KI-Nutzung könnte bei Ihnen weniger verbrauchen?",
     },
     5: {
       theme: "Vertrauen & Transparenz",
       summary: "Bei der Interaktion mit KI-Systemen wird klar und systematisch informiert.",
-      question: "Weiß der Nutzer in Ihren Tools immer, dass er mit einer KI kommuniziert, und kennt er ihre Grenzen?",
+      question: "Weiß man bei Ihnen immer, wann man mit einer KI kommuniziert?",
     },
     6: {
       theme: "Fairness & Inklusion",
       summary: "Schulungen zu verantwortungsvoller KI, Ethik und Nachhaltigkeit werden allen angeboten.",
-      question: "Sind die Schulungen zu verantwortungsvoller KI bei Ihnen wirklich allen zugänglich, unabhängig von Beruf und Niveau?",
+      question: "Wer hat bei Ihnen noch keinen Zugang zu einer Schulung zu verantwortungsvoller KI?",
     },
     7: {
       theme: "KI im Dienst des Menschen",
       summary: "Jedes KI-System muss Mehrwert für Kunden, Mitarbeitende und die Gesellschaft schaffen.",
-      question: "Welcher konkrete Bedarf rechtfertigt diesen KI-Einsatz, und wie lässt sich prüfen, dass er wirklich Zeit freisetzt?",
+      question: "Welche KI-Nutzung bringt bei Ihnen Kunden oder Kollegen wirklich etwas?",
     },
   },
   cards: {

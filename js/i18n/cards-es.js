@@ -8,37 +8,37 @@ export default {
     1: {
       theme: "Control humano & Responsabilidad",
       summary: "La IA permanece bajo control humano en cada etapa de su uso.",
-      question: "Verificar cada resultado de la IA (regla 1) o supervisar el sistema a lo largo del tiempo (regla 2): ¿quién hace qué en vuestro caso?",
+      question: "En vuestro caso, ¿quién verifica lo que produce la IA antes de usarlo?",
     },
     2: {
       theme: "Seguridad & Robustez",
       summary: "Uso de sistemas de IA eficaces, fiables y seguros.",
-      question: "Probar, supervisar, poder detener el sistema (regla 2): ¿en qué se diferencia de verificar cada resultado antes de usarlo (regla 1)?",
+      question: "En vuestro caso, ¿quién verifica que una herramienta de IA siga siendo fiable con el tiempo?",
     },
     3: {
       theme: "Gobernanza de los datos y de la IA",
       summary: "Órganos establecidos para garantizar el control y la aplicación de las políticas de IA.",
-      question: "¿Qué órganos controlan los proyectos de IA en vuestro caso, y en qué momento hay que recurrir a ellos?",
+      question: "En vuestro caso, ¿a quién hay que presentar un proyecto de IA antes de lanzarlo?",
     },
     4: {
       theme: "Impacto medioambiental",
       summary: "Compromiso de estabilizar las emisiones de carbono ligadas a las operaciones de IA.",
-      question: "¿Cómo seguir las emisiones de carbono ligadas a vuestros usos de la IA: calculadora de carbono, tamaño del modelo, número de peticiones…? ¿Qué usáis ya?",
+      question: "En vuestro caso, ¿qué uso de la IA podría consumir menos?",
     },
     5: {
       theme: "Confianza & Transparencia",
       summary: "Se proporciona una información clara y sistemática en las interacciones con los sistemas de IA.",
-      question: "En vuestras herramientas, ¿sabe siempre el usuario que interactúa con una IA, y conoce sus límites?",
+      question: "En vuestro caso, ¿se sabe siempre cuándo se interactúa con una IA?",
     },
     6: {
       theme: "Equidad & Inclusión",
       summary: "Se ofrecen a todos formaciones sobre IA responsable, ética y sostenibilidad.",
-      question: "¿Son las formaciones sobre IA responsable realmente accesibles a todos en vuestro caso, sea cual sea el oficio y el nivel?",
+      question: "En vuestro caso, ¿quién no tiene aún acceso a una formación sobre IA responsable?",
     },
     7: {
       theme: "La IA al servicio de las personas",
       summary: "Cada sistema de IA debe crear valor para los clientes, los empleados y la sociedad.",
-      question: "¿Qué necesidad concreta justifica este uso de la IA, y cómo comprobar que de verdad libera tiempo?",
+      question: "En vuestro caso, ¿qué uso de la IA aporta de verdad algo a los clientes o a los compañeros?",
     },
   },
   cards: {

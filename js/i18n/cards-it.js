@@ -8,37 +8,37 @@ export default {
     1: {
       theme: "Controllo umano & Responsabilità",
       summary: "L'IA resta sotto controllo umano in ogni fase del suo utilizzo.",
-      question: "Verificare ogni risultato dell'IA (regola 1) o sorvegliare il sistema nel tempo (regola 2): chi fa cosa da voi?",
+      question: "Da voi, chi verifica ciò che produce l'IA prima di usarlo?",
     },
     2: {
       theme: "Sicurezza & Robustezza",
       summary: "Utilizzo di sistemi di IA performanti, affidabili e sicuri.",
-      question: "Testare, sorvegliare, poter fermare il sistema (regola 2): in cosa è diverso dal verificare ogni risultato prima di usarlo (regola 1)?",
+      question: "Da voi, chi verifica che uno strumento di IA resti affidabile nel tempo?",
     },
     3: {
       theme: "Governance dei dati e dell'IA",
       summary: "Organi istituiti per garantire il controllo e l'applicazione delle politiche sull'IA.",
-      question: "Quali organi controllano i progetti di IA da voi, e in quale momento bisogna coinvolgerli?",
+      question: "Da voi, a chi bisogna presentare un progetto di IA prima di avviarlo?",
     },
     4: {
       theme: "Impatto ambientale",
       summary: "Impegno a stabilizzare le emissioni di carbonio legate alle attività di IA.",
-      question: "Come monitorare le emissioni di carbonio legate ai vostri usi dell'IA: calcolatore di carbonio, dimensione del modello, numero di richieste…? Cosa usate già?",
+      question: "Da voi, quale uso dell'IA potrebbe consumare meno?",
     },
     5: {
       theme: "Fiducia & Trasparenza",
       summary: "Un'informazione chiara e sistematica viene fornita nelle interazioni con i sistemi di IA.",
-      question: "Nei vostri strumenti, l'utente sa sempre di interagire con un'IA e ne conosce i limiti?",
+      question: "Da voi, si sa sempre quando si interagisce con un'IA?",
     },
     6: {
       theme: "Equità & Inclusione",
       summary: "Formazioni sull'IA responsabile, l'etica e la sostenibilità sono proposte a tutti.",
-      question: "Le formazioni sull'IA responsabile sono davvero accessibili a tutti da voi, qualunque siano il mestiere e il livello?",
+      question: "Da voi, chi non ha ancora accesso a una formazione sull'IA responsabile?",
     },
     7: {
       theme: "L'IA al servizio dell'uomo",
       summary: "Ogni sistema di IA deve creare valore per i clienti, i collaboratori e la società.",
-      question: "Quale bisogno concreto giustifica questo uso dell'IA, e come verificare che liberi davvero del tempo?",
+      question: "Da voi, quale uso dell'IA porta davvero qualcosa ai clienti o ai colleghi?",
     },
   },
   cards: {

@@ -531,9 +531,9 @@ export default {
   "debrief.undercovers": { one: "La carte undercover", other: "Les cartes undercover" },
   "debrief.civilians": "Les cartes des équipiers",
   "debrief.questions": "Questions pour la discussion",
-  "debrief.q2": "Avez-vous déjà rencontré cette situation dans votre activité ?",
-  "debrief.q3": "Comment la transformer pour qu'elle respecte la règle {id} ?",
-  "debrief.q4": "Laquelle des bonnes pratiques est la plus facile / difficile à appliquer chez vous ?",
+  "debrief.q2": "Avez-vous déjà vu cette situation chez vous ?",
+  "debrief.q3": "Que faudrait-il changer dans la carte undercover pour respecter la règle ?",
+  "debrief.q4": "Quelle bonne pratique pourriez-vous essayer dès demain ?",
 
   "results.rounds": "Les manches",
   "results.hint": "Touchez une manche pour revoir les cartes distribuées et qui les avait.",

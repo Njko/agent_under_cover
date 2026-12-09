@@ -535,9 +535,9 @@ export default {
   "debrief.undercovers": { one: "The undercover card", other: "The undercover cards" },
   "debrief.civilians": "The teammates' cards",
   "debrief.questions": "Questions for discussion",
-  "debrief.q2": "Have you ever come across this situation in your work?",
-  "debrief.q3": "How could it be changed to follow rule {id}?",
-  "debrief.q4": "Which of the good practices is the easiest / hardest to apply where you work?",
+  "debrief.q2": "Have you ever seen this situation where you work?",
+  "debrief.q3": "What would need to change in the undercover card to follow the rule?",
+  "debrief.q4": "Which good practice could you try tomorrow?",
 
   "results.rounds": "The rounds",
   "results.hint": "Tap a round to see again the cards that were dealt and who had them.",
