@@ -2869,21 +2869,46 @@ function editNames(code, game) {
   });
 }
 
+// Débrief au vidéoprojecteur, cartes undercover et cartes des équipiers : la même table de jeu, vue de
+// biais, que pendant le Débat et le Vote. Le titre de l'étape est derrière la table (play-back), les
+// cartes sont posées à plat par-dessus, face visible, avec le nom de qui les avait (read-cards,
+// fitReadCards). La carte undercover est entourée de rouge, comme au Résultat.
+function debriefTableHtml(rule, title, cards, note = "") {
+  const items = cards
+    .map(
+      ({ card, label, uc }) => `
+        <li class="read-card is-flipped ${uc ? "is-undercover" : ""}">
+          <div class="flip"><div class="flip-inner">
+            <div class="flip-face flip-back" aria-hidden="true">${backImg(rule, "back", { lazy: false })}</div>
+            <div class="flip-face flip-front">${cardHtml({ ruleId: rule.id, card, label })}</div>
+          </div></div>
+          ${uc ? `<span class="read-card-tag">${t("role.undercover")}</span>` : ""}
+        </li>`
+    )
+    .join("");
+  return `
+    <div class="stage-debate stage-debate--cards play play--tilted play--debrief">
+      <div class="play-back"><div class="play-top">${note}<h2 class="play-title">${title}</h2></div></div>
+      <div class="play-table play-table--r${rule.id} is-revealed"><span class="play-far" aria-hidden="true"></span></div>
+      <ul class="read-cards is-revealed" aria-label="${title}">${items}</ul>
+    </div>`;
+}
+
 // Débrief au vidéoprojecteur : une étape à la fois (voir l'en-tête de cette section).
 function viewDebriefStage(code, game, deal, shown, { label, holders, distributed, action, unplayed }) {
   const rule = deal.rule;
   const s = hostState(code);
   const phase = s.stageDebrief?.round === shown && STAGE_DEBRIEF.includes(s.stageDebrief.phase) ? s.stageDebrief.phase : "uc";
   app.dataset.stage = "debrief";
-  const ucCards = deal.undercovers.map((u) => cardHtml({ ruleId: rule.id, card: u, kind: "undercover", label: holders(u) })).join("");
 
   const body = {
-    uc: () => `
-      <div class="stage-uc">
-        ${unplayed ? `<p class="stage-out">${t("debrief.unplayedNote")}</p>` : ""}
-        <h2 class="stage-title">${t("debrief.undercovers", { n: deal.undercovers.length })}</h2>
-        <div class="stage-cards stage-cards--uc">${ucCards}</div>
-      </div>`,
+    uc: () =>
+      debriefTableHtml(
+        rule,
+        t("debrief.undercovers", { n: deal.undercovers.length }),
+        deal.undercovers.map((u) => ({ card: u, label: holders(u), uc: true })),
+        unplayed ? `<p class="stage-out">${t("debrief.unplayedNote")}</p>` : ""
+      ),
     why: () => `
       <div class="stage-why">
         <h2 class="stage-title">${t("stage.whyTitle")}</h2>
@@ -2896,11 +2921,7 @@ function viewDebriefStage(code, game, deal, shown, { label, holders, distributed
           )
           .join("")}
       </div>`,
-    civ: () => `
-      <div class="stage-civ">
-        <h2 class="stage-title">${t("debrief.civilians")}</h2>
-        <div class="stage-cards">${distributed.map((c) => cardHtml({ ruleId: rule.id, card: c, label: holders(c) })).join("")}</div>
-      </div>`,
+    civ: () => debriefTableHtml(rule, t("debrief.civilians"), distributed.map((c) => ({ card: c, label: holders(c) }))),
     talk: () => `
       <div class="stage-questions">
         <div>
@@ -2928,8 +2949,9 @@ function viewDebriefStage(code, game, deal, shown, { label, holders, distributed
   app.innerHTML = `
     <section class="stage stage--debrief-${phase}">
       <header class="stage-head">
-        <h1>${t("round.plain", { round: shown, rounds: game.rounds })} · ${t(unplayed ? "debrief.unplayed" : "debrief.label")}</h1>
-        <p class="round-theme rule-name round-theme--${rule.id}"><span>${t("rule.n", { id: rule.id })}</span> ${esc(ruleText(rule, "theme"))}</p>
+        <h1>${t("round.title", { round: shown, rounds: game.rounds })} <span class="stage-head-step">${t(unplayed ? "debrief.unplayed" : "debrief.label")}</span></h1>
+        ${stageHeadRuleHtml(rule, false)}
+        ${game.mode === "coop" ? scoreTrackHtml(game, s) : teamScoreHtml(game, s.results)}
       </header>
       <div class="stage-body">${body}</div>
       ${
@@ -2939,9 +2961,7 @@ function viewDebriefStage(code, game, deal, shown, { label, holders, distributed
       }
     </section>`;
 
-  stageCols(app.querySelector(".stage-civ .stage-cards"), distributed.length, 3);
-  stageCols(app.querySelector(".stage-cards--uc"), deal.undercovers.length);
-  fitStageCards();
+  fitReadCards();
   if (phase === "talk") mountTimer(`debrief:${code}:${shown}`, "debrief");
   bindStageNav(ctl);
   document.getElementById("debrief-next")?.addEventListener("click", () => startNextRound(code, game));
@@ -3138,7 +3158,9 @@ function fitReadCards() {
   const pad = parseFloat(getComputedStyle(list).paddingTop) + parseFloat(getComputedStyle(list).paddingBottom);
   const maxH = Math.max(120, list.clientHeight - pad - (foot?.offsetHeight || 0) - gap / 2);
   const side = Math.max(24, innerWidth * 0.03); // marge de la page, de chaque côté
-  const fitW = (list.clientWidth - 2 * side - (items.length - 1) * gap) / items.length;
+  // Débrief : une ou deux cartes seulement (undercover) gardent la taille des cartes de la manche.
+  const n = list.closest(".play--debrief") ? Math.max(items.length, 5) : items.length;
+  const fitW = (list.clientWidth - 2 * side - (n - 1) * gap) / n;
   const fiveW = (list.clientWidth - side - 5 * gap) / 5.35;
   const h = Math.min(maxH, (Math.max(fitW, fiveW) * 893) / 640);
   const w = (h * 640) / 893;
