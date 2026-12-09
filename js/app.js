@@ -1286,6 +1286,8 @@ function viewHome() {
       }
     </nav>
 
+    <p class="center-small home-rescue">${t("home.rescue")} <a href="#/reprendre">${t("home.rescueLink")}</a></p>
+
     ${languagePicker()}
     ${hasData ? `<p class="center-small"><button class="link-btn" id="forget-all">${t("home.forgetAll")}</button></p>` : ""}`;
 
@@ -3823,6 +3825,148 @@ function viewJoin(prefill, seatPrefill, namesToken) {
   update();
 }
 
+// --- Reprendre une partie après une panne -------------------------------------------------
+// L'appareil de l'animateur tombe en panne ou son navigateur perd tout : un joueur lui lit à voix haute
+// le code et la manche (encadré sous sa carte), l'animateur les tape sur son nouvel appareil. Le code
+// suffit à retrouver les réglages et exactement les mêmes cartes ; les points des manches jouées, que
+// seul l'ancien appareil connaissait, se ressaisissent de mémoire (« ? » : manche hors score, « s »).
+
+function rescueHtml(game, round) {
+  return `
+    <details class="rescue">
+      <summary>${t("rescue.toggle")}</summary>
+      <div class="rescue-panel">
+        <p class="hint">${t("rescue.hint")}</p>
+        <p class="label">${t("rescue.code")}</p>
+        <p class="code rescue-code">${esc(prettyCode(game.code))}</p>
+        <p class="label">${t("rescue.round")}</p>
+        <p class="rescue-round">${t("rescue.of", { round, rounds: game.rounds })}</p>
+        <p class="hint">${t("rescue.where")}</p>
+      </div>
+    </details>`;
+}
+
+function gameSummary(game) {
+  const edition = game.edition === MIX ? `${t("edition.melange")} (${game.editions.map((e) => t(`edition.${e}`)).join(", ")})` : t(`edition.${game.edition}`);
+  return [edition, t(`guide.mode.${game.mode}`), t("guide.players", { n: game.players }), t("resume.rounds", { n: game.rounds })].join(" · ");
+}
+
+function viewResume(prefill) {
+  const first = prefill ? decodeCode(prefill) : null;
+  app.innerHTML = `
+    <section class="resume">
+      <h1>${t("resume.title")}</h1>
+      <p class="hint">${t("resume.intro")}</p>
+      <form id="resume" class="form">
+        <label>${t("host.code")}
+          <input id="resume-code" name="code" class="code-input" autocomplete="off" autocapitalize="characters" maxlength="${CODE_LENGTH + 2}" placeholder="ABCD EFGH 2345" value="${esc(first ? prettyCode(first.code) : prefill || "")}">
+        </label>
+        <p class="error" id="resume-error" role="alert"></p>
+        <div id="resume-details"></div>
+      </form>
+    </section>`;
+
+  const form = document.getElementById("resume");
+  const details = document.getElementById("resume-details");
+  const errorEl = document.getElementById("resume-error");
+  let game = null;
+  const picked = {}; // manche → résultat choisi (chiffre, « c », « i » ou « s »)
+
+  const choices = () => (game.mode === "coop" ? Array.from({ length: COOP_MAX_POINTS + 1 }, (_, i) => String(i)) : ["c", "i"]).concat("s");
+  const choiceLabel = (v) => (v === "s" ? "?" : v === "c" ? t("resume.winC") : v === "i" ? t("resume.winI") : v);
+
+  const renderRounds = () => {
+    const round = Number(form.elements.round.value);
+    details.querySelector(".resume-submit").textContent = t("resume.submit", { round });
+    const box = details.querySelector(".fs-resume-points");
+    box.hidden = round <= 1;
+    box.querySelector(".resume-points").innerHTML = Array.from({ length: round - 1 }, (_, i) => {
+      const r = i + 1;
+      const value = picked[r] ?? "s";
+      return `<div class="resume-row" role="radiogroup" aria-labelledby="resume-r${r}">
+          <span class="resume-row-name" id="resume-r${r}">${t("round.n", { round: r })}</span>
+          ${choices()
+            .map((v) => `<button type="button" class="chip" data-round="${r}" data-value="${v}" aria-pressed="${v === value}" ${v === "s" ? `aria-label="${t("resume.unknown")}"` : ""}>${choiceLabel(v)}</button>`)
+            .join("")}
+        </div>`;
+    }).join("");
+    const minus = details.querySelector('[data-step="-1"]');
+    const plus = details.querySelector('[data-step="1"]');
+    minus.disabled = round <= 1;
+    plus.disabled = round >= game.rounds;
+  };
+
+  const update = () => {
+    const raw = form.elements.code.value;
+    const g = decodeCode(raw);
+    errorEl.textContent = "";
+    if (!g) {
+      game = null;
+      details.innerHTML = "";
+      if (raw.replace(/\s/g, "").length >= CODE_LENGTH) errorEl.textContent = t("join.invalid");
+      return;
+    }
+    if (game?.code === g.code) return;
+    game = g;
+    for (const key of Object.keys(picked)) delete picked[key];
+    const saved = store.get(`host:${g.code}`, null);
+    details.innerHTML = `
+      <p class="hint resume-found">${t("resume.found", { summary: esc(gameSummary(g)) })}</p>
+      ${saved ? `<p class="resume-existing">${t("resume.existing", { round: hostState(g.code).round })} <a href="#/host/${g.code}">${t("resume.open")}</a></p>` : ""}
+      <fieldset>
+        <legend>${t("resume.round")}</legend>
+        <div class="stepper" data-target="round">
+          <button type="button" data-step="-1" aria-label="${t("resume.roundLess")}">−</button>
+          <input id="resume-round" name="round" type="number" inputmode="numeric" min="1" max="${g.rounds}" value="1" aria-label="${t("resume.round")}">
+          <button type="button" data-step="1" aria-label="${t("resume.roundMore")}">+</button>
+        </div>
+        <p class="hint">${t("resume.roundHint")}</p>
+      </fieldset>
+      <fieldset class="fs-resume-points" hidden>
+        <legend>${t(g.mode === "coop" ? "resume.points" : "resume.outcomes")}</legend>
+        <p class="hint">${t("resume.pointsHint")}</p>
+        <div class="resume-points"></div>
+      </fieldset>
+      <p class="hint">${t("resume.names")}</p>
+      <button type="submit" class="btn btn--primary resume-submit"></button>`;
+    renderRounds();
+  };
+
+  form.elements.code.addEventListener("input", update);
+  form.addEventListener("input", (e) => {
+    if (e.target.name !== "round" || !game) return;
+    const value = Math.round(Number(e.target.value));
+    if (value >= 1 && value <= game.rounds) renderRounds();
+  });
+  form.addEventListener("click", (e) => {
+    const step = e.target.closest("[data-step]");
+    if (step && game) {
+      const input = form.elements.round;
+      input.value = Math.min(game.rounds, Math.max(1, Number(input.value) + Number(step.dataset.step)));
+      renderRounds();
+      // Le bouton qui vient d'être désactivé perdrait le focus : il passe à l'autre.
+      if (step.disabled) details.querySelector(`[data-step="${-Number(step.dataset.step)}"]`).focus();
+    }
+    const chip = e.target.closest(".chip[data-round]");
+    if (chip) {
+      picked[chip.dataset.round] = chip.dataset.value;
+      for (const c of chip.parentElement.querySelectorAll(".chip")) c.setAttribute("aria-pressed", String(c === chip));
+    }
+  });
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    if (!game) return;
+    const round = Math.min(game.rounds, Math.max(1, Math.round(Number(form.elements.round.value)) || 1));
+    const results = {};
+    for (let r = 1; r < round; r++) results[r] = picked[r] ?? "s";
+    // Un nouvel état remplace celui qui resterait sur cet appareil ; le nom de la partie, s'il y en a un, est gardé.
+    saveHostState(game.code, { round, eliminated: [], names: {}, scores: {}, finished: null, results });
+    go(`#/host/${game.code}`);
+  });
+  update();
+  if (!first) form.elements.code.focus();
+}
+
 // Écran du joueur : son rang dans l'ordre de parole (le même qu'au vidéoprojecteur).
 function speakingTurnHtml(game, deal, seat) {
   const order = speakingOrder(deal);
@@ -3915,6 +4059,7 @@ function viewPlay(code, seat) {
 
       <p class="hint">${playerHint(game)}</p>
       ${notesHtml(game, deal, seat, round)}
+      ${rescueHtml(game, round)}
       ${languagePicker()}
     </section>`;
 
@@ -4142,6 +4287,9 @@ function render() {
       break;
     case "play":
       viewPlay(a, Number(b));
+      break;
+    case "reprendre":
+      viewResume(a);
       break;
     case "over":
       viewOver(a, Number(b));

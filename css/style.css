@@ -1266,6 +1266,27 @@ a.chip { display: inline-flex; align-items: center; text-decoration: none; }
 .notes h2 { margin: 0 0 2px; font-size: 1.15rem; }
 .notes > .hint { margin: 0 0 10px; }
 .notes-list { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+
+/* Reprendre une partie après une panne : encadré du joueur (code et manche à lire à voix haute) et écran de reprise. */
+.rescue { margin: 24px 0 0; text-align: center; }
+.rescue summary { display: inline-flex; align-items: center; min-height: 44px; cursor: pointer; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; list-style: none; }
+.rescue summary::-webkit-details-marker { display: none; }
+.rescue[open] summary { color: var(--text); font-weight: 700; text-decoration: none; }
+.rescue-panel { margin-top: 8px; padding: 16px; border: 1px solid var(--border); border-radius: var(--radius-m); background: var(--surface); }
+.rescue-panel > .hint { margin: 0 0 12px; }
+.rescue-panel > .hint:last-child { margin: 12px 0 0; }
+.rescue-code { font-size: min(2rem, 8vw); margin: 2px 0 12px; }
+.rescue-round { margin: 2px 0 0; font-size: 2rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+.rescue-round small { font-size: 1rem; font-weight: 400; }
+.home-rescue { color: var(--muted); }
+.resume-found { margin: -4px 0 0; }
+.resume-existing { margin: 0; padding: 10px 12px; border-radius: var(--radius-m); background: var(--surface); border: 1px solid var(--border); }
+.resume-points { display: grid; gap: 8px; }
+.resume-row { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+.resume-row-name { min-width: 6.5em; font-weight: 700; }
+@media (max-width: 559px) { .resume-row-name { flex: 1 0 100%; } }
+#resume-error:empty { display: none; }
+.resume-submit { width: 100%; }
 .note { display: flex; align-items: center; gap: 10px; padding: 6px 6px 6px 12px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-m); }
 
 .note-name { min-width: 0; font-weight: 700; overflow-wrap: anywhere; }
@@ -1339,7 +1360,7 @@ a.chip { display: inline-flex; align-items: center; text-decoration: none; }
   main { padding-block: 32px 64px; }
 
   /* Pages de lecture et écrans des joueurs : largeur de lecture confortable, centrée. */
-  #app:is([data-view="rules"], [data-view="lowtech"], [data-view="join"], [data-view="play"], [data-view="over"], [data-view="pass"]) { max-width: 840px; }
+  #app:is([data-view="rules"], [data-view="lowtech"], [data-view="join"], [data-view="reprendre"], [data-view="play"], [data-view="over"], [data-view="pass"]) { max-width: 840px; }
 
   /* --- Accueil : écran partagé, visuel à gauche et actions à droite ----------------------- */
   #app[data-view="home"] {
@@ -1453,7 +1474,7 @@ a.chip { display: inline-flex; align-items: center; text-decoration: none; }
   :root[data-present] main, :root[data-present] .weight { max-width: none; }
   /* Marges latérales proportionnelles : beaucoup de vidéoprojecteurs rognent les bords de l'image. */
   :root[data-present] main { padding: 16px max(24px, 3vw) 32px; }
-  :root[data-present] #app:is([data-view="rules"], [data-view="lowtech"], [data-view="join"], [data-view="play"], [data-view="over"], [data-view="pass"]) { max-width: 52rem; margin-inline: auto; }
+  :root[data-present] #app:is([data-view="rules"], [data-view="lowtech"], [data-view="join"], [data-view="reprendre"], [data-view="play"], [data-view="over"], [data-view="pass"]) { max-width: 52rem; margin-inline: auto; }
 
   :root[data-present] #app[data-view="host"] .host { grid-template-columns: minmax(0, 1fr) clamp(300px, 24vw, 420px); gap: 24px; }
   /* Code de partie sur une seule ligne, dans la colonne du QR code. */

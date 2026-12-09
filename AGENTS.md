@@ -47,7 +47,7 @@ npm run k8s:render     # rendu Kustomize des manifestes Kubernetes
 
 ### Routes
 
-Le routeur (`render()` dans `js/app.js`) lit le fragment d'URL : `#/` accueil ; `#/host` création de partie, `#/host/<code>` manche de l'animateur, `#/debrief/<code>[/<manche>]` débrief, `#/end/<code>` fin de partie ; `#/join/<code>/…` et `#/play/<code>/<place>` côté joueur, `#/over/<code>/<place>` fin de partie du joueur (sans rôles), `#/results/<code>/<résultats>` résultats reçus par le QR de l'animateur ; `#/rules` règles ; `#/cards` catalogue « Toutes les cartes » (et export Excel) ; `#/nouveautes` ; `#/lowtech` ; `#/guide/<code>` guide de l'animateur ; `#/demo` visite guidée.
+Le routeur (`render()` dans `js/app.js`) lit le fragment d'URL : `#/` accueil ; `#/host` création de partie, `#/host/<code>` manche de l'animateur, `#/debrief/<code>[/<manche>]` débrief, `#/end/<code>` fin de partie ; `#/join/<code>/…` et `#/play/<code>/<place>` côté joueur, `#/over/<code>/<place>` fin de partie du joueur (sans rôles), `#/results/<code>/<résultats>` résultats reçus par le QR de l'animateur ; `#/rules` règles ; `#/cards` catalogue « Toutes les cartes » (et export Excel) ; `#/nouveautes` ; `#/lowtech` ; `#/guide/<code>` guide de l'animateur ; `#/reprendre[/<code>]` reprise d'une partie par l'animateur après une panne (code et manche lus par un joueur) ; `#/demo` visite guidée.
 
 ## Règles à respecter
 

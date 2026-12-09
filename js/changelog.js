@@ -11,6 +11,37 @@
 export const CHANGELOG = [
   {
     date: "2026-12-09",
+    title: "Reprendre une partie après une panne",
+    items: [
+      "L'ordinateur de l'animateur a lâché ? Sous sa carte, un joueur ouvre « L'animateur a perdu la partie ? » et lit le code et la manche à voix haute. Sur l'accueil, « Reprendre une partie avec son code » relance la partie à cette manche, avec les mêmes cartes.",
+    ],
+    en: {
+      title: "Resume a game after a breakdown",
+      items: [
+        "The facilitator's computer gave up? Below their card, a player opens “The facilitator lost the game?” and reads the code and round out loud. On the home page, “Resume a game from its code” restarts the game at that round, with the same cards.",
+      ],
+    },
+    de: {
+      title: "Ein Spiel nach einem Ausfall fortsetzen",
+      items: [
+        "Der Computer der Spielleitung ist ausgefallen? Unter der Karte öffnet eine Person „Die Spielleitung hat das Spiel verloren?“ und liest Code und Runde laut vor. Auf der Startseite setzt „Ein Spiel mit seinem Code fortsetzen“ das Spiel in dieser Runde fort, mit denselben Karten.",
+      ],
+    },
+    it: {
+      title: "Riprendere una partita dopo un guasto",
+      items: [
+        "Il computer dell'animatore si è bloccato? Sotto la sua carta, un giocatore apre « L'animatore ha perso la partita? » e legge ad alta voce codice e turno. Nella home, « Riprendere una partita dal suo codice » riparte da quel turno, con le stesse carte.",
+      ],
+    },
+    es: {
+      title: "Retomar una partida tras un fallo",
+      items: [
+        "¿Falló el ordenador del animador? Bajo su carta, un jugador abre «¿El animador perdió la partida?» y lee en voz alta el código y la ronda. En el inicio, «Retomar una partida con su código» reanuda la partida en esa ronda, con las mismas cartas.",
+      ],
+    },
+  },
+  {
+    date: "2026-12-09",
     title: "Vidéoprojecteur : une caméra filme la table",
     items: [
       "La table garde sa taille d'une étape à l'autre : au Débat, la caméra la filme de biais et découvre le minuteur. Les cartes révélées, plus grandes, se lisent de loin.",
