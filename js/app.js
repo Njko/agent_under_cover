@@ -2817,7 +2817,7 @@ function viewHostStage(code, game, state, deal, result, url) {
               <p class="round-theme rule-name round-theme--${rule.id} stage-rule" data-morph="rule"><span>${t("rule.n", { id: rule.id })}</span> ${esc(ruleText(rule, "theme"))}</p>
               <p class="stage-summary" data-morph="summary">${esc(ruleText(rule, "summary"))}</p>
               <h2 class="stage-title stage-starter"><span class="emoji">${uiIcon("mic")} </span>${t("stage.starts", { name: esc(playerName(state, deal.starter)) })}</h2>
-              <p class="stage-lead">${t(coop ? "stage.talkCoop" : "stage.talkCompet")}</p>
+              <p class="stage-lead">${tt(coop ? "stage.talkCoop" : "stage.talkCompet")}</p>
             </div>
           </div>
           ${seats.bottom}

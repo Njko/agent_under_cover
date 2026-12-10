@@ -1823,6 +1823,11 @@ a.chip { display: inline-flex; align-items: center; text-decoration: none; }
   :root[data-present] .play-center .stage-rule { color: #fff; font-size: 1.15rem; }
   :root[data-present] .play-center .stage-summary { font-size: var(--fs-m); font-style: italic; margin-bottom: 0.4rem; }
   :root[data-present] .play-center .stage-starter { font-size: min(1.8rem, 5.5vh); }
+  /* Tour de parole : la consigne tient sur deux lignes (lecture + attention aux pratiques) sans passer
+     sous les cartes des places du bas. */
+  :root[data-present] .play-center.stage-talk .stage-starter { font-size: min(1.6rem, 5vh); margin-bottom: 0.15rem; }
+  :root[data-present] .play-center.stage-talk .stage-lead { font-size: 0.95rem; line-height: 1.35; margin: 0; }
+  :root[data-present] .play-center.stage-talk .stage-summary { margin-bottom: 0.2rem; }
   /* Rang dans l'ordre de parole, et place du joueur qui commence, mise en avant. */
   :root[data-present] .play-seat-rank {
     display: inline-grid; place-items: center; width: 1.2rem; height: 1.2rem; margin-right: 0.4rem; border-radius: 50%;
