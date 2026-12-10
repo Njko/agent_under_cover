@@ -277,6 +277,14 @@ function knownNames(code) {
   return store.get(`names:${code}`, {});
 }
 
+// Formulations « équipes » (vous) des écrans d'une partie en grand groupe : variante « <clé>Teams »
+// du texte, posée par render() d'après la partie affichée (teamWording).
+let teamWording = false;
+function tt(key, params) {
+  const text = teamWording ? t(`${key}Teams`, params) : key;
+  return text === key || text === `${key}Teams` ? t(key, params) : text;
+}
+
 // Partie en grand groupe (équipes), d'après le lien reçu par ce téléphone, ou l'état de l'animateur.
 function isTeamGame(code) {
   return Boolean(store.get(`teams:${code}`, false) || store.get(`host:${code}`, {}).teams);
@@ -676,10 +684,10 @@ function secretHtml(rule, front) {
   return `
     <div class="secret" id="secret">
       <div class="secret-cover secret-cover--back" aria-hidden="true">${backImg(rule, "back", { lazy: false })}</div>
-      <div class="secret-content" id="secret-content" tabindex="-1" aria-label="${t("secret.label")}">${front}</div>
+      <div class="secret-content" id="secret-content" tabindex="-1" aria-label="${tt("secret.label")}">${front}</div>
     </div>
-    <button type="button" class="btn secret-toggle" id="secret-toggle" aria-pressed="false" aria-controls="secret-content">${t("secret.show")}</button>
-    <p class="secret-hint"><span class="emoji">${uiIcon("tap")} </span>${t("secret.hint")}</p>`;
+    <button type="button" class="btn secret-toggle" id="secret-toggle" aria-pressed="false" aria-controls="secret-content">${tt("secret.show")}</button>
+    <p class="secret-hint"><span class="emoji">${uiIcon("tap")} </span>${tt("secret.hint")}</p>`;
 }
 
 // Carte secrète : une touche, un clic ou un glissement horizontal la retourne, un second geste la cache.
@@ -706,7 +714,7 @@ function bindSecret() {
     revealed = on;
     secret.classList.toggle("revealed", on);
     toggle.setAttribute("aria-pressed", String(on));
-    toggle.textContent = t(on ? "secret.hide" : "secret.show");
+    toggle.textContent = tt(on ? "secret.hide" : "secret.show");
     // Le lecteur d'écran lit la carte dès qu'elle est affichée.
     if (on && focus) document.getElementById("secret-content").focus({ preventScroll: true });
   };
@@ -742,13 +750,13 @@ function playerCardHtml(game, deal, me) {
   const [theme, summary] = [ruleText(deal.rule, "theme"), ruleText(deal.rule, "summary")];
   if (game.mode === "coop") return cardHtml({ ruleId, text: cardText(me.card), theme, summary, card: me.card });
   return me.role === "undercover"
-    ? cardHtml({ ruleId, text: cardText(me.card), theme, summary, kind: "undercover", note: t("play.noteUndercover"), card: me.card })
-    : cardHtml({ ruleId, text: cardText(me.card), theme, summary, note: t("play.noteCivilian"), card: me.card });
+    ? cardHtml({ ruleId, text: cardText(me.card), theme, summary, kind: "undercover", note: tt("play.noteUndercover"), card: me.card })
+    : cardHtml({ ruleId, text: cardText(me.card), theme, summary, note: tt("play.noteCivilian"), card: me.card });
 }
 
 // Indication visible sous la carte, même face cachée : elle ne doit pas dépendre du rôle.
 function playerHint(game) {
-  return t(game.mode === "coop" ? "play.hintCoop" : "play.hintCompet");
+  return tt(game.mode === "coop" ? "play.hintCoop" : "play.hintCompet");
 }
 
 function ruleTag(rule) {
@@ -2282,7 +2290,7 @@ function viewHost(code) {
           <p class="label">${t("host.code")}</p>
           <p class="code">${esc(prettyCode(code))}</p>
           <button class="btn btn--small" id="copy">${t("host.copy")}</button>
-          <button class="btn btn--small" id="seat-qrs">${t("host.seatQrs")}</button>
+          <button class="btn btn--small" id="seat-qrs">${tt("host.seatQrs")}</button>
         </div>
       </div>
       </aside>
@@ -2299,8 +2307,8 @@ function viewHost(code) {
           ${
             // Même encadré à chaque manche : la manche à afficher sur les téléphones.
             result
-              ? `<p>${t("host.showRound", { round: state.round })}</p>`
-              : `<p class="round-reminder"><span class="emoji">${uiIcon("phone")} </span>${t(state.round > 1 ? "host.reminder" : "host.showRound", { round: state.round })}</p>`
+              ? `<p>${tt("host.showRound", { round: state.round })}</p>`
+              : `<p class="round-reminder"><span class="emoji">${uiIcon("phone")} </span>${tt(state.round > 1 ? "host.reminder" : "host.showRound", { round: state.round })}</p>`
           }
         </div>
       </div>
@@ -2309,8 +2317,8 @@ function viewHost(code) {
         result
           ? resultBanner(result, "div", state.results[state.round]) + actions
           : `<div class="starter">
-              <p><span class="emoji">${uiIcon("mic")} </span>${t(coop ? "host.starterCoop" : "host.starterCompet", { name: esc(playerName(state, deal.starter)) })}</p>
-              <p class="small">${t(coop ? "host.afterCoop" : "host.afterCompet")}</p>
+              <p><span class="emoji">${uiIcon("mic")} </span>${tt(coop ? "host.starterCoop" : "host.starterCompet", { name: esc(playerName(state, deal.starter)) })}</p>
+              <p class="small">${tt(coop ? "host.afterCoop" : "host.afterCompet")}</p>
               ${coop ? `<p class="starter-cards"><button class="btn" id="show-all">${t("host.showRead")}</button></p>` : ""}
             </div>`
       }
@@ -2788,7 +2796,7 @@ function viewHostStage(code, game, state, deal, result, url) {
             <div class="stage-join-text">
               ${gameTitle(code) ? `<p class="stage-kicker">${esc(gameTitle(code))}</p>` : ""}
               <h2 class="stage-title">${t(state.round > 1 ? "stage.joinNext" : "stage.join", { round: state.round })}</h2>
-              <p class="stage-lead">${t(state.round > 1 ? "host.reminder" : state.teams ? "stage.joinHintTeams" : "stage.joinHint", { round: state.round })}</p>
+              <p class="stage-lead">${tt(state.round > 1 ? "host.reminder" : "stage.joinHint", { round: state.round })}</p>
               <p class="label">${t("host.code")}</p>
               <p class="code stage-code">${esc(prettyCode(code))}</p>
             </div>
@@ -2823,7 +2831,7 @@ function viewHostStage(code, game, state, deal, result, url) {
       <div class="stage-debate">
         <h2 class="visually-hidden">${t("stage.phase.debate")}</h2>
         ${timerHtml(coop)}
-        <p class="stage-lead">${t(coop ? "stage.debateCoop" : "stage.debateCompet")}</p>
+        <p class="stage-lead">${tt(coop ? "stage.debateCoop" : "stage.debateCompet")}</p>
         ${outNames ? `<p class="stage-out">${t(coop ? "stage.cleared" : "stage.eliminated", { names: outNames })}</p>` : ""}
       </div>`,
     vote: () =>
@@ -2832,7 +2840,7 @@ function viewHostStage(code, game, state, deal, result, url) {
         : `
       <div class="stage-vote">
         <h2 class="stage-title">${t(coop ? "stage.voteCoop" : "stage.voteCompet")}</h2>
-        <p class="stage-lead">${t("stage.voteHintCompet")}</p>
+        <p class="stage-lead">${tt("stage.voteHintCompet")}</p>
         <ul class="stage-players">
           ${deal.roles.map((r) => stagePlayer(state, r, coop, false)).join("")}
         </ul>
@@ -2877,7 +2885,7 @@ function viewHostStage(code, game, state, deal, result, url) {
         more: `
           <button class="btn btn--small" id="stage-guide">${t("stage.guide")}</button>
           <button class="btn btn--small" id="stage-names">${t(state.teams ? "stage.teamNames" : "stage.names")}</button>
-          <button class="btn btn--small" id="seat-qrs">${t("host.seatQrs")}</button>
+          <button class="btn btn--small" id="seat-qrs">${tt("host.seatQrs")}</button>
           <button class="btn btn--small" id="copy">${t("host.copy")}</button>
           ${!result ? `<button class="btn btn--small" id="debrief">${t("host.reveal")}</button>` : ""}
           ${lastRound ? `<a class="btn btn--small" href="#/end/${code}" id="finish">${t("host.results")}</a>` : `<button class="btn btn--small" id="end-now">${t("host.endNow")}</button>`}
@@ -3478,10 +3486,10 @@ function showSeatQrs(code, game, state) {
       <p class="label">${t("qr.turnOf")}</p>
       <h2>${esc(playerName(state, seat))}</h2>
       ${qrSlot(joinUrl(code, seat, state.names, game.players, state.teams), t("qr.seatLabel", { name: playerName(state, seat) }), 8, "qr--big")}
-      <p class="small">${t("qr.seatHint")}</p>
+      <p class="small">${tt("qr.seatHint")}</p>
       <div class="actions">
-        <button class="btn" id="qr-prev" ${index === 0 ? "disabled" : ""}>${t("qr.prev")}</button>
-        <button class="btn btn--primary" id="qr-next">${t(index === seats.length - 1 ? "qr.done" : "qr.next")}</button>
+        <button class="btn" id="qr-prev" ${index === 0 ? "disabled" : ""}>${tt("qr.prev")}</button>
+        <button class="btn btn--primary" id="qr-next">${tt(index === seats.length - 1 ? "qr.done" : "qr.next")}</button>
       </div>`);
     document.getElementById("qr-prev").onclick = () => {
       index--;
@@ -3906,12 +3914,12 @@ function rescueHtml(game, round) {
     <details class="rescue">
       <summary>${t("rescue.toggle")}</summary>
       <div class="rescue-panel">
-        <p class="hint">${t("rescue.hint")}</p>
+        <p class="hint">${tt("rescue.hint")}</p>
         <p class="label">${t("rescue.code")}</p>
         <p class="code rescue-code">${esc(prettyCode(game.code))}</p>
         <p class="label">${t("rescue.round")}</p>
         <p class="rescue-round">${t("rescue.of", { round, rounds: game.rounds })}</p>
-        <p class="hint">${t("rescue.where")}</p>
+        <p class="hint">${tt("rescue.where")}</p>
       </div>
     </details>`;
 }
@@ -4044,7 +4052,7 @@ function speakingTurnHtml(game, deal, seat) {
   const names = knownNames(game.code);
   const nameOf = (s) => esc(names[s] || t("player.n", { n: s }));
   return `<p class="speak-turn"><span class="speak-turn-rank" aria-hidden="true">${rank + 1}</span>
-    <span>${rank === 0 ? t("play.turnFirst") : t("play.turnAfter", { rank: rank + 1, name: nameOf(order[rank - 1]) })}</span></p>`;
+    <span>${rank === 0 ? tt("play.turnFirst") : tt("play.turnAfter", { rank: rank + 1, name: nameOf(order[rank - 1]) })}</span></p>`;
 }
 
 // Carnet « Mes soupçons » : pour chaque autre joueur, Fiable, ? ou Louche. Il reste sur ce téléphone
@@ -4056,8 +4064,8 @@ function notesHtml(game, deal, seat, round) {
   const others = speakingOrder(deal).filter((s) => s !== seat);
   return `
     <section class="notes" aria-labelledby="notes-title">
-      <h2 id="notes-title">${t("notes.title")}</h2>
-      <p class="hint">${t("notes.hint")}</p>
+      <h2 id="notes-title">${tt("notes.title")}</h2>
+      <p class="hint">${tt("notes.hint")}</p>
       <ul class="notes-list">
         ${others
           .map((s) => {
@@ -4156,11 +4164,11 @@ function viewOver(code, seat) {
   app.innerHTML = `
     <section class="end">
       <h1 class="center-text">${myName ? t("over.titleName", { name: esc(myName) }) : t("over.title")}</h1>
-      <p class="center-text">${t(game.mode === "coop" ? "over.textCoop" : "over.textCompet")}</p>
-      <p class="hint center-text">${t("over.notOver")}</p>
+      <p class="center-text">${tt(game.mode === "coop" ? "over.textCoop" : "over.textCompet")}</p>
+      <p class="hint center-text">${tt("over.notOver")}</p>
 
       <div class="actions">
-        <a class="btn btn--primary" href="#/play/${game.code}/${seat}">${t("over.cards")}</a>
+        <a class="btn btn--primary" href="#/play/${game.code}/${seat}">${tt("over.cards")}</a>
         <a class="btn" href="#/">${t("common.home")}</a>
       </div>
     </section>`;
@@ -4337,6 +4345,8 @@ function render() {
       ? ["", "results", results[1], results[2], results[3]]
       : hash.split("/");
   applyEdition(...editionOf(route, a));
+  const shown = ["host", "debrief", "end", "play", "over", "pass", "guide"].includes(route) && a ? decodeCode(a) : null;
+  teamWording = Boolean(shown && isTeamGame(shown.code));
   switch (route) {
     case "host":
       a ? viewHost(a) : viewHostSetup();
