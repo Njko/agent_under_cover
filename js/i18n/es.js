@@ -348,7 +348,7 @@ export default {
   "setup.sizeSmall": "Grupo pequeño",
   "setup.sizeSmallHint": "Cada uno juega con su teléfono, de 3 a 10 jugadores.",
   "setup.sizeLarge": "Grupo grande",
-  "setup.sizeLargeHint": "Los participantes juegan por equipos, con al menos un teléfono u ordenador por equipo, de 3 a 10 equipos.",
+  "setup.sizeLargeHint": "Los participantes juegan por equipos, de 3 a 10 equipos. Al menos un teléfono u ordenador por equipo.",
   "setup.teams": "Equipos",
   "setup.teamsLess": "Un equipo menos",
   "setup.teamsCount": "Número de equipos",

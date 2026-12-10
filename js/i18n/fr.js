@@ -349,7 +349,7 @@ export default {
   "setup.sizeSmall": "Petit groupe",
   "setup.sizeSmallHint": "Chacun joue avec son téléphone, de 3 à 10 joueurs.",
   "setup.sizeLarge": "Grand groupe",
-  "setup.sizeLargeHint": "Les participants jouent en équipes, avec au moins un téléphone ou ordinateur par équipe, de 3 à 10 équipes.",
+  "setup.sizeLargeHint": "Les participants jouent en équipes, de 3 à 10 équipes. Au moins un téléphone ou ordinateur par équipe.",
   "setup.teams": "Équipes",
   "setup.teamsLess": "Une équipe de moins",
   "setup.teamsCount": "Nombre d'équipes",
