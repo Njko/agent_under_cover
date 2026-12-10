@@ -796,8 +796,10 @@ function playedRounds(state) {
 
 // Deux minuteurs : le débat avant le vote (écran de la manche) et la discussion du débrief.
 // Textes : clés timer.<minuteur>.aria, .start, .done (.doneCoop pour le débat coopératif), .announce.
-// Durées fixes, sans réglage : 2 minutes de débat, 5 minutes de discussion au débrief.
+// Durées fixes, sans réglage : 2 minutes de débat (3 en grand groupe), 5 minutes de discussion au débrief.
 const TIMER_DURATIONS = { debate: 120, debrief: 300 };
+const TEAM_DEBATE_SECONDS = 180;
+const timerDuration = (kind) => (kind === "debate" && teamWording ? TEAM_DEBATE_SECONDS : TIMER_DURATIONS[kind]);
 const timer = { key: null, kind: "debate", duration: TIMER_DURATIONS.debate, end: null, remaining: 0, interval: null, audio: null };
 
 function timerRemaining() {
@@ -1100,7 +1102,7 @@ function paintTimer() {
 function mountTimer(key, kind = "debate") {
   if (timer.key !== key) {
     timer.kind = kind;
-    timer.duration = TIMER_DURATIONS[kind];
+    timer.duration = timerDuration(kind);
     resetTimer(key);
   }
   const el = document.getElementById("timer");

@@ -13,34 +13,34 @@ export const CHANGELOG = [
     date: "2026-12-10",
     title: "Grands groupes : jouer en équipes",
     items: [
-      "À la création, choisissez la taille de l'atelier. En « Grand groupe », les participants jouent en équipes, au moins un téléphone ou ordinateur par équipe, jusqu'à 10 équipes. Les noms sont déjà prêts (couleurs, fruits, animaux ou pierres précieuses), et restent modifiables.",
+      "À la création, choisissez la taille de l'atelier. En « Grand groupe », les participants jouent en équipes, au moins un téléphone ou ordinateur par équipe, jusqu'à 10 équipes. Les noms sont déjà prêts (couleurs, fruits, animaux ou pierres précieuses), et restent modifiables. Le minuteur du débat y dure 3 minutes au lieu de 2.",
       "Au tour de parole, la consigne devient : « Chacun lit sa carte à voix haute. Soyez attentif aux différentes pratiques énoncées. »",
     ],
     en: {
       title: "Large groups: play in teams",
       items: [
-        "When creating a game, choose the workshop size. In “Large group”, participants play in teams, at least one phone or computer per team, up to 10 teams. Names are ready (colours, fruits, animals or gemstones) and can still be edited.",
+        "When creating a game, choose the workshop size. In “Large group”, participants play in teams, at least one phone or computer per team, up to 10 teams. Names are ready (colours, fruits, animals or gemstones) and can still be edited. The debate timer then lasts 3 minutes instead of 2.",
         "During the speaking turn, the instruction now reads: “Everyone reads their card aloud. Pay attention to the different practices described.”",
       ],
     },
     de: {
       title: "Große Gruppen: in Teams spielen",
       items: [
-        "Wählen Sie beim Erstellen die Größe des Workshops. In „Große Gruppe“ spielen die Teilnehmenden in Teams, mindestens ein Handy oder Computer pro Team, bis zu 10 Teams. Die Namen sind vorbereitet (Farben, Früchte, Tiere oder Edelsteine) und lassen sich ändern.",
+        "Wählen Sie beim Erstellen die Größe des Workshops. In „Große Gruppe“ spielen die Teilnehmenden in Teams, mindestens ein Handy oder Computer pro Team, bis zu 10 Teams. Die Namen sind vorbereitet (Farben, Früchte, Tiere oder Edelsteine) und lassen sich ändern. Der Debatten-Timer läuft dann 3 statt 2 Minuten.",
         "In der Sprechrunde lautet die Anweisung jetzt: „Alle lesen ihre Karte laut vor. Achtet auf die verschiedenen genannten Praktiken.“",
       ],
     },
     it: {
       title: "Grandi gruppi: giocare a squadre",
       items: [
-        "Alla creazione, scegliete la dimensione del workshop. In « Grande gruppo », i partecipanti giocano a squadre, almeno un telefono o computer per squadra, fino a 10 squadre. I nomi sono pronti (colori, frutta, animali o pietre preziose) e restano modificabili.",
+        "Alla creazione, scegliete la dimensione del workshop. In « Grande gruppo », i partecipanti giocano a squadre, almeno un telefono o computer per squadra, fino a 10 squadre. I nomi sono pronti (colori, frutta, animali o pietre preziose) e restano modificabili. Il timer del dibattito dura allora 3 minuti invece di 2.",
         "Nel giro di parola, la consegna diventa: « Ognuno legge la propria carta ad alta voce. Fate attenzione alle diverse pratiche enunciate. »",
       ],
     },
     es: {
       title: "Grupos grandes: jugar por equipos",
       items: [
-        "Al crear la partida, elegid el tamaño del taller. En «Grupo grande», los participantes juegan por equipos, al menos un teléfono u ordenador por equipo, hasta 10 equipos. Los nombres están listos (colores, frutas, animales o piedras preciosas) y se pueden modificar.",
+        "Al crear la partida, elegid el tamaño del taller. En «Grupo grande», los participantes juegan por equipos, al menos un teléfono u ordenador por equipo, hasta 10 equipos. Los nombres están listos (colores, frutas, animales o piedras preciosas) y se pueden modificar. El temporizador del debate dura entonces 3 minutos en lugar de 2.",
         "En el turno de palabra, la consigna pasa a ser: «Cada uno lee su carta en voz alta. Prestad atención a las distintas prácticas enunciadas.»",
       ],
     },
