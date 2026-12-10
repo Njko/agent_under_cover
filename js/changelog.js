@@ -13,30 +13,30 @@ export const CHANGELOG = [
     date: "2026-12-10",
     title: "Grands groupes : jouer en équipes",
     items: [
-      "À la création, choisissez la taille de l'atelier. En « Grand groupe », les participants jouent en équipes, un téléphone par équipe, jusqu'à 10 équipes. Les noms sont déjà prêts (couleurs, fruits, animaux ou pierres précieuses), et restent modifiables.",
+      "À la création, choisissez la taille de l'atelier. En « Grand groupe », les participants jouent en équipes, au moins un téléphone ou ordinateur par équipe, jusqu'à 10 équipes. Les noms sont déjà prêts (couleurs, fruits, animaux ou pierres précieuses), et restent modifiables.",
     ],
     en: {
       title: "Large groups: play in teams",
       items: [
-        "When creating a game, choose the workshop size. In “Large group”, participants play in teams, one phone per team, up to 10 teams. Names are ready (colours, fruits, animals or gemstones) and can still be edited.",
+        "When creating a game, choose the workshop size. In “Large group”, participants play in teams, at least one phone or computer per team, up to 10 teams. Names are ready (colours, fruits, animals or gemstones) and can still be edited.",
       ],
     },
     de: {
       title: "Große Gruppen: in Teams spielen",
       items: [
-        "Wählen Sie beim Erstellen die Größe des Workshops. In „Große Gruppe“ spielen die Teilnehmenden in Teams, ein Handy pro Team, bis zu 10 Teams. Die Namen sind vorbereitet (Farben, Früchte, Tiere oder Edelsteine) und lassen sich ändern.",
+        "Wählen Sie beim Erstellen die Größe des Workshops. In „Große Gruppe“ spielen die Teilnehmenden in Teams, mindestens ein Handy oder Computer pro Team, bis zu 10 Teams. Die Namen sind vorbereitet (Farben, Früchte, Tiere oder Edelsteine) und lassen sich ändern.",
       ],
     },
     it: {
       title: "Grandi gruppi: giocare a squadre",
       items: [
-        "Alla creazione, scegliete la dimensione del workshop. In « Grande gruppo », i partecipanti giocano a squadre, un telefono per squadra, fino a 10 squadre. I nomi sono pronti (colori, frutta, animali o pietre preziose) e restano modificabili.",
+        "Alla creazione, scegliete la dimensione del workshop. In « Grande gruppo », i partecipanti giocano a squadre, almeno un telefono o computer per squadra, fino a 10 squadre. I nomi sono pronti (colori, frutta, animali o pietre preziose) e restano modificabili.",
       ],
     },
     es: {
       title: "Grupos grandes: jugar por equipos",
       items: [
-        "Al crear la partida, elegid el tamaño del taller. En «Grupo grande», los participantes juegan por equipos, un teléfono por equipo, hasta 10 equipos. Los nombres están listos (colores, frutas, animales o piedras preciosas) y se pueden modificar.",
+        "Al crear la partida, elegid el tamaño del taller. En «Grupo grande», los participantes juegan por equipos, al menos un teléfono u ordenador por equipo, hasta 10 equipos. Los nombres están listos (colores, frutas, animales o piedras preciosas) y se pueden modificar.",
       ],
     },
   },
