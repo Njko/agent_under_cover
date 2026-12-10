@@ -163,14 +163,14 @@ const store = {
 // Efface d'un téléphone tout ce qui concerne une partie (animateur ou joueur).
 function forgetGame(code) {
   for (const key of store.keys()) {
-    if ([`host:${code}`, `names:${code}`, `title:${code}`, `declared:${code}`].includes(key) || key.startsWith(`player:${code}:`) || key.startsWith(`notes:${code}:`)) store.remove(key);
+    if ([`host:${code}`, `names:${code}`, `title:${code}`, `declared:${code}`].includes(key) || key === `teams:${code}` || key.startsWith(`player:${code}:`) || key.startsWith(`notes:${code}:`)) store.remove(key);
   }
   if (store.get("lastPlayer", null)?.code === code) store.remove("lastPlayer");
 }
 
 function forgetAllGames() {
   for (const key of store.keys()) {
-    if (/^(host|names|player|title|notes):/.test(key) || key === "lastHost" || key === "lastPlayer") store.remove(key);
+    if (/^(host|names|player|title|notes|teams):/.test(key) || key === "lastHost" || key === "lastPlayer") store.remove(key);
   }
 }
 
@@ -220,11 +220,14 @@ function nameList(names, players) {
 }
 
 // Le nom de la partie suit les prénoms, comme un joueur de plus : les versions précédentes de
-// l'application l'ignorent (elles n'affichent que les places de la partie).
-function encodeNames(names, players, title = "") {
+// l'application l'ignorent (elles n'affichent que les places de la partie). En grand groupe, une
+// marque « * » suit le nom de la partie : le téléphone sait alors qu'il s'agit d'équipes.
+const TEAMS_MARK = "*";
+function encodeNames(names, players, title = "", teams = false) {
   const list = nameList(names, players);
   const name = cleanTitle(title);
-  return list.some(Boolean) || name ? toBase64Url([...list, ...(name ? [name] : [])].join("|")) : "";
+  const tail = teams ? [name, TEAMS_MARK] : name ? [name] : [];
+  return list.some(Boolean) || name || teams ? toBase64Url([...list, ...tail].join("|")) : "";
 }
 
 function decodeNames(token, players) {
@@ -234,14 +237,14 @@ function decodeNames(token, players) {
     parts.slice(0, players).forEach((n, i) => {
       if (cleanName(n)) names[i + 1] = cleanName(n);
     });
-    return { names, title: cleanTitle(parts[players]) };
+    return { names, title: cleanTitle(parts[players]), teams: parts[players + 1] === TEAMS_MARK };
   } catch {
-    return { names: {}, title: "" };
+    return { names: {}, title: "", teams: false };
   }
 }
 
-function joinUrl(code, seat, names = {}, players = 0) {
-  const token = encodeNames(names, players, gameTitle(code));
+function joinUrl(code, seat, names = {}, players = 0, teams = false) {
+  const token = encodeNames(names, players, gameTitle(code), teams);
   return `${entryUrl("join")}#join-${code}${seat ? `-${seat}` : ""}${token ? `~${token}` : ""}`;
 }
 
@@ -272,6 +275,11 @@ function decodeResults(token, players) {
 // Prénoms connus par le téléphone d'un joueur (reçus via le QR code).
 function knownNames(code) {
   return store.get(`names:${code}`, {});
+}
+
+// Partie en grand groupe (équipes), d'après le lien reçu par ce téléphone, ou l'état de l'animateur.
+function isTeamGame(code) {
+  return Boolean(store.get(`teams:${code}`, false) || store.get(`host:${code}`, {}).teams);
 }
 
 // La bibliothèque QR (21 Ko) n'est téléchargée que lorsqu'un écran affiche un QR code :
@@ -2243,7 +2251,7 @@ function viewHost(code) {
   const coop = game.mode === "coop";
   const result = state.finished || roundOutcome(game, deal, state.eliminated);
   const lastRound = state.round >= game.rounds;
-  const url = joinUrl(code, 0, state.names, game.players);
+  const url = joinUrl(code, 0, state.names, game.players, state.teams);
   // Vidéoprojecteur : la manche se déroule en phases, une information à la fois (voir viewHostStage).
   if (isStage()) return viewHostStage(code, game, state, deal, result, url);
   // Grand écran : le minuteur, utile à chaque instant, reste visible dans la colonne de droite, au-dessus
@@ -3469,7 +3477,7 @@ function showSeatQrs(code, game, state) {
     openModal(`
       <p class="label">${t("qr.turnOf")}</p>
       <h2>${esc(playerName(state, seat))}</h2>
-      ${qrSlot(joinUrl(code, seat, state.names, game.players), t("qr.seatLabel", { name: playerName(state, seat) }), 8, "qr--big")}
+      ${qrSlot(joinUrl(code, seat, state.names, game.players, state.teams), t("qr.seatLabel", { name: playerName(state, seat) }), 8, "qr--big")}
       <p class="small">${t("qr.seatHint")}</p>
       <div class="actions">
         <button class="btn" id="qr-prev" ${index === 0 ? "disabled" : ""}>${t("qr.prev")}</button>
@@ -3830,8 +3838,10 @@ function viewGuide(code, token) {
 function viewJoin(prefill, seatPrefill, namesToken) {
   const game = prefill ? decodeCode(prefill) : null;
   if (game && namesToken) {
-    const { names, title } = decodeNames(namesToken, game.players);
+    const { names, title, teams } = decodeNames(namesToken, game.players);
     store.set(`names:${game.code}`, names);
+    if (teams) store.set(`teams:${game.code}`, true);
+    else store.remove(`teams:${game.code}`);
     if (title) store.set(`title:${game.code}`, title);
   }
   if (game && seatPrefill && seatPrefill >= 1 && seatPrefill <= game.players) {
@@ -3866,18 +3876,19 @@ function viewJoin(prefill, seatPrefill, namesToken) {
     }
     const names = knownNames(g.code);
     const hasNames = Object.keys(names).length > 0;
+    const teams = isTeamGame(g.code);
     seatsEl.innerHTML = `
-      <p class="label">${t(hasNames ? "join.who" : "join.whichSeat")}</p>
+      <p class="label">${t(hasNames ? (teams ? "join.whichTeam" : "join.who") : "join.whichSeat")}</p>
       <div class="seat-grid ${hasNames ? "seat-grid--names" : ""}">
         ${Array.from(
           { length: g.players },
           (_, i) => `
           <a class="seat-btn" href="#/play/${g.code}/${i + 1}">
-            ${names[i + 1] ? `<span>${esc(names[i + 1])}</span><small>${t("player.seat", { n: i + 1 })}</small>` : i + 1}
+            ${names[i + 1] ? `<span>${esc(names[i + 1])}</span><small>${t(teams ? "team.seat" : "player.seat", { n: i + 1 })}</small>` : i + 1}
           </a>`
         ).join("")}
       </div>
-      <p class="hint">${t(hasNames ? "join.tapName" : "join.pickSeat")}</p>`;
+      <p class="hint">${t(hasNames ? (teams ? "join.tapTeam" : "join.tapName") : "join.pickSeat")}</p>`;
   };
   form.elements.code.addEventListener("input", update);
   form.addEventListener("submit", (e) => e.preventDefault());
@@ -4095,7 +4106,7 @@ function viewPlay(code, seat) {
   app.innerHTML = `
     <section class="play">
       <div class="play-head">
-        <h1>${myName ? `${esc(myName)} <small class="small">${t("player.seat", { n: seat })}</small>` : t("player.n", { n: seat })}</h1>
+        <h1>${myName ? `${esc(myName)} <small class="small">${t(isTeamGame(game.code) ? "team.seat" : "player.seat", { n: seat })}</small>` : t(isTeamGame(game.code) ? "team.n" : "player.n", { n: seat })}</h1>
         <span class="small">${title ? `${esc(title)} · ` : ""}${esc(prettyCode(game.code))}</span>
       </div>
       ${
