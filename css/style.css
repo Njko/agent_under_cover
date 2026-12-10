@@ -347,6 +347,14 @@ input[type="number"], input.code-input {
 .name-list li { display: flex; align-items: center; gap: 8px; counter-increment: seat; }
 /* Pastilles numérotées : diamètre proportionnel au chiffre (em), jamais sous la taille mobile (px). */
 .name-list li::before { content: counter(seat); flex: none; width: max(26px, 2em); height: max(26px, 2em); border-radius: 50%; background: var(--primary); color: var(--primary-text); font-size: var(--fs-s); font-weight: 700; display: flex; align-items: center; justify-content: center; }
+/* Grand groupe : thème des noms d'équipes, en pastilles à choix unique au-dessus de la liste des noms. */
+.team-themes { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; }
+.form .team-theme { flex-direction: row; align-items: center; min-height: 44px; box-sizing: border-box; padding: 6px 14px; border: 2px solid var(--primary); border-radius: 999px; color: var(--primary); font-weight: 700; cursor: pointer; }
+.team-theme input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.form .team-theme:has(input:checked) { background: var(--primary); color: var(--primary-text); }
+.team-theme:has(input:focus-visible) { outline: 3px solid var(--focus); outline-offset: 2px; }
+[data-lowtech] .form .team-theme { border-color: var(--text); color: var(--text); }
+[data-lowtech] .form .team-theme:has(input:checked) { background: var(--text); color: var(--bg); }
 /* Nom de la partie (préparation) : même champ que les prénoms, sur toute la largeur. */
 .fs-title { display: block; }
 .fs-title input { display: block; box-sizing: border-box; width: 100%; margin: 6px 0; font: inherit; font-weight: 400; padding: 10px 12px; border: 1px solid var(--border); border-radius: var(--radius-m); background: var(--surface); color: var(--text); }
@@ -1384,7 +1392,7 @@ a.chip { display: inline-flex; align-items: center; text-decoration: none; }
   #app[data-view="setup"] .form {
     display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px 32px; align-items: start;
   }
-  #app[data-view="setup"] :is(.fs-mode, .fs-players, .fs-rounds, .fs-undercovers) { grid-column: 1; }
+  #app[data-view="setup"] :is(.fs-size, .fs-mode, .fs-players, .fs-rounds, .fs-undercovers) { grid-column: 1; }
   #app[data-view="setup"] .fs-rules { grid-column: 2; grid-row: 1 / span 4; }
   #app[data-view="setup"] #setup-error { grid-column: 1 / -1; min-height: 0; margin: 0; }
   /* Le bouton de validation et la case « Déclarer l'atelier » restent visibles en bas de l'écran pendant

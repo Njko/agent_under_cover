@@ -760,7 +760,14 @@ function saveHostState(code, state) {
 }
 
 function playerName(state, seat) {
-  return state.names[seat] || t("player.n", { n: seat });
+  return state.names[seat] || t(state.teams ? "team.n" : "player.n", { n: seat });
+}
+
+// Grand groupe : les participants jouent en équipes, un téléphone par équipe. Les noms des équipes sont
+// proposés par thème (couleurs, fruits…), dans la langue de l'animateur, et restent modifiables.
+const TEAM_THEMES = ["colors", "fruits", "animals", "gems"];
+function teamNames(theme) {
+  return t(`teams.${TEAM_THEMES.includes(theme) ? theme : "colors"}List`).split("|");
 }
 
 // Nombre de manches à afficher dans le récapitulatif : la manche en cours compte si elle est jouée.
@@ -1780,8 +1787,11 @@ function viewHostSetup() {
     edition: "classique",
     setup: "simple",
     names: {},
+    size: "small",
+    teamTheme: "colors",
     ...store.get("hostPrefs", {}),
   };
+  if (!TEAM_THEMES.includes(prefs.teamTheme)) prefs.teamTheme = "colors";
   if (prefs.edition !== MIX && !EDITION_IDS.includes(prefs.edition)) prefs.edition = "classique";
   // Mode Mélange : éditions cochées (toutes par défaut) ; « Une édition » retrouve la dernière choisie.
   const mixPicked = (prefs.editions || EDITION_IDS).filter((id) => EDITION_IDS.includes(id));
@@ -1802,6 +1812,17 @@ function viewHostSetup() {
           <input id="game-title" name="title" class="name" maxlength="${MAX_TITLE_LENGTH}" autocomplete="off" placeholder="${t("setup.gameTitlePlaceholder")}" aria-describedby="game-title-hint">
           <small class="hint" id="game-title-hint">${t("setup.gameTitleHint")}</small>
         </label>
+
+        <fieldset class="fs-size">
+          <legend>${t("setup.size")}</legend>
+          ${["small", "large"]
+            .map(
+              (id) => `
+          <label class="radio mode-pick"><input type="radio" name="size" value="${id}" ${(prefs.size === "large") === (id === "large") ? "checked" : ""}>
+            <span><strong>${t(`setup.size${id === "large" ? "Large" : "Small"}`)}</strong><br><small>${t(`setup.size${id === "large" ? "Large" : "Small"}Hint`)}</small></span></label>`
+            )
+            .join("")}
+        </fieldset>
 
         <fieldset class="fs-setup">
           <legend>${t("setup.setup")}</legend>
@@ -1848,13 +1869,18 @@ function viewHostSetup() {
         </fieldset>
 
         <fieldset class="fs-players">
-          <legend>${t("setup.players")}</legend>
+          <legend id="players-legend">${t("setup.players")}</legend>
           <div class="stepper" data-target="players">
-            <button type="button" data-step="-1" aria-label="${t("setup.playersLess")}">−</button>
+            <button type="button" data-step="-1" id="players-less" aria-label="${t("setup.playersLess")}">−</button>
             <input id="players" name="players" type="number" inputmode="numeric" min="${MIN_PLAYERS}" max="${MAX_PLAYERS}" value="${prefs.players}" aria-label="${t("setup.playersCount")}" aria-describedby="players-hint">
-            <button type="button" data-step="1" aria-label="${t("setup.playersMore")}">+</button>
+            <button type="button" data-step="1" id="players-more" aria-label="${t("setup.playersMore")}">+</button>
           </div>
           <p class="hint" id="players-hint">${t("setup.playersHint")}</p>
+          <div class="team-themes" id="team-themes" role="radiogroup" aria-label="${t("setup.teamTheme")}">
+            ${TEAM_THEMES.map(
+              (id) => `<label class="team-theme"><input type="radio" name="teamTheme" value="${id}" ${prefs.teamTheme === id ? "checked" : ""}><span>${t(`teams.${id}`)}</span></label>`
+            ).join("")}
+          </div>
           <ol class="name-list" id="name-list"></ol>
           ${
             lastNames.length
@@ -1933,18 +1959,48 @@ function viewHostSetup() {
   const form = document.getElementById("setup");
   const nameListEl = document.getElementById("name-list");
   const typedNames = {};
+  // Grand groupe : noms des équipes du thème choisi, modifiables (une retouche est perdue au changement de thème).
+  const large = () => form.elements.size.value === "large";
+  const teamTheme = () => form.elements.teamTheme.value;
+  let typedTeams = {};
+  const fillTeams = () => {
+    typedTeams = Object.fromEntries(teamNames(teamTheme()).map((name, i) => [i + 1, name]));
+  };
+  fillTeams();
+  const currentNames = () => (large() ? typedTeams : typedNames);
 
   const renderNames = () => {
     const count = Math.min(MAX_PLAYERS, Math.max(MIN_PLAYERS, Number(form.elements.players.value) || MIN_PLAYERS));
+    const names = currentNames();
+    const [placeholder, label] = large() ? ["team.n", "team.nameLabel"] : ["player.n", "player.nameLabel"];
     nameListEl.innerHTML = Array.from(
       { length: count },
       (_, i) => `
         <li><input id="name-${i + 1}" class="name-input" data-seat="${i + 1}" maxlength="${MAX_NAME_LENGTH}" autocomplete="off"
-          placeholder="${t("player.n", { n: i + 1 })}" value="${esc(typedNames[i + 1] || "")}" aria-label="${t("player.nameLabel", { n: i + 1 })}"></li>`
+          placeholder="${t(placeholder, { n: i + 1 })}" value="${esc(names[i + 1] || "")}" aria-label="${t(label, { n: i + 1 })}"></li>`
     ).join("");
   };
   nameListEl.addEventListener("input", (e) => {
-    if (e.target.dataset.seat) typedNames[e.target.dataset.seat] = e.target.value;
+    if (e.target.dataset.seat) currentNames()[e.target.dataset.seat] = e.target.value;
+  });
+  // Taille de l'atelier : joueurs ou équipes (textes, noms proposés, thème).
+  const syncSize = () => {
+    const teams = large();
+    form.querySelector(".fs-players").dataset.teams = teams;
+    document.getElementById("players-legend").textContent = t(teams ? "setup.teams" : "setup.players");
+    document.getElementById("players-hint").textContent = t(teams ? "setup.teamsHint" : "setup.playersHint");
+    document.getElementById("players-less").setAttribute("aria-label", t(teams ? "setup.teamsLess" : "setup.playersLess"));
+    document.getElementById("players-more").setAttribute("aria-label", t(teams ? "setup.teamsMore" : "setup.playersMore"));
+    form.elements.players.setAttribute("aria-label", t(teams ? "setup.teamsCount" : "setup.playersCount"));
+    document.getElementById("team-themes").hidden = !teams;
+    const reuse = document.getElementById("reuse-names");
+    if (reuse) reuse.hidden = teams;
+    renderNames();
+  };
+  form.querySelector(".fs-size").addEventListener("change", syncSize);
+  document.getElementById("team-themes").addEventListener("change", () => {
+    fillTeams();
+    renderNames();
   });
 
   // Boutons − / + désactivés à la limite (minimum ou maximum atteint). Si le bouton qui vient d'être
@@ -2070,7 +2126,7 @@ function viewHostSetup() {
   form.addEventListener("input", syncRulesHint);
   form.addEventListener("change", syncRulesHint);
   syncRulesHint();
-  renderNames();
+  syncSize();
 
   // Erreur de création : l'encart se place en tête de la rubrique à corriger (éditions du Mégamix,
   // règles d'or…), amenée à l'écran, au lieu de rester sous le formulaire, hors de vue.
@@ -2155,15 +2211,17 @@ function viewHostSetup() {
       return;
     }
     const names = {};
+    const typed = currentNames();
     for (let seat = 1; seat <= settings.players; seat++) {
-      if (cleanName(typedNames[seat])) names[seat] = cleanName(typedNames[seat]);
+      if (cleanName(typed[seat])) names[seat] = cleanName(typed[seat]);
     }
     // Les choix avancés sont mémorisés tels quels, même si la préparation simplifiée les a ignorés.
-    store.set("hostPrefs", { ...settings, editions: mixEditions(), single: form.elements.edition.value, mode: form.elements.mode.value, undercovers: Number(form.elements.undercovers.value), setup: form.elements.setup.value, names: typedNames });
+    // Les prénoms mémorisés (bouton « Reprendre les prénoms ») restent ceux du dernier petit groupe.
+    store.set("hostPrefs", { ...settings, editions: mixEditions(), single: form.elements.edition.value, mode: form.elements.mode.value, undercovers: Number(form.elements.undercovers.value), setup: form.elements.setup.value, names: large() ? prefs.names : typedNames, size: form.elements.size.value, teamTheme: teamTheme() });
     const code = newCode(settings, () => crypto.getRandomValues(new Uint32Array(1))[0] / 2 ** 32);
     const title = cleanTitle(form.elements.title.value);
     if (title) store.set(`title:${code}`, title);
-    saveHostState(code, { ...hostState(code), names });
+    saveHostState(code, { ...hostState(code), names, ...(large() ? { teams: true } : {}) });
     // Déclaration de l'atelier (comptage par direction) : le formulaire de l'organisation s'ouvre dans un
     // nouvel onglet, prérempli avec le code tout juste tiré. Rien ne s'affiche sur l'écran projeté.
     // Choix mémorisé sur l'appareil : l'animateur qui déclare ses ateliers retrouve la case cochée.
@@ -2252,7 +2310,7 @@ function viewHost(code) {
       ${wide ? "" : timer}
 
       <div class="players-head">
-        <h2>${t("host.playersTitle")}</h2>
+        <h2>${t(state.teams ? "setup.teams" : "host.playersTitle")}</h2>
       </div>
       <ul class="players">
         ${deal.roles
@@ -2264,7 +2322,7 @@ function viewHost(code) {
             return `
             <li class="${out && !coop ? "out" : ""} ${justRevealed?.code === code && justRevealed.seat === r.seat ? "row-just" : ""}">
               <span class="seat">${r.seat}</span>
-              <button type="button" class="player-name" data-edit-names><span class="player-name-text">${esc(playerName(state, r.seat))}</span>${pencil}<span class="visually-hidden"> – ${t("stage.names")}</span></button>
+              <button type="button" class="player-name" data-edit-names><span class="player-name-text">${esc(playerName(state, r.seat))}</span>${pencil}<span class="visually-hidden"> – ${t(state.teams ? "stage.teamNames" : "stage.names")}</span></button>
               ${
                 revealed
                   ? `<span class="role role--${r.role}">${t(`role.${r.role}`)}${status}</span>`
@@ -2722,7 +2780,7 @@ function viewHostStage(code, game, state, deal, result, url) {
             <div class="stage-join-text">
               ${gameTitle(code) ? `<p class="stage-kicker">${esc(gameTitle(code))}</p>` : ""}
               <h2 class="stage-title">${t(state.round > 1 ? "stage.joinNext" : "stage.join", { round: state.round })}</h2>
-              <p class="stage-lead">${t(state.round > 1 ? "host.reminder" : "stage.joinHint", { round: state.round })}</p>
+              <p class="stage-lead">${t(state.round > 1 ? "host.reminder" : state.teams ? "stage.joinHintTeams" : "stage.joinHint", { round: state.round })}</p>
               <p class="label">${t("host.code")}</p>
               <p class="code stage-code">${esc(prettyCode(code))}</p>
             </div>
@@ -2810,7 +2868,7 @@ function viewHostStage(code, game, state, deal, result, url) {
       ${stageNavHtml(ctl, {
         more: `
           <button class="btn btn--small" id="stage-guide">${t("stage.guide")}</button>
-          <button class="btn btn--small" id="stage-names">${t("stage.names")}</button>
+          <button class="btn btn--small" id="stage-names">${t(state.teams ? "stage.teamNames" : "stage.names")}</button>
           <button class="btn btn--small" id="seat-qrs">${t("host.seatQrs")}</button>
           <button class="btn btn--small" id="copy">${t("host.copy")}</button>
           ${!result ? `<button class="btn btn--small" id="debrief">${t("host.reveal")}</button>` : ""}
@@ -2845,14 +2903,15 @@ function showGuideQr(code, game) {
 // depuis la liste des joueurs de l'écran habituel.
 function editNames(code, game) {
   const s = hostState(code);
+  const [placeholder, label] = s.teams ? ["team.n", "team.nameLabel"] : ["player.n", "player.nameLabel"];
   openModal(`
-    <h2>${t("stage.names")}</h2>
+    <h2>${t(s.teams ? "stage.teamNames" : "stage.names")}</h2>
     <form id="names-form" class="names-form">
       <ol class="name-list">
         ${Array.from(
           { length: game.players },
           (_, i) => `<li><input class="name-input" name="${i + 1}" maxlength="${MAX_NAME_LENGTH}" autocomplete="off"
-            value="${esc(s.names[i + 1] || "")}" placeholder="${t("player.n", { n: i + 1 })}" aria-label="${t("player.nameLabel", { n: i + 1 })}"></li>`
+            value="${esc(s.names[i + 1] || "")}" placeholder="${t(placeholder, { n: i + 1 })}" aria-label="${t(label, { n: i + 1 })}"></li>`
         ).join("")}
       </ol>
       <div class="actions">
@@ -2871,7 +2930,7 @@ function editNames(code, game) {
     saveHostState(code, state);
     closeModal(false);
     render();
-    announce(t("stage.namesSaved"));
+    announce(t(state.teams ? "stage.teamNamesSaved" : "stage.namesSaved"));
   });
 }
 
