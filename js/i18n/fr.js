@@ -505,7 +505,7 @@ export default {
   "stage.debateCompetTeams": "Chaque équipe peut poser une question à une autre, puis on vote.",
   "stage.cleared": "Hors de cause : {names}",
   "stage.eliminated": "Déjà éliminés : {names}",
-  "stage.voteCoop": "Qui a la carte undercover ?",
+  "stage.voteCoop": "Quelle pratique enfreint la règle d'or ?",
   "stage.voteCompet": "Qui éliminer ?",
   "stage.voteHintCompet": "L'animateur touche le prénom du joueur qui a reçu le plus de voix.",
   "stage.voteHintCompetTeams": "L'animateur touche le nom de l'équipe qui a reçu le plus de voix.",

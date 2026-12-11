@@ -10,6 +10,15 @@
 
 export const CHANGELOG = [
   {
+    date: "2026-12-11",
+    title: "Vote en coopératif",
+    items: ["Une fois les cartes révélées, le vote demande désormais « Quelle pratique enfreint la règle d'or ? » : l'équipe juge une pratique, pas une personne."],
+    en: { title: "Cooperative vote", items: ["Once the cards are revealed, the vote now asks “Which practice breaks the golden rule?”: the team judges a practice, not a person."] },
+    de: { title: "Abstimmung im kooperativen Modus", items: ["Sobald die Karten aufgedeckt sind, fragt die Abstimmung jetzt „Welche Praxis verstößt gegen die goldene Regel?“: Das Team beurteilt eine Praxis, keine Person."] },
+    it: { title: "Voto in modalità cooperativa", items: ["Una volta rivelate le carte, il voto chiede ora « Quale pratica viola la regola d'oro? »: la squadra giudica una pratica, non una persona."] },
+    es: { title: "Voto en modo cooperativo", items: ["Una vez reveladas las cartas, el voto pregunta ahora «¿Qué práctica incumple la regla de oro?»: el equipo juzga una práctica, no a una persona."] },
+  },
+  {
     date: "2026-12-10",
     title: "Grands groupes : jouer en équipes",
     items: [

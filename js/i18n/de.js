@@ -504,7 +504,7 @@ export default {
   "stage.debateCompetTeams": "Jedes Team kann einem anderen eine Frage stellen, dann wird abgestimmt.",
   "stage.cleared": "Bereits entlastet: {names}",
   "stage.eliminated": "Bereits ausgeschieden: {names}",
-  "stage.voteCoop": "Wer hat die Undercover-Karte?",
+  "stage.voteCoop": "Welche Praxis verstößt gegen die goldene Regel?",
   "stage.voteCompet": "Wen ausschalten?",
   "stage.voteHintCompet": "Die Spielleitung tippt auf den Namen des Spielers mit den meisten Stimmen.",
   "stage.voteHintCompetTeams": "Die Spielleitung tippt auf den Namen des Teams mit den meisten Stimmen.",

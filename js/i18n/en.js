@@ -509,7 +509,7 @@ export default {
   "stage.debateCompetTeams": "Each team may ask another one a question, then everyone votes.",
   "stage.cleared": "Already cleared: {names}",
   "stage.eliminated": "Already eliminated: {names}",
-  "stage.voteCoop": "Who has the undercover card?",
+  "stage.voteCoop": "Which practice breaks the golden rule?",
   "stage.voteCompet": "Who should be eliminated?",
   "stage.voteHintCompet": "The facilitator taps the name of the player with the most votes.",
   "stage.voteHintCompetTeams": "The facilitator taps the name of the team with the most votes.",
