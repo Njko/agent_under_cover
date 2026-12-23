@@ -786,6 +786,12 @@ function teamNames(theme) {
   return t(`teams.${TEAM_THEMES.includes(theme) ? theme : "colors"}List`).split("|");
 }
 
+// Équipe nommée d'après une couleur (« Rouge ») : rang de cette couleur dans la liste, pour teinter sa
+// pastille au vidéoprojecteur ; -1 si l'animateur a choisi un autre nom.
+function teamColor(state, seat) {
+  return state.teams ? teamNames("colors").indexOf(playerName(state, seat)) : -1;
+}
+
 // Nombre de manches à afficher dans le récapitulatif : la manche en cours compte si elle est jouée.
 function playedRounds(state) {
   return state.results[state.round] ? state.round : state.round - 1;
@@ -850,7 +856,7 @@ function timerHtml(coop, kind = "debate", { locked = false } = {}) {
         <p class="timer-face" id="timer-face" role="timer" aria-live="off"></p>
       </div>
       <p class="timer-done-msg" id="timer-done-msg" hidden>
-        <span class="emoji" aria-hidden="true">⏰ </span>${t(`timer.${kind}.${kind === "debate" && coop ? "doneCoop" : "done"}`)}
+        <span class="emoji">${uiIcon("clock")} </span>${t(`timer.${kind}.${kind === "debate" && coop ? "doneCoop" : "done"}`)}
       </p>
       <div class="timer-controls">
         <button type="button" class="btn btn--small btn--primary" id="timer-toggle" aria-keyshortcuts="Space" title="${t(locked ? "stage.revealFirst" : "timer.shortcut")}" ${locked ? "disabled" : ""}></button>
@@ -1336,6 +1342,7 @@ function viewHome() {
 // Pictogrammes de l'interface (trait de 2, 24 × 24, couleur du texte) : remplacent les emojis, dont
 // l'aspect change d'un appareil à l'autre. Décoratifs (aria-hidden) et masqués en low-tech.
 const UI_ICONS = {
+  clock: '<circle cx="12" cy="13" r="8"/><path d="M12 8.5V13l3 2M4.5 4 2 6.5M19.5 4 22 6.5"/>',
   compass: '<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2.2 4.8-4.8 2.2 2.2-4.8z"/>',
   book: '<path d="M3 5.5c3-1.6 6-1.6 9 0v14c-3-1.6-6-1.6-9 0z"/><path d="M21 5.5c-3-1.6-6-1.6-9 0v14c3-1.6 6-1.6 9 0z"/>',
   cards: '<rect x="3.5" y="7" width="10.5" height="14" rx="2"/><path d="M9 4.2 10.4 3.6a2 2 0 0 1 1.6 0l7.6 3.2a2 2 0 0 1 1 2.6L17 18"/>',
@@ -3044,7 +3051,9 @@ function viewDebriefStage(code, game, deal, shown, { label, holders, distributed
 
 // Fin de partie au vidéoprojecteur : score, récapitulatif des manches, puis QR code des résultats.
 function viewEndStage(code, game, state, results, shareUrl) {
-  const phase = STAGE_END.includes(state.stageEnd) ? state.stageEnd : "score";
+  // Aucune manche jouée : rien à retenir, l'étape disparaît plutôt que de montrer un écran vide.
+  const phases = STAGE_END.filter((p) => p !== "rules" || takeawaysHtml(game, results));
+  const phase = phases.includes(state.stageEnd) ? state.stageEnd : "score";
   app.dataset.stage = "end";
   const body = {
     score: () => `<div class="stage-score">${teamScoreHtml(game, results, true)}</div>`,
@@ -3062,7 +3071,7 @@ function viewEndStage(code, game, state, results, shareUrl) {
   }[phase]();
 
   const ctl = {
-    phases: STAGE_END,
+    phases,
     phase,
     label: (p) => t(`stage.end.${p}`),
     locked: () => false,
@@ -3107,8 +3116,9 @@ function speakingOrder(deal) {
 // (lit : numéro de place).
 function playSeatsHtml(state, deal, { minis = true, ranks = false, lit = 0 } = {}) {
   const order = speakingOrder(deal);
+  const color = (seatNo) => (teamColor(state, seatNo) < 0 ? "" : `data-team-color="${teamColor(state, seatNo)}"`);
   const seat = (seatNo, i) => `
-    <li class="play-seat ${state.eliminated.includes(seatNo) ? "is-out" : ""} ${seatNo === lit ? "is-lit" : ""}" data-order="${i}">
+    <li class="play-seat ${state.eliminated.includes(seatNo) ? "is-out" : ""} ${seatNo === lit ? "is-lit" : ""}" data-order="${i}" ${color(seatNo)}>
       <span class="play-seat-name">${ranks ? `<span class="play-seat-rank">${i + 1}</span>` : ""}${esc(playerName(state, seatNo))}</span>
       ${minis ? `<span class="play-mini play-mini--tilt${i % 4}">${backImg(deal.rule, "back", { small: true })}</span>` : ""}
     </li>`;
@@ -3414,7 +3424,7 @@ function resultBanner(result, tag = "p", code = "") {
 }
 
 // Compétitif : le joueur éliminé quitte la manche. Coopératif : l'équipe désigne un suspect ;
-// s'il n'a pas la carte undercover, il est disculpé et reste en jeu.
+// s'il n'a pas la carte undercover, il est hors de cause et reste en jeu.
 function eliminate(code, game, deal, seat) {
   const state = hostState(code);
   const player = deal.roles[seat - 1];
@@ -3860,12 +3870,14 @@ function viewJoin(prefill, seatPrefill, namesToken) {
   app.innerHTML = `
     <section>
       <h1>${t("join.title")}</h1>
+      <p class="hint" id="join-scan">${t("join.scan")}</p>
       <form id="join" class="form">
         <label>${t("host.code")}
           <input id="join-code" name="code" class="code-input" autocomplete="off" autocapitalize="characters" maxlength="${CODE_LENGTH + 2}" placeholder="ABCD EFGH 2345" value="${esc(game ? prettyCode(game.code) : prefill || "")}">
         </label>
         <div id="seats"></div>
         <p class="error" id="join-error" role="alert"></p>
+        <button class="btn btn--primary" id="join-submit">${t("join.submit")}</button>
       </form>
       ${languagePicker()}
     </section>`;
@@ -3874,11 +3886,15 @@ function viewJoin(prefill, seatPrefill, namesToken) {
   const form = document.getElementById("join");
   const seatsEl = document.getElementById("seats");
   const errorEl = document.getElementById("join-error");
+  const scanEl = document.getElementById("join-scan");
+  const submitEl = document.getElementById("join-submit");
 
   const update = () => {
     const raw = form.elements.code.value;
     const g = decodeCode(raw);
     errorEl.textContent = "";
+    // Code reconnu : le choix de la place remplace le rappel du QR code et le bouton.
+    scanEl.hidden = submitEl.hidden = Boolean(g);
     if (!g) {
       seatsEl.innerHTML = "";
       if (raw.replace(/\s/g, "").length >= CODE_LENGTH) errorEl.textContent = t("join.invalid");
@@ -3901,7 +3917,14 @@ function viewJoin(prefill, seatPrefill, namesToken) {
       <p class="hint">${t(hasNames ? (teams ? "join.tapTeam" : "join.tapName") : "join.pickSeat")}</p>`;
   };
   form.elements.code.addEventListener("input", update);
-  form.addEventListener("submit", (e) => e.preventDefault());
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    update();
+    const first = seatsEl.querySelector(".seat-btn");
+    if (first) return first.focus();
+    if (!errorEl.textContent) errorEl.textContent = t("join.incomplete", { n: CODE_LENGTH });
+    form.elements.code.focus();
+  });
   update();
 }
 
@@ -3914,7 +3937,7 @@ function viewJoin(prefill, seatPrefill, namesToken) {
 function rescueHtml(game, round) {
   return `
     <details class="rescue">
-      <summary>${t("rescue.toggle")}</summary>
+      <summary>${tt("rescue.toggle")}</summary>
       <div class="rescue-panel">
         <p class="hint">${tt("rescue.hint")}</p>
         <p class="label">${t("rescue.code")}</p>
@@ -4117,13 +4140,16 @@ function viewPlay(code, seat) {
     <section class="play">
       <div class="play-head">
         <h1>${myName ? `${esc(myName)} <small class="small">${t(isTeamGame(game.code) ? "team.seat" : "player.seat", { n: seat })}</small>` : t(isTeamGame(game.code) ? "team.n" : "player.n", { n: seat })}</h1>
-        <span class="small">${title ? `${esc(title)} · ` : ""}${esc(prettyCode(game.code))}</span>
+        <strong>${t("round.title", { round, rounds: game.rounds })}</strong>
       </div>
       ${
         myName
           ? ""
           : `<p class="hint seat-check">${t("play.seatCheck", { n: seat })} <a href="#join-${game.code}">${t("play.changeSeat")}</a></p>`
       }
+      ${speakingTurnHtml(game, deal, seat)}
+      ${secretHtml(deal.rule, playerCardHtml(game, deal, me))}
+
       <div class="round-switch">
         <button class="btn btn--small" id="prev" ${round <= 1 ? "disabled" : ""} aria-label="${t("play.prevRound")}">←</button>
         <strong>${t("round.title", { round, rounds: game.rounds })}</strong>
@@ -4133,9 +4159,7 @@ function viewPlay(code, seat) {
             : `<button class="btn btn--small" id="next">${t("play.next")}</button>`
         }
       </div>
-
-      ${speakingTurnHtml(game, deal, seat)}
-      ${secretHtml(deal.rule, playerCardHtml(game, deal, me))}
+      <p class="small play-code">${title ? `${esc(title)} · ` : ""}${esc(prettyCode(game.code))}</p>
 
       <p class="hint">${playerHint(game)}</p>
       ${notesHtml(game, deal, seat, round)}

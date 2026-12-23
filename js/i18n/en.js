@@ -614,6 +614,9 @@ export default {
   "end.takeawaysLead": { one: "The golden rule practised in this game.", other: "The {n} golden rules practised in this game." },
 
   "join.title": "Join a game",
+  "join.scan": "The easiest way: scan the QR code on the facilitator's screen with your phone. Otherwise, enter the game code here.",
+  "join.submit": "Join",
+  "join.incomplete": "The game code has {n} characters.",
   "join.invalid": "Invalid code. Check with the facilitator.",
   "join.who": "Who are you?",
   "join.whichSeat": "What is your player number?",
@@ -694,6 +697,7 @@ export default {
   "resume.existing": "This game is still saved on this device (round {round}).",
   "resume.open": "Open it as it is",
   "rescue.toggle": "The facilitator needs your help to recover the game?",
+  "rescue.toggleTeams": "The facilitator needs your help to recover the game?",
   "rescue.hint": "Read these two pieces of information out loud to them.",
   "rescue.hintTeams": "Read these two pieces of information out loud to them.",
   "rescue.code": "Game code",
