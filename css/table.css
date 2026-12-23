@@ -42,14 +42,14 @@
     grid-template-rows: auto minmax(0, 1fr) auto;
   }
   :root[data-table] #app[data-stage] > .stage:has(.play--tilted) { background: var(--room-bg); }
-  :root[data-table] :is(#app[data-stage] > .stage--result:has(.verdict), .modal .verdict) { background: var(--room-bg); }
+  :root[data-table] #app[data-stage] > .stage--result:is(:has(.verdict), .is-verdict) { background: var(--room-bg); }
 
   /* Le cadre : double filet du dos de carte. Sur la table (.play), c'est la table qui le porte et il
      bascule avec elle ; ailleurs, c'est l'écran. */
-  :root[data-table] :is(.stage:not(:has(.play)), .play-table, .modal .verdict)::before,
-  :root[data-table] :is(.stage:not(:has(.play)), .play-table, .modal .verdict)::after { content: ""; position: absolute; pointer-events: none; }
-  :root[data-table] :is(.stage, .play-table, .verdict)::before { inset: 0.65rem; border: 0.09rem solid rgb(255 255 255 / 0.85); border-radius: 1.25rem; }
-  :root[data-table] :is(.stage, .play-table, .verdict)::after { inset: 1rem; border: 0.13rem solid var(--line); border-radius: 0.95rem; }
+  :root[data-table] :is(.stage:not(:has(.play)), .stage.is-verdict, .play-table)::before,
+  :root[data-table] :is(.stage:not(:has(.play)), .stage.is-verdict, .play-table)::after { content: ""; position: absolute; pointer-events: none; }
+  :root[data-table] :is(.stage, .play-table)::before { inset: 0.65rem; border: 0.09rem solid rgb(255 255 255 / 0.85); border-radius: 1.25rem; }
+  :root[data-table] :is(.stage, .play-table)::after { inset: 1rem; border: 0.13rem solid var(--line); border-radius: 0.95rem; }
   :root[data-table] .stage--result:has(.verdict-back--uc)::after { border-color: var(--uc-line); }
 
   :root[data-table] .stage-head, :root[data-table] .stage-nav { position: relative; z-index: 3; }
@@ -248,7 +248,11 @@
   :root[data-table] .modal-box :is(h2, .btn, .role-reveal) { font-family: var(--display); }
 
   /* --- Verdict : la carte désignée, que l'on retourne -------------------------------------------- */
-  :root[data-table] .modal:has(.verdict) { padding: 0; background: var(--night); }
+  :root[data-table] .modal:has(.verdict) { padding: 0; background: none; }
+  /* Pendant le verdict, la manche reste dessous : son en-tête et son cadre, sans la table ni les cartes.
+     Menu et étapes sont estompés, car la fenêtre du verdict garde la main. */
+  :root[data-table] .stage.is-verdict .stage-body { opacity: 0; }
+  :root[data-table] .stage.is-verdict .stage-nav { opacity: 0.55; }
   :root[data-table][data-present]:has(#app[data-stage]) .modal-box:has(> .verdict) { width: 100%; height: 100%; max-width: none; max-height: none; padding: 0; border-radius: 0; background: none; overflow: hidden; text-align: left; }
   :root[data-table] .verdict { --card-w: min(14.2rem, 26vw); display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 3.2rem; }
   :root[data-table] .modal .verdict { position: relative; width: 100%; height: 100%; padding: 5.2rem 3.4rem 4.4rem 4.9rem; }
@@ -259,7 +263,10 @@
   :root[data-table] .verdict-cards { display: flex; gap: 1.4rem; }
   :root[data-table] .verdict-card { position: relative; width: var(--card-w); height: calc(var(--card-w) * 1.395); perspective: 60rem; }
   :root[data-table] .verdict-inner { position: absolute; inset: 0; transform-style: preserve-3d; }
-  :root[data-table] .verdict-card.is-turned .verdict-inner { transform: rotateY(180deg) rotate(2.5deg); }
+  :root[data-table] .verdict-inner { --turned: rotateY(180deg) rotate(2.5deg); }
+  :root[data-table] .verdict-card.is-turned .verdict-inner { transform: var(--turned); }
+  :root[data-table] .verdict-side { grid-column: 2; grid-row: 1; }
+  :root[data-table] .verdict-side--old { pointer-events: none; }
   :root[data-table] :is(.verdict-front, .verdict-back) { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
   :root[data-table] .verdict-front .card { height: 100%; margin: 0; display: flex; flex-direction: column; border-radius: 0.85rem; }
   :root[data-table][data-present] :is(#app[data-stage], .modal-box) .verdict-front .card-text { flex: 1; min-height: 0; overflow: hidden; margin: 0 0 1.4rem; padding: calc(var(--card-w) * 0.05) calc(var(--card-w) * 0.095) 0; color: var(--ink); font-size: calc(var(--card-w) * 0.083); line-height: 1.28; }
@@ -322,6 +329,19 @@
     :root[data-table] .verdict-inner { transition: transform 0.9s cubic-bezier(0.3, 0.1, 0.2, 1); }
     :root[data-table] .modal .verdict { animation: table-in 0.3s ease-out; }
     :root[data-table] .modal .verdict-card { animation: verdict-lift 0.45s cubic-bezier(0.2, 0.8, 0.2, 1); }
+    /* La table s'efface sous la carte désignée ; le cadre vire au rouge et la barre d'étapes revient
+       pendant que la carte se retourne. */
+    :root[data-table] .stage.is-verdict .stage-body { transition: opacity 0.25s ease-out; }
+    :root[data-table] .stage.is-verdict::before, :root[data-table] .stage.is-verdict::after { animation: table-in 0.3s ease-out; }
+    :root[data-table] .stage.is-arriving .stage-nav { animation: nav-back 0.6s ease-out 0.3s backwards; }
+    :root[data-table] .stage.is-arriving::after { animation: frame-uc 0.6s ease-out 0.3s backwards; }
+    @keyframes nav-back { from { opacity: 0.55; } }
+    @keyframes frame-uc { from { border-color: var(--line); } }
+    /* Débrief, manche suivante, retour au débat : le contenu apparaît en fondu, sans glisser. */
+    :root[data-table] #app.view-enter .stage:not(.is-arriving) .stage-body { animation: table-in 0.3s ease-out; }
+    /* Jetons gagnés : ils se dorent sur place, sans laisser de trou dans la rangée. */
+    :root[data-table] .score-pip.is-new { animation-name: pip-gold; }
+    @keyframes pip-gold { from { background: rgb(4 10 30 / 0.28); border-color: rgb(255 255 255 / 0.4); } }
     @keyframes table-in { from { opacity: 0; } }
     @keyframes verdict-lift { from { transform: translateY(2.5rem) scale(0.8); } }
   }

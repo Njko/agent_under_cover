@@ -2581,7 +2581,7 @@ function morphFrom(before) {
 // Après la dernière étape, la flèche suivante enchaîne sur l'écran d'après (ctl.after) : débrief après
 // « Résultat », manche suivante après « Discussion ». Une télécommande suffit ainsi pour toute la partie.
 function stepStage(direction) {
-  if (!stage) return;
+  if (!stage || performance.now() < verdictEnd) return;
   const i = stage.phases.indexOf(stage.phase) + direction;
   if (i >= 0 && i < stage.phases.length && !stage.locked(stage.phases[i])) stage.go(stage.phases[i]);
   else if (i === stage.phases.length && stage.after) stage.after();
@@ -3016,11 +3016,14 @@ function tokensHtml(on, total) {
 }
 
 // Vote au vidéoprojecteur : la carte touchée vient en grand au centre ; l'équipe confirme en la
-// retournant. Undercover : l'écran « Résultat » prend le relais, à l'identique. Sinon, retour au débat.
-const VERDICT_MS = 1300; // retournement, puis un temps pour lire la face découverte
+// retournant. L'écran ne change pas pendant ce temps : l'en-tête, le cadre et la barre d'étapes de la
+// manche restent en place dessous (.is-verdict), seuls la carte et le texte à côté évoluent.
+const VERDICT_MS = 900; // durée du retournement (css/table.css)
+let verdictEnd = 0; // jusque-là, la touche « suivant » de la télécommande est ignorée
 function openVerdict(code, game, deal, seat) {
   const r = deal.roles[seat - 1];
   const name = playerName(hostState(code), seat);
+  const under = app.querySelector(".stage");
   openModal(`
     <div class="verdict stage--r${deal.rule.id}">
       <div class="verdict-cards">${verdictCardHtml(deal.rule, r, name, false)}</div>
@@ -3033,40 +3036,78 @@ function openVerdict(code, game, deal, seat) {
         </div>
       </div>
     </div>`);
+  under.classList.add("stage--result", "is-verdict");
+  onModalClosed = () => under.classList.remove("stage--result", "is-verdict");
   fitVerdict(modal);
   const box = modal.querySelector(".verdict");
   document.getElementById("verdict-turn").onclick = () => {
     const state = hostState(code);
     if (state.finished || state.eliminated.includes(seat)) return closeModal();
     const result = designate(code, game, deal, seat, state);
-    box.querySelector(".verdict-actions").remove();
-    turnVerdictCard(box.querySelector(".verdict-card"), true);
-    // L'écran du dessous se met à jour à la fermeture, y compris par Échap pendant le retournement.
+    const card = box.querySelector(".verdict-card");
+    const side = box.querySelector(".verdict-side");
+    verdictEnd = performance.now() + VERDICT_MS;
+    if (result) {
+      // Undercover : l'écran « Résultat » prend place tout de suite, et la carte s'y retourne.
+      const from = card.getBoundingClientRect();
+      onModalClosed = null;
+      closeModal(false);
+      render();
+      document.getElementById("debrief")?.focus({ preventScroll: true });
+      announce(app.querySelector(".verdict-side").textContent.replace(/\s+/g, " ").trim());
+      if (motionAllowed()) arriveVerdict(deal, seat, from, side);
+      return;
+    }
+    // Sinon la manche continue : l'écran du dessous se met à jour à la fermeture (bouton ou Échap).
     onModalClosed = render;
-    const reveal = () => {
-      if (!box.isConnected) return;
-      if (result) {
-        closeModal(false);
-        document.getElementById("debrief")?.focus({ preventScroll: true });
-        announce(app.querySelector(".verdict-side").textContent.replace(/\s+/g, " ").trim());
-        return;
-      }
-      const uc = r.role === "undercover";
-      const side = box.querySelector(".verdict-side");
-      side.innerHTML = `
-        <h2 class="verdict-title">${t(uc ? "verdict.found" : "verdict.cleared", { n: 1 })}</h2>
-        <p class="verdict-text">${clearedText(deal, hostState(code), r, name)}</p>
-        <div class="verdict-actions"><button class="btn btn--primary" data-close>${t("verdict.resume")}</button></div>`;
-      side.querySelector("button").focus({ preventScroll: true });
-      announce(side.textContent.replace(/\s+/g, " ").trim());
-    };
-    if (motionAllowed()) setTimeout(reveal, VERDICT_MS);
-    else reveal();
+    const uc = r.role === "undercover";
+    const old = side.cloneNode(true);
+    side.innerHTML = `
+      <h2 class="verdict-title">${t(uc ? "verdict.found" : "verdict.cleared", { n: 1 })}</h2>
+      <p class="verdict-text">${clearedText(deal, hostState(code), r, name)}</p>
+      <div class="verdict-actions"><button class="btn btn--primary" data-close>${t("verdict.resume")}</button></div>`;
+    side.querySelector("button").focus({ preventScroll: true });
+    announce(side.textContent.replace(/\s+/g, " ").trim());
+    turnVerdictCard(card, true);
+    if (motionAllowed()) swapVerdictSide(side, old);
   };
+}
+
+// Le texte précédent s'efface pendant que la carte tourne ; le nouveau arrive avec la face découverte.
+function swapVerdictSide(side, old) {
+  const box = document.createElement("div");
+  box.className = "verdict-side verdict-side--old";
+  box.setAttribute("aria-hidden", "true");
+  box.inert = true;
+  box.innerHTML = old.innerHTML;
+  box.querySelectorAll("[id]").forEach((el) => el.removeAttribute("id"));
+  side.after(box);
+  box.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 250, easing: "ease-out", fill: "forwards" }).finished.catch(() => {}).then(() => box.remove());
+  side.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 400, delay: 250, easing: "ease-out", fill: "backwards" });
+}
+
+// Écran « Résultat » juste après la désignation : la carte part de sa position dans la fenêtre du verdict,
+// côté pratique, et se retourne. Avec deux undercovers, elle rejoint sa place à côté de l'autre.
+function arriveVerdict(deal, seat, from, old) {
+  const cards = [...app.querySelectorAll(".verdict-card")];
+  const card = cards[deal.roles.filter((r) => r.role === "undercover").findIndex((r) => r.seat === seat)];
+  if (!card) return;
+  const to = card.getBoundingClientRect();
+  const opts = { duration: VERDICT_MS, easing: "cubic-bezier(0.3, 0.1, 0.2, 1)", fill: "backwards" };
+  if (Math.abs(from.width - to.width) > 1 || Math.abs(from.left - to.left) > 1 || Math.abs(from.top - to.top) > 1) {
+    const dx = from.left + from.width / 2 - (to.left + to.width / 2);
+    const dy = from.top + from.height / 2 - (to.top + to.height / 2);
+    card.animate([{ transform: `translate(${dx}px, ${dy}px) scale(${from.width / to.width})` }, { transform: "none" }], opts);
+  }
+  const inner = card.querySelector(".verdict-inner");
+  inner.animate([{ transform: "rotateY(0deg) rotate(0deg)" }, { transform: getComputedStyle(inner).getPropertyValue("--turned") }], opts);
+  cards.filter((c) => c !== card).forEach((c) => c.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 400, delay: 400, fill: "backwards" }));
+  app.querySelector(".stage").classList.add("is-arriving");
+  swapVerdictSide(app.querySelector(".verdict-side"), old);
 }
 // Télécommande de présentation : « suivant » appuie sur le bouton mis en avant de la scène du verdict.
 document.addEventListener("keydown", (e) => {
-  if (!["ArrowRight", "PageDown"].includes(e.key) || modal.hidden) return;
+  if (!["ArrowRight", "PageDown"].includes(e.key) || modal.hidden || e.repeat || performance.now() < verdictEnd) return;
   const main = modal.querySelector(".verdict .btn--primary");
   if (!main) return;
   e.preventDefault();
@@ -3562,6 +3603,11 @@ function revealReadCards(code) {
     const panorama = list.classList.contains("is-panorama");
     // Hors panorama, les cartes en vol dépassent de la rangée : elle ne les coupe pas pendant le trajet.
     if (!panorama) list.style.overflow = "visible";
+    // Les premières parties arrivent les premières : une carte encore en vol passe derrière celles déjà posées.
+    items.forEach((item, i) => {
+      item.style.position = "relative";
+      item.style.zIndex = items.length - i;
+    });
     const flights = items.map((item, i) => {
       const card = item.querySelector(".flip");
       const a = from[i];
@@ -3577,6 +3623,7 @@ function revealReadCards(code) {
     });
     Promise.all(flights).then(() => {
       list.style.overflow = "";
+      items.forEach((item) => (item.style.position = item.style.zIndex = ""));
       items.forEach((item, i) => setTimeout(() => flip(item), i * flipStep));
     });
   } else items.forEach(flip);
