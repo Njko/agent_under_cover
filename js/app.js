@@ -3092,6 +3092,8 @@ function arriveVerdict(deal, seat, from, old) {
   const cards = [...app.querySelectorAll(".verdict-card")];
   const card = cards[deal.roles.filter((r) => r.role === "undercover").findIndex((r) => r.seat === seat)];
   if (!card) return;
+  // D'abord : coupe l'apparition habituelle des étapes, qui ferait clignoter la carte et fausserait sa position.
+  app.querySelector(".stage").classList.add("is-arriving");
   const to = card.getBoundingClientRect();
   const opts = { duration: VERDICT_MS, easing: "cubic-bezier(0.3, 0.1, 0.2, 1)", fill: "backwards" };
   if (Math.abs(from.width - to.width) > 1 || Math.abs(from.left - to.left) > 1 || Math.abs(from.top - to.top) > 1) {
@@ -3102,7 +3104,6 @@ function arriveVerdict(deal, seat, from, old) {
   const inner = card.querySelector(".verdict-inner");
   inner.animate([{ transform: "rotateY(0deg) rotate(0deg)" }, { transform: getComputedStyle(inner).getPropertyValue("--turned") }], opts);
   cards.filter((c) => c !== card).forEach((c) => c.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 400, delay: 400, fill: "backwards" }));
-  app.querySelector(".stage").classList.add("is-arriving");
   swapVerdictSide(app.querySelector(".verdict-side"), old);
 }
 // Télécommande de présentation : « suivant » appuie sur le bouton mis en avant de la scène du verdict.

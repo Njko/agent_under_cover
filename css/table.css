@@ -333,6 +333,7 @@
        pendant que la carte se retourne. */
     :root[data-table] .stage.is-verdict .stage-body { transition: opacity 0.25s ease-out; }
     :root[data-table] .stage.is-verdict::before, :root[data-table] .stage.is-verdict::after { animation: table-in 0.3s ease-out; }
+    :root[data-table] #app[data-stage] .stage.is-arriving .stage-body > .verdict { animation: none; }
     :root[data-table] .stage.is-arriving .stage-nav { animation: nav-back 0.6s ease-out 0.3s backwards; }
     :root[data-table] .stage.is-arriving::after { animation: frame-uc 0.6s ease-out 0.3s backwards; }
     @keyframes nav-back { from { opacity: 0.55; } }
