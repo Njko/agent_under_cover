@@ -624,6 +624,8 @@ export default {
   "end.takeawaysLead": { one: "La regola d'oro affrontata in questa partita.", other: "Le {n} regole d'oro affrontate in questa partita." },
 
   "join.title": "Entra in una partita",
+  "join.table": "Prendi posto al tavolo",
+  "join.remaining": "Caratteri mancanti: {n}",
   "join.scan": "Il modo più semplice: scansiona con il telefono il codice QR sullo schermo di chi conduce. Altrimenti, inserisci qui il codice della partita.",
   "join.submit": "Entra",
   "join.incomplete": "Il codice della partita ha {n} caratteri.",

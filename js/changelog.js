@@ -11,6 +11,42 @@
 export const CHANGELOG = [
   {
     date: "2026-12-23",
+    title: "Le téléphone devient la main du joueur",
+    items: [
+      "Sur le téléphone, chaque manche prend la couleur de sa règle d'or. La carte et son bouton tiennent sur un écran, avec un texte plus grand.",
+      "« Mes soupçons » s'ouvre d'un bouton sous la carte, qui se cache toute seule à ce moment-là.",
+    ],
+    en: {
+      title: "The phone becomes the player's hand",
+      items: [
+        "On the phone, each round takes the colour of its golden rule. The card and its button fit on one screen, with larger text.",
+        "“My suspicions” opens from a button under the card, which hides itself at that moment.",
+      ],
+    },
+    de: {
+      title: "Das Handy wird zur Spielhand",
+      items: [
+        "Auf dem Handy nimmt jede Runde die Farbe ihrer goldenen Regel an. Karte und Schaltfläche passen auf einen Bildschirm, der Text ist größer.",
+        "„Mein Verdacht“ öffnet sich über eine Schaltfläche unter der Karte, die sich dabei von selbst verdeckt.",
+      ],
+    },
+    it: {
+      title: "Il telefono diventa la mano del giocatore",
+      items: [
+        "Sul telefono, ogni manche prende il colore della sua regola d'oro. La carta e il suo pulsante stanno in una schermata, con un testo più grande.",
+        "«I miei sospetti» si apre con un pulsante sotto la carta, che in quel momento si nasconde da sola.",
+      ],
+    },
+    es: {
+      title: "El teléfono se convierte en la mano del jugador",
+      items: [
+        "En el teléfono, cada ronda toma el color de su regla de oro. La carta y su botón caben en una pantalla, con un texto más grande.",
+        "«Mis sospechas» se abre con un botón debajo de la carta, que se oculta sola en ese momento.",
+      ],
+    },
+  },
+  {
+    date: "2026-12-23",
     title: "Le vidéoprojecteur devient la table",
     items: [
       "En mode Présentation, tout l'écran est maintenant la table de jeu, à la couleur de la règle d'or. Les textes sont plus grands et un seul bouton « Menu » réunit toutes les commandes.",

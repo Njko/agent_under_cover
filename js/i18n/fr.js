@@ -625,6 +625,8 @@ export default {
   "end.takeawaysLead": { one: "La règle d'or travaillée pendant cette partie.", other: "Les {n} règles d'or travaillées pendant cette partie." },
 
   "join.title": "Rejoindre une partie",
+  "join.table": "Prends place à la table",
+  "join.remaining": "Caractères restants : {n}",
   "join.scan": "Le plus simple : scanne avec ton téléphone le QR code projeté par l'animateur. Sinon, saisis ici le code de la partie.",
   "join.submit": "Rejoindre",
   "join.incomplete": "Le code de la partie compte {n} caractères.",
