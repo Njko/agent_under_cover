@@ -53,6 +53,9 @@
   :root[data-table] .stage--result:has(.verdict-back--uc)::after { border-color: var(--uc-line); }
 
   :root[data-table] .stage-head, :root[data-table] .stage-nav { position: relative; z-index: 3; }
+  /* L'en-tête passe par-dessus la table : il ne doit pas prendre les clics du minuteur placé derrière. */
+  :root[data-table] .stage-head { pointer-events: none; }
+  :root[data-table] .stage-head > * { pointer-events: auto; }
   :root[data-table] .stage-body { grid-row: 1 / -1; grid-column: 1; z-index: 1; padding: 5.2rem var(--edge) 4.4rem; overflow: visible; }
   :root[data-table] .stage-body:has(> .play) { padding: 0; }
   :root[data-table] #app[data-stage] .stage-head { grid-row: 1; grid-column: 1; }
@@ -288,17 +291,20 @@
   /* --- Fin de partie en un écran ------------------------------------------------------------------ */
   :root[data-table] .stage--end-score .stage-body { padding-top: 4.4rem; }
   :root[data-table] .stage-body > .table-end { width: 100%; padding-inline: 0.7rem 0.5rem; display: grid; grid-template-columns: minmax(0, 1fr) 13.2rem; align-items: center; gap: 2.4rem; }
-  :root[data-table] .table-end .verdict-text { margin-top: 0.5rem; }
-  :root[data-table] .table-end-rules { display: flex; flex-wrap: wrap; gap: 1.2rem; margin: 1.3rem 0 0; padding: 0; list-style: none; }
+  :root[data-table] .table-end .verdict-title { font-size: 2.9rem; }
+  :root[data-table] .table-end .verdict-points { margin-top: 0.7rem; }
+  :root[data-table] .table-end .verdict-text { margin-top: 0.4rem; }
+  :root[data-table] .table-end .verdict-actions { margin-top: 1.1rem; }
+  :root[data-table] .table-end-rules { display: flex; flex-wrap: wrap; gap: 1.2rem; margin: 1rem 0 0; padding: 0; list-style: none; }
   :root[data-table] .table-end-rules .back { box-shadow: 0 0.25rem 0.7rem rgb(4 10 30 / 0.45); border-radius: 0.3rem; overflow: hidden; }
   :root[data-table] .table-end-rules .back-label, :root[data-table] .table-end-rules .back-foot { display: none; }
   :root[data-table] .table-end-rules--few li { flex: 1 1 0; display: flex; align-items: center; gap: 0.8rem; max-width: 17rem; }
   :root[data-table] .table-end-rules--few .back { flex: none; width: 3.6rem; rotate: -2deg; }
   :root[data-table] .table-end-rules--few .back-text { display: none; }
-  :root[data-table] .table-end-rules--few strong { font-family: var(--display); font-size: 1rem; line-height: 1.12; }
+  :root[data-table] .table-end-rules--few strong { display: block; font-family: var(--display); font-size: 1rem; line-height: 1.12; }
   :root[data-table] .table-end-rules--few p { margin-top: 0.2rem; font-size: 0.76rem; line-height: 1.32; }
   :root[data-table] .table-end-rules--many { gap: 0.6rem; flex-wrap: nowrap; }
-  :root[data-table] .table-end-rules--many li { flex: 0 1 5.6rem; }
+  :root[data-table] .table-end-rules--many li { flex: 0 1 4.8rem; }
   :root[data-table] .table-end-rules--many .back { width: 100%; }
   :root[data-table] .table-end-share { padding: 1.1rem; background: var(--paper); color: var(--ink); border-radius: 0.75rem; box-shadow: 0 0.6rem 1.4rem rgb(4 10 30 / 0.45); rotate: 1.5deg; }
   :root[data-table] .table-end-share .stage-qr { width: 100%; padding: 0; }
