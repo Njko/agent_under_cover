@@ -527,7 +527,7 @@ function editionTag(card) {
   return `<p class="card-edition" data-card-edition="${id}"><span class="visually-hidden">${t("card.edition", { name })}</span><span aria-hidden="true">${name}</span></p>`;
 }
 
-function cardHtml({ ruleId, text, kind = "civilian", label, theme, summary, note, card }) {
+function cardHtml({ ruleId, text, kind = "civilian", label, theme, summary, note, card, medal = false }) {
   // card : objet carte de js/cards.js. Le jeu d'origine de la carte (base ou ext) n'est pas affiché.
   // L'en-tête nomme la règle d'or (numéro et titre), sur toutes les cartes.
   const rule = RULES.find((r) => r.id === ruleId);
@@ -537,6 +537,7 @@ function cardHtml({ ruleId, text, kind = "civilian", label, theme, summary, note
       <header class="card-head">
         <p class="card-rule"><span class="card-rule-num">${t("card.rule", { id: ruleId })}</span><span class="visually-hidden"> : </span><span class="card-rule-title">${esc(ruleTheme)}</span></p>
       </header>
+      ${medal && rule ? `<span class="card-medal" aria-hidden="true"><img src="${rule.back.replace(".webp", "-mini.webp")}" alt="" draggable="false"></span>` : ""}
       ${summary ? `<p class="card-summary">${esc(summary)}</p>` : ""}
       <p class="card-text">${markSubjects(text ?? cardText(card), lang, esc)}</p>
       ${editionTag(card)}
@@ -826,7 +827,7 @@ function formatSeconds(ms) {
 }
 
 // Options du minuteur : style du cadran et affichage en minutes et secondes ou en secondes seules.
-// Elles sont dans le menu « Autres actions » du vidéoprojecteur (mode Présentation).
+// Elles sont dans le menu « Menu » du vidéoprojecteur (mode Présentation).
 function timerOptionsHtml() {
   const [style, format] = [timerStyle(), timerFormat()];
   const chip = (attr, value, current, label) => `<button type="button" class="chip" ${attr}="${value}" aria-pressed="${value === current}">${label}</button>`;
@@ -1342,6 +1343,7 @@ function viewHome() {
 // Pictogrammes de l'interface (trait de 2, 24 × 24, couleur du texte) : remplacent les emojis, dont
 // l'aspect change d'un appareil à l'autre. Décoratifs (aria-hidden) et masqués en low-tech.
 const UI_ICONS = {
+  check: '<circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.8 2.8L16.2 9.5"/>',
   clock: '<circle cx="12" cy="13" r="8"/><path d="M12 8.5V13l3 2M4.5 4 2 6.5M19.5 4 22 6.5"/>',
   compass: '<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2.2 4.8-4.8 2.2 2.2-4.8z"/>',
   book: '<path d="M3 5.5c3-1.6 6-1.6 9 0v14c-3-1.6-6-1.6-9 0z"/><path d="M21 5.5c-3-1.6-6-1.6-9 0v14c3-1.6 6-1.6 9 0z"/>',
@@ -2412,7 +2414,7 @@ function bindHost(code, game, deal, result, url) {
 
   document.getElementById("debrief")?.addEventListener("click", () => {
     const s = hostState(code);
-    if (s.finished || roundOutcome(game, deal, s.eliminated)) return go(`#/debrief/${code}`);
+    if (s.finished || roundOutcome(game, deal, s.eliminated)) return goDebrief(code, deal);
     confirmModal(t("host.revealConfirm"), t("host.revealOk"), () => {
       closeRound(s, "r");
       saveHostState(code, s);
@@ -2462,6 +2464,16 @@ let stage = null;
 function isStage() {
   // Visite guidée : les écrans habituels, que la visite décrit, même en mode Présentation.
   return !tour.active() && isPresenting() && matchMedia("(min-width: 1024px)").matches;
+}
+
+// Écran en phases à l'image de la table (css/table.css) : `data-table` sur <html>. Le low-tech garde
+// l'habillage de css/style.css.
+function setStage(name) {
+  app.dataset.stage = name;
+  document.documentElement.toggleAttribute("data-table", !isLowTech());
+}
+function isTable() {
+  return document.documentElement.hasAttribute("data-table");
 }
 
 function stagePhase(state, result) {
@@ -2575,7 +2587,18 @@ function stepStage(direction) {
   else if (i === stage.phases.length && stage.after) stage.after();
 }
 
-// Barre du bas : étape précédente, étapes, étape suivante, action principale et menu « Autres actions ».
+// La barre du haut disparaît quand l'écran devient la table : ses commandes passent dans le menu.
+function tableMenuHtml(more) {
+  if (!isTable()) return "";
+  return `
+    <hr>
+    <a class="btn btn--small" href="#/rules">${t("help.title")}</a>
+    <button class="btn btn--small" data-shell="mode-toggle">${t("menu.lowtech")}</button>
+    <button class="btn btn--small" data-shell="present-toggle">${t("present.exit")}</button>
+    ${more.includes('href="#/"') ? "" : `<a class="btn btn--small" href="#/">${t("common.home")}</a>`}`;
+}
+
+// Barre du bas : étape précédente, étapes, étape suivante, action principale et menu.
 function stageNavHtml(ctl, { main = "", more = "" } = {}) {
   const i = ctl.phases.indexOf(ctl.phase);
   const blocked = (j) => (j === ctl.phases.length && ctl.after ? false : j < 0 || j >= ctl.phases.length || ctl.locked(ctl.phases[j]));
@@ -2599,7 +2622,7 @@ function stageNavHtml(ctl, { main = "", more = "" } = {}) {
           more
             ? `<details class="stage-more">
                 <summary class="btn btn--small">${t("stage.more")}</summary>
-                <div class="stage-more-menu">${more}</div>
+                <div class="stage-more-menu">${more}${tableMenuHtml(more)}</div>
               </details>`
             : ""
         }
@@ -2647,11 +2670,12 @@ function bindStageNav(ctl) {
   fitStageNav();
   glideStageDot(ctl);
   app.querySelectorAll("[data-phase]").forEach((btn) => btn.addEventListener("click", () => ctl.go(btn.dataset.phase)));
+  app.querySelectorAll("[data-shell]").forEach((btn) => btn.addEventListener("click", () => document.getElementById(btn.dataset.shell).click()));
   document.getElementById("stage-prev").addEventListener("click", () => stepStage(-1));
   document.getElementById("stage-next").addEventListener("click", () => stepStage(1));
 }
 
-// Menu « Autres actions » : se referme par Échap, par un clic ailleurs ou une fois l'action choisie.
+// Menu de l'animateur : se referme par Échap, par un clic ailleurs ou une fois l'action choisie.
 document.addEventListener("click", (e) => {
   const open = app.querySelector(".stage-more[open]");
   if (open && (!open.contains(e.target) || e.target.closest(".stage-more-menu .btn"))) open.open = false;
@@ -2788,7 +2812,7 @@ function viewHostStage(code, game, state, deal, result, url) {
   const phase = stagePhase(state, result);
   const lastRound = state.round >= game.rounds;
   const rule = deal.rule;
-  app.dataset.stage = "round";
+  setStage("round");
   const outNames = state.eliminated.map((seat) => esc(playerName(state, seat))).join(", ");
 
   const body = {
@@ -2855,7 +2879,9 @@ function viewHostStage(code, game, state, deal, result, url) {
         </ul>
       </div>`,
     result: () =>
-      coop
+      coop && isTable()
+        ? verdictResultHtml(state, deal, result)
+        : coop
         ? readCardsHtml(state, deal, { phase: "result", result })
         : `
       <div class="stage-result">
@@ -2877,13 +2903,13 @@ function viewHostStage(code, game, state, deal, result, url) {
     locked: (p) => (result ? p !== "result" : p === "result" || (p === "vote" && coop && hostState(code).readRevealed !== state.round)),
     hint: (p) => (p === "vote" && !result ? t("stage.revealFirst") : ""),
     go: (p) => saveStagePhase(code, "phase", p, t(`stage.phase.${p}`)),
-    after: result ? () => go(`#/debrief/${code}`) : null,
+    after: result ? () => goDebrief(code, deal) : null,
   };
 
   app.innerHTML = `
-    <section class="stage stage--${phase}">
+    <section class="stage stage--${phase} stage--r${rule.id}">
       <header class="stage-head">
-        <h1>${t("round.title", { round: state.round, rounds: game.rounds })}</h1>
+        <h1 data-morph="round">${t("round.title", { round: state.round, rounds: game.rounds })}</h1>
         ${stageHeadRuleHtml(rule, ["join", "talk"].includes(phase))}
         ${coop ? scoreTrackHtml(game, state, phase === "result") : teamScoreHtml(game, state.results)}
       </header>
@@ -2906,6 +2932,12 @@ function viewHostStage(code, game, state, deal, result, url) {
   document.getElementById("stage-names").addEventListener("click", () => editNames(code, game));
   document.getElementById("stage-guide").addEventListener("click", () => showGuideQr(code, game));
   document.getElementById("reveal-cards")?.addEventListener("click", () => revealReadCards(code));
+  fitVerdict(app);
+  document.getElementById("verdict-reread")?.addEventListener("click", (e) => {
+    const reread = e.currentTarget.getAttribute("aria-pressed") !== "true";
+    e.currentTarget.setAttribute("aria-pressed", String(reread));
+    app.querySelectorAll(".verdict-card").forEach((card) => turnVerdictCard(card, !reread));
+  });
   bindStageNav(ctl);
   bindHost(code, game, deal, result, url);
   fitReadCards(); // après le minuteur, dont le cadran fixe la hauteur de l'en-tête
@@ -2914,6 +2946,132 @@ function viewHostStage(code, game, state, deal, result, url) {
   const uc = list?.querySelector(".read-card.is-undercover");
   if (uc) list.scrollLeft = uc.offsetLeft - list.offsetLeft - (list.clientWidth - uc.offsetWidth) / 2;
 }
+
+// Au vidéoprojecteur, « Résultat » a déjà montré la carte undercover et dit pourquoi elle enfreint la
+// règle : le débrief s'ouvre sur les bonnes pratiques. Avec deux undercovers, l'explication de chaque
+// carte n'a pas été donnée : il s'ouvre sur les cartes undercover.
+function goDebrief(code, deal) {
+  if (isTable() && deal.undercovers.length === 1) {
+    const s = hostState(code);
+    s.stageDebrief = { round: s.round, phase: "civ" };
+    saveHostState(code, s);
+  }
+  go(`#/debrief/${code}`);
+}
+
+// --- Verdict : la carte désignée, en grand, que l'on retourne ---------------------------------
+// Une carte de deux faces : sa pratique, et ce qu'elle cache (undercover, en rouge, ou hors de cause).
+const MASK = `<svg class="verdict-mask" viewBox="0 0 64 34" aria-hidden="true"><path fill-rule="evenodd" fill="currentColor" d="M6 15C8 6 20 4 32 10C44 4 56 6 58 15C58 25 46 29 38 23C35 21 29 21 26 23C18 30 6 25 6 15ZM14 16.5C14 13 18.5 11.5 25 13.5C27 16 26 20 21 20.5C17 21 14 19.5 14 16.5ZM50 16.5C50 13 45.5 11.5 39 13.5C37 16 38 20 43 20.5C47 21 50 19.5 50 16.5Z"/></svg>`;
+function verdictCardHtml(rule, r, name, turned) {
+  const uc = r.role === "undercover";
+  return `
+    <div class="verdict-card ${turned ? "is-turned" : ""}">
+      <div class="verdict-inner">
+        <div class="verdict-front" ${turned ? 'aria-hidden="true"' : ""}>${cardHtml({ ruleId: rule.id, card: r.card, medal: true })}</div>
+        <div class="verdict-back verdict-back--${uc ? "uc" : "ok"}" ${turned ? "" : 'aria-hidden="true"'}>${uc ? MASK : uiIcon("check", "verdict-mask")}<strong>${t(uc ? "role.undercover" : "host.cleared")}</strong></div>
+      </div>
+      <span class="verdict-name">${esc(name)}</span>
+    </div>`;
+}
+function turnVerdictCard(card, turned) {
+  card.classList.toggle("is-turned", turned);
+  card.querySelector(".verdict-front").toggleAttribute("aria-hidden", turned);
+  if (turned) card.querySelector(".verdict-front").setAttribute("aria-hidden", "true");
+  if (turned) card.querySelector(".verdict-back").removeAttribute("aria-hidden");
+  else card.querySelector(".verdict-back").setAttribute("aria-hidden", "true");
+}
+
+// Texte réduit tant qu'il déborde de la carte.
+function fitVerdict(root) {
+  root.querySelectorAll(".verdict-front .card-text").forEach((el) => {
+    let size = parseFloat(getComputedStyle(el).fontSize);
+    const min = size * 0.6;
+    while (size > min && el.scrollHeight > el.clientHeight + 1) el.style.fontSize = `${(size -= 1)}px`;
+  });
+}
+
+// Étape « Résultat » : la carte undercover retournée, les points gagnés et pourquoi elle enfreint la règle.
+function verdictResultHtml(state, deal, result) {
+  const ucs = deal.roles.filter((r) => r.role === "undercover");
+  const found = result === "found";
+  const points = found ? Number(state.results[state.round]) || 0 : 0;
+  return `
+    <div class="verdict verdict--result ${ucs.length > 1 ? "verdict--pair" : ""}">
+      <div class="verdict-cards">${ucs.map((r) => verdictCardHtml(deal.rule, r, playerName(state, r.seat), true)).join("")}</div>
+      <div class="verdict-side">
+        <h2 class="verdict-title">${t(found ? "verdict.found" : "verdict.revealed", { n: ucs.length })}</h2>
+        ${found ? `<p class="verdict-points">${tokensHtml(points, COOP_MAX_POINTS)}<span>${t(`verdict.points${points}`)}</span></p>` : ""}
+        ${ucs.length === 1 ? `<p class="verdict-text">${esc(cardText(ucs[0].card, "why"))}</p>` : ""}
+        <div class="verdict-actions">
+          <button class="btn btn--primary" id="debrief">${t(ucs.length === 1 ? "verdict.practices" : "host.debrief")}</button>
+          <button class="btn" id="verdict-reread" aria-pressed="false">${t("verdict.reread", { n: ucs.length })}</button>
+        </div>
+      </div>
+    </div>`;
+}
+
+// Jetons de points : dorés s'ils sont gagnés, en creux sinon. Décoratifs : le total est écrit à côté.
+function tokensHtml(on, total) {
+  return `<span class="tokens" aria-hidden="true">${Array.from({ length: total }, (_, i) => `<span class="token ${i < on ? "is-on" : ""}"></span>`).join("")}</span>`;
+}
+
+// Vote au vidéoprojecteur : la carte touchée vient en grand au centre ; l'équipe confirme en la
+// retournant. Undercover : l'écran « Résultat » prend le relais, à l'identique. Sinon, retour au débat.
+const VERDICT_MS = 1300; // retournement, puis un temps pour lire la face découverte
+function openVerdict(code, game, deal, seat) {
+  const r = deal.roles[seat - 1];
+  const name = playerName(hostState(code), seat);
+  openModal(`
+    <div class="verdict stage--r${deal.rule.id}">
+      <div class="verdict-cards">${verdictCardHtml(deal.rule, r, name, false)}</div>
+      <div class="verdict-side">
+        <h2 class="verdict-title">${tt("verdict.title")}</h2>
+        <p class="verdict-text">${t("verdict.lead")}</p>
+        <div class="verdict-actions">
+          <button class="btn btn--primary" id="verdict-turn">${t("verdict.turn")}</button>
+          <button class="btn" data-close>${t("verdict.other")}</button>
+        </div>
+      </div>
+    </div>`);
+  fitVerdict(modal);
+  const box = modal.querySelector(".verdict");
+  document.getElementById("verdict-turn").onclick = () => {
+    const state = hostState(code);
+    if (state.finished || state.eliminated.includes(seat)) return closeModal();
+    const result = designate(code, game, deal, seat, state);
+    box.querySelector(".verdict-actions").remove();
+    turnVerdictCard(box.querySelector(".verdict-card"), true);
+    // L'écran du dessous se met à jour à la fermeture, y compris par Échap pendant le retournement.
+    onModalClosed = render;
+    const reveal = () => {
+      if (!box.isConnected) return;
+      if (result) {
+        closeModal(false);
+        document.getElementById("debrief")?.focus({ preventScroll: true });
+        announce(app.querySelector(".verdict-side").textContent.replace(/\s+/g, " ").trim());
+        return;
+      }
+      const uc = r.role === "undercover";
+      const side = box.querySelector(".verdict-side");
+      side.innerHTML = `
+        <h2 class="verdict-title">${t(uc ? "verdict.found" : "verdict.cleared", { n: 1 })}</h2>
+        <p class="verdict-text">${clearedText(deal, hostState(code), r, name)}</p>
+        <div class="verdict-actions"><button class="btn btn--primary" data-close>${t("verdict.resume")}</button></div>`;
+      side.querySelector("button").focus({ preventScroll: true });
+      announce(side.textContent.replace(/\s+/g, " ").trim());
+    };
+    if (motionAllowed()) setTimeout(reveal, VERDICT_MS);
+    else reveal();
+  };
+}
+// Télécommande de présentation : « suivant » appuie sur le bouton mis en avant de la scène du verdict.
+document.addEventListener("keydown", (e) => {
+  if (!["ArrowRight", "PageDown"].includes(e.key) || modal.hidden) return;
+  const main = modal.querySelector(".verdict .btn--primary");
+  if (!main) return;
+  e.preventDefault();
+  main.click();
+});
 
 // QR du guide, distinct de celui des joueurs : l'animateur le scanne avec son téléphone.
 function showGuideQr(code, game) {
@@ -2972,7 +3130,7 @@ function debriefTableHtml(rule, title, cards, note = "") {
         <li class="read-card is-flipped ${uc ? "is-undercover" : ""}">
           <div class="flip"><div class="flip-inner">
             <div class="flip-face flip-back" aria-hidden="true">${backImg(rule, "back", { lazy: false })}</div>
-            <div class="flip-face flip-front">${cardHtml({ ruleId: rule.id, card, label })}</div>
+            <div class="flip-face flip-front">${cardHtml({ ruleId: rule.id, card, label, medal: isTable() })}</div>
           </div></div>
           ${uc ? `<span class="read-card-tag">${t("role.undercover")}</span>` : ""}
         </li>
@@ -2994,7 +3152,7 @@ function viewDebriefStage(code, game, deal, shown, { label, holders, distributed
   // Partie terminée : on revoit les cartes, sans l'étape Discussion.
   const phases = review ? STAGE_DEBRIEF.filter((p) => p !== "talk") : STAGE_DEBRIEF;
   const phase = s.stageDebrief?.round === shown && phases.includes(s.stageDebrief.phase) ? s.stageDebrief.phase : "uc";
-  app.dataset.stage = "debrief";
+  setStage("debrief");
 
   const body = {
     uc: () =>
@@ -3029,7 +3187,7 @@ function viewDebriefStage(code, game, deal, shown, { label, holders, distributed
   };
 
   app.innerHTML = `
-    <section class="stage stage--debrief-${phase}">
+    <section class="stage stage--debrief-${phase} stage--r${rule.id}">
       <header class="stage-head">
         <h1>${t("round.title", { round: shown, rounds: game.rounds })} <span class="stage-head-step">${t(unplayed ? "debrief.unplayed" : "debrief.label")}</span></h1>
         ${stageHeadRuleHtml(rule, false)}
@@ -3049,14 +3207,65 @@ function viewDebriefStage(code, game, deal, shown, { label, holders, distributed
   document.getElementById("debrief-next")?.addEventListener("click", () => startNextRound(code, game));
 }
 
+// Fin de partie en un écran, sur la table : le score en jetons, les règles d'or travaillées en cartes et le
+// QR code des résultats.
+function tableEndHtml(code, game, results, shareUrl) {
+  const score = teamScore(game, results);
+  const coop = game.mode === "coop";
+  const found = Object.values(results).filter((r) => /^[1-9]$/.test(r)).length;
+  const ratio = score.max ? score.points / score.max : 0;
+  const rules = playedRules(game, results);
+  return `
+    <div class="table-end">
+      <div class="table-end-main">
+        <h2 class="verdict-title">${coop && found ? t("verdict.found", { n: found }) : t("end.title")}</h2>
+        ${
+          !coop
+            ? `<p class="verdict-points"><span>${t("score.camps", { civilians: score.civilians, undercover: score.undercover })}</span></p>`
+            : score.max
+              ? `<p class="verdict-points">${tokensHtml(score.points, score.max)}<span>${t("score.points", { points: score.points, max: score.max })}</span></p>
+                 <p class="verdict-text">${t(ratio >= 0.8 ? "score.excellent" : ratio >= 0.5 ? "score.good" : "score.tough")}</p>`
+              : `<p class="verdict-text">${t("score.noRounds")}</p>`
+        }
+        ${
+          rules.length
+            ? `<ul class="table-end-rules table-end-rules--${rules.length > 2 ? "many" : "few"}" aria-label="${t("end.takeaways")}">
+                ${rules
+                  .map((rule) =>
+                    rules.length > 2
+                      ? `<li>${backImg(rule, "back", { lazy: false })}</li>`
+                      : `<li>${backImg(rule, "back", { small: true, lazy: false })}<div><strong class="rule-name">${esc(ruleText(rule, "theme"))}</strong><p>${esc(ruleText(rule, "summary"))}</p></div></li>`
+                  )
+                  .join("")}
+              </ul>`
+            : ""
+        }
+        <div class="verdict-actions">
+          <a class="btn btn--primary" href="#/host">${t("setup.title")}</a>
+          ${
+            needsDeclareLink(code)
+              ? `<a class="btn" href="${esc(declarationUrl(DECLARATION_FORM_URL, { date: new Date(), edition: game.edition, players: game.players, code }))}" target="_blank" rel="noopener noreferrer">${t("end.declare")}</a>`
+              : ""
+          }
+        </div>
+      </div>
+      <div class="table-end-share">
+        ${qrSlot(shareUrl, t("end.qr"), 6, "stage-qr")}
+        <h3>${t("end.share")}</h3>
+        <p>${t("end.shareHint")}</p>
+      </div>
+    </div>`;
+}
+
 // Fin de partie au vidéoprojecteur : score, récapitulatif des manches, puis QR code des résultats.
 function viewEndStage(code, game, state, results, shareUrl) {
+  setStage("end"); // avant tout : isTable() en dépend
   // Aucune manche jouée : rien à retenir, l'étape disparaît plutôt que de montrer un écran vide.
-  const phases = STAGE_END.filter((p) => p !== "rules" || takeawaysHtml(game, results));
+  // Sur la table, « Score » réunit le score, les règles travaillées et le QR code en un seul écran.
+  const phases = isTable() ? ["score", "rounds"] : STAGE_END.filter((p) => p !== "rules" || takeawaysHtml(game, results));
   const phase = phases.includes(state.stageEnd) ? state.stageEnd : "score";
-  app.dataset.stage = "end";
   const body = {
-    score: () => `<div class="stage-score">${teamScoreHtml(game, results, true)}</div>`,
+    score: () => isTable() ? tableEndHtml(code, game, results, shareUrl) : `<div class="stage-score">${teamScoreHtml(game, results, true)}</div>`,
     // Au vidéoprojecteur, personne ne touche l'écran : pas d'indication « Touchez une manche ».
     rounds: () => `<div class="stage-rounds">${recapHtml(game, state.names, results, null, (round) => `#/debrief/${code}/${round}`, false)}</div>`,
     rules: () => `<div class="stage-takeaways">${takeawaysHtml(game, results)}</div>`,
@@ -3073,7 +3282,7 @@ function viewEndStage(code, game, state, results, shareUrl) {
   const ctl = {
     phases,
     phase,
-    label: (p) => t(`stage.end.${p}`),
+    label: (p) => t(isTable() && p === "score" ? "stage.end.share" : `stage.end.${p}`),
     locked: () => false,
     go: (p) => saveStagePhase(code, "stageEnd", p, t(`stage.end.${p}`)),
   };
@@ -3087,7 +3296,7 @@ function viewEndStage(code, game, state, results, shareUrl) {
       <div class="stage-body">${body}</div>
       ${stageNavHtml(ctl, {
         // Pas d'action principale : « Nouvelle partie » effacerait l'écran avant que les joueurs aient
-        // scanné le QR code des résultats (dernière étape). Elle reste dans « Autres actions ».
+        // scanné le QR code des résultats (dernière étape). Elle reste dans « Menu ».
         more: `
           <a class="btn btn--small" href="#/host">${t("setup.title")}</a>
           <button class="btn btn--small" id="copy-results">${t("end.copy")}</button>
@@ -3151,7 +3360,7 @@ function readCardsHtml(state, deal, { phase = "debate", result = null } = {}) {
         <li class="read-card ${revealed ? "is-flipped" : ""} ${phase === "result" ? (uc ? "is-undercover" : "is-civilian") : ""} ${out ? "is-out" : ""}">
           <div class="flip"><div class="flip-inner">
             <div class="flip-face flip-back" ${revealed ? 'aria-hidden="true"' : ""}>${backImg(rule, "back", { lazy: false })}</div>
-            <div class="flip-face flip-front" ${revealed ? "" : 'aria-hidden="true"'}>${cardHtml({ ruleId: rule.id, card: r.card, label: playerName(state, seat) })}</div>
+            <div class="flip-face flip-front" ${revealed ? "" : 'aria-hidden="true"'}>${cardHtml({ ruleId: rule.id, card: r.card, label: playerName(state, seat), medal: isTable() })}</div>
           </div></div>
           ${uc ? `<span class="read-card-tag">${t("role.undercover")}</span>` : ""}
           ${
@@ -3250,8 +3459,10 @@ function fitReadCards() {
   const n = list.closest(".play--debrief") ? Math.max(units, 5) : units;
   const fitW = (list.clientWidth - 2 * side - (items.length - 1) * gap) / n;
   const fiveW = (list.clientWidth - side - 5 * gap) / 5.35;
-  const h = Math.min(maxH, (Math.max(fitW, fiveW) * 893) / 640);
-  const w = (h * 640) / 893;
+  // Sur la table, la face est un peu plus haute que le dos : plus de place pour le texte.
+  const ratio = isTable() ? 1.62 : 893 / 640;
+  const w = isTable() ? Math.min(maxH / 1.3, Math.max(fitW, fiveW)) : Math.min(maxH / ratio, Math.max(fitW, fiveW));
+  const h = Math.min(maxH, w * ratio);
   list.style.setProperty("--card-h", `${h}px`);
   list.style.setProperty("--card-w", `${w}px`);
   const overflows = units * w + (items.length - 1) * gap > list.clientWidth - 2 * side + 1;
@@ -3267,14 +3478,16 @@ function fitReadCards() {
   // Texte des cartes : une même taille pour toutes, à l'échelle de la carte (au moins 1 rem), réduite
   // jusqu'à 0,45 rem tant qu'une carte déborde.
   const cards = [...list.querySelectorAll(".flip-front .card")];
-  let size = Math.max(1, (w * 0.075) / (parseFloat(getComputedStyle(document.documentElement).fontSize) || 16));
+  let size = Math.max(1, (w * (isTable() ? 0.088 : 0.075)) / (parseFloat(getComputedStyle(document.documentElement).fontSize) || 16));
   const whys = [...list.querySelectorAll(".read-why .why")];
   const apply = () => {
     cards.forEach((card) => (card.querySelector(".card-text").style.fontSize = `${size}rem`));
     whys.forEach((why) => (why.style.fontSize = `${size}rem`));
   };
   apply();
-  while (size > 0.45 && [...cards, ...whys].some((el) => el.scrollHeight > el.clientHeight + 1)) {
+  // Sur la table, le prénom dépasse du bas de la carte : on mesure le texte, pas la carte.
+  const boxes = isTable() ? cards.map((card) => card.querySelector(".card-text")) : cards;
+  while (size > 0.45 && [...boxes, ...whys].some((el) => el.scrollHeight > el.clientHeight + 1)) {
     size -= 0.05;
     apply();
   }
@@ -3423,9 +3636,34 @@ function resultBanner(result, tag = "p", code = "") {
   return `<${tag} class="banner banner--${result === "civilians" || result === "found" ? "win" : "lose"}">${icon ? `<span class="emoji">${uiIcon(icon)} </span>` : ""}${text}</${tag}>`;
 }
 
+// Enregistre la désignation d'un joueur ; renvoie l'issue de la manche, ou null si elle continue.
+function designate(code, game, deal, seat, state) {
+  state.eliminated.push(seat);
+  justRevealed = { code, seat };
+  const result = roundOutcome(game, deal, state.eliminated);
+  if (result) {
+    state.finished = result;
+    state.results[state.round] = game.mode === "coop" ? String(coopPoints(wrongGuesses(deal, state.eliminated))) : RESULT_CODES[result];
+  } else if (isStage()) {
+    // Vidéoprojecteur : la manche continue, retour au débat avec un minuteur remis à zéro.
+    state.phase = "debate";
+    timer.key = null;
+  }
+  saveHostState(code, state);
+  return result;
+}
+
+// Coopératif, la manche continue : un undercover trouvé et un autre à trouver, ou un joueur hors de cause.
+function clearedText(deal, state, player, name) {
+  if (player.role === "undercover") return t("elim.oneLeft");
+  const errors = wrongGuesses(deal, state.eliminated);
+  return errors >= COOP_MAX_POINTS ? t("elim.cleared", { name: esc(name) }) : t("elim.clearedWorth", { name: esc(name), n: coopPoints(errors) });
+}
+
 // Compétitif : le joueur éliminé quitte la manche. Coopératif : l'équipe désigne un suspect ;
 // s'il n'a pas la carte undercover, il est hors de cause et reste en jeu.
 function eliminate(code, game, deal, seat) {
+  if (isTable() && game.mode === "coop") return openVerdict(code, game, deal, seat);
   const state = hostState(code);
   const player = deal.roles[seat - 1];
   const name = playerName(state, seat);
@@ -3450,18 +3688,7 @@ function eliminate(code, game, deal, seat) {
   );
 
   document.getElementById("do-eliminate").onclick = () => {
-    state.eliminated.push(seat);
-    justRevealed = { code, seat };
-    const result = roundOutcome(game, deal, state.eliminated);
-    if (result) {
-      state.finished = result;
-      state.results[state.round] = coop ? String(coopPoints(wrongGuesses(deal, state.eliminated))) : RESULT_CODES[result];
-    } else if (isStage()) {
-      // Vidéoprojecteur : la manche continue, retour au débat avec un minuteur remis à zéro.
-      state.phase = "debate";
-      timer.key = null;
-    }
-    saveHostState(code, state);
+    const result = designate(code, game, deal, seat, state);
     render();
     // Vidéoprojecteur : l'étape « Résultat » annonce déjà le verdict ; une fenêtre le répéterait.
     if (result && isStage()) {
@@ -3473,14 +3700,7 @@ function eliminate(code, game, deal, seat) {
     }
     // Téléphone et écran habituel : le bandeau du résultat et le bouton du débrief, à l'écran au retour.
     if (result) app.querySelector(".banner")?.scrollIntoView({ block: "center" });
-    const errors = wrongGuesses(deal, state.eliminated);
-    const next = coop
-      ? player.role === "undercover"
-        ? t("elim.oneLeft")
-        : errors >= COOP_MAX_POINTS
-          ? t("elim.cleared", { name: esc(name) })
-          : t("elim.clearedWorth", { name: esc(name), n: coopPoints(errors) })
-      : t("elim.continue");
+    const next = coop ? clearedText(deal, state, player, name) : t("elim.continue");
     openModal(`
       <p class="label">${t(coop ? "elim.had" : "elim.was", { name: esc(name) })}</p>
       <p class="role-reveal role--${player.role}">${t(coop ? (player.role === "undercover" ? "elim.undercoverCard" : "elim.goodPractice") : `role.${player.role}`)}</p>
@@ -3653,12 +3873,16 @@ function recapHtml(game, names, results, mySeat, roundHref, hint = true) {
 }
 
 // À retenir : les règles d'or travaillées pendant les manches jouées (sans doublon), énoncé compris.
-function takeawaysHtml(game, results) {
+function playedRules(game, results) {
   const rules = [];
   for (const [round, res] of Object.entries(results)) {
     const rule = dealRound(game, Number(round)).rule;
     if (!"ns".includes(res) && !rules.includes(rule)) rules.push(rule); // ni manche non jouée, ni interrompue
   }
+  return rules.sort((a, b) => a.id - b.id);
+}
+function takeawaysHtml(game, results) {
+  const rules = playedRules(game, results);
   if (!rules.length) return "";
   return `
     <div class="takeaways">
@@ -3666,7 +3890,6 @@ function takeawaysHtml(game, results) {
       <p class="hint">${t("end.takeawaysLead", { n: rules.length })}</p>
       <ul class="takeaways-list">
         ${rules
-          .sort((a, b) => a.id - b.id)
           .map((rule) => `<li>${backImg(rule, "back back--thumb", { small: true })}<div>${ruleTag(rule)}</div></li>`)
           .join("")}
       </ul>
@@ -4360,7 +4583,8 @@ function render() {
   app.dataset.view = viewName === "host" && !location.hash.split("/")[2] ? "setup" : viewName;
   clearInterval(timer.interval);
   syncWakeLock(false); // repris par mountTimer si le nouvel écran a un minuteur qui tourne
-  delete app.dataset.stage; // posé par les écrans en phases du vidéoprojecteur
+  delete app.dataset.stage; // posé par les écrans en phases du vidéoprojecteur (setStage)
+  document.documentElement.removeAttribute("data-table");
   stage = null;
   const hash = location.hash.replace(/^#/, "");
   const join = hash.match(/^join-([A-Za-z0-9]+)(?:-(\d+))?(?:~([A-Za-z0-9_-]+))?$/);
@@ -4492,7 +4716,7 @@ document.querySelector(".topbar-start").addEventListener("focusout", (e) => {
 });
 window.addEventListener("hashchange", () => setMenu(false));
 document.getElementById("present-toggle").addEventListener("click", () => setPresenting(!isPresenting()));
-// Options du minuteur : menu « Autres actions » du vidéoprojecteur.
+// Options du minuteur : menu « Menu » du vidéoprojecteur.
 app.addEventListener("click", (e) => {
   const style = e.target.closest("[data-timer-style]");
   if (style) setTimerStyle(style.dataset.timerStyle);

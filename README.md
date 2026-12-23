@@ -97,10 +97,11 @@ La manche, le débrief et la fin de partie s'affichent alors **en étapes**, une
 | --- | --- |
 | Manche | Rejoindre (QR code), Tour de parole, Débat (minuteur), Vote, Résultat |
 | Débrief | Carte undercover, Pourquoi, Bonnes pratiques, Discussion |
-| Fin de partie | Score, Manches, Résultats (QR code pour les téléphones) |
+| Fin de partie | Résultats (score, règles d'or travaillées, QR code pour les téléphones), Manches |
 
-- **Barre d'étapes** en bas de l'écran : étape précédente, fil discret des étapes en gris clair (l'étape en cours ressort, les flèches réapparaissent au survol de la souris), étape suivante, action principale et menu **« Autres actions »**. Les flèches du clavier et les touches Page précédente / suivante d'une télécommande de présentation changent aussi d'étape.
-- **Autres actions** (manche) : guide de l'animateur, modification des prénoms, QR par joueur, lien de la partie, débrief, fin de partie, et les **options du minuteur** : style du cadran (classique, horloge à flaps ou tubes nixie) et affichage (minutes et secondes, ou secondes seules). Ces options n'existent que là.
+- **L'écran est la table** (hors mode low-tech) : tapis plein écran à la couleur de la règle d'or. Au Vote en coopératif, touchez la carte désignée : elle s'affiche en grand, et l'équipe la retourne pour savoir si c'est l'undercover.
+- **Barre d'étapes** en bas de l'écran : étape précédente, fil discret des étapes en gris clair (l'étape en cours ressort, les flèches réapparaissent au survol de la souris), étape suivante, action principale et bouton **« Menu »** (en haut à droite). Les flèches du clavier et les touches Page précédente / suivante d'une télécommande de présentation changent aussi d'étape.
+- **Menu** (manche) : guide de l'animateur, modification des prénoms, QR par joueur, lien de la partie, débrief, fin de partie, et les **options du minuteur** : style du cadran (classique, horloge à flaps ou tubes nixie) et affichage (minutes et secondes, ou secondes seules). Ces options n'existent que là.
 - **Cartes lues** (mode coopératif) : à l'étape Débat, les cartes apparaissent face cachée dans l'ordre de parole ; « Révéler les cartes » les retourne toutes en une seconde. Un équipier désigné à tort est marqué « Hors de cause » sous sa carte. Quand elles dépassent la largeur de l'écran, elles défilent en **panorama** bord à bord : molette, flèches, doigt ou souris (on attrape les cartes et on les fait glisser).
 - **Guide de l'animateur** : un QR code projeté ouvre sur le téléphone de l'animateur le déroulé de chaque manche (`#/guide/<code>`), en lecture seule : étapes, raccourcis du vidéoprojecteur, question de débrief de la règle. Il n'affiche **jamais aucun rôle**, et peut donc rester sous les yeux de tous.
 
@@ -197,7 +198,7 @@ Structure :
 
 | Fichier | Rôle |
 | --- | --- |
-| `index.html`, `css/style.css` | Page unique, design mobile-first, CSP en balise meta |
+| `index.html`, `css/style.css`, `css/table.css` | Page unique, design mobile-first, CSP en balise meta |
 | `js/boot.js` | Applique le mode low-tech et le mode Présentation avant le premier affichage |
 | `js/app.js` | Écrans (accueil, animateur, joueur, débrief, fin de partie, règles, catalogue, guide de l'animateur), vidéoprojecteur en étapes, minuteur |
 | `js/demo.js` | Visite guidée : projecteur et bulle d'explication |

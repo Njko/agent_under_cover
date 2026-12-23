@@ -1,0 +1,322 @@
+/* =============================================================================================
+   « L'écran devient la table » : habillage du vidéoprojecteur (mode Présentation, ≥ 1024 px).
+   Actif quand <html> porte data-table (setStage, js/app.js) : manche, débrief et fin de partie de
+   l'animateur, hors low-tech (qui garde l'habillage de style.css et les polices du système).
+   Le double filet du dos de carte devient le cadre de l'écran, la couleur de la règle d'or remplit le
+   tapis, cartes et boutons sont en papier. L'or marque les points et qui parle ; le rouge, seulement
+   l'undercover. Mêmes couleurs en thème clair et sombre.
+   Polices hébergées ici (css/polices/, licence SIL OFL), chargées seulement par ces écrans.
+   ============================================================================================= */
+@font-face { font-family: "Bricolage Grotesque"; src: url("polices/bricolage-grotesque.woff2") format("woff2"); font-weight: 200 800; font-stretch: 75% 100%; font-display: swap; }
+@font-face { font-family: "Atkinson Hyperlegible Next"; src: url("polices/atkinson-hyperlegible-next.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
+
+@media (min-width: 1024px) {
+  :root[data-table] {
+    --ink: #10172b; --paper: #f7f9fc; --gold: #f4c442; --uc: #b0141f; --uc-line: #ff8a8f; --night: #030818;
+    --display: "Bricolage Grotesque", system-ui, sans-serif;
+    --reading: "Atkinson Hyperlegible Next", system-ui, sans-serif;
+    --edge: 2.3rem; /* marge du contenu, à l'intérieur du cadre */
+    overflow: hidden;
+  }
+  :root[data-table] :is(.topbar, .weight) { display: none; }
+  :root[data-table]:not([data-lowtech]) #app.view-enter { animation: none; }
+
+  /* --- La scène : tout l'écran --------------------------------------------------------------- */
+  :root[data-table] .stage, :root[data-table] .verdict {
+    --felt: var(--bar); --line: var(--gold);
+    --surface: var(--paper); --card-bg: var(--paper); --card-tint: #fff; --card-text: var(--ink); --card-muted: #5b6780; --card-foot: #16314f;
+    --text: #fff; --muted: rgb(255 255 255 / 0.88); --border: rgb(255 255 255 / 0.4); --primary: #fff; --focus: var(--gold);
+    --felt-bg: radial-gradient(ellipse at 50% 42%, color-mix(in srgb, var(--felt) 88%, #fff) 0%, var(--felt) 48%, color-mix(in srgb, var(--felt) 62%, var(--night)) 100%);
+    --room-bg: radial-gradient(ellipse at 50% 30%, color-mix(in srgb, var(--felt) 42%, var(--night)) 0%, color-mix(in srgb, var(--felt) 22%, var(--night)) 100%);
+    color: var(--text); font-family: var(--reading);
+  }
+  :root[data-table] .stage--r1 { --felt: var(--rule1); --line: var(--rule1-accent); }
+  :root[data-table] .stage--r2 { --felt: var(--rule2); --line: var(--rule2-accent); }
+  :root[data-table] .stage--r3 { --felt: var(--rule3); --line: #9b6bff; }
+  :root[data-table] .stage--r4 { --felt: var(--rule4); --line: var(--rule4-accent); }
+  :root[data-table] .stage--r5 { --felt: var(--rule5); --line: var(--rule5-accent); }
+  :root[data-table] .stage--r6 { --felt: var(--rule6); --line: var(--rule6-accent); }
+  :root[data-table] .stage--r7 { --felt: var(--rule7); --line: var(--rule7-accent); }
+  :root[data-table] #app[data-stage] > .stage {
+    position: fixed; inset: 0; z-index: 1; height: auto; gap: 0; overflow: hidden; background: var(--felt-bg);
+    grid-template-rows: auto minmax(0, 1fr) auto;
+  }
+  :root[data-table] #app[data-stage] > .stage:has(.play--tilted) { background: var(--room-bg); }
+  :root[data-table] :is(#app[data-stage] > .stage--result:has(.verdict), .modal .verdict) { background: var(--room-bg); }
+
+  /* Le cadre : double filet du dos de carte. Sur la table (.play), c'est la table qui le porte et il
+     bascule avec elle ; ailleurs, c'est l'écran. */
+  :root[data-table] :is(.stage:not(:has(.play)), .play-table, .modal .verdict)::before,
+  :root[data-table] :is(.stage:not(:has(.play)), .play-table, .modal .verdict)::after { content: ""; position: absolute; pointer-events: none; }
+  :root[data-table] :is(.stage, .play-table, .verdict)::before { inset: 0.65rem; border: 0.09rem solid rgb(255 255 255 / 0.85); border-radius: 1.25rem; }
+  :root[data-table] :is(.stage, .play-table, .verdict)::after { inset: 1rem; border: 0.13rem solid var(--line); border-radius: 0.95rem; }
+  :root[data-table] .stage--result:has(.verdict-back--uc)::after { border-color: var(--uc-line); }
+
+  :root[data-table] .stage-head, :root[data-table] .stage-nav { position: relative; z-index: 3; }
+  :root[data-table] .stage-body { grid-row: 1 / -1; grid-column: 1; z-index: 1; padding: 5.2rem var(--edge) 4.4rem; overflow: visible; }
+  :root[data-table] .stage-body:has(> .play) { padding: 0; }
+  :root[data-table] #app[data-stage] .stage-head { grid-row: 1; grid-column: 1; }
+  :root[data-table] #app[data-stage] .stage-nav { grid-row: 3; grid-column: 1; }
+
+  /* --- Lettres et pièces --------------------------------------------------------------------- */
+  :root[data-table] .stage :is(h1, h2, h3, .btn, .round-theme, .play-seat-name, .timer-face, .stage-code, .card-label, .stage-player-btn, .stage-player-name),
+  :root[data-table] .verdict :is(h2, .btn) { font-family: var(--display); }
+  :root[data-table] :is(.stage, .verdict) :is(.stage-title, .verdict-title, .play-title, .stage-question) {
+    font-family: var(--display); font-weight: 800; font-stretch: 85%; line-height: 0.98; letter-spacing: -0.012em; text-wrap: balance;
+  }
+  :root[data-table] :is(.stage, .verdict) .btn {
+    background: transparent; color: #fff; border: 2px solid rgb(255 255 255 / 0.75); border-radius: 0.42rem; font-weight: 700; box-shadow: none;
+  }
+  :root[data-table] :is(.stage, .verdict) .btn:not(:disabled):hover { background: rgb(255 255 255 / 0.14); }
+  :root[data-table] :is(.stage, .verdict) .btn--primary { background: var(--paper); color: var(--ink); border-color: var(--paper); box-shadow: 0 0.17rem 0 rgb(4 10 30 / 0.45); }
+  :root[data-table] :is(.stage, .verdict) .btn--primary:not(:disabled):is(:hover, :active, .is-pressed) { background: #fff; border-color: #fff; color: var(--ink); }
+  :root[data-table] .stage .btn:disabled { background: rgb(4 10 30 / 0.25); color: rgb(255 255 255 / 0.8); border: 2px dashed rgb(255 255 255 / 0.45); box-shadow: none; }
+  :root[data-table] :is(.stage, .verdict) :focus-visible:not(h1, [tabindex="-1"]) { outline: 0.17rem solid var(--gold); outline-offset: 0.13rem; }
+
+  /* --- En-tête : manche, règle d'or, score, Menu ---------------------------------------------- */
+  :root[data-table] .stage-head { min-height: 4.6rem; padding: 1.75rem var(--edge) 0; align-items: start; }
+  :root[data-table] .stage-head:has(> .stage-head-rule) { grid-template-columns: auto minmax(0, 13.2rem) minmax(0, 1fr) auto; gap: 0 0.8rem; align-items: start; }
+  :root[data-table] .stage-head h1 { font-size: 1.15rem; font-weight: 700; line-height: 1.8rem; }
+  :root[data-table] .stage-head h1 small { color: inherit; font-weight: 400; font-size: 1em; }
+  :root[data-table] .stage-head:has(> .stage-head-rule) > h1 { grid-column: 1 / 4; grid-row: 1; justify-self: start; }
+  :root[data-table] .stage-head:has(> .stage-head-rule.is-placeholder) .stage-head-rule,
+  :root[data-table] .stage--result .stage-head-rule { display: none; }
+  :root[data-table] .stage-head:has(> .stage-head-rule:not(.is-placeholder)) { min-height: 0; padding-top: 1.4rem; }
+  :root[data-table] .stage:not(.stage--result) .stage-head:has(> .stage-head-rule:not(.is-placeholder)) > h1 { grid-column: 2; font-size: 0.78rem; line-height: 1.2; }
+  :root[data-table] .stage-head-step { display: inline; font-size: 1em; font-weight: 400; color: inherit; text-transform: none; letter-spacing: 0; }
+  :root[data-table] .stage-head-step::before { content: "· "; }
+  :root[data-table] .stage-head-card { grid-column: 1; grid-row: 1 / 4; width: 2.9rem; rotate: -3deg; }
+  :root[data-table] .stage-head-rule .round-theme { grid-column: 2; grid-row: 2; }
+  :root[data-table] .stage-head-rule .stage-head-summary { grid-column: 2; grid-row: 3; font-style: normal; font-size: 0.72rem; line-height: 1.28; color: #fff; -webkit-line-clamp: 3; }
+  :root[data-table] .stage .round-theme { padding: 0; background: none; color: #fff; font-size: 1.05rem; font-weight: 700; line-height: 1.12; }
+  /* Le numéro de la règle ne sert pas à la salle : son nom et sa couleur suffisent (il reste lu à voix haute). */
+  :root[data-table] .stage .round-theme > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  :root[data-table] .stage-head-rule ~ *, :root[data-table] .stage-head > .team-score { grid-column: 4; grid-row: 1; margin: 0 5.6rem 0 0; min-height: 1.84rem; }
+  :root[data-table] .stage-head > .stage-head-rule ~ .team-score { grid-row: 1 / 4; align-self: start; }
+  :root[data-table] #app[data-stage] .stage-head > .team-score { background: none; border: 0; color: #fff; }
+  :root[data-table] .stage-head:not(:has(> .stage-head-rule)) { justify-content: flex-start; align-items: baseline; }
+  :root[data-table] .stage-head .label { text-transform: none; color: #fff; font-size: 0.75rem; letter-spacing: 0.02em; }
+
+  /* Jetons de points. */
+  :root[data-table] .score-track-rounds { gap: 0.55rem; max-width: 15rem; }
+  :root[data-table] .score-track-round, :root[data-table] .score-track-round.is-current { padding: 0; border: 0; box-shadow: none; gap: 0.2rem; }
+  :root[data-table] :is(.score-pip, .token) { box-sizing: border-box; width: 1.05rem; height: 1.05rem; border-radius: 50%; background: rgb(4 10 30 / 0.28); border: 0.08rem dashed rgb(255 255 255 / 0.65); }
+  :root[data-table] :is(.score-pip, .token).is-on { background: var(--gold); border: 0.11rem solid #fff; box-shadow: 0 0.12rem 0 rgb(4 10 30 / 0.4); }
+  :root[data-table] .score-track-rounds:has(> :nth-child(4)) { gap: 0.25rem 0.45rem; }
+  :root[data-table] .score-track-rounds:has(> :nth-child(4)) .score-pip { width: 0.72rem; height: 0.72rem; }
+  :root[data-table] .stage-head-rule ~ .team-score .score-track-rounds:has(> :nth-child(3)) { max-width: 7.6rem; justify-content: flex-end; }
+  :root[data-table] .stage-head-rule ~ .team-score .score-track-rounds:has(> :nth-child(3)) .score-pip { width: 0.6rem; height: 0.6rem; }
+  :root[data-table] .tokens { flex: none; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  :root[data-table] .token { width: 1.85rem; height: 1.85rem; }
+  :root[data-table] .tokens:has(> :nth-child(10)) .token { width: 1.15rem; height: 1.15rem; }
+  :root[data-table] .tokens:has(> :nth-child(10)) { gap: 0.25rem; max-width: 17rem; }
+
+  /* Menu de l'animateur : seul bouton permanent, en haut à droite. */
+  :root[data-table] .stage-more { position: fixed; top: 1.75rem; right: var(--edge); z-index: 8; }
+  :root[data-table] .stage-more-menu {
+    --text: var(--ink); --muted: #5b6780; --primary: #00008f; --primary-text: #fff; --border: #d9dfea; --press-bg: #dfe3f8; --focus: #00008f;
+    top: calc(100% + 0.4rem); bottom: auto; right: 0; padding: 0.5rem; background: var(--paper); color: var(--ink); border: 0; border-radius: 0.5rem;
+    max-height: calc(100vh - 5.5rem); overflow-y: auto;
+  }
+  :root[data-table] .stage .stage-more-menu .btn { min-height: 44px; color: #00008f; border-color: transparent; font-weight: 600; font-family: var(--reading); }
+  :root[data-table] .stage .stage-more-menu .btn:not(:disabled):hover { background: #dfe3f8; }
+  :root[data-table] .stage-more-menu hr { width: 100%; margin: 0.1rem 0; border: 0; border-top: 1px solid var(--border); }
+
+  /* --- Bas de l'écran : le fil des étapes ------------------------------------------------------ */
+  :root[data-table] .stage-nav { justify-content: center; padding: 0 var(--edge) 1.35rem; min-height: 44px; gap: 0.8rem; font-size: 0.76rem; }
+  :root[data-table] .stage-dot { --step-faint: rgb(255 255 255 / 0.88); font-weight: 400; }
+  :root[data-table] .stage-dot[aria-current] { color: #fff; font-weight: 700; }
+  :root[data-table] .stage-dot-n { width: 0.36rem; height: 0.36rem; margin-right: 0.1rem; }
+  :root[data-table] .stage-dot[aria-current] .stage-dot-n { background: #fff; scale: 1.7; }
+  :root[data-table] .stage-dot:disabled:not([aria-current]) .stage-dot-n { border-width: 0.07rem; }
+  :root[data-table] .stage-steps li + li::before { display: none; }
+  :root[data-table] .stage .stage-step { border-color: transparent; background: transparent; }
+  :root[data-table] .stage .stage-step:disabled { border-color: transparent; background: transparent; opacity: 0.25; }
+  :root[data-table] .stage-end { position: absolute; right: var(--edge); bottom: 1.35rem; margin: 0; }
+
+  /* --- La table -------------------------------------------------------------------------------- */
+  :root[data-table] .stage-body > .play { position: absolute; inset: 0; width: auto; --table-tilt: 46deg; perspective: 300vh; perspective-origin: 50% 5%; }
+  :root[data-table] .play > .play-table { padding: 4.7rem var(--edge) 4rem; border-radius: 0; background: var(--felt-bg); box-shadow: none; }
+  :root[data-table] .play--tilted > .play-table { padding-top: 2.6rem; border-radius: 3.4rem; box-shadow: 0 0 0 0.4rem color-mix(in srgb, var(--felt) 55%, var(--night)); }
+  :root[data-table] .play--tilted > .play-table::before { border-radius: 2.85rem; }
+  :root[data-table] .play--tilted > .play-table::after { border-radius: 2.5rem; }
+  :root[data-table] .play-seats { position: relative; z-index: 1; }
+  :root[data-table] .play-seat-name {
+    display: flex; align-items: center; max-width: 10.5rem; padding: 0.38rem 0.72rem 0.42rem; border-radius: 0.34rem; background: var(--paper); color: var(--ink);
+    font-size: 1.02rem; font-weight: 700; line-height: 1.1; box-shadow: 0 0.17rem 0 rgb(4 10 30 / 0.4);
+  }
+  :root[data-table] .play-seats:has(> :nth-child(5)) .play-seat-name { font-size: 0.9rem; max-width: 8.8rem; }
+  :root[data-table] .play-seat-rank { width: auto; height: auto; min-width: 0.7rem; margin-right: 0.42rem; background: none; color: inherit; font-size: inherit; font-weight: 400; vertical-align: baseline; }
+  :root[data-table] .play-seat.is-lit .play-seat-name { background: var(--gold); color: var(--ink); box-shadow: 0 0.17rem 0 rgb(4 10 30 / 0.4); }
+  :root[data-table] .play-seat.is-lit .play-seat-rank { background: none; color: inherit; }
+  :root[data-table] .play-seat.is-lit .play-mini { box-shadow: 0 0 0 0.14rem var(--gold), 0 0.2rem 0.6rem rgb(4 10 30 / 0.5); }
+  :root[data-table] .play-seat.is-out .play-seat-name { color: #5b6780; }
+  :root[data-table] .play-mini, :root[data-table] .play--talk .play-mini { width: 2.1rem; height: 2.93rem; }
+  :root[data-table]:not([data-lowtech]) .play-seat[data-team-color] .play-seat-name { box-shadow: 0 0 0 0.09rem #fff, 0 0.22rem 0 0.05rem rgb(4 10 30 / 0.4); }
+  :root[data-table]:not([data-lowtech]) .play-seat[data-team-color] .play-seat-rank { background: none; color: inherit; }
+  :root[data-table]:not([data-lowtech]) .play-seat[data-team-color].is-lit .play-seat-name { box-shadow: 0 0 0 0.09rem #fff, 0 0 0 0.3rem var(--gold); }
+
+  /* Rejoindre et Tour de parole : au centre du tapis. */
+  :root[data-table] .play-center { position: relative; z-index: 1; }
+  :root[data-table] .play-center.stage-talk { grid-template-columns: auto minmax(0, 31rem); gap: 1.9rem; }
+  :root[data-table] .play-center.stage-join { grid-template-columns: auto minmax(0, 27rem); gap: 2.2rem; }
+  :root[data-table] .play-center .stage-back { width: min(7.4rem, 24vh); rotate: -3deg; }
+  :root[data-table] .play-center > div:not(.stage-back-wrap) { display: flex; flex-direction: column; align-items: flex-start; }
+  :root[data-table] .play-center.stage-talk .stage-starter { order: -1; margin: 0 0 0.6rem; font-size: 3.3rem; font-weight: 800; }
+  :root[data-table] .stage-starter .emoji { display: none; }
+  :root[data-table] .stage-starter strong { font-weight: inherit; }
+  :root[data-table] .play-center .stage-rule { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  :root[data-table] .play-center.stage-talk .stage-summary { margin: 0 0 0.5rem; font-size: 1.08rem; line-height: 1.3; font-style: normal; color: #fff; }
+  :root[data-table] .play-center.stage-talk .stage-lead { font-size: 0.92rem; line-height: 1.35; }
+  :root[data-table] .play-center .stage-qr { width: min(12rem, 38vh); padding: 0.6rem; border-radius: 0.6rem; background: var(--paper); box-shadow: 0 0.5rem 1.2rem rgb(4 10 30 / 0.4); }
+  :root[data-table] .play-center .stage-title { font-size: 2.5rem; margin-bottom: 0.6rem; }
+  :root[data-table] .play-center .label { text-transform: none; letter-spacing: 0; font-size: 0.85rem; color: #fff; }
+  :root[data-table] .play-center .stage-code { font-size: 1.9rem; font-weight: 700; letter-spacing: 0.06em; }
+
+  /* Derrière la table : minuteur, titre du vote. Entre la règle d'or et le score. */
+  :root[data-table] .play-back { left: 17.6rem; right: 17.6rem; padding: 0.9rem 0 0.3rem; justify-content: center; }
+  :root[data-table] .play-top { flex-direction: column; }
+  :root[data-table] .play-title { font-size: 1.75rem; max-width: 15rem; }
+  :root[data-table] .play--debrief .play-title { max-width: 11.5rem; }
+  :root[data-table] #app[data-stage] .stage-debate--cards .timer { display: flex; flex-direction: column; align-items: center; gap: 0.35rem; padding: 0; margin: 0; width: auto; }
+  :root[data-table] #app[data-stage] .stage .timer { background: none; border: 0; box-shadow: none; color: #fff; }
+  :root[data-table] #app[data-stage] .stage-debate--cards .timer-main { margin: 0; }
+  :root[data-table] #app[data-stage] .stage-debate--cards .timer-face { width: auto; font-size: 3.5rem; line-height: 1; }
+  :root[data-table] .stage .timer-face { color: #fff; font-weight: 800; font-stretch: 85%; font-variant-numeric: tabular-nums; }
+  :root[data-table] #app[data-stage] .stage-debate--cards .timer-controls { display: flex; gap: 0.5rem; }
+  :root[data-table] .stage .timer-controls .btn--ghost { border-color: transparent; }
+  :root[data-table] #app[data-stage] .stage .timer .timer-done-msg { background: var(--gold); color: var(--ink); border-radius: 0.34rem; font-family: var(--display); }
+  :root[data-table] #app[data-stage] .stage-debate--cards .timer--done .timer-face { font-size: 1.7rem; }
+  :root[data-table] #app[data-stage] .stage-debate--cards .timer:has(.timer-done-msg:not([hidden])) .timer-face { font-size: 1.9rem; }
+  :root[data-table] .play-reveal { border: 0; padding: 0.7rem 1.4rem; font-size: 1.1rem; }
+
+  /* --- Les cartes : papier, filet de la règle, médaillon, prénom sur une plaque ------------------ */
+  :root[data-table] .play > .read-cards { left: 0; right: 0; bottom: 4.1rem; padding: 0.9rem max(24px, 3vw) 0.75rem; align-items: flex-start; }
+  :root[data-table] .play > .read-cards.is-panorama { padding-inline: 0.8rem 0; }
+  :root[data-table] .flip-back { inset: 0 0 auto; aspect-ratio: 640 / 893; margin: auto 0; bottom: 0; }
+  :root[data-table] :is(.flip-front, .verdict-front) .card { position: relative; background: var(--paper); border: 0; border-radius: 0.65rem; box-shadow: 0 0.4rem 0.9rem rgb(4 10 30 / 0.38); overflow: visible; }
+  :root[data-table] :is(.flip-front, .verdict-front) .card::before { content: ""; position: absolute; inset: 0.28rem; border: 0.09rem solid var(--rule); border-radius: 0.42rem; pointer-events: none; }
+  :root[data-table] #app[data-stage] .flip-front .card-head, :root[data-table] .verdict-front .card-head { display: none; }
+  :root[data-table] #app[data-stage] .flip-front .card { overflow: visible; }
+  :root[data-table] .card-medal { --d: calc(var(--card-w, 10rem) * 0.21); position: relative; flex: none; display: block; width: var(--d); height: var(--d); margin: calc(var(--card-w, 10rem) * 0.085) 0 0 calc(var(--card-w, 10rem) * 0.095); border-radius: 50%; overflow: hidden; background: var(--rule); }
+  /* L'illustration du dos, recadrée sur son motif : 60 % de la largeur, centré à 32,7 % de la hauteur. */
+  :root[data-table] .card-medal img { position: absolute; left: 50%; top: 50%; width: calc(var(--d) / 0.6); height: calc(var(--d) / 0.6 * 1.395); max-width: none; transform: translate(-50%, -32.7%); }
+  :root[data-table] #app[data-stage] .flip-front .card-text { flex: 1; margin: 0; padding: 0.35rem 0.85rem 1rem; line-height: 1.27; color: var(--ink); overflow: hidden; }
+  :root[data-table] #app[data-stage] .flip-front .card-label {
+    position: absolute; z-index: 1; left: 50%; bottom: -0.72rem; translate: -50% 0; margin: 0; padding: 0.33rem 0.65rem 0.37rem; border: 0; border-radius: 0.3rem;
+    max-width: 94%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; background: var(--ink); color: #fff; font-size: 0.86rem; line-height: 1.1;
+  }
+  :root[data-table] #app[data-stage] .flip-front .card-edition { position: absolute; right: 0.6rem; top: 0.75rem; margin: 0; max-width: 62%; background: none; color: var(--ink); border: 0; padding: 0; }
+  :root[data-table] .play--vote .read-card .flip, :root[data-table] .play--vote .read-card-pick { border-radius: 0.65rem; }
+  :root[data-table] .read-card-pick:focus-visible { outline: 0.2rem solid var(--gold); outline-offset: 0.15rem; box-shadow: none; }
+  :root[data-table] .play .read-card:is(.is-out, .is-civilian) .flip { position: relative; }
+  :root[data-table] .play .read-card:is(.is-out, .is-civilian) .flip::after { display: none; }
+  :root[data-table] .play .read-card:is(.is-out, .is-civilian) .flip-front .card::after { content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: 0.65rem; background: rgb(3 8 24 / 0.42); }
+  :root[data-table] .play .read-card-foot { min-height: 1.6rem; margin-top: 0.75rem; }
+  :root[data-table] .play .read-card-foot .stage-status { background: none; box-shadow: none; color: #fff; text-transform: none; letter-spacing: 0; font-size: 0.82rem; }
+  :root[data-table] .play .read-card-foot .stage-status::first-letter { text-transform: uppercase; }
+
+  /* Débrief : carte undercover et son explication. */
+  :root[data-table] .read-card.is-undercover .flip { border-radius: 0.65rem; box-shadow: 0 0 0 0.22rem var(--uc); }
+  :root[data-table] .read-card.is-undercover .flip-front .card::before { border-color: var(--uc); }
+  :root[data-table] .read-card-tag { background: var(--uc); color: #fff; border-radius: 0.3rem; font-family: var(--display); text-transform: none; letter-spacing: 0; padding: 0.2rem 0.7rem 0.25rem; line-height: 1.1; }
+  :root[data-table] #app[data-stage] .read-why .why { background: var(--paper); color: var(--ink); border: 0; border-radius: 0.65rem; }
+  :root[data-table] .read-why-title { text-transform: none; letter-spacing: 0; font-size: 0.8em; font-family: var(--display); color: var(--uc); }
+  :root[data-table] .stage-out { color: #fff; font-size: 0.85rem; }
+
+  /* Débrief, discussion. */
+  :root[data-table] .stage-questions { width: 100%; padding-inline: 1.2rem; grid-template-columns: minmax(0, 1fr) minmax(0, 14rem); }
+  :root[data-table] .stage-questions .stage-title { font-size: 1rem; font-stretch: 100%; letter-spacing: 0; text-transform: none; color: var(--gold); }
+  :root[data-table] .stage-question { font-size: 2.3rem; line-height: 1.04; }
+  :root[data-table] .stage-more-questions { font-size: 1.05rem; }
+  :root[data-table] .stage-questions .timer-face { font-size: 4.2rem; }
+
+  /* Compétitif : minuteur, vote et résultat sur le tapis. */
+  :root[data-table] .stage-player-btn, :root[data-table] .stage-player--out { background: var(--paper); color: var(--ink); border: 0; border-radius: 0.5rem; box-shadow: 0 0.17rem 0 rgb(4 10 30 / 0.45); }
+  :root[data-table] .stage-player-btn:hover { background: #fff; }
+  :root[data-table] .stage-player .seat { background: var(--ink); color: #fff; }
+  :root[data-table] .stage-player--out:not(:has(.role)) { background: rgb(4 10 30 / 0.3); color: #fff; box-shadow: none; }
+  :root[data-table] .stage-player .role--undercover { background: var(--uc); color: #fff; }
+  :root[data-table] .stage-result .stage-banner { background: none; border: 0; color: #fff; font-family: var(--display); font-weight: 800; font-stretch: 85%; line-height: 1; }
+
+  :root[data-table] .stage:has(> .stage-head > .stage-head-rule:not(.is-placeholder)) > .stage-body:not(:has(> .play, > .verdict)) { padding-top: 7rem; }
+  :root[data-table] .stage .team-score strong { font-family: var(--display); }
+  :root[data-table] .modal-box { border-radius: 0.65rem; font-family: var(--reading); }
+  :root[data-table] .modal-box :is(h2, .btn, .role-reveal) { font-family: var(--display); }
+
+  /* --- Verdict : la carte désignée, que l'on retourne -------------------------------------------- */
+  :root[data-table] .modal:has(.verdict) { padding: 0; background: var(--night); }
+  :root[data-table][data-present]:has(#app[data-stage]) .modal-box:has(> .verdict) { width: 100%; height: 100%; max-width: none; max-height: none; padding: 0; border-radius: 0; background: none; overflow: hidden; text-align: left; }
+  :root[data-table] .verdict { --card-w: min(14.2rem, 26vw); display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 3.2rem; }
+  :root[data-table] .modal .verdict { position: relative; width: 100%; height: 100%; padding: 5.2rem 3.4rem 4.4rem 4.9rem; }
+  :root[data-table] .stage-body:has(> .verdict) { padding: 5.2rem 3.4rem 4.4rem 4.9rem; }
+  :root[data-table] .stage-body > .verdict { width: 100%; }
+  :root[data-table] .verdict--pair { --card-w: min(10.6rem, 20vw); gap: 2.2rem; }
+  :root[data-table] .stage-body:has(> .verdict--pair) { padding-left: 3.4rem; }
+  :root[data-table] .verdict-cards { display: flex; gap: 1.4rem; }
+  :root[data-table] .verdict-card { position: relative; width: var(--card-w); height: calc(var(--card-w) * 1.395); perspective: 60rem; }
+  :root[data-table] .verdict-inner { position: absolute; inset: 0; transform-style: preserve-3d; }
+  :root[data-table] .verdict-card.is-turned .verdict-inner { transform: rotateY(180deg) rotate(2.5deg); }
+  :root[data-table] :is(.verdict-front, .verdict-back) { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+  :root[data-table] .verdict-front .card { height: 100%; margin: 0; display: flex; flex-direction: column; border-radius: 0.85rem; }
+  :root[data-table][data-present] :is(#app[data-stage], .modal-box) .verdict-front .card-text { flex: 1; min-height: 0; overflow: hidden; margin: 0 0 1.4rem; padding: calc(var(--card-w) * 0.05) calc(var(--card-w) * 0.095) 0; color: var(--ink); font-size: calc(var(--card-w) * 0.083); line-height: 1.28; }
+  :root[data-table] .verdict-front .card-edition { position: absolute; right: 1rem; top: 1.1rem; margin: 0; background: none; border: 0; color: var(--ink); }
+  :root[data-table] .verdict-back {
+    transform: rotateY(180deg); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.1rem; border-radius: 0.85rem;
+    color: #fff; text-align: center; box-shadow: 0 1rem 2.5rem rgb(0 0 0 / 0.5);
+  }
+  :root[data-table] .verdict-back::before { content: ""; position: absolute; inset: 0.45rem; border: 0.09rem solid #fff; border-radius: 0.55rem; }
+  :root[data-table] .verdict-back::after { content: ""; position: absolute; inset: 0.75rem; border: 0.16rem solid var(--back-edge); border-radius: 0.4rem; }
+  :root[data-table] .verdict-back--uc { --back-edge: var(--uc-line); background: var(--uc); }
+  :root[data-table] .verdict-back--ok { --back-edge: var(--line); background: var(--felt); }
+  :root[data-table] .verdict-mask { width: 56%; height: auto; }
+  :root[data-table] .verdict-back--ok .verdict-mask { width: 34%; }
+  :root[data-table] .verdict-back strong { font-family: var(--display); font-weight: 800; font-stretch: 80%; font-size: calc(var(--card-w) * 0.155); line-height: 1; overflow-wrap: normal; hyphens: none; }
+  :root[data-table] .verdict-back--ok strong { padding-inline: 1.6rem; }
+  :root[data-table] .verdict-back strong::first-letter { text-transform: uppercase; }
+  :root[data-table] .verdict-name {
+    position: absolute; left: 50%; bottom: -0.95rem; translate: -50% 0; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 0.45rem 0.95rem 0.52rem; border-radius: 0.38rem;
+    background: var(--paper); color: var(--ink); font-family: var(--display); font-weight: 700; font-size: 1.2rem; line-height: 1.1; box-shadow: 0 0.17rem 0 rgb(4 10 30 / 0.4);
+  }
+  :root[data-table] .verdict-title { margin: 0; font-size: 3.6rem; }
+  :root[data-table] .verdict--pair .verdict-title { font-size: 2.8rem; }
+  :root[data-table] .verdict-points { display: flex; align-items: center; gap: 0.75rem; margin: 1rem 0 0; font-size: 1.05rem; }
+  :root[data-table] .verdict-text { margin: 1.1rem 0 0; max-width: 27rem; font-size: 1.1rem; line-height: 1.38; }
+  :root[data-table] .verdict-actions { display: flex; flex-wrap: wrap; gap: 0.7rem; margin-top: 1.4rem; }
+  :root[data-table] .verdict-actions .btn { min-height: 48px; padding: 0.55rem 1.05rem; font-size: 0.95rem; }
+
+  /* --- Fin de partie en un écran ------------------------------------------------------------------ */
+  :root[data-table] .stage--end-score .stage-body { padding-top: 4.4rem; }
+  :root[data-table] .stage-body > .table-end { width: 100%; padding-inline: 0.7rem 0.5rem; display: grid; grid-template-columns: minmax(0, 1fr) 13.2rem; align-items: center; gap: 2.4rem; }
+  :root[data-table] .table-end .verdict-text { margin-top: 0.5rem; }
+  :root[data-table] .table-end-rules { display: flex; flex-wrap: wrap; gap: 1.2rem; margin: 1.3rem 0 0; padding: 0; list-style: none; }
+  :root[data-table] .table-end-rules .back { box-shadow: 0 0.25rem 0.7rem rgb(4 10 30 / 0.45); border-radius: 0.3rem; overflow: hidden; }
+  :root[data-table] .table-end-rules .back-label, :root[data-table] .table-end-rules .back-foot { display: none; }
+  :root[data-table] .table-end-rules--few li { flex: 1 1 0; display: flex; align-items: center; gap: 0.8rem; max-width: 17rem; }
+  :root[data-table] .table-end-rules--few .back { flex: none; width: 3.6rem; rotate: -2deg; }
+  :root[data-table] .table-end-rules--few .back-text { display: none; }
+  :root[data-table] .table-end-rules--few strong { font-family: var(--display); font-size: 1rem; line-height: 1.12; }
+  :root[data-table] .table-end-rules--few p { margin-top: 0.2rem; font-size: 0.76rem; line-height: 1.32; }
+  :root[data-table] .table-end-rules--many { gap: 0.6rem; flex-wrap: nowrap; }
+  :root[data-table] .table-end-rules--many li { flex: 0 1 5.6rem; }
+  :root[data-table] .table-end-rules--many .back { width: 100%; }
+  :root[data-table] .table-end-share { padding: 1.1rem; background: var(--paper); color: var(--ink); border-radius: 0.75rem; box-shadow: 0 0.6rem 1.4rem rgb(4 10 30 / 0.45); rotate: 1.5deg; }
+  :root[data-table] .table-end-share .stage-qr { width: 100%; padding: 0; }
+  :root[data-table] .table-end-share h3 { margin: 0.7rem 0 0.25rem; font-size: 1.05rem; line-height: 1.1; }
+  :root[data-table] .table-end-share p { font-size: 0.74rem; line-height: 1.35; }
+  /* Récapitulatif des manches : sur une feuille. */
+  :root[data-table] .stage-rounds {
+    --text: var(--ink); --muted: #5b6780; --border: #d9dfea; --primary: #00008f; --focus: #00008f; --press-bg: #dfe3f8;
+    --win: #1b7a43; --win-bg: #e3f4ea; --danger: #b0141f; --danger-bg: #fde4e5; --bg: #f3f5f9; --surface: #fff;
+    max-height: 100%; overflow: auto; padding: 0.8rem 1.1rem; background: var(--paper); color: var(--ink); border-radius: 0.75rem;
+  }
+
+  /* --- Mouvements ----------------------------------------------------------------------------------- */
+  @media (prefers-reduced-motion: no-preference) {
+    :root[data-table] .verdict-inner { transition: transform 0.9s cubic-bezier(0.3, 0.1, 0.2, 1); }
+    :root[data-table] .modal .verdict { animation: table-in 0.3s ease-out; }
+    :root[data-table] .modal .verdict-card { animation: verdict-lift 0.45s cubic-bezier(0.2, 0.8, 0.2, 1); }
+    @keyframes table-in { from { opacity: 0; } }
+    @keyframes verdict-lift { from { transform: translateY(2.5rem) scale(0.8); } }
+  }
+}

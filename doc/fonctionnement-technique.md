@@ -68,7 +68,7 @@ Teams et les messageries lisent le HTML d'un lien sans exécuter le JavaScript e
 | --- | --- | --- |
 | `join/` | liens et QR codes de la partie (`joinUrl`), dans la langue de l'animateur | « Rejoindre une partie » |
 | `results/` | lien des résultats (`resultsUrl`), dans la langue de l'animateur | « Résultats de la partie » |
-| `guide/` | QR du guide de l'animateur (`guideUrl`, menu « Autres actions » du vidéoprojecteur), dans la langue de l'animateur | « Guide de l'animateur » |
+| `guide/` | QR du guide de l'animateur (`guideUrl`, bouton « Menu » du vidéoprojecteur), dans la langue de l'animateur | « Guide de l'animateur » |
 | `cards/`, `rules/`, `news/` | à coller à la main (l'application ne les génère pas) | catalogue, règles, nouveautés |
 
 Ces pages sont **générées** par `npm run liens:generer` (`scripts/liens-generer.mjs`) à partir des textes `link.*` de `js/i18n/<langue>.js` et de la CSP d'`index.html`, puis versionnées : le site reste statique. Les images d'aperçu sont générées par `npm run apercu` (`scripts/apercu.py`, Python avec Pillow et Node.js) à partir des dos de cartes et des mêmes textes. Le test `tests/liens.test.js` vérifie que les pages sont à jour et que leurs images existent. Les anciennes pages `liens/<page>/` (en français, sans langue de lien) restent en place pour les liens déjà partagés.
@@ -77,7 +77,7 @@ L'accueil (`index.html`) porte les mêmes balises, en français. Le code de part
 
 ### Guide de l'animateur
 
-En mode Présentation, « Autres actions » › « Guide de l'animateur » projette un QR code distinct de celui des joueurs. Il ouvre sur le téléphone de l'animateur la route `#/guide/<code>[/<prénoms>]` (`viewGuide` dans `js/app.js`), en passant par la page d'entrée `links/<langue>/guide/`. Le code de partie suffit à recalculer, pour chaque manche, la règle d'or et le joueur qui commence (`dealRound`) ; les prénoms et le nom de la partie voyagent dans le lien, encodés comme ceux des joueurs. La page est en **lecture seule** et n'affiche **jamais les rôles** : elle ne pilote pas le vidéoprojecteur (il n'y a pas de serveur), l'animateur y choisit lui-même la manche en cours.
+En mode Présentation, « Menu » › « Guide de l'animateur » projette un QR code distinct de celui des joueurs. Il ouvre sur le téléphone de l'animateur la route `#/guide/<code>[/<prénoms>]` (`viewGuide` dans `js/app.js`), en passant par la page d'entrée `links/<langue>/guide/`. Le code de partie suffit à recalculer, pour chaque manche, la règle d'or et le joueur qui commence (`dealRound`) ; les prénoms et le nom de la partie voyagent dans le lien, encodés comme ceux des joueurs. La page est en **lecture seule** et n'affiche **jamais les rôles** : elle ne pilote pas le vidéoprojecteur (il n'y a pas de serveur), l'animateur y choisit lui-même la manche en cours.
 
 ### Mode « Distribuer sur ce téléphone » (masqué)
 
@@ -129,7 +129,8 @@ Toutes les requêtes sont des `GET` vers le site de l'application :
 
 | Fichiers | Quand |
 | --- | --- |
-| `index.html`, `css/style.css`, `js/boot.js`, `js/app.js`, `js/game.js`, `js/cards.js`, `js/changelog.js`, `js/icons.js`, `js/declaration.js` | À l'ouverture |
+| `index.html`, `css/style.css`, `css/table.css`, `js/boot.js`, `js/app.js`, `js/game.js`, `js/cards.js`, `js/changelog.js`, `js/icons.js`, `js/declaration.js` | À l'ouverture |
+| `css/polices/*.woff2` | Écrans du vidéoprojecteur (mode Présentation), et mise en cache pour le hors ligne |
 | `js/xlsx.js` | Uniquement au clic sur « Exporter en Excel » (catalogue) : le classeur est créé sur l'appareil, rien n'est envoyé |
 | `img/dos/regle-N-mini.webp`, `img/dos/regle-N.webp` | Selon les écrans affichés (aucune en mode low-tech) |
 | `vendor/qrcode.min.js` | Uniquement sur les écrans qui affichent un QR code (animateur) |
@@ -154,7 +155,7 @@ Le service worker (`sw.js`) ne traite que les requêtes `GET` vers le site lui-m
 
 ```
 default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self';
-font-src 'none'; object-src 'none'; media-src 'none'; frame-src 'none'; worker-src 'self';
+font-src 'self'; object-src 'none'; media-src 'none'; frame-src 'none'; worker-src 'self';
 manifest-src 'self'; base-uri 'self'; form-action 'none'
 ```
 

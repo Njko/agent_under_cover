@@ -1165,7 +1165,8 @@ body { overflow-wrap: anywhere; }
 }
 @media (prefers-reduced-motion: reduce) {
   .btn, .chip, .seat-btn, .tile, .resume-item a, .stepper button, .icon-btn, .mode-toggle, .topbar-help, .menu-toggle, .link-btn { transition: none; }
-  .btn:is(:active, .is-pressed), .chip:is(:active, .is-pressed), .seat-btn:is(:active, .is-pressed), .tile:is(:active, .is-pressed), .stepper button:is(:active, .is-pressed), .icon-btn:is(:active, .is-pressed),
+  /* « Révéler les cartes » garde sa place sur la table inclinée, sinon il se dérobe sous le clic. */
+  .btn:not(.play-reveal):is(:active, .is-pressed), .chip:is(:active, .is-pressed), .seat-btn:is(:active, .is-pressed), .tile:is(:active, .is-pressed), .stepper button:is(:active, .is-pressed), .icon-btn:is(:active, .is-pressed),
   .topbar-help:is(:active, .is-pressed), .menu-toggle:is(:active, .is-pressed), .link-btn:is(:active, .is-pressed), .mode-toggle:is(:active, .is-pressed) .switch { transform: none !important; }
 }
 /* Low-tech : pas d'animation, l'appui inverse simplement les couleurs (encre ↔ papier). */

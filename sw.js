@@ -1,13 +1,16 @@
 // Service worker : met l'application en cache pour qu'elle fonctionne même sans réseau
 // (utile dans une salle de formation avec un Wi-Fi capricieux).
 // Incrémenter VERSION à chaque modification des fichiers pour forcer la mise à jour.
-const VERSION = "v181";
+const VERSION = "v182";
 // Seul le cœur de l'application est préchargé ; les images sont mises en cache à la première
 // utilisation (le mode low-tech n'en télécharge presque aucune).
 const ASSETS = [
   "./",
   "index.html",
   "css/style.css",
+  "css/table.css",
+  "css/polices/bricolage-grotesque.woff2",
+  "css/polices/atkinson-hyperlegible-next.woff2",
   "js/boot.js",
   "js/app.js",
   "js/demo.js",
