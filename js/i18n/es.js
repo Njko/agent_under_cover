@@ -635,6 +635,8 @@ export default {
   "end.takeawaysLead": { one: "La regla de oro trabajada en esta partida.", other: "Las {n} reglas de oro trabajadas en esta partida." },
 
   "join.title": "Unirse a una partida",
+  "join.table": "Toma asiento en la mesa",
+  "join.remaining": "Caracteres restantes: {n}",
   "join.scan": "Lo más sencillo: escanea con tu teléfono el código QR de la pantalla de quien dirige. Si no, escribe aquí el código de la partida.",
   "join.submit": "Unirse",
   "join.incomplete": "El código de la partida tiene {n} caracteres.",

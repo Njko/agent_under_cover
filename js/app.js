@@ -546,7 +546,7 @@ function cardHtml({ ruleId, text, kind = "civilian", label, theme, summary, note
       </header>
       ${medal && rule ? `<span class="card-medal" aria-hidden="true"><img src="${rule.back.replace(".webp", "-mini.webp")}" alt="" draggable="false"></span>` : ""}
       ${summary ? `<p class="card-summary">${esc(summary)}</p>` : ""}
-      <p class="card-text">${markSubjects(text ?? cardText(card), lang, esc)}</p>
+      <p class="card-text${(text ?? cardText(card)).length > 125 ? " is-long" : ""}">${markSubjects(text ?? cardText(card), lang, esc)}</p>
       ${editionTag(card)}
       ${note ? `<p class="card-note">${note}</p>` : ""}
       ${kind === "undercover" ? `<footer class="card-foot">${tm(coop, "card.undercover")}</footer>` : ""}
@@ -688,14 +688,18 @@ function backImg(rule, className = "back", { lazy = true, small = false } = {}) 
 // Carte secrète : le dos de la carte de la règle d'or la masque. On la retourne en la touchant, en
 // cliquant dessus ou en la faisant glisser (le même geste la cache), ou avec le bouton
 // « Afficher ma carte », utilisable au clavier et avec un lecteur d'écran.
-function secretHtml(rule, front) {
+function secretHtml(rule, front, { hint = true } = {}) {
   return `
     <div class="secret" id="secret">
       <div class="secret-cover secret-cover--back" aria-hidden="true">${backImg(rule, "back", { lazy: false })}</div>
       <div class="secret-content" id="secret-content" tabindex="-1" aria-label="${tt("secret.label")}">${front}</div>
     </div>
     <button type="button" class="btn secret-toggle" id="secret-toggle" aria-pressed="false" aria-controls="secret-content">${tt("secret.show")}</button>
-    <p class="secret-hint"><span class="emoji">${uiIcon("tap")} </span>${tt("secret.hint")}</p>`;
+    ${hint ? secretHintHtml() : ""}`;
+}
+
+function secretHintHtml() {
+  return `<p class="secret-hint"><span class="emoji">${uiIcon("tap")} </span>${tt("secret.hint")}</p>`;
 }
 
 // Carte secrète : une touche, un clic ou un glissement horizontal la retourne, un second geste la cache.
@@ -756,10 +760,11 @@ function bindSecret() {
 function playerCardHtml(game, deal, me) {
   const { id: ruleId } = deal.rule;
   const [theme, summary] = [ruleText(deal.rule, "theme"), ruleText(deal.rule, "summary")];
-  if (game.mode === "coop") return cardHtml({ ruleId, text: cardText(me.card), theme, summary, card: me.card });
+  const common = { ruleId, text: cardText(me.card), theme, summary, card: me.card, medal: isHand() };
+  if (game.mode === "coop") return cardHtml(common);
   return me.role === "undercover"
-    ? cardHtml({ ruleId, text: cardText(me.card), theme, summary, kind: "undercover", note: tt("play.noteUndercover"), card: me.card })
-    : cardHtml({ ruleId, text: cardText(me.card), theme, summary, note: tt("play.noteCivilian"), card: me.card });
+    ? cardHtml({ ...common, kind: "undercover", note: tt("play.noteUndercover") })
+    : cardHtml({ ...common, note: tt("play.noteCivilian") });
 }
 
 // Indication visible sous la carte, même face cachée : elle ne doit pas dépendre du rôle.
@@ -2488,8 +2493,23 @@ function isStage() {
 // l'habillage de css/style.css.
 function setStage(name) {
   app.dataset.stage = name;
+  document.documentElement.removeAttribute("data-hand"); // manche revue au vidéoprojecteur depuis les résultats
   document.documentElement.toggleAttribute("data-table", !isLowTech());
 }
+// Écrans du joueur (css/hand.css) : `data-hand` sur <html> porte le numéro de la règle d'or de la manche,
+// qui colore le tapis (0 : couleur de l'édition). Le low-tech garde l'habillage de css/style.css.
+function setHand(ruleId) {
+  if (isLowTech()) return;
+  document.documentElement.dataset.hand = ruleId;
+  // La barre du navigateur prend la couleur du tapis : l'écran entier devient la table.
+  const felt = getComputedStyle(document.documentElement).getPropertyValue("--felt").trim();
+  if (felt) document.querySelector('meta[name="theme-color"]').content = felt;
+}
+
+function isHand() {
+  return document.documentElement.hasAttribute("data-hand");
+}
+
 function isTable() {
   return document.documentElement.hasAttribute("data-table");
 }
@@ -3816,6 +3836,7 @@ function viewDebrief(code, { round, names, back, mySeat = null, unplayed = false
   const shown = round >= 1 && round <= game.rounds ? round : state.round;
   const deal = dealRound(game, shown);
   const rule = deal.rule;
+  if (isHand()) setHand(rule.id); // manche revue par un joueur depuis ses résultats
   const label = (seat) => {
     const name = names ? names[seat] || t("player.n", { n: seat }) : playerName(state, seat);
     return seat === mySeat ? t("player.you", { name }) : name;
@@ -4157,14 +4178,17 @@ function viewJoin(prefill, seatPrefill, namesToken) {
   if (game && seatPrefill && seatPrefill >= 1 && seatPrefill <= game.players) {
     return go(`#/play/${game.code}/${seatPrefill}`);
   }
+  const hand = isHand();
   app.innerHTML = `
-    <section>
-      <h1>${t("join.title")}</h1>
+    <section class="join">
+      <h1 id="join-title">${t(hand ? "join.table" : "join.title")}</h1>
       <p class="hint" id="join-scan">${t("join.scan")}</p>
+      ${hand ? `<div class="hand-fan" aria-hidden="true">${[6, 5, 4].map((id) => backImg(RULES.find((r) => r.id === id), "back", { small: true, lazy: false })).join("")}</div>` : ""}
       <form id="join" class="form">
         <label>${t("host.code")}
           <input id="join-code" name="code" class="code-input" autocomplete="off" autocapitalize="characters" maxlength="${CODE_LENGTH + 2}" placeholder="ABCD EFGH 2345" value="${esc(game ? prettyCode(game.code) : prefill || "")}">
         </label>
+        <p class="hint" id="join-left"></p>
         <div id="seats"></div>
         <p class="error" id="join-error" role="alert"></p>
         <button class="btn btn--primary" id="join-submit">${t("join.submit")}</button>
@@ -4178,6 +4202,8 @@ function viewJoin(prefill, seatPrefill, namesToken) {
   const errorEl = document.getElementById("join-error");
   const scanEl = document.getElementById("join-scan");
   const submitEl = document.getElementById("join-submit");
+  const leftEl = document.getElementById("join-left");
+  const titleEl = document.getElementById("join-title");
 
   const update = () => {
     const raw = form.elements.code.value;
@@ -4185,16 +4211,22 @@ function viewJoin(prefill, seatPrefill, namesToken) {
     errorEl.textContent = "";
     // Code reconnu : le choix de la place remplace le rappel du QR code et le bouton.
     scanEl.hidden = submitEl.hidden = Boolean(g);
+    form.parentElement.classList.toggle("is-known", Boolean(g));
+    const typed = raw.replace(/\s/g, "").length;
+    leftEl.textContent = !g && typed && typed < CODE_LENGTH ? t("join.remaining", { n: CODE_LENGTH - typed }) : "";
     if (!g) {
       seatsEl.innerHTML = "";
-      if (raw.replace(/\s/g, "").length >= CODE_LENGTH) errorEl.textContent = t("join.invalid");
+      if (hand) titleEl.textContent = t("join.table");
+      if (typed >= CODE_LENGTH) errorEl.textContent = t("join.invalid");
       return;
     }
     const names = knownNames(g.code);
     const hasNames = Object.keys(names).length > 0;
     const teams = isTeamGame(g.code);
+    const question = t(hasNames ? (teams ? "join.whichTeam" : "join.who") : "join.whichSeat");
+    if (hand) titleEl.textContent = question; // la question devient le titre de l'écran
     seatsEl.innerHTML = `
-      <p class="label">${t(hasNames ? (teams ? "join.whichTeam" : "join.who") : "join.whichSeat")}</p>
+      ${hand ? "" : `<p class="label">${question}</p>`}
       <div class="seat-grid ${hasNames ? "seat-grid--names" : ""}">
         ${Array.from(
           { length: g.players },
@@ -4373,13 +4405,11 @@ function speakingTurnHtml(game, deal, seat) {
 // Carnet « Mes soupçons » : pour chaque autre joueur, Fiable, ? ou Louche. Il reste sur ce téléphone
 // (localStorage, une page par manche), n'est envoyé nulle part et n'apparaît sur aucun autre écran.
 const NOTE_VALUES = ["ok", "unsure", "sus"];
-function notesHtml(game, deal, seat, round) {
+function notesListHtml(game, deal, seat, round) {
   const names = knownNames(game.code);
   const notes = store.get(`notes:${game.code}:${seat}:${round}`, {});
   const others = speakingOrder(deal).filter((s) => s !== seat);
   return `
-    <section class="notes" aria-labelledby="notes-title">
-      <h2 id="notes-title">${tt("notes.title")}</h2>
       <p class="hint">${tt("notes.hint")}</p>
       <ul class="notes-list">
         ${others
@@ -4397,20 +4427,42 @@ function notesHtml(game, deal, seat, round) {
             </li>`;
           })
           .join("")}
-      </ul>
+      </ul>`;
+}
+
+// Écran de base : la liste est dans la page. Écran « main du joueur » : un bouton l'ouvre en volet,
+// pour que la carte et ses boutons tiennent sur un écran.
+function notesHtml(game, deal, seat, round) {
+  if (isHand()) return `<button type="button" class="btn notes-open" id="notes-open" aria-haspopup="dialog">${tt("notes.title")}</button>`;
+  return `
+    <section class="notes" aria-labelledby="notes-title">
+      <h2 id="notes-title">${tt("notes.title")}</h2>${notesListHtml(game, deal, seat, round)}
     </section>`;
 }
 
-function bindNotes(code, seat, round) {
-  const key = `notes:${code}:${seat}:${round}`;
-  app.querySelector(".notes")?.addEventListener("change", (e) => {
-    const input = e.target.closest("input[data-seat]");
-    if (!input) return;
-    const notes = store.get(key, {});
-    if (input.value === "unsure") delete notes[input.dataset.seat];
-    else notes[input.dataset.seat] = input.value;
-    store.set(key, notes);
+function bindNotes(game, deal, seat, round) {
+  const key = `notes:${game.code}:${seat}:${round}`;
+  document.getElementById("notes-open")?.addEventListener("click", () => {
+    hideSecret?.(); // la carte ne reste pas visible derrière le volet
+    openModal(`
+      <div class="notes">
+        <h2>${tt("notes.title")}</h2>${notesListHtml(game, deal, seat, round)}
+      </div>
+      <button class="btn btn--primary" data-close>${t("common.close")}</button>`);
+    listen(modal.querySelector(".notes"));
   });
+  listen(app.querySelector(".notes"));
+
+  function listen(el) {
+    el?.addEventListener("change", (e) => {
+      const input = e.target.closest("input[data-seat]");
+      if (!input) return;
+      const notes = store.get(key, {});
+      if (input.value === "unsure") delete notes[input.dataset.seat];
+      else notes[input.dataset.seat] = input.value;
+      store.set(key, notes);
+    });
+  }
 }
 
 function viewPlay(code, seat) {
@@ -4425,6 +4477,8 @@ function viewPlay(code, seat) {
   const me = deal.roles[seat - 1];
   const myName = knownNames(game.code)[seat];
   const last = round >= game.rounds;
+  setHand(deal.rule.id);
+  const hand = isHand();
 
   app.innerHTML = `
     <section class="play">
@@ -4438,7 +4492,8 @@ function viewPlay(code, seat) {
           : `<p class="hint seat-check">${t("play.seatCheck", { n: seat })} <a href="#join-${game.code}">${t("play.changeSeat")}</a></p>`
       }
       ${speakingTurnHtml(game, deal, seat)}
-      ${secretHtml(deal.rule, playerCardHtml(game, deal, me))}
+      ${secretHtml(deal.rule, playerCardHtml(game, deal, me), { hint: !hand })}
+      ${hand ? notesHtml(game, deal, seat, round) : ""}
 
       <div class="round-switch">
         <button class="btn btn--small" id="prev" ${round <= 1 ? "disabled" : ""} aria-label="${t("play.prevRound")}">←</button>
@@ -4451,14 +4506,15 @@ function viewPlay(code, seat) {
       </div>
       <p class="small play-code">${title ? `${esc(title)} · ` : ""}${esc(prettyCode(game.code))}</p>
 
+      ${hand ? secretHintHtml() : ""}
       <p class="hint">${playerHint(game)}</p>
-      ${notesHtml(game, deal, seat, round)}
+      ${hand ? "" : notesHtml(game, deal, seat, round)}
       ${rescueHtml(game, round)}
       ${languagePicker()}
     </section>`;
 
   bindSecret();
-  bindNotes(game.code, seat, round);
+  bindNotes(game, deal, seat, round);
   bindLanguagePicker();
   document.getElementById("prev").onclick = () => {
     store.set(key, Math.max(1, round - 1));
@@ -4496,6 +4552,7 @@ function viewPass(code) {
   const state = hostState(code);
   const deal = dealRound(game, state.round);
   let seat = 1;
+  setHand(deal.rule.id);
 
   const step = () => {
     if (seat > game.players) {
@@ -4652,6 +4709,7 @@ function render() {
   syncWakeLock(false); // repris par mountTimer si le nouvel écran a un minuteur qui tourne
   delete app.dataset.stage; // posé par les écrans en phases du vidéoprojecteur (setStage)
   document.documentElement.removeAttribute("data-table");
+  document.documentElement.removeAttribute("data-hand");
   stage = null;
   const hash = location.hash.replace(/^#/, "");
   const join = hash.match(/^join-([A-Za-z0-9]+)(?:-(\d+))?(?:~([A-Za-z0-9_-]+))?$/);
@@ -4664,6 +4722,7 @@ function render() {
   applyEdition(...editionOf(route, a));
   const shown = ["host", "debrief", "end", "play", "over", "pass", "guide"].includes(route) && a ? decodeCode(a) : null;
   teamWording = Boolean(shown && isTeamGame(shown.code));
+  if (["join", "play", "over", "pass", "results"].includes(route)) setHand(0);
   switch (route) {
     case "host":
       a ? viewHost(a) : viewHostSetup();

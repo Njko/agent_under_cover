@@ -640,6 +640,8 @@ export default {
   "end.takeawaysLead": { one: "The golden rule practised in this game.", other: "The {n} golden rules practised in this game." },
 
   "join.title": "Join a game",
+  "join.table": "Take your seat at the table",
+  "join.remaining": "Characters left: {n}",
   "join.scan": "The easiest way: scan the QR code on the facilitator's screen with your phone. Otherwise, enter the game code here.",
   "join.submit": "Join",
   "join.incomplete": "The game code has {n} characters.",

@@ -635,6 +635,8 @@ export default {
   "end.takeawaysLead": { one: "Die goldene Regel, die in diesem Spiel geübt wurde.", other: "Die {n} goldenen Regeln, die in diesem Spiel geübt wurden." },
 
   "join.title": "Spiel beitreten",
+  "join.table": "Nimm Platz am Tisch",
+  "join.remaining": "Noch fehlende Zeichen: {n}",
   "join.scan": "Am einfachsten: Scanne mit deinem Handy den QR-Code auf dem Bildschirm der Spielleitung. Oder gib hier den Spielcode ein.",
   "join.submit": "Beitreten",
   "join.incomplete": "Der Spielcode hat {n} Zeichen.",
