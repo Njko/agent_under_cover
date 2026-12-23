@@ -555,6 +555,8 @@ input:disabled + small, label:has(input:disabled) { opacity: 0.6; }
 .seat { width: max(32px, 2em); height: max(32px, 2em); border-radius: 50%; background: var(--primary); color: var(--primary-text); display: flex; align-items: center; justify-content: center; font-weight: 700; flex: none; }
 .score { font-size: var(--fs-s); color: var(--muted); white-space: nowrap; }
 .role { font-weight: 700; font-size: var(--fs-s); padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
+.players .role { display: inline-block; }
+.players .role::first-letter { text-transform: uppercase; }
 .role--civilian { background: var(--win-bg); color: var(--win); }
 .role--undercover { background: var(--danger-bg); color: var(--danger); }
 .game-title { font-weight: 700; font-size: 1.1rem; margin: 0 0 4px; }

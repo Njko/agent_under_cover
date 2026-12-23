@@ -118,6 +118,9 @@ function mixRules(editions) {
 /** Édition d'origine d'une carte, d'après son identifiant (« ops:R1-C03 » → « ops »). */
 export const cardEdition = (card) => card?.id?.split(":")[0];
 
+// En coopératif, on parle de « pratique infiltrée » plutôt que d'undercover (clés « …Coop »).
+const forMode = (mode, key) => (mode === "compet" ? key : `${key}Coop`);
+
 export function validateSettings({ players, undercovers, rules = [1], rounds = 1, mode = "coop", deck = "base", edition = "classique", editions }) {
   if (edition === MIX ? editionsOf({ edition, editions }).length < 2 : !EDITION_IDS.includes(edition)) {
     return t("error.mixEditions");
@@ -126,13 +129,13 @@ export function validateSettings({ players, undercovers, rules = [1], rounds = 1
     return t("error.players", { min: MIN_PLAYERS, max: MAX_PLAYERS });
   }
   if (undercovers !== 1 && undercovers !== 2) {
-    return t("error.undercovers");
+    return t(forMode(mode, "error.undercovers"));
   }
   if (players - undercovers < 2) {
-    return t("error.civilians");
+    return t(forMode(mode, "error.civilians"));
   }
   if (undercovers === 2 && players < MIN_PLAYERS_TWO_UNDERCOVERS) {
-    return t("error.twoUndercovers", { n: MIN_PLAYERS_TWO_UNDERCOVERS });
+    return t(forMode(mode, "error.twoUndercovers"), { n: MIN_PLAYERS_TWO_UNDERCOVERS });
   }
   if (mode === "compet" && players < MIN_COMPET_PLAYERS) {
     return t("error.compet", { n: MIN_COMPET_PLAYERS });
@@ -143,7 +146,7 @@ export function validateSettings({ players, undercovers, rules = [1], rounds = 1
   if (deck === "base" && players > MAX_BASE_PLAYERS) {
     return t("error.baseDeck", { n: MAX_BASE_PLAYERS });
   }
-  const shortage = deckShortage({ players, undercovers, rules, deck, edition, editions });
+  const shortage = deckShortage({ players, undercovers, rules, mode, deck, edition, editions });
   if (shortage) return shortage;
   if (!Number.isInteger(rounds) || rounds < 1 || rounds > MAX_ROUNDS) {
     return t("error.rounds", { max: MAX_ROUNDS });
@@ -155,7 +158,7 @@ export function validateSettings({ players, undercovers, rules = [1], rounds = 1
  * Deux joueurs ne doivent jamais recevoir la même carte : chaque règle jouée doit avoir au moins une
  * bonne pratique par équipier. Renvoie le message à afficher, ou null s'il y a assez de cartes.
  */
-export function deckShortage({ players, undercovers, rules, deck = "base", edition = "classique", editions }) {
+export function deckShortage({ players, undercovers, rules, mode = "coop", deck = "base", edition = "classique", editions }) {
   const civilians = players - undercovers;
   // Une seule édition : le message nomme l'édition et propose le Mégamix (ou moins de joueurs).
   if (edition !== MIX) {
@@ -168,7 +171,7 @@ export function deckShortage({ players, undercovers, rules, deck = "base", editi
   }
   for (const rule of gameRules({ edition, editions }).filter((r) => rules.includes(r.id))) {
     const available = rulePool(rule, deck).civilians.length;
-    if (available < civilians) return t("error.shortage", { id: rule.id, available, civilians });
+    if (available < civilians) return t(forMode(mode, "error.shortage"), { id: rule.id, available, civilians });
   }
   return null;
 }

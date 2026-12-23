@@ -14,8 +14,8 @@ test("t() remplace les paramètres et choisit le pluriel", async () => {
   assert.equal(t("cards.civilianCount", { n: 1 }), "1 bonne pratique");
   assert.equal(t("cards.civilianCount", { n: 0 }), "0 bonne pratique");
   assert.equal(t("cards.civilianCount", { n: 14 }), "14 bonnes pratiques");
-  assert.equal(t("result.found", { ord: 1, pts: 3 }), "Trouvé au 1<sup>er</sup> vote · +3");
-  assert.equal(t("result.found", { ord: 2, pts: 2 }), "Trouvé au 2<sup>e</sup> vote · +2");
+  assert.equal(t("result.found", { ord: 1, pts: 3 }), "Trouvée au 1<sup>er</sup> vote · +3");
+  assert.equal(t("result.found", { ord: 2, pts: 2 }), "Trouvée au 2<sup>e</sup> vote · +2");
   assert.equal(t("clé.inconnue"), "clé.inconnue");
 });
 
@@ -32,6 +32,17 @@ test("chaque clé écrite en toutes lettres dans le code existe dans fr.js", () 
     }
   }
   assert.ok(checked > 200, `seulement ${checked} clés trouvées dans le code`);
+});
+
+test("mode coopératif : « pratique infiltrée », jamais « undercover », dans toutes les langues", async () => {
+  // Textes affichés seulement en coopératif : clés « …Coop » (et équipes), et celles qui n'ont pas de variante.
+  const only = /(Coop(Teams)?|\.coop)$|^(home\.intro|elim\.(designateText|oneLeft|cleared|clearedWorth|undercoverCard)|verdict\..+|banner\.found|score\.tough|setup\.simpleHint|help\.(coop\w+|goalText|pointsLead|debriefText))$/;
+  for (const code of Object.keys(LANGUAGES)) {
+    const { default: dict } = await import(`../js/i18n/${code}.js`);
+    const keys = Object.keys(dict).filter((key) => only.test(key));
+    assert.ok(keys.length > 40, `${code} : seulement ${keys.length} textes vérifiés`);
+    for (const key of keys) assert.doesNotMatch(JSON.stringify(dict[key]), /undercover/i, `${code} : ${key}`);
+  }
 });
 
 test("langue retenue : choix du joueur, puis lien, puis navigateur, puis français", () => {

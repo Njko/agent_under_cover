@@ -285,6 +285,12 @@ function tt(key, params) {
   return text === key || text === `${key}Teams` ? t(key, params) : text;
 }
 
+// Vocabulaire selon le mode : en compétitif, un joueur cache sa carte, c'est l'undercover ; en coopératif,
+// personne ne bluffe, on cherche une carte, « la pratique infiltrée » (clés « …Coop »).
+function tm(coop, key, params) {
+  return t(coop ? `${key}Coop` : key, params);
+}
+
 // Partie en grand groupe (équipes), d'après le lien reçu par ce téléphone, ou l'état de l'animateur.
 function isTeamGame(code) {
   return Boolean(store.get(`teams:${code}`, false) || store.get(`host:${code}`, {}).teams);
@@ -527,8 +533,9 @@ function editionTag(card) {
   return `<p class="card-edition" data-card-edition="${id}"><span class="visually-hidden">${t("card.edition", { name })}</span><span aria-hidden="true">${name}</span></p>`;
 }
 
-function cardHtml({ ruleId, text, kind = "civilian", label, theme, summary, note, card, medal = false }) {
+function cardHtml({ ruleId, text, kind = "civilian", label, theme, summary, note, card, medal = false, coop = false }) {
   // card : objet carte de js/cards.js. Le jeu d'origine de la carte (base ou ext) n'est pas affiché.
+  // coop : vocabulaire du mode coopératif au pied de la carte (voir tm).
   // L'en-tête nomme la règle d'or (numéro et titre), sur toutes les cartes.
   const rule = RULES.find((r) => r.id === ruleId);
   const ruleTheme = theme ?? (rule ? ruleText(rule, "theme") : "");
@@ -542,7 +549,7 @@ function cardHtml({ ruleId, text, kind = "civilian", label, theme, summary, note
       <p class="card-text">${markSubjects(text ?? cardText(card), lang, esc)}</p>
       ${editionTag(card)}
       ${note ? `<p class="card-note">${note}</p>` : ""}
-      ${kind === "undercover" ? `<footer class="card-foot">${t("card.undercover")}</footer>` : ""}
+      ${kind === "undercover" ? `<footer class="card-foot">${tm(coop, "card.undercover")}</footer>` : ""}
       ${label ? `<footer class="card-label">${esc(label)}</footer>` : ""}
     </article>`;
 }
@@ -1675,7 +1682,7 @@ function viewCards(edition) {
             ${undercovers
               .map(
                 (u) => `<div class="uc-pair">
-                  ${cardHtml({ ruleId: r.id, card: u, kind: "undercover" })}
+                  ${cardHtml({ ruleId: r.id, card: u, kind: "undercover", coop: true })}
                   <p class="why"><strong>${t("card.why")}</strong> ${esc(cardText(u, "why"))}</p>
                 </div>`
               )
@@ -1958,9 +1965,9 @@ function viewHostSetup() {
         </fieldset>
 
         <fieldset class="fs-undercovers">
-          <legend>${t("setup.undercovers")}</legend>
-          <label class="radio"><input type="radio" name="undercovers" value="1" ${prefs.undercovers === 1 ? "checked" : ""}> <span>${t("setup.oneUndercover")}</span></label>
-          <label class="radio"><input type="radio" name="undercovers" value="2" ${prefs.undercovers === 2 ? "checked" : ""}> <span>${t("setup.twoUndercovers", { n: MIN_PLAYERS_TWO_UNDERCOVERS })}</span></label>
+          <legend>${tm(prefs.mode !== "compet", "setup.undercovers")}</legend>
+          <label class="radio"><input type="radio" name="undercovers" value="1" ${prefs.undercovers === 1 ? "checked" : ""}> <span>${tm(prefs.mode !== "compet", "setup.oneUndercover")}</span></label>
+          <label class="radio"><input type="radio" name="undercovers" value="2" ${prefs.undercovers === 2 ? "checked" : ""}> <span>${tm(prefs.mode !== "compet", "setup.twoUndercovers", { n: MIN_PLAYERS_TWO_UNDERCOVERS })}</span></label>
         </fieldset>
 
         <p class="error" id="setup-error" role="alert"></p>
@@ -2116,7 +2123,13 @@ function viewHostSetup() {
     two.disabled = players < MIN_PLAYERS_TWO_UNDERCOVERS;
     if (two.disabled && two.checked) one.checked = true;
     form.querySelector(".fs-mode").hidden = simple();
-    form.querySelector(".fs-undercovers").hidden = simple();
+    const field = form.querySelector(".fs-undercovers");
+    field.hidden = simple();
+    // Le nom des cartes à démasquer suit le mode choisi (undercover ou pratique infiltrée).
+    const coop = form.elements.mode.value !== "compet";
+    field.querySelector("legend").textContent = tm(coop, "setup.undercovers");
+    one.nextElementSibling.innerHTML = tm(coop, "setup.oneUndercover");
+    two.nextElementSibling.innerHTML = tm(coop, "setup.twoUndercovers", { n: MIN_PLAYERS_TWO_UNDERCOVERS });
   };
   form.addEventListener("change", syncUcCards);
   syncUcCards();
@@ -2164,7 +2177,9 @@ function viewHostSetup() {
     ["error.rounds", ".fs-rounds"],
     ["error.compet", ".fs-mode"],
     ["error.twoUndercovers", ".fs-undercovers"],
+    ["error.twoUndercoversCoop", ".fs-undercovers"],
     ["error.undercovers", ".fs-undercovers"],
+    ["error.undercoversCoop", ".fs-undercovers"],
   ];
   const clearSetupError = () => {
     errorEl.textContent = "";
@@ -2344,15 +2359,18 @@ function viewHost(code) {
           .map((r) => {
             const out = state.eliminated.includes(r.seat);
             const revealed = out || result;
-            // Coopératif : un équipier désigné à tort est disculpé et reste en jeu.
-            const status = !out ? "" : ` · ${t(coop ? (r.role === "undercover" ? "host.unmasked" : "host.cleared") : "host.eliminated")}`;
+            // Coopératif : une bonne pratique désignée à tort est hors de cause, son joueur reste en jeu.
+            // Une seule mention, pour laisser la place au prénom sur un téléphone.
+            const role = coop
+              ? t(out && r.role === "civilian" ? "host.cleared" : `role.${r.role}Coop`)
+              : `${t(`role.${r.role}`)}${out ? ` · ${t("host.eliminated")}` : ""}`;
             return `
             <li class="${out && !coop ? "out" : ""} ${justRevealed?.code === code && justRevealed.seat === r.seat ? "row-just" : ""}">
               <span class="seat">${r.seat}</span>
               <button type="button" class="player-name" data-edit-names><span class="player-name-text">${esc(playerName(state, r.seat))}</span>${pencil}<span class="visually-hidden"> – ${t(state.teams ? "stage.teamNames" : "stage.names")}</span></button>
               ${
                 revealed
-                  ? `<span class="role role--${r.role}">${t(`role.${r.role}`)}${status}</span>`
+                  ? `<span class="role role--${r.role}">${role}</span>`
                   : coop
                     ? `<button class="btn btn--small" data-eliminate="${r.seat}">${t("host.designate")}</button>`
                     : `<button class="btn btn--small btn--danger" data-eliminate="${r.seat}">${t("host.eliminate")}</button>`
@@ -2968,7 +2986,7 @@ function verdictCardHtml(rule, r, name, turned) {
     <div class="verdict-card ${turned ? "is-turned" : ""}">
       <div class="verdict-inner">
         <div class="verdict-front" ${turned ? 'aria-hidden="true"' : ""}>${cardHtml({ ruleId: rule.id, card: r.card, medal: true })}</div>
-        <div class="verdict-back verdict-back--${uc ? "uc" : "ok"}" ${turned ? "" : 'aria-hidden="true"'}>${uc ? MASK : uiIcon("check", "verdict-mask")}<strong>${t(uc ? "role.undercover" : "host.cleared")}</strong></div>
+        <div class="verdict-back verdict-back--${uc ? "uc" : "ok"}" ${turned ? "" : 'aria-hidden="true"'}>${uc ? MASK : uiIcon("check", "verdict-mask")}<strong>${t(uc ? "role.undercoverCoop" : "host.cleared")}</strong></div>
       </div>
       <span class="verdict-name">${esc(name)}</span>
     </div>`;
@@ -3165,7 +3183,7 @@ function editNames(code, game) {
 // fitReadCards). La carte undercover est entourée de rouge, comme au Résultat, avec à sa droite un
 // encart qui dit pourquoi elle enfreint la règle. Plusieurs undercovers : carte, encart, carte,
 // encart… en panorama.
-function debriefTableHtml(rule, title, cards, note = "") {
+function debriefTableHtml(rule, title, cards, { coop, note = "" }) {
   const items = cards
     .map(
       ({ card, label, uc, why }) => `
@@ -3174,7 +3192,7 @@ function debriefTableHtml(rule, title, cards, note = "") {
             <div class="flip-face flip-back" aria-hidden="true">${backImg(rule, "back", { lazy: false })}</div>
             <div class="flip-face flip-front">${cardHtml({ ruleId: rule.id, card, label, medal: isTable() })}</div>
           </div></div>
-          ${uc ? `<span class="read-card-tag">${t("role.undercover")}</span>` : ""}
+          ${uc ? `<span class="read-card-tag">${tm(coop, "role.undercover")}</span>` : ""}
         </li>
         ${why ? `<li class="read-why"><p class="why"><strong class="read-why-title">${t("card.why")}</strong> ${esc(why)}</p></li>` : ""}`
     )
@@ -3194,17 +3212,18 @@ function viewDebriefStage(code, game, deal, shown, { label, holders, distributed
   // Partie terminée : on revoit les cartes, sans l'étape Discussion.
   const phases = review ? STAGE_DEBRIEF.filter((p) => p !== "talk") : STAGE_DEBRIEF;
   const phase = s.stageDebrief?.round === shown && phases.includes(s.stageDebrief.phase) ? s.stageDebrief.phase : "uc";
+  const stepLabel = (p) => (p === "uc" ? tm(game.mode === "coop", "stage.debrief.uc") : t(`stage.debrief.${p}`));
   setStage("debrief");
 
   const body = {
     uc: () =>
       debriefTableHtml(
         rule,
-        t("debrief.undercovers", { n: deal.undercovers.length }),
+        tm(game.mode === "coop", "debrief.undercovers", { n: deal.undercovers.length }),
         deal.undercovers.map((u) => ({ card: u, label: holders(u), uc: true, why: cardText(u, "why") })),
-        unplayed ? `<p class="stage-out">${t("debrief.unplayedNote")}</p>` : ""
+        { coop: game.mode === "coop", note: unplayed ? `<p class="stage-out">${t("debrief.unplayedNote")}</p>` : "" }
       ),
-    civ: () => debriefTableHtml(rule, t("debrief.civilians"), distributed.map((c) => ({ card: c, label: holders(c) }))),
+    civ: () => debriefTableHtml(rule, tm(game.mode === "coop", "debrief.civilians"), distributed.map((c) => ({ card: c, label: holders(c) })), { coop: game.mode === "coop" }),
     talk: () => `
       <div class="stage-questions">
         <div>
@@ -3222,9 +3241,9 @@ function viewDebriefStage(code, game, deal, shown, { label, holders, distributed
   const ctl = {
     phases,
     phase,
-    label: (p) => t(`stage.debrief.${p}`),
+    label: stepLabel,
     locked: () => false,
-    go: (p) => saveStagePhase(code, "stageDebrief", { round: shown, phase: p }, t(`stage.debrief.${p}`)),
+    go: (p) => saveStagePhase(code, "stageDebrief", { round: shown, phase: p }, stepLabel(p)),
     after: () => app.querySelector(".stage-end .stage-main")?.click(),
   };
 
@@ -3404,7 +3423,7 @@ function readCardsHtml(state, deal, { phase = "debate", result = null } = {}) {
             <div class="flip-face flip-back" ${revealed ? 'aria-hidden="true"' : ""}>${backImg(rule, "back", { lazy: false })}</div>
             <div class="flip-face flip-front" ${revealed ? "" : 'aria-hidden="true"'}>${cardHtml({ ruleId: rule.id, card: r.card, label: playerName(state, seat), medal: isTable() })}</div>
           </div></div>
-          ${uc ? `<span class="read-card-tag">${t("role.undercover")}</span>` : ""}
+          ${uc ? `<span class="read-card-tag">${t("role.undercoverCoop")}</span>` : ""}
           ${
             // Vote : on désigne en touchant la carte (bouton posé sur toute la carte).
             phase === "vote" && !out
@@ -3640,7 +3659,7 @@ function stagePlayer(state, r, coop, revealed) {
   const status = out ? t(coop ? (r.role === "undercover" ? "host.unmasked" : "host.cleared") : "host.eliminated") : "";
   const seat = `<span class="seat" aria-hidden="true">${r.seat}</span>`;
   if (revealed || out) {
-    const role = revealed ? `<span class="role role--${r.role}">${t(`role.${r.role}`)}</span>` : "";
+    const role = revealed ? `<span class="role role--${r.role}">${tm(coop, `role.${r.role}`)}</span>` : "";
     return `<li class="stage-player stage-player--out ${out && !coop ? "out" : ""}">${seat}<span class="stage-player-name">${name}</span>${role}${status ? `<span class="stage-status">${status}</span>` : ""}</li>`;
   }
   return `<li class="stage-player">
@@ -3835,17 +3854,17 @@ function viewDebrief(code, { round, names, back, mySeat = null, unplayed = false
 
       ${unplayed ? `<p class="hint unplayed-note">${t("debrief.unplayedNote")}</p>` : ""}
       <div class="debrief-uc ${deal.undercovers.length > 1 ? "debrief-uc--multi" : ""}">
-      <h2>${t("debrief.undercovers", { n: deal.undercovers.length })}</h2>
+      <h2>${tm(game.mode === "coop", "debrief.undercovers", { n: deal.undercovers.length })}</h2>
       ${deal.undercovers
         .map(
-          (u) => `${cardHtml({ ruleId: rule.id, card: u, kind: "undercover", label: holders(u) })}
+          (u) => `${cardHtml({ ruleId: rule.id, card: u, kind: "undercover", label: holders(u), coop: game.mode === "coop" })}
       <p class="why"><strong>${t("card.why")}</strong> ${esc(cardText(u, "why"))}</p>`
         )
         .join("")}
       </div>
 
       <div class="debrief-civ">
-      <h2>${t("debrief.civilians")}</h2>
+      <h2>${tm(game.mode === "coop", "debrief.civilians")}</h2>
       <div class="grid">
         ${distributed.map((c) => cardHtml({ ruleId: rule.id, card: c, label: holders(c) })).join("")}
       </div>
@@ -3907,7 +3926,7 @@ function recapHtml(game, names, results, mySeat, roundHref, hint = true) {
                         : `${t("round.n", { round })} · <span class="rule-name">${esc(ruleText(deal.rule, "theme"))}</span>`
                     }</p>
                     <p class="small">${
-                      res === "n" ? t("results.unplayed") : t("results.undercover", { names: esc(undercovers.join(", ")) })
+                      res === "n" ? t("results.unplayed") : tm(game.mode === "coop", "results.undercover", { names: esc(undercovers.join(", ")) })
                     }</p>
                   </div>
                   <span class="result result--${resultClass(res)}">${resultLabel(res)}</span>

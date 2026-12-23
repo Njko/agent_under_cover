@@ -14,39 +14,44 @@ export const CHANGELOG = [
     title: "Le vidéoprojecteur devient la table",
     items: [
       "En mode Présentation, tout l'écran est maintenant la table de jeu, à la couleur de la règle d'or. Les textes sont plus grands et un seul bouton « Menu » réunit toutes les commandes.",
-      "Au vote en coopératif, touchez la carte désignée : elle s'affiche en grand et l'équipe la retourne pour savoir si c'est l'undercover.",
+      "Au vote en coopératif, touchez la carte désignée : elle s'affiche en grand et l'équipe la retourne pour savoir si c'est la pratique infiltrée.",
       "La fin de partie tient en un seul écran : score, règles d'or travaillées et QR code des résultats.",
+      "En mode coopératif, on ne cherche plus « l'undercover » mais « la pratique infiltrée » : c'est une carte qu'on démasque, pas une personne. Le mode compétitif garde l'undercover.",
     ],
     en: {
       title: "The projector becomes the table",
       items: [
         "In Presentation mode, the whole screen is now the game table, in the colour of the golden rule. Text is larger and a single “Menu” button holds every command.",
-        "In the cooperative vote, tap the chosen card: it appears full size and the team turns it over to find out whether it is the undercover.",
+        "In the cooperative vote, tap the chosen card: it appears full size and the team turns it over to find out whether it is the rogue practice.",
         "The end of the game fits on one screen: score, golden rules covered and results QR code.",
+        "In cooperative mode, you no longer look for “the undercover” but for “the rogue practice”: you unmask a card, not a person. Competitive mode keeps the undercover.",
       ],
     },
     de: {
       title: "Der Beamer wird zum Spieltisch",
       items: [
         "Im Präsentationsmodus ist jetzt der ganze Bildschirm der Spieltisch, in der Farbe der goldenen Regel. Die Texte sind größer, und eine einzige Schaltfläche „Menü“ enthält alle Befehle.",
-        "Tippen Sie bei der kooperativen Abstimmung auf die gewählte Karte: Sie erscheint groß, und das Team dreht sie um, um zu sehen, ob es der Undercover ist.",
+        "Tippen Sie bei der kooperativen Abstimmung auf die gewählte Karte: Sie erscheint groß, und das Team dreht sie um, um zu sehen, ob es die eingeschleuste Praxis ist.",
         "Das Spielende passt auf einen Bildschirm: Punkte, behandelte goldene Regeln und QR-Code der Ergebnisse.",
+        "Im kooperativen Modus wird nicht mehr „der Undercover“, sondern „die eingeschleuste Praxis“ gesucht: Entlarvt wird eine Karte, keine Person. Der kompetitive Modus behält den Undercover.",
       ],
     },
     it: {
       title: "Il proiettore diventa il tavolo",
       items: [
         "In modalità Presentazione, tutto lo schermo è ora il tavolo di gioco, nel colore della regola d'oro. I testi sono più grandi e un solo pulsante « Menu » riunisce tutti i comandi.",
-        "Nel voto cooperativo, toccate la carta indicata: appare in grande e la squadra la gira per sapere se è l'undercover.",
+        "Nel voto cooperativo, toccate la carta indicata: appare in grande e la squadra la gira per sapere se è la pratica infiltrata.",
         "La fine della partita sta in una sola schermata: punteggio, regole d'oro affrontate e QR code dei risultati.",
+        "In modalità cooperativa non si cerca più « l'undercover » ma « la pratica infiltrata »: si smaschera una carta, non una persona. La modalità competitiva mantiene l'undercover.",
       ],
     },
     es: {
       title: "El proyector se convierte en la mesa",
       items: [
         "En modo Presentación, toda la pantalla es ahora la mesa de juego, del color de la regla de oro. Los textos son más grandes y un solo botón «Menú» reúne todos los comandos.",
-        "En el voto cooperativo, tocad la carta señalada: aparece en grande y el equipo le da la vuelta para saber si es el undercover.",
+        "En el voto cooperativo, tocad la carta señalada: aparece en grande y el equipo le da la vuelta para saber si es la práctica infiltrada.",
         "El final de la partida cabe en una sola pantalla: puntuación, reglas de oro trabajadas y código QR de los resultados.",
+        "En modo cooperativo ya no se busca «el undercover», sino «la práctica infiltrada»: se desenmascara una carta, no a una persona. El modo competitivo conserva el undercover.",
       ],
     },
   },

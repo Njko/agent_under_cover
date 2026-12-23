@@ -282,6 +282,8 @@
   :root[data-table] .verdict-mask { width: 56%; height: auto; }
   :root[data-table] .verdict-back--ok .verdict-mask { width: 34%; }
   :root[data-table] .verdict-back strong { font-family: var(--display); font-weight: 800; font-stretch: 80%; font-size: calc(var(--card-w) * 0.155); line-height: 1; overflow-wrap: normal; hyphens: none; }
+  /* « Eingeschleuste » : le plus long mot des cinq langues, à garder dans le filet de la carte. */
+  :root[data-table] .verdict-back--uc strong:lang(de) { font-size: calc(var(--card-w) * 0.122); }
   :root[data-table] .verdict-back--ok strong { padding-inline: 1.6rem; }
   :root[data-table] .verdict-back strong::first-letter { text-transform: uppercase; }
   :root[data-table] .verdict-name {
