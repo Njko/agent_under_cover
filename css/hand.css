@@ -26,7 +26,7 @@
 :root[data-hand="7"] { --felt: var(--rule7); --line: var(--rule7-accent); }
 
 /* Tout ce qui est en papier reprend des couleurs claires, y compris en thème sombre. */
-:root[data-hand] :is(.card, .modal-box, .settings-menu, .recap li, .takeaways-list li, .rescue-panel, .seat-btn, .lang-pick select, .code-input, .why) {
+:root[data-hand] :is(.card, .modal-box, .settings-menu, .recap li, .takeaways-list li, .rescue-panel, .seat-btn, .lang-pick select, .code-input, .why, .tour-pop, .update-banner) {
   --bg: #f3f5f9; --surface: var(--paper); --text: var(--ink); --muted: #4d5870; --border: #d3dae7; --primary: #00008f; --primary-text: #fff; --press-bg: #dfe3f8;
   --danger: #b0141f; --danger-bg: #fde4e5; --danger-text: #fff; --win: #1b7a43; --win-bg: #e3f4ea; --focus: #00008f; --why-bg: #fff5f5;
   --card-bg: var(--paper); --card-text: var(--ink); --card-tint: #fff; --card-foot: #16314f; --card-muted: #4d5870;
@@ -42,7 +42,7 @@
 :root[data-hand] body::before { inset: max(7px, env(safe-area-inset-top)) 7px 7px; border: 1.5px solid rgb(255 255 255 / 0.85); border-radius: 26px; }
 :root[data-hand] body::after { inset: calc(max(7px, env(safe-area-inset-top)) + 5px) 12px 12px; border: 2.5px solid var(--line); border-radius: 21px; }
 /* La barre fait partie du tapis : elle défile avec lui au lieu de couper le cadre. */
-:root[data-hand] .topbar { position: relative; background: none; padding: calc(max(7px, env(safe-area-inset-top)) + 15px) 27px 0; font-family: var(--display); }
+:root[data-hand] .topbar { position: relative; background: none !important; padding: calc(max(7px, env(safe-area-inset-top)) + 15px) 27px 0; font-family: var(--display); }
 :root[data-hand] :is(.menu-toggle, .topbar-help) { border-width: 1.5px; }
 :root[data-hand] .menu-toggle { border-radius: 10px; }
 :root[data-hand] :is(.menu-toggle[aria-expanded="true"], .topbar-help--open) { color: var(--felt); }
@@ -135,6 +135,7 @@
 :root[data-hand] .secret :is(.card-note, .card-foot) { order: 2; }
 :root[data-hand] .secret .card-note { margin: 4cqw 0 0; padding: 0.6rem 0.7rem; font-size: 0.98rem; line-height: 1.35; background: color-mix(in srgb, var(--felt) 9%, var(--paper)); border-left-color: var(--felt); }
 :root[data-hand] .secret .card-foot { margin: 3cqw 0 0; padding: 0; border: 0; color: var(--danger); font-family: var(--display); font-size: 1.05rem; letter-spacing: 0.04em; }
+:root[data-hand] .secret .card-edition { order: 2; margin: 4cqw 0 0; }
 :root[data-hand] .secret .card-summary { order: 3; margin: 5cqw 0 0; padding: 3cqw 0 0; background: none; border: 0; border-top: 1.5px solid var(--border); color: var(--muted); font-size: 0.95rem; font-style: normal; line-height: 1.3; }
 /* Compétitif : la consigne du rôle prend la place de l'énoncé de la règle, déjà projeté. */
 :root[data-hand] .secret .card:has(.card-note) .card-summary { display: none; }
@@ -182,6 +183,7 @@
 /* --- Manche revue depuis les résultats --- */
 :root[data-hand] .debrief-head h1 { font-size: 1.7rem; margin: 0.2rem 0 0.4rem; }
 :root[data-hand] .debrief-head .rule-summary { font-style: normal; color: #fff; }
+:root[data-hand] #app[data-view="debrief"] .debrief-civ .card-head { display: none; }
 :root[data-hand] #app[data-view="debrief"] .card { border: 0; box-shadow: var(--shade); }
 :root[data-hand] #app[data-view="debrief"] .card-text { font-size: 1.12rem; }
 :root[data-hand] #app[data-view="debrief"] .card-foot { border: 0; color: var(--danger); }
