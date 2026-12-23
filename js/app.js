@@ -1843,26 +1843,27 @@ function viewHostSetup() {
     .sort((a, b) => a - b)
     .map((seat) => cleanName(prefs.names[seat]))
     .filter(Boolean);
-  app.innerHTML = `
-    <section>
-      <h1>${t("setup.title")}</h1>
-      <form id="setup" class="form">
+  // Hors low-tech, « Préparez la table » (css/setup.css) : le nécessaire d'abord, les règles d'or en cartes.
+  const fresh = !isLowTech();
+  document.documentElement.toggleAttribute("data-setup", fresh);
+  const part = {
+    title: `
         <label class="fs-title" for="game-title"><span>${t("setup.gameTitle")}</span>
           <input id="game-title" name="title" class="name" maxlength="${MAX_TITLE_LENGTH}" autocomplete="off" placeholder="${t("setup.gameTitlePlaceholder")}" aria-describedby="game-title-hint">
           <small class="hint" id="game-title-hint">${t("setup.gameTitleHint")}</small>
-        </label>
-
+        </label>`,
+    size: `
         <fieldset class="fs-size">
           <legend>${t("setup.size")}</legend>
           ${["small", "large"]
             .map(
               (id) => `
           <label class="radio mode-pick"><input type="radio" name="size" value="${id}" ${(prefs.size === "large") === (id === "large") ? "checked" : ""}>
-            <span><strong>${t(`setup.size${id === "large" ? "Large" : "Small"}`)}</strong><br><small>${t(`setup.size${id === "large" ? "Large" : "Small"}Hint`)}</small></span></label>`
+            <span><strong>${t(`setup.size${id === "large" ? "Large" : "Small"}`)}</strong><br><small>${t(`setup.size${id === "large" ? "Large" : "Small"}${fresh ? "Short" : "Hint"}`)}</small></span></label>`
             )
             .join("")}
-        </fieldset>
-
+        </fieldset>`,
+    setup: `
         <fieldset class="fs-setup">
           <legend>${t("setup.setup")}</legend>
           ${["simple", "advanced"]
@@ -1872,8 +1873,8 @@ function viewHostSetup() {
             <span><strong>${t(`setup.${id}`)}</strong><br><small>${t(`setup.${id}Hint`)}</small></span></label>`
             )
             .join("")}
-        </fieldset>
-
+        </fieldset>`,
+    edition: `
         <fieldset class="fs-edition" data-mix="${prefs.edition === MIX}">
           <legend>${t("setup.edition")}</legend>
           <div class="edition-switch">
@@ -1897,16 +1898,16 @@ function viewHostSetup() {
             ).join("")}
           </div>
           <p class="hint" id="edition-hint"></p>
-        </fieldset>
-
+        </fieldset>`,
+    mode: `
         <fieldset class="fs-mode">
           <legend>${t("setup.mode")}</legend>
           <label class="radio mode-pick"><input type="radio" name="mode" value="coop" ${prefs.mode !== "compet" ? "checked" : ""}>
-            <span>${t("setup.coop")}<br><small>${t("setup.coopHint")}</small></span></label>
+            <span>${t("setup.coop")}<br><small>${t(fresh ? "setup.coopShort" : "setup.coopHint")}</small></span></label>
           <label class="radio mode-pick"><input type="radio" name="mode" value="compet" ${prefs.mode === "compet" ? "checked" : ""}>
-            <span>${t("setup.compet")}<br><small>${t("setup.competHint")}</small></span></label>
-        </fieldset>
-
+            <span>${t("setup.compet")}<br><small>${t(fresh ? "setup.competShort" : "setup.competHint", { n: MIN_COMPET_PLAYERS })}</small></span></label>
+        </fieldset>`,
+    players: `
         <fieldset class="fs-players">
           <legend id="players-legend">${t("setup.players")}</legend>
           <div class="stepper" data-target="players">
@@ -1929,8 +1930,8 @@ function viewHostSetup() {
                 </div>`
               : ""
           }
-        </fieldset>
-
+        </fieldset>`,
+    rounds: `
         <fieldset class="fs-rounds">
           <legend>${t("setup.rounds")}</legend>
           <div class="stepper" data-target="rounds">
@@ -1939,9 +1940,9 @@ function viewHostSetup() {
             <button type="button" data-step="1" aria-label="${t("setup.roundsMore")}">+</button>
           </div>
           <p class="hint" id="rounds-duration" aria-live="polite"></p>
-          <p class="hint">${t("setup.roundsHint")}</p>
-        </fieldset>
-
+          ${fresh ? "" : `<p class="hint">${t("setup.roundsHint")}</p>`}
+        </fieldset>`,
+    rules: `
         <fieldset class="fs-rules fs-rules--collapsed">
           <legend>${t("setup.rules")}</legend>
           ${/* Petits écrans : choix replié en une ligne de résumé, déplié à la demande. */ ""}
@@ -1967,13 +1968,25 @@ function viewHostSetup() {
           <label class="radio"><input type="radio" name="ordered" value="1" ${prefs.ordered ? "checked" : ""}> <span>${t("setup.ordered")}</span></label>
           </div>
           <p class="rules-hint" id="rules-hint" aria-live="polite"></p>
-        </fieldset>
-
+        </fieldset>`,
+    undercovers: `
         <fieldset class="fs-undercovers">
           <legend>${tm(prefs.mode !== "compet", "setup.undercovers")}</legend>
           <label class="radio"><input type="radio" name="undercovers" value="1" ${prefs.undercovers === 1 ? "checked" : ""}> <span>${tm(prefs.mode !== "compet", "setup.oneUndercover")}</span></label>
           <label class="radio"><input type="radio" name="undercovers" value="2" ${prefs.undercovers === 2 ? "checked" : ""}> <span>${tm(prefs.mode !== "compet", "setup.twoUndercovers", { n: MIN_PLAYERS_TWO_UNDERCOVERS })}</span></label>
-        </fieldset>
+        </fieldset>`,
+  };
+  const pick = (...names) => names.map((name) => part[name]).join("\n");
+  app.innerHTML = `
+    <section>
+      ${fresh ? `<div class="setup-head"><h1>${t("setup.table")}</h1><a class="btn btn--small" href="#/">${t("common.close")}</a></div>` : `<h1>${t("setup.title")}</h1>`}
+      <form id="setup" class="form">
+        ${
+          fresh
+            ? `<div class="setup-col">${pick("size", "players", "rounds", "setup", "mode", "undercovers")}</div>
+               <div class="setup-col">${pick("rules", "edition", "title")}</div>`
+            : pick("title", "size", "setup", "edition", "mode", "players", "rounds", "rules", "undercovers")
+        }
 
         <p class="error" id="setup-error" role="alert"></p>
         ${/* Pied du formulaire : la case de déclaration reste collée au bouton de validation, visible en bas
@@ -2027,7 +2040,7 @@ function viewHostSetup() {
     const teams = large();
     form.querySelector(".fs-players").dataset.teams = teams;
     document.getElementById("players-legend").textContent = t(teams ? "setup.teams" : "setup.players");
-    document.getElementById("players-hint").textContent = t(teams ? "setup.teamsHint" : "setup.playersHint");
+    document.getElementById("players-hint").textContent = t(`setup.${teams ? "teams" : "players"}${fresh ? "Short" : "Hint"}`, { min: MIN_PLAYERS, max: MAX_PLAYERS });
     document.getElementById("players-less").setAttribute("aria-label", t(teams ? "setup.teamsLess" : "setup.playersLess"));
     document.getElementById("players-more").setAttribute("aria-label", t(teams ? "setup.teamsMore" : "setup.playersMore"));
     form.elements.players.setAttribute("aria-label", t(teams ? "setup.teamsCount" : "setup.playersCount"));
@@ -2090,7 +2103,7 @@ function viewHostSetup() {
 
   // Compare le nombre de manches au nombre de règles choisies : toutes ne seront pas forcément jouées.
   const syncRulesHint = () => {
-    document.getElementById("rounds-duration").textContent = t("setup.duration", {
+    document.getElementById("rounds-duration").textContent = t(fresh ? "setup.durationShort" : "setup.duration", {
       duration: workshopDuration(Number(form.elements.rounds.value) || 1),
     });
     const hint = document.getElementById("rules-hint");
@@ -4710,6 +4723,7 @@ function render() {
   delete app.dataset.stage; // posé par les écrans en phases du vidéoprojecteur (setStage)
   document.documentElement.removeAttribute("data-table");
   document.documentElement.removeAttribute("data-hand");
+  document.documentElement.removeAttribute("data-setup");
   stage = null;
   const hash = location.hash.replace(/^#/, "");
   const join = hash.match(/^join-([A-Za-z0-9]+)(?:-(\d+))?(?:~([A-Za-z0-9_-]+))?$/);

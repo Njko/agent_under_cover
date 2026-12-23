@@ -11,6 +11,15 @@
 export const CHANGELOG = [
   {
     date: "2026-12-23",
+    title: "Préparez la table",
+    items: ["La création de partie est plus simple à lire : le groupe, les joueurs et les manches d'abord, et les règles d'or se choisissent en touchant leurs cartes."],
+    en: { title: "Set the table", items: ["Creating a game is easier to read: group, players and rounds come first, and you choose the golden rules by tapping their cards."] },
+    de: { title: "Tisch vorbereiten", items: ["Das Erstellen eines Spiels ist übersichtlicher: zuerst Gruppe, Spieler und Runden, und die goldenen Regeln werden durch Antippen ihrer Karten ausgewählt."] },
+    it: { title: "Preparate il tavolo", items: ["La creazione della partita è più facile da leggere: prima il gruppo, i giocatori e le manche, e le regole d'oro si scelgono toccando le loro carte."] },
+    es: { title: "Preparad la mesa", items: ["Crear una partida es más fácil de leer: primero el grupo, los jugadores y las rondas, y las reglas de oro se eligen tocando sus cartas."] },
+  },
+  {
+    date: "2026-12-23",
     title: "Le téléphone devient la main du joueur",
     items: [
       "Sur le téléphone, chaque manche prend la couleur de sa règle d'or. La carte et son bouton tiennent sur un écran, avec un texte plus grand.",
