@@ -11,6 +11,7 @@ const ASSETS = [
   "css/table.css",
   "css/hand.css",
   "css/setup.css",
+  "css/home.css",
   "css/polices/bricolage-grotesque.woff2",
   "css/polices/atkinson-hyperlegible-next.woff2",
   "js/boot.js",
