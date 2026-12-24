@@ -41,6 +41,7 @@ npm run k8s:render     # rendu Kustomize des manifestes Kubernetes
 | `css/hand.css` | Habillage « main du joueur » des écrans du joueur (hors low-tech) : rejoindre, ma carte, passer le téléphone, résultats |
 | `css/setup.css` | Habillage « Préparez la table » de la création de partie (hors low-tech) |
 | `css/home.css` | Accueil hors low-tech, « la couverture du jeu » (`data-home`, sur le tapis de `css/hand.css`) |
+| `css/pages.css` | Habillage « le livret du jeu » de « Comment jouer ? », « Toutes les cartes » et « Nouveautés » (`data-page` posé par `render()`, hors low-tech) |
 | `sw.js` | Service worker (hors ligne), `VERSION` du cache |
 | `manifest.webmanifest`, `icons/`, `img/pwa/` | Application installable (PWA) : manifeste, icônes PNG (générées par `scripts/icones.py`), captures d'écran en français (`scripts/captures.mjs`). La tuile « Installer l'application » et le bandeau de mise à jour sont dans `js/app.js` |
 | `vendor/qrcode.min.js` | Bibliothèque QR, hébergée localement |

@@ -12,11 +12,14 @@ export const CHANGELOG = [
   {
     date: "2026-12-24",
     title: "Un nouvel accueil",
-    items: ["L'accueil devient la couverture du jeu : le titre, créer ou rejoindre une partie, et les sept règles d'or en éventail."],
-    en: { title: "A new home screen", items: ["The home screen becomes the cover of the game: the title, create or join a game, and the seven golden rules fanned out."] },
-    de: { title: "Eine neue Startseite", items: ["Die Startseite wird zum Titelbild des Spiels: der Titel, Spiel erstellen oder beitreten, und die sieben goldenen Regeln als Fächer."] },
-    it: { title: "Una nuova pagina iniziale", items: ["La pagina iniziale diventa la copertina del gioco: il titolo, creare o raggiungere una partita, e le sette regole d'oro a ventaglio."] },
-    es: { title: "Una nueva página de inicio", items: ["El inicio se convierte en la portada del juego: el título, crear una partida o unirse a ella, y las siete reglas de oro en abanico."] },
+    items: [
+      "L'accueil devient la couverture du jeu : le titre, créer ou rejoindre une partie, et les sept règles d'or en éventail.",
+      "« Comment jouer ? », « Toutes les cartes » et « Nouveautés » suivent le même style.",
+    ],
+    en: { title: "A new home screen", items: ["The home screen becomes the cover of the game: the title, create or join a game, and the seven golden rules fanned out.", "“How to play”, “All the cards” and “What's new” follow the same style."] },
+    de: { title: "Eine neue Startseite", items: ["Die Startseite wird zum Titelbild des Spiels: der Titel, Spiel erstellen oder beitreten, und die sieben goldenen Regeln als Fächer.", "„Spielanleitung“, „Alle Karten“ und „Neuigkeiten“ folgen demselben Stil."] },
+    it: { title: "Una nuova pagina iniziale", items: ["La pagina iniziale diventa la copertina del gioco: il titolo, creare o raggiungere una partita, e le sette regole d'oro a ventaglio.", "«Come si gioca?», «Tutte le carte» e «Novità» seguono lo stesso stile."] },
+    es: { title: "Una nueva página de inicio", items: ["El inicio se convierte en la portada del juego: el título, crear una partida o unirse a ella, y las siete reglas de oro en abanico.", "«¿Cómo se juega?», «Todas las cartas» y «Novedades» siguen el mismo estilo."] },
   },
   {
     date: "2026-12-23",

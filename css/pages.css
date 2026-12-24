@@ -1,0 +1,185 @@
+/* =============================================================================================
+   « Le livret du jeu » : habillage des pages à lire (Comment jouer ?, Toutes les cartes, Nouveautés).
+   Actif quand <html> porte data-page (render, js/app.js), hors low-tech. Le papier remplit l'écran,
+   comme à la création de partie (css/setup.css) ; le tapis et le double filet du dos de carte marquent
+   ce qui est une carte. Les couleurs du papier viennent du thème (clair ou sombre). Les deux polices
+   sont déclarées dans css/table.css.
+   ============================================================================================= */
+:root[data-page] {
+  --display: "Bricolage Grotesque", system-ui, sans-serif;
+  --reading: "Atkinson Hyperlegible Next", system-ui, sans-serif;
+  --page: clamp(1.1rem, 4.4vw, 3.5rem); /* marge de la page */
+  --gold: #f4c442; --ink: #10172b;
+}
+@media (prefers-color-scheme: light) { :root[data-page]:not([data-theme="dark"]) { --bg: #f7f9fc; --surface: #fff; --text: #10172b; --muted: #4d5870; --border: #b9c4d8; } }
+:root[data-page][data-theme="light"] { --bg: #f7f9fc; --surface: #fff; --text: #10172b; --muted: #4d5870; --border: #b9c4d8; }
+:root[data-page] body { font-family: var(--reading); font-size: 1.08rem; line-height: 1.45; }
+:root[data-page] #app { max-width: 80rem; padding: 0 var(--page) 3rem; }
+:root[data-page] main :is(h1, h2, h3, .btn, .chip, .help-chip, .help-toc-link, .back-text strong) { font-family: var(--display); }
+:root[data-page] main h1 { font-weight: 800; font-stretch: 85%; letter-spacing: -0.012em; line-height: 0.98; text-wrap: balance; }
+:root[data-page] main :is(.catalog, .prose) > h1 { margin: 1.5rem 0 1rem; font-size: clamp(2.6rem, 6vw, 4.2rem); }
+:root[data-page] main .btn { min-height: 3rem; border-radius: 0.6rem; font-size: 1.1rem; font-weight: 700; }
+
+/* --- Comment jouer ? : la couverture du livret ---------------------------------------------------- */
+:root[data-page] .help { max-width: none; }
+:root[data-page] .help-hero {
+  position: relative; margin: 0 calc(-1 * var(--page)); padding: 2.2rem calc(var(--page) + 0.7rem) 2.3rem; border-radius: 0;
+  background: radial-gradient(ellipse at 60% 45%, color-mix(in srgb, var(--bar) 86%, #fff), var(--bar) 65%);
+}
+:root[data-page] .help-hero::before, :root[data-page] .help-hero::after { content: ""; position: absolute; pointer-events: none; }
+:root[data-page] .help-hero::before { inset: 7px; border: 1.5px solid rgb(255 255 255 / 0.85); border-radius: 22px; }
+:root[data-page] .help-hero::after { inset: 12px; border: 2.5px solid var(--gold); border-radius: 17px; }
+:root[data-page] .help-kicker { font-family: var(--display); font-size: 1.15rem; font-weight: 700; letter-spacing: 0; text-transform: none; color: #fff; }
+:root[data-page] .help-hero h1 { margin: 0.5rem 0 1rem; font-size: clamp(2.4rem, 11vw, 3.4rem); }
+:root[data-page] .help-goal { padding: 0; border: 0; background: none; font-size: 1.2rem; }
+:root[data-page] .help-goal strong { color: inherit; }
+:root[data-page] .help-learn { gap: 0.7rem; margin-top: 1.4rem; font-size: 1.12rem; }
+:root[data-page] .help-learn li::before { width: 1.2rem; height: auto; background: none; color: #fff; font-family: var(--display); font-size: 1.5rem; font-weight: 800; line-height: 1.05; justify-content: flex-start; }
+:root[data-page] .help-facts { gap: 0.6rem; margin-top: 1.3rem; }
+:root[data-page] .help-facts li { padding: 0.25rem 0.7rem; border: 1.5px solid rgb(255 255 255 / 0.7); border-radius: 0.5rem; background: none; color: #fff; font-size: 1rem; }
+
+:root[data-page] .help-chips { margin: 0 calc(-1 * var(--page)); padding: 1rem var(--page) 0.2rem; }
+:root[data-page] .help-chip { border: 2px solid var(--primary); border-radius: 0.6rem; font-size: 1.02rem; }
+:root[data-page] .help-h2 { margin: 2.8rem 0 0.5rem; font-size: clamp(1.7rem, 3vw, 2.2rem); font-weight: 800; font-stretch: 90%; line-height: 1.05; }
+:root[data-page] .help-lead { margin-bottom: 1.2rem; font-size: 1.1rem; }
+
+/* Les quatre étapes : quatre cartes, au double filet du dos. Le rouge est réservé à l'undercover. */
+:root[data-page] .help-step--r1 { --line: var(--rule1-accent); }
+:root[data-page] .help-step--r4 { --line: var(--rule4-accent); }
+:root[data-page] .help-step--r6 { --line: var(--rule6-accent); }
+:root[data-page] .help-step--alert { --c: var(--rule5); --line: var(--rule5-accent); }
+:root[data-page] .help-steps { gap: 1rem; }
+:root[data-page] .help-step { position: relative; gap: 0.9rem; padding: 1.5rem 1.4rem; border: 0; border-radius: 0.9rem; background: var(--c); color: #fff; box-shadow: 0 3px 0 rgb(4 10 30 / 0.3); }
+:root[data-page] .help-step::before, :root[data-page] .help-step::after { content: ""; position: absolute; pointer-events: none; }
+:root[data-page] .help-step::before { inset: 6px; border: 1.5px solid rgb(255 255 255 / 0.85); border-radius: 0.65rem; }
+:root[data-page] .help-step::after { inset: 10px; border: 2px solid var(--line); border-radius: 0.45rem; }
+:root[data-page] .help-step .help-pic { width: 3rem; height: 3rem; border-radius: 0; background: none; }
+:root[data-page] .help-step .help-pic svg { width: 2.6rem; height: 2.6rem; }
+:root[data-page] .help-step h3 { font-size: 1.5rem; font-weight: 800; line-height: 1.1; }
+:root[data-page] .help-step h3 small { margin-bottom: 0.1rem; font-size: 1rem; font-weight: 700; letter-spacing: 0; text-transform: none; color: #fff; }
+:root[data-page] .help-step p { margin-top: 0.5rem; }
+:root[data-page] .help-who { margin-top: 0.7rem; padding: 0; background: none; color: #fff; font-size: 1rem; }
+
+/* Préparer l'atelier : sur le papier, les quatre nombres en grand. */
+:root[data-page] .help-prep { margin-top: 3rem; padding: 1.8rem 0 0; border: 0; border-top: 3px solid var(--primary); border-radius: 0; background: none; }
+:root[data-page] .help-tag { padding: 0; background: none; color: var(--muted); font-size: 1.05rem; font-weight: 700; letter-spacing: 0; text-transform: none; }
+:root[data-page] .help-prep .help-h2 { margin-top: 0.1rem; }
+:root[data-page] .help-needs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.1rem 1.4rem; margin: 1.1rem 0 1.6rem; }
+:root[data-page] .help-needs li { padding: 0; border: 0; background: none; font-size: 1rem; line-height: 1.3; }
+:root[data-page] .help-needs strong { margin-bottom: 0.15rem; font-family: var(--display); font-size: 1.9rem; font-weight: 800; line-height: 1.05; color: var(--primary); }
+:root[data-page] .help-check { gap: 1.2rem; }
+:root[data-page] .help-check li { column-gap: 1rem; }
+:root[data-page] .help-check li::before { width: 1.6rem; height: auto; background: none; color: var(--primary); font-family: var(--display); font-size: 2rem; font-weight: 800; line-height: 1; justify-content: flex-start; align-items: flex-start; }
+:root[data-page] .help-check strong { font-family: var(--display); font-size: 1.2rem; }
+:root[data-page] .help-cta { margin-top: 1.5rem; }
+:root[data-page] .help-cta .btn { min-height: 3.6rem; padding-inline: 1.7rem; font-size: 1.3rem; }
+
+/* Deux modes : deux feuilles, le titre sur la couleur du mode. */
+:root[data-page] .help-modes { gap: 1.2rem; }
+:root[data-page] .help-mode { border: 2px solid var(--c); border-radius: 0.9rem; }
+:root[data-page] .help-mode header { padding: 1rem 1.2rem 1.1rem; }
+:root[data-page] .help-mode h3 { font-size: 1.5rem; font-weight: 800; }
+:root[data-page] .help-mode header p { font-size: 1.05rem; }
+:root[data-page] .help-badge { padding: 0.15rem 0.6rem; border-radius: 0.4rem; font-size: 0.95rem; }
+:root[data-page] .help-mode ul { padding: 1.1rem 1.3rem 1.3rem 2.3rem; gap: 0.6rem; }
+
+/* Les points sont en or, comme sur la piste de score. */
+:root[data-page] .help-points { gap: 0.6rem; }
+:root[data-page] .help-points li { padding: 0; border: 0; background: none; color: var(--text); font-size: 1rem; }
+:root[data-page] .help-points strong { display: grid; place-items: center; width: 3.6rem; height: 3.6rem; margin: 0 auto 0.4rem; box-sizing: border-box; border-radius: 50%; background: var(--gold); color: var(--ink); font-family: var(--display); font-size: 1.9rem; font-weight: 800; }
+:root[data-page] .help-points li:last-child strong { border: 2px solid var(--border); background: none; color: var(--muted); }
+:root[data-page] .help-note { margin-top: 1.1rem; font-size: 1.05rem; }
+:root[data-page] .help-debrief { padding: 0; border: 0; background: none; font-size: 1.1rem; }
+:root[data-page] .help-debrief .help-pic { border-radius: 0.6rem; }
+:root[data-page] .help-more { margin-top: 1.2rem; padding: 0; border: solid var(--border); border-width: 1.5px 0; border-radius: 0; background: none; }
+:root[data-page] .help-more summary { min-height: 3.2rem; font-family: var(--display); font-size: 1.12rem; }
+
+@media (min-width: 1024px) {
+  :root[data-page] .help-hero { margin: 1.2rem 0 0; padding: 3.2rem 3.4rem; border-radius: 1.6rem; gap: 3.5rem; }
+  :root[data-page] .help-hero h1 { font-size: clamp(3rem, 4.6vw, 4.4rem); }
+  :root[data-page] .help-goal { font-size: 1.3rem; }
+  :root[data-page] .help-layout { grid-template-columns: 12.5rem minmax(0, 1fr); gap: 3rem; }
+  :root[data-page] .help-toc { margin-top: 2.9rem; }
+  :root[data-page] .help-toc-title { font-family: var(--reading); font-size: 1rem; font-weight: 400; letter-spacing: 0; text-transform: none; padding-left: 0.9rem; }
+  :root[data-page] .help-toc-link { border-radius: 0; font-size: 1.08rem; }
+  :root[data-page] .help-toc-link[aria-current] { background: none; font-weight: 800; }
+  :root[data-page] .help-step { padding: 1.7rem 1.5rem 1.6rem; gap: 1.1rem; }
+  :root[data-page] .help-needs { max-width: 26rem; }
+  :root[data-page] .help-prep { gap: 0.5rem 3.5rem; }
+  :root[data-page] .help-check { align-self: start; margin-top: 0.3rem; }
+  :root[data-page] .help-bottom { gap: 3.5rem; }
+}
+/* Quatre cartes de front demandent de la place : deux par deux avant. */
+@media (min-width: 600px) and (max-width: 1239px) { :root[data-page] .help-steps { grid-template-columns: 1fr 1fr; } }
+
+/* Mode Présentation : l'unité rem est agrandie, les colonnes sont moins nombreuses. */
+@media (min-width: 1024px) {
+  :root[data-present][data-page] .help-steps { grid-template-columns: 1fr 1fr; }
+  :root[data-present][data-page] .help-step { grid-template-columns: auto minmax(0, 1fr); }
+  :root[data-present][data-page] .help-prep { display: block; }
+  :root[data-present][data-page] .help-needs { max-width: none; }
+  :root[data-present][data-page] :is(.help-modes, .help-bottom) { grid-template-columns: minmax(0, 1fr); gap: 1.2rem; }
+}
+
+/* --- Toutes les cartes : une bande par règle d'or, à sa couleur ------------------------------------ */
+:root[data-page] .catalog > .chips { margin: 0 calc(-1 * var(--page)); padding: 0 calc(var(--page) + 1.5rem) 0 var(--page); }
+:root[data-page] .catalog .chip { min-height: 3rem; border: 2px solid var(--primary); border-radius: 0.6rem; background: var(--surface); color: var(--primary); font-size: 1.08rem; font-weight: 700; }
+:root[data-page] .catalog .chip[aria-current="true"] { background: var(--primary); color: var(--primary-text); }
+:root[data-page] .catalog-actions { margin-top: 1rem; }
+:root[data-page] .catalog-actions + .hint { margin: 0.5rem 0 1.5rem; font-size: 1rem; }
+:root[data-page] .rule-section { border: 0; margin-bottom: 0.7rem; }
+:root[data-page] .rule-section[data-rule="1"] { --felt: var(--rule1); --line: var(--rule1-accent); }
+:root[data-page] .rule-section[data-rule="2"] { --felt: var(--rule2); --line: var(--rule2-accent); }
+:root[data-page] .rule-section[data-rule="3"] { --felt: var(--rule3); --line: #9b6bff; }
+:root[data-page] .rule-section[data-rule="4"] { --felt: var(--rule4); --line: var(--rule4-accent); }
+:root[data-page] .rule-section[data-rule="5"] { --felt: var(--rule5); --line: var(--rule5-accent); }
+:root[data-page] .rule-section[data-rule="6"] { --felt: var(--rule6); --line: var(--rule6-accent); }
+:root[data-page] .rule-section[data-rule="7"] { --felt: var(--rule7); --line: var(--rule7-accent); }
+:root[data-page] .rule-toggle { position: relative; gap: 1.1rem; min-height: 5.6rem; padding: 1rem 1.5rem 1rem 1.4rem; border-radius: 0.8rem; background: var(--felt); color: #fff; }
+:root[data-page] .rule-toggle::before { content: ""; position: absolute; inset: 6px; border: 2px solid var(--line); border-radius: 0.5rem; pointer-events: none; }
+:root[data-page] .rule-toggle:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+@media (hover: hover) { :root[data-page] .rule-toggle:hover { background: color-mix(in srgb, var(--felt) 88%, #fff); } }
+:root[data-page] .rule-section-title { gap: 0.15rem; }
+/* Le numéro et le nom sur deux lignes : le nom garde toute la largeur. */
+:root[data-page] .rule-section-title .rule-title { font-family: var(--reading); font-size: 1rem; font-weight: 400; line-height: 1.25; border: 0; padding: 0; }
+:root[data-page] .rule-title .rule-name { display: block; margin: 0.05rem 0 0.1rem; font-family: var(--display); font-size: clamp(1.3rem, 2.2vw, 1.65rem); font-weight: 700; line-height: 1.1; }
+:root[data-page] .rule-sep { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+/* L'illustration seule, cadrée dans le dos de carte : son nom est écrit à côté. */
+:root[data-page] #app[data-view="cards"] .rule-toggle .back--thumb { position: relative; flex: none; width: 4.2rem; height: 4.2rem; border-radius: 50%; overflow: hidden; filter: none; box-shadow: none; }
+:root[data-page] .rule-toggle .back--thumb img { position: absolute; left: 50%; top: 50%; width: 6.6rem; height: 9.2rem; max-width: none; transform: translate(-50%, -34%); }
+:root[data-page] .rule-toggle .back--thumb .back-text { display: none; }
+:root[data-page] .rule-section-title small { font-family: var(--reading); font-size: 1rem; line-height: 1.3; color: rgb(255 255 255 / 0.9); text-wrap: balance; }
+:root[data-page] .rule-panel { padding: 1.2rem 0 1.4rem; }
+:root[data-page] .rule-panel .rule-summary { font-size: 1.2rem; font-style: normal; color: var(--text); }
+:root[data-page] .cards-sub { margin: 1.5rem 0 0.8rem; font-size: 1.4rem; font-weight: 700; }
+:root[data-page] #app[data-view="cards"] .grid { gap: 1rem; }
+:root[data-page] #app[data-view="cards"] .card { border-radius: 0.8rem; }
+:root[data-page] .card-rule-title { font-family: var(--display); }
+:root[data-page] .card-rule-num { font-size: 0.95rem; font-weight: 400; letter-spacing: 0; text-transform: none; }
+:root[data-page] #app[data-view="cards"] .card-foot { padding-top: 0; border: 0; color: var(--danger); font-family: var(--display); font-size: 1.05rem; font-weight: 700; letter-spacing: 0; text-transform: none; text-align: left; }
+@media (max-width: 420px) {
+  :root[data-page] .rule-toggle { gap: 0.7rem; padding-inline: 1.1rem 1rem; }
+  :root[data-page] #app[data-view="cards"] .rule-toggle .back--thumb { width: 3.2rem; height: 3.2rem; }
+  :root[data-page] .rule-toggle .back--thumb img { width: 5rem; height: 7rem; }
+  :root[data-page] .rule-toggle::after { margin-right: 0.3rem; }
+}
+@media (max-width: 359px) {
+  :root[data-page] .rule-title .rule-name { font-size: 1.15rem; }
+  :root[data-page] .rule-title .rule-name:lang(de) { font-size: 0.98rem; font-stretch: 85%; }
+}
+
+/* --- Nouveautés : la date à gauche, ce qui a changé à droite --------------------------------------- */
+:root[data-page="nouveautes"] #app { max-width: 64rem; }
+:root[data-page] .prose > p:first-of-type { margin: 0 0 1.6rem; font-size: 1.15rem; color: var(--muted); }
+:root[data-page] .prose h2 { margin: 0; padding-top: 1.1rem; border-top: 2px solid var(--border); font-size: 1.4rem; font-weight: 800; line-height: 1.15; }
+:root[data-page] .prose h2:first-of-type { border-top: 3px solid var(--primary); }
+:root[data-page] .prose ul { margin: 0.6rem 0 1.8rem; padding: 0; list-style: none; }
+:root[data-page] .prose li { margin: 0 0 0.8rem; max-width: 68ch; }
+:root[data-page] .prose li strong { font-family: var(--display); }
+@media (min-width: 760px) {
+  :root[data-page] .prose { display: grid; grid-template-columns: 15.5rem minmax(0, 1fr); }
+  :root[data-page] .prose h2 { padding-right: 1.5rem; }
+  :root[data-page] .prose > :is(h1, p) { grid-column: 1 / -1; }
+  :root[data-page] .prose ul { margin: 0; padding: 1.15rem 0 1.2rem; border-top: 2px solid var(--border); }
+  :root[data-page] .prose h2:first-of-type + ul { border-top: 3px solid var(--primary); }
+}

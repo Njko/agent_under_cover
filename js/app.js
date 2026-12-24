@@ -1697,7 +1697,7 @@ function viewCards(edition) {
             <button type="button" class="rule-toggle" aria-expanded="${opened.has(r.id)}" aria-controls="rule-panel-${r.id}">
               ${backImg(r, "back back--thumb", { small: true })}
               <span class="rule-section-title">
-                <span class="rule-title">${t("rule.n", { id: r.id })} · <span class="rule-name">${esc(ruleText(r, "theme"))}</span></span>
+                <span class="rule-title">${t("rule.n", { id: r.id })}<span class="rule-sep"> · </span><span class="rule-name">${esc(ruleText(r, "theme"))}</span></span>
                 <small>${t("cards.civilianCount", { n: civilians.length })} · ${t("cards.undercoverCount", { n: undercovers.length })}</small>
               </span>
             </button>
@@ -4756,6 +4756,7 @@ function render() {
   document.documentElement.removeAttribute("data-hand");
   document.documentElement.removeAttribute("data-setup");
   document.documentElement.removeAttribute("data-home");
+  document.documentElement.removeAttribute("data-page");
   stage = null;
   const hash = location.hash.replace(/^#/, "");
   const join = hash.match(/^join-([A-Za-z0-9]+)(?:-(\d+))?(?:~([A-Za-z0-9_-]+))?$/);
@@ -4769,6 +4770,8 @@ function render() {
   const shown = ["host", "debrief", "end", "play", "over", "pass", "guide"].includes(route) && a ? decodeCode(a) : null;
   teamWording = Boolean(shown && isTeamGame(shown.code));
   if (["join", "play", "over", "pass", "results"].includes(route)) setHand(0);
+  // Pages à lire (css/pages.css), hors low-tech : le livret du jeu.
+  if (["rules", "cards", "nouveautes"].includes(route) && !isLowTech()) document.documentElement.dataset.page = route;
   switch (route) {
     case "host":
       a ? viewHost(a) : viewHostSetup();

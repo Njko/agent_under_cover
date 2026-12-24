@@ -198,7 +198,7 @@ Structure :
 
 | Fichier | Rôle |
 | --- | --- |
-| `index.html`, `css/style.css`, `css/table.css`, `css/hand.css`, `css/setup.css`, `css/home.css` | Page unique, design mobile-first, CSP en balise meta |
+| `index.html`, `css/style.css`, `css/table.css`, `css/hand.css`, `css/setup.css`, `css/home.css`, `css/pages.css` | Page unique, design mobile-first, CSP en balise meta |
 | `js/boot.js` | Applique le mode low-tech et le mode Présentation avant le premier affichage |
 | `js/app.js` | Écrans (accueil, animateur, joueur, débrief, fin de partie, règles, catalogue, guide de l'animateur), vidéoprojecteur en étapes, minuteur |
 | `js/demo.js` | Visite guidée : projecteur et bulle d'explication |
