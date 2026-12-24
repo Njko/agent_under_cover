@@ -715,6 +715,7 @@ export default {
   "home.rescueLink": "Ein Spiel mit seinem Code fortsetzen",
   "resume.title": "Ein Spiel fortsetzen",
   "resume.intro": "Bitten Sie eine Person, Ihnen den Code und die Runde auf ihrem Handy vorzulesen (Link „Die Spielleitung braucht deine Hilfe, um das Spiel wiederherzustellen?“ unter ihrer Karte).",
+  "resume.invalid": "Dieser Code ist ungültig. Bitten Sie den Spieler, ihn noch einmal vorzulesen.",
   "resume.found": "Spiel gefunden: {summary}",
   "resume.rounds": {"one": "{n} Runde", "other": "{n} Runden"},
   "resume.round": "Aktuelle Runde",

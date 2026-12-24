@@ -1,6 +1,6 @@
 /* =============================================================================================
    « La main du joueur » : habillage des écrans du joueur (rejoindre, ma carte, passer le téléphone,
-   résultats), sur téléphone comme sur ordinateur. Actif quand <html> porte data-hand (setHand,
+   résultats) et du guide de l'animateur, sur téléphone comme sur ordinateur. Actif quand <html> porte data-hand (setHand,
    js/app.js), hors low-tech. Même langage que css/table.css, qui déclare les deux polices : tapis à la
    couleur de la règle d'or (data-hand = son numéro, 0 = couleur de l'édition), double filet du dos de
    carte, cartes et boutons en papier. L'or marque les points et qui parle ; le rouge, seulement
@@ -204,6 +204,32 @@
   :root[data-hand]:not([data-lowtech]) .modal:not([hidden]) .modal-box:has(.notes) { animation: hand-sheet 0.25s cubic-bezier(0.2, 0.8, 0.2, 1); }
 }
 @keyframes hand-sheet { from { transform: translateY(2.5rem); opacity: 0; } }
+
+/* --- Guide de l'animateur (#/guide) : le tapis de la manche, le déroulé sur une feuille ------------- */
+:root[data-hand] .guide { max-width: 44rem; margin: 0 auto; }
+:root[data-hand] .guide h1 { margin: 1rem 0 0.6rem; font-size: clamp(2.2rem, 10.5vw, 3.2rem); }
+:root[data-hand] .guide > :is(.small, .hint) { margin: 0 0 0.7rem; font-size: 1.05rem; color: #fff; }
+:root[data-hand] .guide .round-switch { width: 100%; margin: 1.3rem 0; padding: 0.7rem 0; justify-content: space-between; border: solid rgb(255 255 255 / 0.4); border-width: 1.5px 0; }
+:root[data-hand] .guide .round-switch strong { display: block; font-family: var(--display); font-size: 1.7rem; font-weight: 800; }
+:root[data-hand] main .guide .round-switch .btn { position: static; min-width: 54px; min-height: 48px; border-color: rgb(255 255 255 / 0.75); text-decoration: none; font-size: 1.3rem; }
+:root[data-hand] main .guide .round-switch .btn:disabled { visibility: hidden; }
+:root[data-hand] .guide-rule { align-items: center; gap: 1rem; margin: 0; }
+:root[data-hand] .guide-back { width: 5.4rem; filter: drop-shadow(0 4px 8px rgb(4 10 30 / 0.45)); }
+:root[data-hand] .guide .round-theme { margin: 0 0 0.3rem; font-size: 1.45rem; font-weight: 700; line-height: 1.1; color: #fff; }
+:root[data-hand] .guide .round-theme span { display: block; margin: 0 0 0.15rem; padding: 0; background: none; color: #fff; font-family: var(--reading); font-size: 1rem; font-weight: 400; letter-spacing: 0; text-transform: none; }
+:root[data-hand] .guide .rule-summary { margin: 0; font-style: normal; color: #fff; }
+:root[data-hand] .guide h2 { margin: 1.9rem 0 0.7rem; font-size: 1.5rem; font-weight: 700; line-height: 1.1; }
+:root[data-hand] .guide-steps { gap: 0; padding: 0.3rem 1.1rem; border-radius: 12px; background: var(--paper); color: var(--ink); box-shadow: var(--shade); }
+:root[data-hand] .guide-steps li { gap: 0.8rem; padding: 0.95rem 0; border: 0; border-radius: 0; background: none; }
+:root[data-hand] .guide-steps li + li { border-top: 1.5px solid #d3dae7; }
+:root[data-hand] .guide-steps li::before { width: 1.3rem; height: auto; align-items: flex-start; justify-content: flex-start; border-radius: 0; background: none; color: var(--felt); font-family: var(--display); font-size: 1.6rem; font-weight: 800; line-height: 1; }
+:root[data-hand] .guide-steps li strong:first-child { font-family: var(--display); }
+:root[data-hand] .guide-question { padding: 0; border: 0; border-radius: 0; background: none; font-size: 1.25rem; line-height: 1.35; }
+:root[data-hand] .guide-keys { gap: 0.7rem; }
+:root[data-hand] .guide kbd { border: 0; background: var(--paper); color: var(--ink); }
+:root[data-hand] .guide-names { border: solid rgb(255 255 255 / 0.4); border-width: 1.5px 0; }
+:root[data-hand] .guide-names summary { font-family: var(--display); font-size: 1.15rem; }
+:root[data-hand] .guide-names ol { padding-bottom: 0.8rem; }
 
 /* Écran bas (petits téléphones) : le code et son bouton d'abord, l'éventail s'efface. */
 @media (max-height: 640px) {

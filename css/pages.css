@@ -1,5 +1,6 @@
 /* =============================================================================================
-   « Le livret du jeu » : habillage des pages à lire (Comment jouer ?, Toutes les cartes, Nouveautés).
+   « Le livret du jeu » : habillage des pages à lire (Comment jouer ?, Toutes les cartes, Nouveautés)
+   et de « Reprendre une partie ».
    Actif quand <html> porte data-page (render, js/app.js), hors low-tech. Le papier remplit l'écran,
    comme à la création de partie (css/setup.css) ; le tapis et le double filet du dos de carte marquent
    ce qui est une carte. Les couleurs du papier viennent du thème (clair ou sombre). Les deux polices
@@ -183,3 +184,31 @@
   :root[data-page] .prose ul { margin: 0; padding: 1.15rem 0 1.2rem; border-top: 2px solid var(--border); }
   :root[data-page] .prose h2:first-of-type + ul { border-top: 3px solid var(--primary); }
 }
+
+/* --- Reprendre une partie : le code lu par un joueur, puis la manche -------------------------------- */
+:root[data-page="reprendre"] #app[data-view="reprendre"] { max-width: 46rem; }
+:root[data-page] main .resume { display: block; margin: 0; }
+:root[data-page] .resume > h1 { margin: 1.5rem 0 0.9rem; font-size: clamp(2.5rem, 6vw, 4.2rem); }
+:root[data-page] .resume > .hint { margin: 0 0 1.6rem; font-size: 1.12rem; }
+:root[data-page] .resume label { font-family: var(--display); font-size: 1.4rem; font-weight: 700; }
+:root[data-page] .code-input { min-height: 4rem; margin-top: 0.5rem; border: 2px solid var(--primary); border-radius: 0.65rem; background: var(--surface); font-family: var(--display); font-size: clamp(1.4rem, 7vw, 2.2rem); font-weight: 800; letter-spacing: 0.08em; }
+:root[data-page] .code-input::placeholder { color: var(--muted); font-weight: 400; opacity: 0.75; }
+:root[data-page] #resume-error { font-size: 1.05rem; }
+:root[data-page] #resume-details { display: grid; gap: 1.6rem; }
+:root[data-page] #resume-details:empty { display: none; }
+:root[data-page] #resume-details .hint { margin: 0; font-size: 1.05rem; }
+:root[data-page] #resume-details .resume-found { color: var(--text); font-size: 1.12rem; }
+:root[data-page] .resume-existing { padding: 0.8rem 1rem; border: 2px solid var(--border); border-radius: 0.65rem; }
+:root[data-page] .resume fieldset { display: grid; gap: 0.6rem; min-width: 0; margin: 0; padding: 0; border: 0; }
+:root[data-page] .resume fieldset[hidden] { display: none; }
+/* Un legend flottant devient un élément ordinaire de la grille du fieldset. */
+:root[data-page] .resume legend { float: left; padding: 0; font-family: var(--display); font-size: 1.4rem; font-weight: 700; line-height: 1.15; }
+:root[data-page] .stepper { gap: 0.3rem; align-items: center; }
+:root[data-page] .stepper button { width: 3rem; height: 3rem; border: 2px solid var(--primary); border-radius: 0.6rem; background: var(--surface); color: var(--primary); font-weight: 700; }
+:root[data-page] .stepper input { width: 4rem; padding: 0; border: 0; border-radius: 0.4rem; background: transparent; color: var(--text); font-family: var(--display); font-size: 2.1rem; font-weight: 800; line-height: 3rem; }
+:root[data-page] .resume-points { gap: 0.9rem; }
+:root[data-page] .resume-row { gap: 0.5rem; }
+:root[data-page] .resume-row-name { font-family: var(--display); font-size: 1.15rem; }
+:root[data-page] .resume-row .chip { min-width: 3rem; min-height: 3rem; border: 2px solid var(--primary); border-radius: 0.6rem; background: var(--surface); color: var(--primary); font-size: 1.15rem; font-weight: 700; }
+:root[data-page] .resume-row .chip[aria-pressed="true"] { background: var(--primary); color: var(--primary-text); }
+:root[data-page] main .resume-submit { min-height: 3.8rem; font-size: 1.3rem; }

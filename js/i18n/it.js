@@ -715,6 +715,7 @@ export default {
   "home.rescueLink": "Riprendere una partita dal suo codice",
   "resume.title": "Riprendere una partita",
   "resume.intro": "Chiedete a un giocatore di leggervi il codice e il turno mostrati sul suo telefono (link « L'animatore ha bisogno del tuo aiuto per recuperare la partita? », sotto la sua carta).",
+  "resume.invalid": "Questo codice non è valido. Chiedete al giocatore di rileggerlo.",
   "resume.found": "Partita ritrovata: {summary}",
   "resume.rounds": {"one": "{n} turno", "other": "{n} turni"},
   "resume.round": "Turno in corso",

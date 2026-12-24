@@ -716,6 +716,7 @@ export default {
   "home.rescueLink": "Reprendre une partie avec son code",
   "resume.title": "Reprendre une partie",
   "resume.intro": "Demandez à un joueur de vous lire le code et la manche affichés sur son téléphone (lien « L'animateur a besoin de ton aide pour récupérer la partie ? », sous sa carte).",
+  "resume.invalid": "Ce code n'est pas valide. Demandez au joueur de vous le relire.",
   "resume.found": "Partie retrouvée : {summary}",
   "resume.rounds": {"one": "{n} manche", "other": "{n} manches"},
   "resume.round": "Manche en cours",

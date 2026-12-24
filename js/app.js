@@ -4152,13 +4152,14 @@ function viewGuide(code, token) {
   const mode = coop ? "coop" : "compet";
   const last = round >= game.rounds;
   const title = gameTitle(game.code);
+  setHand(rule.id); // le téléphone de l'animateur prend la couleur de la manche, comme celui des joueurs
   const steps = [
     t("guide.step.join", { round }),
     t(`guide.step.talk.${mode}`, { name: esc(nameOf(deal.starter)) }),
     t(`guide.step.debate.${mode}`),
     t(`guide.step.vote.${mode}`),
     t("guide.step.result"),
-    t("guide.step.debrief"),
+    tm(coop, "guide.step.debrief"),
     t(last ? "guide.step.end" : "guide.step.next"),
   ];
 
@@ -4372,7 +4373,7 @@ function viewResume(prefill) {
     if (!g) {
       game = null;
       details.innerHTML = "";
-      if (raw.replace(/\s/g, "").length >= CODE_LENGTH) errorEl.textContent = t("join.invalid");
+      if (raw.replace(/\s/g, "").length >= CODE_LENGTH) errorEl.textContent = t("resume.invalid");
       return;
     }
     if (game?.code === g.code) return;
@@ -4771,7 +4772,7 @@ function render() {
   teamWording = Boolean(shown && isTeamGame(shown.code));
   if (["join", "play", "over", "pass", "results"].includes(route)) setHand(0);
   // Pages à lire (css/pages.css), hors low-tech : le livret du jeu.
-  if (["rules", "cards", "nouveautes"].includes(route) && !isLowTech()) document.documentElement.dataset.page = route;
+  if (["rules", "cards", "nouveautes", "reprendre"].includes(route) && !isLowTech()) document.documentElement.dataset.page = route;
   switch (route) {
     case "host":
       a ? viewHost(a) : viewHostSetup();

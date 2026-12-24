@@ -715,6 +715,7 @@ export default {
   "home.rescueLink": "Retomar una partida con su código",
   "resume.title": "Retomar una partida",
   "resume.intro": "Pida a un jugador que le lea el código y la ronda que aparecen en su teléfono (enlace «¿El animador necesita tu ayuda para recuperar la partida?», bajo su carta).",
+  "resume.invalid": "Este código no es válido. Pedid al jugador que os lo lea de nuevo.",
   "resume.found": "Partida encontrada: {summary}",
   "resume.rounds": {"one": "{n} ronda", "other": "{n} rondas"},
   "resume.round": "Ronda en curso",

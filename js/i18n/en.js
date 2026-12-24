@@ -720,6 +720,7 @@ export default {
   "home.rescueLink": "Resume a game from its code",
   "resume.title": "Resume a game",
   "resume.intro": "Ask a player to read you the code and the round shown on their phone (link “The facilitator needs your help to recover the game?”, below their card).",
+  "resume.invalid": "This code is not valid. Ask the player to read it to you again.",
   "resume.found": "Game found: {summary}",
   "resume.rounds": {"one": "{n} round", "other": "{n} rounds"},
   "resume.round": "Current round",
