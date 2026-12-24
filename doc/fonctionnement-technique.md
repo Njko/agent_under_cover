@@ -129,7 +129,7 @@ Toutes les requêtes sont des `GET` vers le site de l'application :
 
 | Fichiers | Quand |
 | --- | --- |
-| `index.html`, `css/style.css`, `css/table.css`, `css/hand.css`, `css/setup.css`, `css/home.css`, `css/pages.css`, `js/boot.js`, `js/app.js`, `js/game.js`, `js/cards.js`, `js/changelog.js`, `js/icons.js`, `js/declaration.js` | À l'ouverture |
+| `index.html`, `css/style.css`, `css/table.css`, `css/hand.css`, `css/host.css`, `css/setup.css`, `css/home.css`, `css/pages.css`, `js/boot.js`, `js/app.js`, `js/game.js`, `js/cards.js`, `js/changelog.js`, `js/icons.js`, `js/declaration.js` | À l'ouverture |
 | `css/polices/*.woff2` | Écrans du vidéoprojecteur (mode Présentation), et mise en cache pour le hors ligne |
 | `js/xlsx.js` | Uniquement au clic sur « Exporter en Excel » (catalogue) : le classeur est créé sur l'appareil, rien n'est envoyé |
 | `img/dos/regle-N-mini.webp`, `img/dos/regle-N.webp` | Selon les écrans affichés (aucune en mode low-tech) |

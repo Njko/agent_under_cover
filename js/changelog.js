@@ -11,6 +11,15 @@
 export const CHANGELOG = [
   {
     date: "2026-12-24",
+    title: "La table de l'animateur",
+    items: ["Sans le mode Présentation aussi, sur ordinateur comme sur téléphone, la manche, le débrief et la fin de partie se jouent sur le tapis, à la couleur de la règle d'or. Sur téléphone, le QR code passe en bas une fois la partie lancée."],
+    en: { title: "The facilitator's table", items: ["Without Presentation mode too, on a computer or a phone, the round, the debrief and the end of the game are played on the felt, in the colour of the golden rule. On a phone, the QR code moves to the bottom once the game is under way."] },
+    de: { title: "Der Tisch der Spielleitung", items: ["Auch ohne Präsentationsmodus, am Computer wie auf dem Handy, finden Runde, Nachbesprechung und Spielende auf dem Spieltuch statt, in der Farbe der goldenen Regel. Auf dem Handy rückt der QR-Code nach unten, sobald das Spiel läuft."] },
+    it: { title: "Il tavolo dell'animatore", items: ["Anche senza la modalità presentazione, su computer e telefono, la manche, il debriefing e la fine della partita si giocano sul tappeto, nel colore della regola d'oro. Sul telefono, il codice QR passa in basso una volta iniziata la partita."] },
+    es: { title: "La mesa del animador", items: ["También sin el modo presentación, en ordenador y en móvil, la ronda, el debate final y el fin de la partida se juegan sobre el tapete, con el color de la regla de oro. En el móvil, el código QR pasa abajo una vez empezada la partida."] },
+  },
+  {
+    date: "2026-12-24",
     title: "Un nouvel accueil",
     items: [
       "L'accueil devient la couverture du jeu : le titre, créer ou rejoindre une partie, et les sept règles d'or en éventail.",

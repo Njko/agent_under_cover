@@ -2354,8 +2354,9 @@ function viewHost(code) {
       </div>`;
   const pencil = `<svg class="player-name-edit" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M4 20h4L19 9l-4-4L4 16v4Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>`;
 
-  app.innerHTML = `
-    <section class="host">
+  // Pour rejoindre la partie : à droite sur grand écran. Sur téléphone, la manche d'abord ; le QR code suit
+  // son titre à la première manche, quand les joueurs arrivent, puis passe en bas. Le low-tech garde le sien en haut.
+  const share = `
       <aside class="host-side" aria-label="${t("host.joinAria")}">
       ${wide ? timer : ""}
       <div class="share share--compact">
@@ -2368,8 +2369,13 @@ function viewHost(code) {
           <button class="btn btn--small" id="seat-qrs">${tt("host.seatQrs")}</button>
         </div>
       </div>
-      </aside>
+      </aside>`;
+  const sharePlace = wide || isLowTech() ? "first" : state.round === 1 && !result && !state.eliminated.length ? "round" : "last";
+  setHand(deal.rule.id);
 
+  app.innerHTML = `
+    <section class="host">
+      ${sharePlace === "first" ? share : ""}
       <div class="host-main">
       <div class="round-bar">
         ${backImg(deal.rule, "back back--round", { lazy: false, small: true })}
@@ -2387,6 +2393,7 @@ function viewHost(code) {
           }
         </div>
       </div>
+      ${sharePlace === "round" ? share : ""}
 
       ${
         result
@@ -2431,6 +2438,7 @@ function viewHost(code) {
 
       ${result ? "" : actions}
       ${lastRound ? "" : `<div class="host-foot"><button class="btn btn--small" id="end-now">${t("host.endNow")}</button></div>`}
+      ${sharePlace === "last" ? share : ""}
       </div>
     </section>`;
 
@@ -2540,7 +2548,7 @@ function setStage(name) {
   document.documentElement.removeAttribute("data-hand"); // manche revue au vidéoprojecteur depuis les résultats
   document.documentElement.toggleAttribute("data-table", !isLowTech());
 }
-// Écrans du joueur (css/hand.css) : `data-hand` sur <html> porte le numéro de la règle d'or de la manche,
+// Écrans du joueur (css/hand.css) et de l'animateur hors vidéoprojecteur (css/host.css) : `data-hand` sur <html> porte le numéro de la règle d'or de la manche,
 // qui colore le tapis (0 : couleur de l'édition). Le low-tech garde l'habillage de css/style.css.
 function setHand(ruleId) {
   if (isLowTech()) return;
@@ -3880,7 +3888,6 @@ function viewDebrief(code, { round, names, back, mySeat = null, unplayed = false
   const shown = round >= 1 && round <= game.rounds ? round : state.round;
   const deal = dealRound(game, shown);
   const rule = deal.rule;
-  if (isHand()) setHand(rule.id); // manche revue par un joueur depuis ses résultats
   const label = (seat) => {
     const name = names ? names[seat] || t("player.n", { n: seat }) : playerName(state, seat);
     return seat === mySeat ? t("player.you", { name }) : name;
@@ -3905,6 +3912,7 @@ function viewDebrief(code, { round, names, back, mySeat = null, unplayed = false
   };
   // Vidéoprojecteur (animateur) : le débrief en étapes. Les joueurs (names) gardent l'écran habituel.
   if (!names && isStage()) return viewDebriefStage(code, game, deal, shown, { label, holders, distributed, action: (primary) => action("btn--small stage-main", primary), unplayed, review });
+  setHand(rule.id);
 
   app.innerHTML = `
     <section>
@@ -3912,7 +3920,7 @@ function viewDebrief(code, { round, names, back, mySeat = null, unplayed = false
         ${backImg(rule, "back back--round", { lazy: false, small: true })}
         <div>
           <p class="label">${t("round.plain", { round: shown, rounds: game.rounds })} · ${t(unplayed ? "debrief.unplayed" : "debrief.label")}</p>
-          <h1>${t("rule.n", { id: rule.id })} · <span class="rule-name">${esc(ruleText(rule, "theme"))}</span></h1>
+          <h1><span class="debrief-num">${t("rule.n", { id: rule.id })}<span class="debrief-sep"> · </span></span><span class="rule-name">${esc(ruleText(rule, "theme"))}</span></h1>
           <p class="rule-summary">${esc(ruleText(rule, "summary"))}</p>
         </div>
       </div>
@@ -4050,6 +4058,7 @@ function viewEnd(code) {
   );
   const shareUrl = resultsUrl(code, game, state);
 
+  if (!isStage()) setHand(0);
   if (isStage()) viewEndStage(code, game, state, results, shareUrl);
   else app.innerHTML = `
     <section class="end">
@@ -4632,6 +4641,7 @@ function viewPass(code) {
 }
 
 function viewInvalid(code) {
+  setHand(0);
   app.innerHTML = `
     <section class="center">
       <h1>${t("invalid.title")}</h1>
@@ -4772,7 +4782,7 @@ function render() {
   teamWording = Boolean(shown && isTeamGame(shown.code));
   if (["join", "play", "over", "pass", "results"].includes(route)) setHand(0);
   // Pages à lire (css/pages.css), hors low-tech : le livret du jeu.
-  if (["rules", "cards", "nouveautes", "reprendre"].includes(route) && !isLowTech()) document.documentElement.dataset.page = route;
+  if (["rules", "cards", "nouveautes", "reprendre", "lowtech"].includes(route) && !isLowTech()) document.documentElement.dataset.page = route;
   switch (route) {
     case "host":
       a ? viewHost(a) : viewHostSetup();

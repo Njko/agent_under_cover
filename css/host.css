@@ -1,0 +1,199 @@
+/* =============================================================================================
+   « La table de l'animateur » : la manche, le débrief et la fin de partie hors vidéoprojecteur, sur
+   ordinateur comme sur téléphone. Actif quand <html> porte data-hand, hors low-tech : css/hand.css
+   donne le tapis à la couleur de la règle d'or, son cadre, les lettres et les boutons ; cette feuille
+   n'ajoute que la mise en place de l'animateur. Sur le tapis : la règle, qui parle, le minuteur. En
+   papier : ce qu'on manipule (chevalets des joueurs, QR code, cartes). L'or marque les points et qui
+   parle ; le rouge, seulement l'undercover ou la pratique infiltrée.
+   ============================================================================================= */
+
+/* --- La manche ----------------------------------------------------------------------------------- */
+:root[data-hand] #app[data-view="host"] .round-bar { align-items: flex-start; gap: 1.1rem; margin: 0.8rem 0 0; }
+:root[data-hand] #app[data-view="host"] .round-bar .back--round { flex: none; width: 5.6rem; border-radius: 0.45rem; filter: drop-shadow(0 4px 8px rgb(4 10 30 / 0.45)); }
+:root[data-hand] #app[data-view="host"] .round-title { gap: 0.1rem 1rem; align-items: baseline; }
+:root[data-hand] #app[data-view="host"] .round-bar h1 { margin: 0; font-size: clamp(2.3rem, 11vw, 2.9rem); }
+:root[data-hand] #app[data-view="host"] .round-bar p { color: #fff; }
+/* Les points sont en or, comme sur la piste de score du vidéoprojecteur. */
+:root[data-hand] #app .score-pill { padding: 0; border-radius: 0; background: none; color: #fff; font-family: var(--display); font-size: 1.15rem; }
+:root[data-hand] #app .score-pill strong { font-size: 1.9rem; font-weight: 800; line-height: 1; color: var(--gold); }
+:root[data-hand] #app .score-delta { color: var(--gold); }
+:root[data-hand] #app[data-view="host"] .round-theme { margin: 0.35rem 0 0.25rem; font-size: 1.35rem; font-weight: 700; line-height: 1.12; color: #fff; }
+:root[data-hand] #app[data-view="host"] .round-theme span { display: block; margin: 0 0 0.1rem; padding: 0; background: none; color: #fff; font-family: var(--reading); font-size: 1rem; font-weight: 400; letter-spacing: 0; text-transform: none; }
+:root[data-hand] #app[data-view="host"] .rule-summary { font-style: normal; }
+:root[data-hand] #app[data-view="host"] .round-bar .round-reminder { margin-top: 0.7rem; padding: 0.6rem 0 0; border: 0; border-top: 1.5px solid var(--border); border-radius: 0; background: none; }
+
+/* Qui commence : son nom en grand et en or, puis la consigne. */
+:root[data-hand] #app[data-view="host"] .starter { margin: 1.4rem 0 0; padding: 0; border: 0; border-radius: 0; background: none; font-size: 1.12rem; line-height: 1.4; }
+:root[data-hand] .starter > p:first-child strong { font-family: var(--display); font-size: 1.6em; font-weight: 800; font-stretch: 85%; line-height: 1; color: var(--gold); }
+:root[data-hand] .starter > p:first-child .emoji { color: var(--gold); font-size: 1.25em; }
+:root[data-hand] .starter .small { font-size: 1rem; color: #fff; }
+:root[data-hand] .starter .starter-cards { justify-content: flex-start; margin-top: 1rem; }
+
+/* Minuteur : posé sur le tapis, sans boîte. Temps écoulé : un bandeau de papier, pas de rouge. */
+:root[data-hand] #app .timer { margin: 1.5rem 0; padding: 0; gap: 0.8rem; border: 0; border-radius: 0; background: none; animation: none; }
+:root[data-hand] #app .timer-face { font-family: var(--display); font-size: 4.6rem; font-weight: 800; font-stretch: 85%; line-height: 0.9; color: #fff; }
+:root[data-hand] #app .timer-done-msg { padding: 0.7rem 0.9rem; border-radius: 10px; background: var(--paper); color: var(--ink); font-family: var(--display); font-size: 1.35rem; line-height: 1.15; }
+:root[data-hand] #app .timer-controls .btn { min-height: 54px; font-size: 1.12rem; }
+:root[data-hand] #app .timer-controls .btn--ghost { border-color: transparent; text-decoration: underline; text-underline-offset: 4px; font-family: var(--reading); font-weight: 400; }
+
+:root[data-hand] #app .timer-controls #timer-toggle { flex: 1.6 1 auto; white-space: nowrap; }
+:root[data-hand] #app .timer-controls #timer-reset { flex: 1 1 auto; }
+
+/* Les joueurs : un chevalet de papier par place, comme à la création de partie. */
+:root[data-hand] #app[data-view="host"] .players-head { margin: 1.8rem 0 0.7rem; }
+:root[data-hand] #app[data-view="host"] .players-head h2 { font-size: 1.5rem; font-weight: 700; line-height: 1.1; }
+:root[data-hand] #app[data-view="host"] .players { gap: 10px; margin: 0; }
+:root[data-hand] #app[data-view="host"] .players li {
+  --text: var(--ink); --muted: #4d5870; --press-bg: #dfe3f8; --focus: #00008f; --danger: #b0141f;
+  gap: 0.5rem; min-height: 60px; padding: 0.4rem 0.45rem 0.4rem 0.9rem; border: 0; border-radius: 10px; background: var(--paper); color: var(--ink); box-shadow: var(--shade);
+}
+:root[data-hand] #app[data-view="host"] .players .seat { width: auto; height: auto; min-width: 1.1em; border-radius: 0; background: none; color: #4d5870; font-family: var(--display); font-size: 1.35rem; font-weight: 800; }
+:root[data-hand] #app[data-view="host"] .player-name { padding: 0 4px; font-family: var(--display); font-size: 1.22rem; font-weight: 700; color: var(--ink); }
+:root[data-hand] #app[data-view="host"] .players .btn { min-height: 44px; border-color: var(--ink); color: var(--ink); font-size: 1.05rem; padding: 0.3rem 0.8rem; }
+:root[data-hand] #app[data-view="host"] .players .btn:is(:active, .is-pressed) { background: var(--ink); color: #fff; }
+:root[data-hand] #app[data-view="host"] .players :focus-visible { outline-color: var(--focus); }
+:root[data-hand] #app[data-view="host"] .players li.out { background: color-mix(in srgb, var(--paper) 78%, var(--felt)); box-shadow: none; }
+:root[data-hand] #app[data-view="host"] .players .role { padding: 0.25rem 0.6rem; border-radius: 8px; background: none; color: #35405a; font-size: 1rem; }
+:root[data-hand] #app[data-view="host"] .players .role--undercover { background: #b0141f; color: #fff; }
+
+/* Rejoindre : une feuille de papier, le QR code et le code. */
+:root[data-hand] #app .share { --text: var(--ink); --muted: #4d5870; --focus: #00008f; padding: 0.9rem; border: 0; border-radius: 12px; background: var(--paper); color: var(--ink); box-shadow: var(--shade); }
+:root[data-hand] #app[data-view="host"] .share { margin-top: 1.4rem; }
+:root[data-hand] #app .share .label { margin: 0; font-size: 1.05rem; line-height: 1.2; }
+:root[data-hand] #app .share .code { font-family: var(--display); font-size: 1.15rem; font-weight: 800; letter-spacing: 0; line-height: 1.3; }
+:root[data-hand] #app .share .btn { min-height: 44px; border-color: var(--ink); color: var(--ink); font-size: 1.02rem; }
+:root[data-hand] #app .share .btn:is(:active, .is-pressed) { background: #dfe3f8; }
+:root[data-hand] #app .share :focus-visible { outline-color: var(--focus); }
+:root[data-hand] #app .share .qr { border-radius: 0; background: #fff; }
+:root[data-hand] #app .game-title { font-family: var(--display); font-weight: 700; }
+@media (hover: hover) {
+  :root[data-hand] #app[data-view="host"] :is(.players, .share) .btn:not(:disabled):hover, :root[data-hand] #app .share .btn:hover { background: #dfe3f8; color: var(--ink); }
+}
+
+/* Verdict de la manche : en grand sur le tapis. */
+:root[data-hand] #app[data-view="host"] .banner { margin: 1.6rem 0 0; padding: 0; border-radius: 0; background: none; color: #fff; font-family: var(--display); font-size: clamp(1.9rem, 8.5vw, 2.7rem); font-weight: 800; font-stretch: 85%; letter-spacing: -0.012em; line-height: 1.02; text-wrap: balance; }
+:root[data-hand] #app .banner--win .emoji { color: var(--gold); }
+:root[data-hand] #app[data-view="host"] .actions--host { justify-content: flex-start; margin-top: 1.4rem; }
+:root[data-hand] #app[data-view="host"] .host-foot { margin-top: 1.4rem; padding-top: 0.6rem; border-top: 1.5px solid var(--border); text-align: left; }
+:root[data-hand] #app[data-view="host"] .host-foot .btn { min-height: 44px; padding: 0; border-color: transparent; background: none; font-family: var(--reading); font-size: 1.05rem; font-weight: 400; text-decoration: underline; text-underline-offset: 4px; }
+
+/* --- Fenêtres : la carte désignée se retourne --------------------------------------------------- */
+:root[data-hand] .modal-box { border-radius: 16px; }
+:root[data-hand] .modal-box h2 { font-size: 1.6rem; font-weight: 800; font-stretch: 85%; line-height: 1.05; text-wrap: balance; }
+:root[data-hand] .modal-box .btn { min-height: 50px; border-radius: 10px; border-color: var(--ink); color: var(--ink); font-size: 1.1rem; font-weight: 700; }
+:root[data-hand] .modal-box .btn:is(.btn--primary, .btn--danger) { background: var(--ink); color: #fff; }
+/* Dos de carte en petit : rouge pour l'undercover, à la couleur de la règle pour les autres. */
+:root[data-hand] .modal-box .role-reveal { position: relative; display: grid; place-items: center; width: 11.5rem; max-width: 100%; aspect-ratio: 640 / 893; margin: 0.6rem auto 1rem; padding: 1.6rem 1.3rem; box-sizing: border-box; border-radius: 14px; background: var(--felt); color: #fff; font-family: var(--display); font-size: 1.75rem; font-weight: 800; font-stretch: 85%; line-height: 1.02; text-wrap: balance; box-shadow: 0 5px 14px rgb(4 10 30 / 0.4); }
+:root[data-hand] .modal-box .role-reveal::before, :root[data-hand] .modal-box .role-reveal::after { content: ""; position: absolute; pointer-events: none; }
+:root[data-hand] .modal-box .role-reveal::before { inset: 6px; border: 1.5px solid rgb(255 255 255 / 0.85); border-radius: 10px; }
+:root[data-hand] .modal-box .role-reveal::after { inset: 10px; border: 2.5px solid var(--line); border-radius: 7px; }
+:root[data-hand] .modal-box .role-reveal.role--undercover { background: #b0141f; }
+:root[data-hand] .modal-box .role-reveal.role--undercover::after { border-color: #ff9d9d; }
+:root[data-hand] .modal-box .role-reveal:lang(de) { font-size: 1.45rem; }
+:root[data-hand] .modal-box .banner { padding: 0; background: none; color: var(--ink); font-family: var(--display); font-size: 1.3rem; line-height: 1.15; text-wrap: balance; }
+:root[data-hand] .modal-box .banner .emoji { display: none; }
+:root[data-hand] .modal-box .name-input { border: 1.5px solid #8a95ac; border-radius: 8px; background: #fff; color: var(--ink); font-family: var(--reading); }
+
+:root[data-hand] .modal-box .name-list li::before { width: 1.3rem; background: none; color: #4d5870; font-family: var(--display); font-size: 1.2rem; font-weight: 800; }
+/* Cartes lues : la même règle pour toutes, inutile de la répéter sur chacune. */
+:root[data-hand] .modal-box .all-cards .card { position: relative; display: flex; flex-direction: column; padding: 0.5rem 0.3rem 0.4rem; border: 0; border-radius: 12px; background: #fff; box-shadow: 0 2px 8px rgb(4 10 30 / 0.28); }
+:root[data-hand] .modal-box .all-cards .card::before { content: ""; position: absolute; inset: 6px; border: 1.5px solid var(--felt); border-radius: 8px; pointer-events: none; }
+:root[data-hand] .modal-box .all-cards .card-head { display: none; }
+:root[data-hand] .modal-box .all-cards .card-text { flex: 1; font-size: 1.1rem; }
+:root[data-hand] .modal-box .all-cards .card-label { font-family: var(--display); font-size: 1.1rem; font-weight: 700; color: var(--ink); }
+
+/* --- Débrief (animateur, et joueur qui revoit une manche) -------------------------------------------------------------------------------------- */
+:root[data-hand] #app[data-view="debrief"] .debrief-head { align-items: flex-start; gap: 1.1rem; margin-top: 0.8rem; }
+:root[data-hand] #app[data-view="debrief"] .debrief-head .back--round { flex: none; width: 5.6rem; border-radius: 0.45rem; filter: drop-shadow(0 4px 8px rgb(4 10 30 / 0.45)); }
+:root[data-hand] #app[data-view="debrief"] .debrief-head .label { margin: 0; font-family: var(--reading); font-size: 1rem; font-weight: 400; }
+:root[data-hand] #app[data-view="debrief"] .debrief-num { display: block; margin: 0.1rem 0 0.15rem; font-size: 0.62em; font-weight: 700; font-stretch: 100%; letter-spacing: 0; }
+:root[data-hand] #app[data-view="debrief"] .debrief-sep { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+:root[data-hand] #app[data-view="debrief"] .card { display: flex; flex-direction: column; }
+:root[data-hand] #app[data-view="debrief"] .card-text { flex: 1; }
+:root[data-hand] #app[data-view="debrief"] h2 { margin: 1.8rem 0 0.8rem; font-size: 1.6rem; font-weight: 800; font-stretch: 85%; line-height: 1.05; color: #fff; }
+:root[data-hand] #app[data-view="debrief"] .debrief-uc .card { outline: 4px solid #b0141f; }
+:root[data-hand] #app[data-view="debrief"] .debrief-uc .card-text { font-size: 1.22rem; }
+:root[data-hand] #app[data-view="debrief"] .why { margin: 0.9rem 0 0; padding: 0.9rem 1rem; border: 0; border-radius: 10px; background: var(--paper); color: var(--ink); box-shadow: var(--shade); line-height: 1.4; }
+:root[data-hand] #app[data-view="debrief"] .why strong { display: block; margin-bottom: 0.15rem; font-family: var(--display); color: #b0141f; }
+:root[data-hand] #app[data-view="debrief"] .questions { display: grid; gap: 0.7rem; margin: 0; padding: 0; list-style: none; font-size: 1.12rem; }
+:root[data-hand] #app[data-view="debrief"] .questions li { margin: 0; padding: 0.7rem 0 0; border-top: 1.5px solid var(--border); }
+:root[data-hand] #app[data-view="debrief"] .questions li:first-child { padding: 0 0 0.3rem; border: 0; font-family: var(--display); font-size: 1.5rem; line-height: 1.15; text-wrap: balance; }
+:root[data-hand] #app[data-view="debrief"] .unplayed-note { margin: 1rem 0 0; color: #fff; font-size: 1.05rem; }
+
+/* --- Fin de partie ---------------------------------------------------------------------------------- */
+:root[data-hand] #app[data-view="end"] .share { margin-top: 1.4rem; }
+:root[data-hand] #app[data-view="end"] .share .label { font-size: 1.3rem; font-weight: 800; }
+/* À retenir : la règle en clair, sans pastille ni capitales. */
+:root[data-hand] #app .takeaways-list .round-theme { font-size: 1.15rem; font-weight: 700; line-height: 1.2; }
+:root[data-hand] #app .takeaways-list .round-theme span { display: block; padding: 0; background: none; color: #4d5870; font-family: var(--reading); font-size: 0.95rem; font-weight: 400; letter-spacing: 0; text-transform: none; }
+:root[data-hand] #app .takeaways-list .rule-summary { font-style: normal; color: #35405a; }
+
+@media (max-width: 599px) {
+  :root[data-hand] #app .score-pill { font-size: 1.05rem; line-height: 1.25; text-wrap: balance; }
+  :root[data-hand] #app .score-pill strong { font-size: 1.6rem; }
+  /* « Umweltauswirkungen » tient d'un seul tenant. */
+  :root[data-hand] #app[data-view="host"] .round-theme:lang(de) { font-size: 1.18rem; }
+  :root[data-hand] #app[data-view="debrief"] .debrief-head h1:lang(de) { font-size: 1.45rem; }
+}
+/* Très petits téléphones : les noms (règle, prénoms) gardent la place. */
+@media (max-width: 379px) {
+  :root[data-hand] #app:is([data-view="host"], [data-view="debrief"]) :is(.round-bar, .debrief-head) { gap: 0.8rem; }
+  :root[data-hand] #app:is([data-view="host"], [data-view="debrief"]) :is(.round-bar, .debrief-head) .back--round { width: 4rem; }
+  :root[data-hand] #app[data-view="host"] .round-bar h1 { font-size: 2.1rem; }
+  :root[data-hand] #app[data-view="host"] .round-theme { font-size: 1.2rem; }
+  :root[data-hand] #app[data-view="debrief"] .debrief-head h1 { font-size: 1.55rem; }
+  :root[data-hand] #app[data-view="host"] .round-theme:lang(de) { font-size: 1.05rem; }
+  :root[data-hand] #app[data-view="debrief"] .debrief-head h1:lang(de) { font-size: 1.25rem; }
+  :root[data-hand] #app[data-view="host"] .players li { gap: 0.2rem; padding-left: 0.6rem; }
+  :root[data-hand] #app[data-view="host"] .players .seat { font-size: 1.15rem; }
+  :root[data-hand] #app[data-view="host"] .player-name { font-size: 1.1rem; }
+  :root[data-hand] #app[data-view="host"] .players .btn { padding-inline: 0.45rem; font-size: 0.95rem; }
+  :root[data-hand] #app[data-view="host"] .players .role { padding-inline: 0.4rem; font-size: 0.9rem; }
+  :root[data-hand] #app .share--compact { gap: 0.7rem; padding: 0.7rem; }
+  :root[data-hand] #app .share--compact .qr { flex-basis: 92px; width: 92px; }
+  :root[data-hand] #app .share .code { font-size: 1rem; }
+}
+
+/* --- Ordinateur ------------------------------------------------------------------------------------- */
+@media (min-width: 1024px) {
+  :root[data-hand] main { padding-inline: 3.4rem; }
+  :root[data-hand] #app[data-view="host"] .host { grid-template-columns: minmax(0, 1fr) minmax(18rem, 21rem); gap: 3rem; }
+  :root[data-hand] #app[data-view="host"] .host-side { top: 2rem; }
+  :root[data-hand] #app[data-view="host"] .host-side .timer { margin: 0.8rem 0 1.6rem; }
+  :root[data-hand] #app[data-view="host"] .host-side .timer-face { font-size: 6rem; }
+  :root[data-hand] #app[data-view="host"] .host-side .share { margin-top: 0.8rem; }
+  :root[data-hand] #app[data-view="host"] .round-bar { gap: 1.8rem; }
+  :root[data-hand] #app[data-view="host"] .round-bar .back--round { width: 8.2rem; }
+  :root[data-hand] #app[data-view="host"] .round-bar h1 { font-size: 3.4rem; }
+  :root[data-hand] #app[data-view="host"] .round-theme { font-size: 1.7rem; }
+  :root[data-hand] #app[data-view="host"] .starter { font-size: 1.2rem; }
+  :root[data-hand] #app[data-view="host"] .players { grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); gap: 12px; }
+  :root[data-hand] #app[data-view="debrief"] > section { column-gap: 3rem; }
+  :root[data-hand] #app[data-view="debrief"] .debrief-head { gap: 1.8rem; }
+  :root[data-hand] #app[data-view="debrief"] .debrief-head .back--round { width: 7.4rem; }
+  :root[data-hand] #app[data-view="debrief"] .debrief-head h1 { font-size: 2.8rem; }
+  :root[data-hand] #app[data-view="debrief"] .debrief-uc { top: 1.5rem; }
+  :root[data-hand] #app[data-view="debrief"] .debrief-uc--multi { top: auto; }
+  :root[data-hand] #app[data-view="debrief"] .timer { flex-direction: row; align-items: center; justify-content: space-between; gap: 1.5rem; margin: 0.6rem 0 1.4rem; }
+  :root[data-hand] #app[data-view="debrief"] > section > .actions { justify-content: flex-end; margin-top: 1.6rem; }
+  :root[data-hand] #app[data-view="debrief"] > section > .actions .btn { flex: 0 1 auto; min-width: 16rem; }
+  :root[data-hand] #app:is([data-view="end"], [data-view="results"]) .end > h1 { margin: 0.4rem 0 1.4rem; font-size: 4rem; }
+  :root[data-hand] #app:is([data-view="end"], [data-view="results"]) .team-score--big { margin: 0; padding: 0.5rem 0 1rem; }
+  :root[data-hand] #app:is([data-view="end"], [data-view="results"]) .team-score--big .team-score-value strong { font-size: 6rem; }
+  :root[data-hand] #app:is([data-view="end"], [data-view="results"]) .results-rounds .section-title { margin-top: 0.4rem; }
+  /* Visite guidée en mode Présentation : les lettres y sont déjà agrandies. */
+  :root[data-hand][data-present] #app[data-view="host"] .host { grid-template-columns: minmax(0, 1fr) 15rem; gap: 1.6rem; }
+  :root[data-hand][data-present] #app[data-view="host"] .round-bar { gap: 1rem; }
+  :root[data-hand][data-present] #app[data-view="host"] .round-bar > div { display: block; }
+  :root[data-hand][data-present] #app[data-view="host"] .round-bar .back--round { width: 4.6rem; }
+  :root[data-hand][data-present] #app[data-view="host"] .round-bar h1 { font-size: 2.1rem; }
+  :root[data-hand][data-present] #app[data-view="host"] .round-theme { font-size: 1.2rem; }
+  :root[data-hand][data-present] #app[data-view="host"] .starter { font-size: 1rem; }
+  :root[data-hand][data-present] #app[data-view="host"] .host-side .timer { margin: 0 0 0.8rem; }
+  :root[data-hand][data-present] #app[data-view="host"] .host-side .timer-face { font-size: 3.2rem; }
+  :root[data-hand][data-present] #app .share { padding: 0.6rem; }
+  :root[data-hand][data-present] #app[data-view="host"] .share .code { font-size: 0.82rem; }
+  :root[data-hand][data-present] #app .share .btn { min-height: 2.1rem; font-size: 0.9rem; }
+  :root[data-hand][data-present] #app .share .qr { flex-basis: 5rem; width: 5rem; }
+  :root[data-hand][data-present] #app[data-view="end"] .share--results .qr { width: min(12rem, 100%); }
+}

@@ -1,6 +1,6 @@
 /* =============================================================================================
    « Le livret du jeu » : habillage des pages à lire (Comment jouer ?, Toutes les cartes, Nouveautés)
-   et de « Reprendre une partie ».
+   de « Reprendre une partie » et de « Pourquoi un Web low-tech ? ».
    Actif quand <html> porte data-page (render, js/app.js), hors low-tech. Le papier remplit l'écran,
    comme à la création de partie (css/setup.css) ; le tapis et le double filet du dos de carte marquent
    ce qui est une carte. Les couleurs du papier viennent du thème (clair ou sombre). Les deux polices
@@ -212,3 +212,14 @@
 :root[data-page] .resume-row .chip { min-width: 3rem; min-height: 3rem; border: 2px solid var(--primary); border-radius: 0.6rem; background: var(--surface); color: var(--primary); font-size: 1.15rem; font-weight: 700; }
 :root[data-page] .resume-row .chip[aria-pressed="true"] { background: var(--primary); color: var(--primary-text); }
 :root[data-page] main .resume-submit { min-height: 3.8rem; font-size: 1.3rem; }
+
+/* --- Pourquoi un Web low-tech ? : un texte suivi, sur une colonne ----------------------------------- */
+:root[data-page="lowtech"] #app { max-width: 54rem; }
+:root[data-page="lowtech"] .prose { display: block; max-width: none; }
+:root[data-page="lowtech"] .prose h2 { margin-top: 2rem; }
+:root[data-page="lowtech"] .prose :is(ul, h2:first-of-type + ul) { margin: 0.6rem 0 1.2rem; padding: 0; border: 0; }
+:root[data-page="lowtech"] .prose li { padding-left: 1.1rem; position: relative; }
+:root[data-page="lowtech"] .prose li::before { content: ""; position: absolute; left: 0; top: 0.55em; width: 0.45rem; height: 0.45rem; border-radius: 50%; background: var(--primary); }
+:root[data-page="lowtech"] .prose :is(th, td) { padding-inline: 0.35rem; }
+:root[data-page="lowtech"] .prose :is(td, thead th) { overflow-wrap: normal; }
+:root[data-page="lowtech"] .prose td { white-space: nowrap; }
