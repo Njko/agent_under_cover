@@ -87,7 +87,7 @@ async function creerPartie(page) {
   const contexte = await navigateur.newContext({ ...options, viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
   const page = await contexte.newPage();
   await page.goto(BASE);
-  await page.waitForSelector(".tiles");
+  await page.waitForSelector(".cover");
   await capture(page, "accueil.jpg");
 
   const code = await creerPartie(page);
