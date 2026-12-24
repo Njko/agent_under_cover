@@ -3503,13 +3503,11 @@ function readCardsHtml(state, deal, { phase = "debate", result = null } = {}) {
               : ""
           }
           ${
-            // Dès qu'un joueur est hors de cause, chaque carte réserve la ligne de la mention : toutes
-            // restent alignées au milieu de la table.
+            // Posée sous la carte sans prendre de place (position: absolute) : les cartes gardent leur
+            // taille quand le débat reprend après un vote.
             out
               ? `<p class="read-card-foot"><span class="stage-status">${t(r.role === "undercover" ? "host.unmasked" : "host.cleared")}</span></p>`
-              : state.eliminated.length
-                ? '<p class="read-card-foot" aria-hidden="true"></p>'
-                : ""
+              : ""
           }
         </li>`;
     })
@@ -3581,10 +3579,9 @@ function fitReadCards() {
   const list = app.querySelector(".read-cards");
   if (!list) return;
   const items = [...list.children];
-  const foot = list.querySelector(".read-card-foot");
   const gap = parseFloat(getComputedStyle(list).columnGap) || 0;
   const pad = parseFloat(getComputedStyle(list).paddingTop) + parseFloat(getComputedStyle(list).paddingBottom);
-  const maxH = Math.max(120, list.clientHeight - pad - (foot?.offsetHeight || 0) - gap / 2);
+  const maxH = Math.max(120, list.clientHeight - pad - gap / 2);
   const side = Math.max(24, innerWidth * 0.03); // marge de la page, de chaque côté
   // Débrief : une ou deux cartes seulement (undercover) gardent la taille des cartes de la manche.
   // Encart « pourquoi » : WHY_W fois la largeur d'une carte.

@@ -194,7 +194,7 @@
   :root[data-table] .play-reveal { border: 0; padding: 0.7rem 1.4rem; font-size: 1.1rem; }
 
   /* --- Les cartes : papier, filet de la règle, médaillon, prénom sur une plaque ------------------ */
-  :root[data-table] .play > .read-cards { left: 0; right: 0; bottom: 4.1rem; padding: 0.9rem max(24px, 3vw) 0.75rem; align-items: flex-start; }
+  :root[data-table] .play > .read-cards { left: 0; right: 0; bottom: 3rem; padding: 0.9rem max(24px, 3vw) 1.85rem; align-items: flex-start; }
   :root[data-table] .play > .read-cards.is-panorama { padding-inline: 0.8rem 0; }
   :root[data-table] .flip-back { inset: 0 0 auto; aspect-ratio: 640 / 893; margin: auto 0; bottom: 0; }
   :root[data-table] :is(.flip-front, .verdict-front) .card { position: relative; background: var(--paper); border: 0; border-radius: 0.65rem; box-shadow: 0 0.4rem 0.9rem rgb(4 10 30 / 0.38); overflow: visible; }
@@ -215,8 +215,9 @@
   :root[data-table] .play .read-card:is(.is-out, .is-civilian) .flip { position: relative; }
   :root[data-table] .play .read-card:is(.is-out, .is-civilian) .flip::after { display: none; }
   :root[data-table] .play .read-card:is(.is-out, .is-civilian) .flip-front .card::after { content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: 0.65rem; background: rgb(3 8 24 / 0.42); }
-  :root[data-table] .play .read-card-foot { min-height: 1.6rem; margin-top: 0.75rem; }
-  :root[data-table] .play .read-card-foot .stage-status { background: none; box-shadow: none; color: #fff; text-transform: none; letter-spacing: 0; font-size: 0.82rem; }
+  /* Sous la plaque du prénom, dans la marge basse de la bande. */
+  :root[data-table] .play .read-card-foot { top: 100%; bottom: auto; translate: -50% 0; margin-top: 0.8rem; line-height: 1.2; }
+  :root[data-table] .play .read-card-foot .stage-status { display: block; padding-block: 0; background: none; box-shadow: none; color: #fff; text-transform: none; letter-spacing: 0; font-size: 0.82rem; }
   :root[data-table] .play .read-card-foot .stage-status::first-letter { text-transform: uppercase; }
 
   /* Débrief : carte undercover et son explication. */
