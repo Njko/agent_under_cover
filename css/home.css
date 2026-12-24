@@ -1,0 +1,84 @@
+/* =============================================================================================
+   L'accueil, « la couverture du jeu » : grand titre, deux actions, et les sept règles d'or en éventail.
+   Actif quand <html> porte data-home (viewHome, js/app.js), hors low-tech. Le tapis, le cadre, les
+   lettres et les boutons viennent de css/hand.css (data-hand="0") : ici, seulement la mise en page.
+   ============================================================================================= */
+:root[data-home] main { max-width: none; }
+:root[data-home] #app[data-view="home"] { display: flex; flex-direction: column; align-items: stretch; gap: 1.6rem; min-height: 0; max-width: none; }
+
+/* --- Téléphone : l'éventail, le titre, les actions ---------------------------------------------- */
+.cover { display: flex; flex-direction: column; }
+:root[data-home] .cover h1 { margin: 0.5rem 0 0.7rem; font-size: clamp(2.5rem, 13vw, 4rem); line-height: 0.95; }
+.cover-text > p { margin: 0; max-width: 34rem; font-size: 1.12rem; }
+:root[data-home] .cover .actions { display: grid; gap: 0.7rem; margin: 1.3rem 0 0; }
+:root[data-home] .cover .btn small { font-family: var(--reading); font-size: 1rem; font-weight: 400; }
+.cover .fan { order: -1; --w: min(17.5vw, 6.5rem); --h: calc(var(--w) * 1.395); --m: calc(var(--w) * -0.29); height: calc(var(--w) * 2.05); margin: 0; }
+.cover .fan-card img { filter: drop-shadow(0 4px 8px rgb(4 10 30 / 0.45)); }
+
+/* --- Parties de cet appareil : des fiches en papier --------------------------------------------- */
+:root[data-home] .resume { margin: 0; gap: 0.6rem; }
+:root[data-home] .resume .section-title { margin: 0; font-size: 1.2rem; font-weight: 700; letter-spacing: 0; text-transform: none; color: #fff; }
+:root[data-home] .resume .resume-list + .section-title { margin-top: 0.7rem; }
+:root[data-home] .resume-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 21rem), 1fr)); gap: 0.6rem; }
+:root[data-home] .resume-item {
+  --surface: var(--paper); --text: var(--ink); --muted: #4d5870; --primary: #00008f; --danger: #b0141f; --press-bg: #dfe3f8; --focus: #00008f;
+  border: 0; border-radius: 10px; color: var(--ink); box-shadow: var(--shade);
+}
+:root[data-home] main .resume-item a { color: var(--ink); }
+:root[data-home] .resume-item strong { font-family: var(--display); font-size: 1.12rem; }
+:root[data-home] .resume-item small { font-size: 0.98rem; }
+
+/* --- Le bas de page : des liens ------------------------------------------------------------------ */
+.cover-foot { display: grid; gap: 1.1rem; }
+.cover-foot p { margin: 0; }
+.cover-links { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 1.4rem; }
+:root[data-home] .cover-links > :is(a, button) { display: flex; flex-wrap: wrap; align-items: center; column-gap: 0.4rem; min-height: 48px; padding: 0; font: inherit; font-size: 1.1rem; color: #fff; text-align: left; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 5px; }
+:root[data-home] .cover-links > [hidden] { display: none; }
+:root[data-home] .cover-links .badge-new { margin: 0; padding: 0.1rem 0.45rem; background: var(--paper); color: var(--ink); font-size: 0.85rem; text-decoration: none; }
+:root[data-home] .cover-foot :is(.home-rescue, .center-small) { text-align: left; font-size: 1rem; color: var(--muted); }
+:root[data-home] .cover-foot .center-small .link-btn { padding-inline: 0; color: #fff; font-size: 1rem; }
+:root[data-home] .cover-foot .lang-pick { justify-content: flex-start; }
+
+/* --- Tablette : la même colonne, plus large et répartie sur la hauteur --------------------------- */
+@media (min-width: 600px) and (max-width: 1023px) {
+  :root[data-home] #app[data-view="home"] { max-width: 42rem; min-height: calc(100svh - var(--topbar-h, 64px)); justify-content: space-evenly; }
+  .cover .fan { --w: min(14.5vw, 8.4rem); margin-bottom: 1.4rem; }
+  :root[data-home] .cover .actions { grid-template-columns: 1fr 1fr; }
+}
+
+/* --- Ordinateur : le titre à gauche, l'éventail à droite, tout tient à l'écran ------------------- */
+@media (min-width: 1024px) {
+  :root[data-home] main { padding: 0 clamp(3.2rem, 5.6vw, 7rem) 2.6rem; }
+  :root[data-home] #app[data-view="home"] { min-height: calc(100svh - var(--topbar-h, 64px)); gap: 1.2rem; }
+  :root[data-home] body { background: radial-gradient(ellipse at 60% 45%, color-mix(in srgb, var(--felt) 86%, #fff), var(--felt) 62%) no-repeat var(--felt); }
+  .cover { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); align-items: center; gap: 1.5rem; padding-top: 0.6rem; }
+  .cover-text { grid-area: 1 / 1; }
+  :root[data-home] #app[data-view="home"] .cover h1 { margin: 0 0 1.1rem; font-size: clamp(3.4rem, min(7.6vw, 14vh), 9rem); line-height: 0.92; }
+  /* Titre long (plus de 30 caractères, viewHome) : trois lignes au plus. */
+  :root[data-home] #app[data-view="home"] .cover h1.is-long { font-size: clamp(2.8rem, min(5.7vw, 11vh), 7rem); }
+  .cover-text > p { font-size: clamp(1.2rem, 1.55vw, 1.7rem); max-width: 27em; }
+  :root[data-home] .cover .actions { display: flex; flex-wrap: wrap; gap: 0.9rem; margin-top: 1.7rem; }
+  :root[data-home] .cover .actions > .btn { flex: 0 1 auto !important; min-height: 64px; padding-inline: 1.7rem; }
+  :root[data-home] #app[data-view="home"] .cover .fan {
+    grid-area: 1 / 2; order: 0; --w: min(13.3vw, 31vh); --h: calc(var(--w) * 1.395); --m: calc(var(--w) * -0.4); --s: 1.25;
+    height: calc(var(--w) * 1.95); padding-top: calc(var(--w) * 0.1);
+  }
+  :root[data-home] #app[data-view="home"]:has(.resume) .cover .fan { --w: min(11.5vw, 24vh); }
+  :root[data-home] #app[data-view="home"]:has(.resume) .cover h1:not(.is-long) { font-size: clamp(3rem, min(6vw, 10vh), 7rem); }
+  :root[data-home] #app[data-view="home"]:has(.resume) .cover h1.is-long { font-size: clamp(2.6rem, min(5vw, 8vh), 6rem); }
+  .cover-foot { grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0.3rem 2rem; }
+  .cover-links { display: flex; flex-wrap: wrap; gap: 0 2.2rem; }
+  .cover-foot .lang-pick { grid-area: 1 / 2; }
+  .cover-foot :is(.lang-pick, .center-small) { justify-self: end; }
+
+  /* Mode Présentation : l'unité rem y est déjà agrandie ; ces tailles suivent l'écran, pour que tout
+     tienne sans défiler tout en restant lisible depuis la salle. */
+  :root[data-present][data-home] .cover-text > p { font-size: 1.75vw; }
+  :root[data-present][data-home] .cover .actions { gap: 1.1vw; margin-top: 2vw; }
+  :root[data-present][data-home] .cover .actions > .btn { min-height: 5.4vw; padding: 0.6vw 1.5vw; font-size: 1.75vw; }
+  :root[data-present][data-home] .cover .btn small { font-size: 1.35vw; }
+  :root[data-present][data-home] .cover-links { gap: 0 2.4vw; }
+  :root[data-present][data-home] .cover-links > :is(a, button) { min-height: 3.6vw; font-size: 1.5vw; }
+  :root[data-present][data-home] .cover-links .badge-new { font-size: 1.15vw; }
+  :root[data-present][data-home] .cover-foot :is(.home-rescue, .lang-pick, .lang-pick select, .center-small, .center-small .link-btn) { font-size: 1.35vw; }
+}

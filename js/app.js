@@ -1266,20 +1266,46 @@ function savedGamesHtml() {
     : "";
 }
 
-function viewHome() {
-  const hasData = hasSavedData();
+// Accueil hors low-tech : la couverture du jeu (css/home.css), sur le tapis des écrans du joueur
+// (css/hand.css). Le titre et les deux actions d'abord, le reste en liens.
+function homeCoverHtml(newsBadge, forget) {
+  // Cartes larges sur grand écran : la vignette de 200 px y serait floue.
+  const small = !matchMedia("(min-width: 1024px)").matches;
+  return `
+    <section class="cover">
+      <div class="cover-text">
+        <h1${t("home.title").length > 30 ? ' class="is-long"' : ""}>${t("home.title")}</h1>
+        <p>${t("home.intro")}</p>
+        <div class="actions">
+          <a class="btn btn--primary" href="#/host">${t("home.create")}</a>
+          <a class="btn" href="#/join">${t("home.join")}</a>
+        </div>
+      </div>
+      <div class="fan fan--loading" aria-hidden="true">
+        ${RULES.map((r, i) => `<span class="fan-card fan-${i}">${backImg(r, "fan-back", { lazy: false, small })}</span>`).join("")}
+      </div>
+    </section>
 
-  app.innerHTML = `
+    ${savedGamesHtml()}
+
+    <div class="cover-foot">
+      <nav class="cover-links" aria-label="${t("home.discover")}">
+        <a href="#/demo">${t("demo.tile")}</a>
+        <a href="#/rules">${t("help.title")}</a>
+        <a href="#/cards">${t("cards.title")}</a>
+        <a href="#/nouveautes">${t("news.title")}${newsBadge}</a>
+        <button type="button" class="link-btn" id="install-tile" ${canInstall() ? "" : "hidden"}>${t("install.title")}</button>
+      </nav>
+      ${languagePicker()}
+      <p class="home-rescue">${t("home.rescue")} <a href="#/reprendre">${t("home.rescueLink")}</a></p>
+      ${forget}
+    </div>`;
+}
+
+function homeLowTechHtml(newsBadge, forget) {
+  return `
     <section class="hero">
-      ${
-        isLowTech()
-          ? `<p class="lt-logo" aria-hidden="true">UNDER←COVER</p>`
-          : `<div class="fan fan--loading" aria-hidden="true">
-              ${RULES.map(
-                (r, i) => `<span class="fan-card fan-${i}">${backImg(r, "fan-back", { lazy: false, small: true })}</span>`
-              ).join("")}
-            </div>`
-      }
+      <p class="lt-logo" aria-hidden="true">UNDER←COVER</p>
       <h1>${t("home.title")}</h1>
       <p>${t("home.intro")}</p>
     </section>
@@ -1305,28 +1331,33 @@ function viewHome() {
       </a>
       <a class="tile" href="#/nouveautes">
         ${tileIcon("sparkle", "news")}
-        <span><strong>${t("news.title")}${
-          store.get("seenChangelog", "") < LATEST_CHANGE ? ` <span class="badge-new">${t("news.badge")}</span>` : ""
-        }</strong><small>${t("home.newsTile", { date: formatDate(LATEST_CHANGE) })}</small></span>
+        <span><strong>${t("news.title")}${newsBadge}</strong><small>${t("home.newsTile", { date: formatDate(LATEST_CHANGE) })}</small></span>
       </a>
       <button type="button" class="tile tile--button" id="install-tile" ${canInstall() ? "" : "hidden"}>
         ${tileIcon("install", "install")}
         <span><strong>${t("install.title")}</strong><small>${t("install.tile")}</small></span>
       </button>
-      ${
-        isLowTech()
-          ? `<a class="tile" href="#/lowtech">
-              ${tileIcon("leaf", "lowtech")}
-              <span><strong>${t("lowtech.title")}</strong><small>${t("home.lowtechTile")}</small></span>
-            </a>`
-          : ""
-      }
+      <a class="tile" href="#/lowtech">
+        ${tileIcon("leaf", "lowtech")}
+        <span><strong>${t("lowtech.title")}</strong><small>${t("home.lowtechTile")}</small></span>
+      </a>
     </nav>
 
     <p class="center-small home-rescue">${t("home.rescue")} <a href="#/reprendre">${t("home.rescueLink")}</a></p>
 
     ${languagePicker()}
-    ${hasData ? `<p class="center-small"><button class="link-btn" id="forget-all">${t("home.forgetAll")}</button></p>` : ""}`;
+    ${forget}`;
+}
+
+function viewHome() {
+  const newsBadge = store.get("seenChangelog", "") < LATEST_CHANGE ? ` <span class="badge-new">${t("news.badge")}</span>` : "";
+  const forget = hasSavedData()
+    ? `<p class="center-small"><button class="link-btn" id="forget-all">${t("home.forgetAll")}</button></p>`
+    : "";
+  const fresh = !isLowTech();
+  if (fresh) setHand(0);
+  document.documentElement.toggleAttribute("data-home", fresh);
+  app.innerHTML = fresh ? homeCoverHtml(newsBadge, forget) : homeLowTechHtml(newsBadge, forget);
 
   bindForgetButtons();
   document.getElementById("install-tile").addEventListener("click", installApp);
@@ -4705,6 +4736,7 @@ function render() {
   document.documentElement.removeAttribute("data-table");
   document.documentElement.removeAttribute("data-hand");
   document.documentElement.removeAttribute("data-setup");
+  document.documentElement.removeAttribute("data-home");
   stage = null;
   const hash = location.hash.replace(/^#/, "");
   const join = hash.match(/^join-([A-Za-z0-9]+)(?:-(\d+))?(?:~([A-Za-z0-9_-]+))?$/);
